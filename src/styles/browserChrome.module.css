@@ -1,0 +1,18 @@
+.browser-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.browser-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-red { background: #FF5F56; }
+
+.dot-yellow { background: #FFBD2E; }
+
+.dot-green { background: #27C93F; }

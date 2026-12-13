@@ -1,5 +1,7 @@
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import styles from './Skills.module.css';
+import pageLayoutStyles from '../styles/pageLayout.module.css';
 
 export const Skills = () => {
 
@@ -7,24 +9,24 @@ export const Skills = () => {
   return (
     <>
 
-      <footer className="footer page-wrapper">
-        <div className="footer-connect-box">
-          <p className="footer-intro-text">
+      <footer className={`${styles['footer']} ${pageLayoutStyles['page-wrapper']}`}>
+        <div className={styles['footer-connect-box']}>
+          <p className={styles['footer-intro-text']}>
             {t('footer_intro')}
           </p>
-          <h2 className="footer-contact">
-            <span className="footer-regular">{t('footer_reach')}</span>{' '}
-            <a href="https://www.linkedin.com/in/alexsalmeron/" target="_blank" rel="noreferrer" className="footer-bold">LinkedIn</a>{' '}
-            <span className="footer-regular">{t('footer_explore')}</span>{' '}
-            <a href="https://www.figma.com/@mefaltaunpixel/" target="_blank" rel="noreferrer" className="footer-bold">Figma</a>{' '}
-            <span className="footer-regular">&</span>{' '}
-            <a href="https://dribbble.com/mefaltaunpixel" target="_blank" rel="noreferrer" className="footer-bold">Dribbble</a><span className="footer-regular">.</span>
+          <h2 className={styles['footer-contact']}>
+            <span className={styles['footer-regular']}>{t('footer_reach')}</span>{' '}
+            <a href="https://www.linkedin.com/in/alexsalmeron/" target="_blank" rel="noreferrer" className={styles['footer-bold']}>LinkedIn</a>{' '}
+            <span className={styles['footer-regular']}>{t('footer_explore')}</span>{' '}
+            <a href="https://www.figma.com/@mefaltaunpixel/" target="_blank" rel="noreferrer" className={styles['footer-bold']}>Figma</a>{' '}
+            <span className={styles['footer-regular']}>&</span>{' '}
+            <a href="https://dribbble.com/mefaltaunpixel" target="_blank" rel="noreferrer" className={styles['footer-bold']}>Dribbble</a><span className={styles['footer-regular']}>.</span>
           </h2>
           
-          <div className="footer-divider"></div>
+          <div className={styles['footer-divider']}></div>
           
-          <div className="footer-email-area">
-            <p className="footer-email-intro">
+          <div className={styles['footer-email-area']}>
+            <p className={styles['footer-email-intro']}>
               {t('footer_question')}
             </p>
             <a 
@@ -39,10 +41,10 @@ export const Skills = () => {
               onFocus={(e) => {
                 e.currentTarget.href = ['mailto:', 'pixel', '@', 'mefaltaunpixel.es'].join('');
               }}
-              className="footer-bold footer-email"
+              className={`${styles['footer-bold']} ${styles['footer-email']}`}
               title={language === 'es' ? 'Enviar correo' : 'Send email'}
             >
-              <span className="email-obfuscated">se.lexipnuatlafem@lexip</span>
+              <span className={styles['email-obfuscated']}>se.lexipnuatlafem@lexip</span>
             </a>
           </div>
 

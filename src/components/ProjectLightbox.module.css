@@ -1,0 +1,442 @@
+.project-lightbox-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 2200;
+  width: 100vw;
+  height: 100vh;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+[data-theme='dark'] .project-lightbox-fullscreen {
+  background: #121316;
+}
+
+.lightbox-fullscreen-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 32px;
+  height: 64px;
+  flex-shrink: 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  background: #FFFFFF;
+  z-index: 10;
+}
+
+[data-theme='dark'] .lightbox-fullscreen-topbar {
+  background: #121316;
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.lightbox-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.lightbox-topbar-project-tag {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text);
+  opacity: 0.55;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lightbox-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.lightbox-floating-stepper {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #000000;
+  color: #FFFFFF;
+  padding: 6px 14px;
+  border-radius: 999px;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  pointer-events: auto;
+}
+
+.lightbox-stepper-counter {
+  font-size: 13px;
+  font-weight: 600;
+  color: #FFFFFF;
+  margin: 0 4px;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+  letter-spacing: 0.02em;
+}
+
+.lightbox-stepper-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #FFFFFF;
+  transition: background 0.18s, transform 0.15s, opacity 0.18s;
+}
+
+.lightbox-stepper-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.08);
+}
+
+.lightbox-stepper-btn:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none !important;
+}
+
+.lightbox-close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.05);
+  border: none;
+  cursor: pointer;
+  color: var(--text);
+  transition: background 0.18s, transform 0.15s;
+}
+
+.lightbox-close-btn:hover {
+  background: rgba(0, 0, 0, 0.12);
+  transform: scale(1.06);
+}
+
+[data-theme='dark'] .lightbox-close-btn {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme='dark'] .lightbox-close-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.lightbox-fullscreen-split {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+}
+
+.lightbox-split-preview-col {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.lightbox-split-preview {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #F5F5F7;
+  padding: 40px 48px 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+[data-theme='dark'] .lightbox-split-preview {
+  background: #0B0C0E;
+}
+
+.lightbox-split-preview::-webkit-scrollbar {
+  width: 8px;
+}
+
+.lightbox-split-preview::-webkit-scrollbar-track {
+  background: #ECECEF;
+}
+
+.lightbox-split-preview::-webkit-scrollbar-thumb {
+  background: #C4C4CA;
+  border-radius: 4px;
+}
+
+[data-theme='dark'] .lightbox-split-preview::-webkit-scrollbar-track {
+  background: #141518;
+}
+
+[data-theme='dark'] .lightbox-split-preview::-webkit-scrollbar-thumb {
+  background: #2D2E33;
+}
+
+.lightbox-browser-frame {
+  width: 100%;
+  max-width: 1040px;
+  height: auto;
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  flex-shrink: 0;
+}
+
+[data-theme='dark'] .lightbox-browser-frame {
+  background: #1C1D20;
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  background: #FAFAFB;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  flex-shrink: 0;
+}
+
+[data-theme='dark'] .lightbox-browser-bar {
+  background: #25262A;
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+.lightbox-browser-url {
+  font-size: 12px;
+  color: var(--text);
+  opacity: 0.5;
+  margin-left: 8px;
+  font-weight: 400;
+}
+
+.lightbox-image-scroll-view {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  background: #FFFFFF;
+}
+
+[data-theme='dark'] .lightbox-image-scroll-view {
+  background: #1C1D20;
+}
+
+.lightbox-full-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.lightbox-split-sidebar {
+  width: 500px;
+  max-width: 540px;
+  flex-shrink: 0;
+  height: 100%;
+  overflow-y: auto;
+  background: #FFFFFF;
+  border-left: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px;
+}
+
+[data-theme='dark'] .lightbox-split-sidebar {
+  background: #121316;
+  border-left-color: rgba(255, 255, 255, 0.08);
+}
+
+.lightbox-sidebar-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 420px;
+}
+
+.lightbox-sidebar-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text);
+  opacity: 0.6;
+}
+
+.lightbox-sidebar-num {
+  color: #F6085A;
+  font-weight: 700;
+}
+
+.lightbox-sidebar-divider {
+  opacity: 0.35;
+}
+
+.lightbox-sidebar-tag {
+  letter-spacing: 0.08em;
+}
+
+.lightbox-sidebar-title {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 0;
+}
+
+.lightbox-sidebar-desc {
+  font-size: 20px;
+  line-height: 1.6;
+  font-weight: 300;
+  color: var(--text);
+  opacity: 0.76;
+  margin: 0;
+}
+
+.lightbox-sidebar-action {
+  margin-top: 12px;
+}
+
+.lightbox-sidebar-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: #121212;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.2s, opacity 0.2s;
+  width: fit-content;
+}
+
+.lightbox-sidebar-cta:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+[data-theme='dark'] .lightbox-sidebar-cta {
+  background: #FFFFFF;
+  color: #121212;
+}
+
+@media (max-width: 1024px) {
+  .lightbox-fullscreen-topbar {
+    padding: 0 20px;
+    height: 58px;
+  }
+  .lightbox-fullscreen-split {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .lightbox-split-preview-col {
+    position: relative;
+    height: 68vh;
+    flex: none;
+  }
+  .lightbox-split-preview {
+    height: 100%;
+    padding: 24px 24px 80px;
+  }
+  .lightbox-floating-stepper {
+    bottom: 20px;
+    z-index: 30;
+  }
+  .lightbox-split-sidebar {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-left: none;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    padding: 32px 24px 48px;
+    justify-content: flex-start;
+  }
+  .lightbox-sidebar-inner {
+    max-width: 100%;
+  }
+  .lightbox-sidebar-title {
+    font-size: 26px;
+  }
+  .lightbox-sidebar-desc {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .lightbox-fullscreen-topbar {
+    padding: 0 16px;
+    height: 54px;
+  }
+  .lightbox-topbar-project-tag {
+    font-size: 11px;
+    max-width: 130px;
+  }
+  .lightbox-split-preview-col {
+    position: relative;
+    height: 72vh;
+    flex: none;
+  }
+  .lightbox-split-preview {
+    height: 100%;
+    padding: 16px 14px 76px;
+  }
+  .lightbox-floating-stepper {
+    bottom: 18px;
+    z-index: 30;
+  }
+  .lightbox-stepper-btn {
+    width: 32px;
+    height: 32px;
+  }
+  .lightbox-browser-frame {
+    border-radius: 12px;
+  }
+  .lightbox-browser-bar {
+    padding: 8px 12px;
+  }
+  .lightbox-split-sidebar {
+    padding: 24px 16px 40px;
+  }
+  .lightbox-sidebar-title {
+    font-size: 22px;
+  }
+  .lightbox-sidebar-desc {
+    font-size: 15px;
+  }
+}

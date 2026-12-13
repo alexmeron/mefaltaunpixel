@@ -1,0 +1,123 @@
+.resources-page {
+  padding-top: calc(var(--header-height) + 60px);
+  padding-bottom: 120px;
+}
+
+@media (max-width: 768px) {
+  .resources-page {
+    padding-top: 40px;
+    padding-bottom: 80px;
+  }
+}
+
+.resources-page-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 64px;
+  padding-top: 80px;
+  padding-bottom: 72px;
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .resources-page-header {
+    gap: 80px;
+    padding-top: 40px;
+    padding-bottom: 220px;
+  }
+}
+
+.type-page-intro {
+  font-family: var(--font-family);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 400;
+  color: var(--text);
+  text-align: left;
+  max-width: 620px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.type-page-intro p {
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 400;
+}
+
+@media (max-width: 1024px) {
+  .type-page-intro,
+.type-page-intro p {
+    font-size: 22px;
+    line-height: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .resources-page-header {
+    gap: 32px;
+    padding-top: 0;
+    padding-bottom: 56px;
+  }
+  .type-page-intro {
+    font-size: 20px;
+    line-height: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .resources-page-header {
+    gap: 24px;
+    padding-top: 0;
+    padding-bottom: 44px;
+  }
+  .type-page-intro {
+    font-size: 17px;
+    line-height: 25px;
+  }
+}
+
+.inset-site-media-copy {
+  display: block;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  font-weight: 400;
+}
+
+.resources-media-text-link {
+  text-decoration: none;
+  cursor: pointer;
+  display: block;
+  transition: opacity 0.2s ease;
+}
+
+.resources-media-text-link:hover {
+  opacity: 0.72;
+}
+
+.inset-site-media-copy h3 {
+  display: inline;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-weight: 500;
+  font-size: 17px;
+  color: #121212;
+  margin: 0;
+}
+
+[data-theme='dark'] .inset-site-media-copy h3 {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.inset-site-media-copy p {
+  display: inline;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  color: var(--text);
+  opacity: 0.72;
+  font-weight: 400;
+  margin: 0;
+}

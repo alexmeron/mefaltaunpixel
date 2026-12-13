@@ -3,6 +3,9 @@ import { Link } from 'react-router-dom';
 import { Dribbble, ArrowUpRight, Lock } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { useLanguage } from '../context/LanguageContext';
+import styles from './Projects.module.css';
+import editorialStyles from '../styles/editorial.module.css';
+import pageLayoutStyles from '../styles/pageLayout.module.css';
 
 interface ProjectItem {
   id: string;
@@ -88,9 +91,9 @@ export const Projects = () => {
   const renderProjectCard = (item: ProjectItem) => {
     if (item.isPlaceholder) {
       return (
-        <li key={item.id} className="project-card-item">
-          <div className="project-card-media project-placeholder-card">
-            <div className="project-placeholder-wireframe" aria-hidden="true">
+        <li key={item.id} className={styles['project-card-item']}>
+          <div className={`${styles['project-card-media']} ${styles['project-placeholder-card']}`}>
+            <div className={styles['project-placeholder-wireframe']} aria-hidden="true">
               <div className="w-full flex items-center justify-between pb-3 border-b border-black/[0.06] dark:border-white/[0.08]">
                 <div className="flex items-center gap-1.5">
                   <div className="w-2.5 h-2.5 rounded-full bg-black/10 dark:bg-white/10" />
@@ -109,8 +112,8 @@ export const Projects = () => {
               </div>
             </div>
 
-            <div className="project-placeholder-center">
-              <span className="project-placeholder-pill">
+            <div className={styles['project-placeholder-center']}>
+              <span className={styles['project-placeholder-pill']}>
                 {item.isLocked && (
                   <Lock size={12} strokeWidth={2.2} className="shrink-0" style={{ marginRight: '8px' }} aria-hidden="true" />
                 )}
@@ -119,8 +122,8 @@ export const Projects = () => {
             </div>
           </div>
 
-          <div className="inset-site-media-copy type-site-body text-text-secondary">
-            <h3 className="inline font-normal text-text-primary">
+          <div className={`${editorialStyles['inset-site-media-copy']} ${pageLayoutStyles['type-site-body']} ${pageLayoutStyles['text-text-secondary']}`}>
+            <h3 className={`inline font-normal ${pageLayoutStyles['text-text-primary']}`}>
               <span>{item.title}.</span>
             </h3>
             &nbsp;
@@ -133,10 +136,10 @@ export const Projects = () => {
     }
 
     return (
-      <li key={item.id} className="project-card-item">
+      <li key={item.id} className={styles['project-card-item']}>
         <Link
           to={item.href!}
-          className={`project-card-media ${item.id === 'dribbble' ? 'project-card-media-dribbble' : ''}`}
+          className={`${styles['project-card-media']} ${item.id === 'dribbble' ? styles['project-card-media-dribbble'] : ''}`}
           aria-label={`Ver proyecto ${item.title}`}
         >
           {item.imageSrc ? (
@@ -145,17 +148,17 @@ export const Projects = () => {
               <img
                 src={item.imageSrc}
                 alt={item.title}
-                className={`project-card-img ${item.id === 'dribbble' ? 'project-card-img-dribbble' : ''}`}
+                className={`${styles['project-card-img']} ${item.id === 'dribbble' ? styles['project-card-img-dribbble'] : ''}`}
                 loading="eager"
                 decoding="async"
               />
             </picture>
           ) : (
-            <div className="project-placeholder-wireframe" aria-hidden="true">
+            <div className={styles['project-placeholder-wireframe']} aria-hidden="true">
               <div className="w-full flex items-center justify-between pb-3 border-b border-black/[0.06] dark:border-white/[0.08]">
                 <div className="flex items-center gap-1.5">
                   <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
-                  <span className="text-[11px] font-medium tracking-wider uppercase text-text-secondary">
+                  <span className={`text-[11px] font-medium tracking-wider uppercase ${pageLayoutStyles['text-text-secondary']}`}>
                     {language === 'es' ? 'Match Activo' : 'Active Match'}
                   </span>
                 </div>
@@ -171,9 +174,9 @@ export const Projects = () => {
 
         <Link
           to={item.href!}
-          className="inset-site-media-copy type-site-body text-text-secondary resources-media-text-link"
+          className={`${editorialStyles['inset-site-media-copy']} ${pageLayoutStyles['type-site-body']} ${pageLayoutStyles['text-text-secondary']} ${editorialStyles['resources-media-text-link']}`}
         >
-          <h3 className="inline font-normal text-text-primary">
+          <h3 className={`inline font-normal ${pageLayoutStyles['text-text-primary']}`}>
             <span>{item.title}.</span>
           </h3>
           &nbsp;
@@ -186,7 +189,7 @@ export const Projects = () => {
   };
 
   return (
-    <main className="resources-page page-wrapper">
+    <main className={`${editorialStyles['resources-page']} ${pageLayoutStyles['page-wrapper']}`}>
       <SEO
         title={language === 'es'
           ? 'Portfolio de Diseño de Producto y Casos de Estudio — Álex Salmerón'
@@ -196,12 +199,12 @@ export const Projects = () => {
           : 'Explore UX, Product Design and Design Systems case studies by Álex Salmerón. 15+ years solving complex problems with user-centered design, Figma, and AI.'}
       />
 
-      <div className="site-container">
-        <header className="col-span-full flex flex-col gap-48 pt-31 text-center site-desktop:pt-36 resources-page-header">
-          <h1 className="type-page-heading text-text-primary">
+      <div className={pageLayoutStyles['site-container']}>
+        <header className={`col-span-full flex flex-col gap-48 pt-31 text-center site-desktop:pt-36 ${editorialStyles['resources-page-header']}`}>
+          <h1 className={`${pageLayoutStyles['type-page-heading']} ${pageLayoutStyles['text-text-primary']}`}>
             {language === 'es' ? 'Proyectos que dan forma a mejores experiencias digitales' : 'Projects shaping better digital experiences'}
           </h1>
-          <div className="mx-auto w-full max-w-[620px] flex flex-col gap-6 text-left type-page-intro text-text-secondary">
+          <div className={`mx-auto w-full max-w-[620px] flex flex-col gap-6 text-left ${editorialStyles['type-page-intro']} ${pageLayoutStyles['text-text-secondary']}`}>
             <p>
               {language === 'es'
                 ? 'Una colección de exploraciones en la intersección del diseño de producto, los sistemas de diseño, la tecnología y la IA. Enfocado en crear experiencias digitales reflexivas, simplificar la complejidad y descubrir nuevas formas de resolver problemas relevantes a través del diseño.'
@@ -213,28 +216,28 @@ export const Projects = () => {
 
       {/* Main Projects Section */}
       <section
-        className="site-container project-section-container project-case-studies-section"
+        className={`${pageLayoutStyles['site-container']} ${styles['project-section-container']} ${styles['project-case-studies-section']}`}
       >
         <div className="flex items-center justify-center text-center">
-          <h2 className="project-section-title">
+          <h2 className={styles['project-section-title']}>
             {language === 'es' ? 'Proyectos destacados' : 'Featured Projects'}
           </h2>
         </div>
 
-        <ul className="project-cards-grid" role="list">
+        <ul className={styles['project-cards-grid']} role="list">
           {projects.map(renderProjectCard)}
         </ul>
       </section>
 
       {/* Side Projects Category */}
-      <section className="site-container project-section-container pt-16 site-desktop:pt-28">
+      <section className={`${pageLayoutStyles['site-container']} ${styles['project-section-container']} pt-16 site-desktop:pt-28`}>
         <div className="border-t border-[var(--border)] pt-12 site-desktop:pt-16 flex items-center justify-center text-center">
-          <h2 className="project-section-title">
+          <h2 className={styles['project-section-title']}>
             {language === 'es' ? 'Cosas que he creado' : "Things I've Built"}
           </h2>
         </div>
 
-        <ul className="project-cards-grid" role="list">
+        <ul className={styles['project-cards-grid']} role="list">
           {sideProjects.map(renderProjectCard)}
         </ul>
       </section>

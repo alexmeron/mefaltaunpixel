@@ -5,6 +5,9 @@ import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useSoulOverlay } from '../context/SoulOverlayContext';
 import { useSoulPlaceholder } from '../hooks/useSoulPlaceholder';
+import styles from './Hero.module.css';
+import homeHeroStyles from '../styles/homeHero.module.css';
+import soulPromptStyles from '../styles/soulPrompt.module.css';
 
 interface PassConfig {
   id: number;
@@ -95,12 +98,12 @@ export const Hero = () => {
     return (
       <>
         {before}
-        <span className="hero-h-wrapper">
+        <span className={styles['hero-h-wrapper']}>
           H
           <img
             src="/soul-mascot-yellow.webp"
             alt="Sitting Soul Companion"
-            className="hero-mascot-sitting"
+            className={styles['hero-mascot-sitting']}
             width="44"
             height="44"
             loading="eager"
@@ -113,15 +116,15 @@ export const Hero = () => {
   };
 
   return (
-    <section ref={heroRef} className="hero-section">
-      <div className="hero-card">
-        <div className="hero-radial-dots" aria-hidden="true" />
-        <div className="hero-corner-blur" aria-hidden="true" />
+    <section ref={heroRef} className={homeHeroStyles['hero-section']}>
+      <div className={soulPromptStyles['hero-card']}>
+        <div className={styles['hero-radial-dots']} aria-hidden="true" />
+        <div className={styles['hero-corner-blur']} aria-hidden="true" />
         <AnimatePresence>
           {pass && (
             <motion.div
               key={pass.id}
-              className="hero-passing-blur"
+              className={styles['hero-passing-blur']}
               initial={{
                 left: pass.startX,
                 top: pass.startY,
@@ -166,26 +169,26 @@ export const Hero = () => {
             />
           )}
         </AnimatePresence>
-        <h1 className="hero-title">{renderHeroTitle()}</h1>
-        <p className="hero-subtitle">{t('hero_subtitle')}</p>
+        <h1 className={styles['hero-title']}>{renderHeroTitle()}</h1>
+        <p className={styles['hero-subtitle']}>{t('hero_subtitle')}</p>
 
-        <form className="hero-prompt-container" onSubmit={handleSubmit}>
-          <img src="/soul-mascot-purple.png?v=6" alt="Soul companion" className="hero-prompt-mascot-purple" />
-          <img src="/soul-mascot-swat.png?v=green2" alt="Tactical Soul Mascot" className="hero-mascot-swat" />
+        <form className={soulPromptStyles['hero-prompt-container']} onSubmit={handleSubmit}>
+          <img src="/soul-mascot-purple.png?v=6" alt="Soul companion" className={styles['hero-prompt-mascot-purple']} />
+          <img src="/soul-mascot-swat.png?v=green2" alt="Tactical Soul Mascot" className={styles['hero-mascot-swat']} />
           <input
             ref={heroInputRef}
             autoFocus
             type="text"
-            className="hero-prompt-input"
+            className={soulPromptStyles['hero-prompt-input']}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={heroPlaceholder}
             aria-label="Ask about Álex"
           />
-          <div className="hero-prompt-actions">
+          <div className={soulPromptStyles['hero-prompt-actions']}>
             <button
               type="submit"
-              className="prompt-submit-btn"
+              className={soulPromptStyles['prompt-submit-btn']}
               disabled={!query.trim()}
               title="Send"
               aria-label="Submit prompt"

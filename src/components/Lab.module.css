@@ -1,0 +1,157 @@
+.lab-intro {
+  font-family: var(--font-serif);
+}
+.lab {
+  margin-top: 120px;
+  position: relative;
+}
+.lab-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+.lab-track {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 16px;
+  -webkit-overflow-scrolling: touch;
+}
+.lab-intro {
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--text);
+  max-width: 975px;
+  margin-bottom: 64px;
+  margin-left: 0;
+  padding-left: 0;
+}
+.lab-grid {
+  display: flex;
+  gap: 32px;
+  width: max-content;
+  padding-bottom: 8px;
+}
+.lab-item {
+  flex: 0 0 540px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.lab-image {
+  height: min(420px, 45vh);
+  background-color: #121212;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative; /* For absolute positioning of badge */
+}
+.lab-badge {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background-color: #7E37F0;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: none;
+  z-index: 10;
+  border-radius: 999px;
+}
+.lab-community-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: opacity 0.2s;
+}
+.lab-community-link:hover {
+  opacity: 0.7;
+}
+.lab-badge-resource {
+  background-color: #CC6200;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.lab-video-asset {
+  width: 80%;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+}
+.lab-asset-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.lab-asset-cover-left {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+}
+.lab-text {
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--text);
+}
+[data-theme='dark'] .lab-image {
+  background-color: #101010;
+}
+[data-theme='dark'] .lab-item:nth-child(3) .lab-image,
+[data-theme='dark'] .lab-item:nth-child(6) .lab-image {
+  background-color: #121212;
+}
+@media (max-width: 1200px) {
+  .lab-intro { font-size: 40px; }
+  .lab-image {
+    height: 320px;
+  }
+}
+@media (max-width: 768px) {
+  .lab-track {
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding-bottom: 24px;
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+  .lab-track::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+  }
+  .lab-grid {
+    transform: none !important;
+    gap: 16px;
+  }
+  .lab-badge {
+    top: 16px;
+    right: 16px;
+  }
+  .lab-item {
+    flex: 0 0 85vw; /* Slightly less than 100vw to peek next card */
+  }
+  .lab-image {
+    height: min(340px, 45vh);
+  }
+}
+@media (max-width: 640px) {
+  .lab { padding-bottom: 80px; }
+  .lab-video-asset {
+    width: 95%;
+    height: 95%;
+    object-fit: contain;
+  }
+}

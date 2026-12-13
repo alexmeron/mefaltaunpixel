@@ -4,6 +4,7 @@ import { Sun, Moon, Menu, X, Linkedin, Figma, Dribbble, Mail } from 'lucide-reac
 import { useLanguage } from '../context/LanguageContext';
 import { useSoulOverlay } from '../context/SoulOverlayContext';
 import { motion, AnimatePresence } from 'framer-motion';
+import styles from './Header.module.css';
 
 const LogoIcon = () => (
   <svg width="26" height="36" viewBox="0 0 26 36" fill="none" xmlns="http://www.w3.org/2000/svg" className="header-logo-icon">
@@ -12,7 +13,7 @@ const LogoIcon = () => (
       <path d="M7.13672 4.75666L10.6019 0.863525" stroke="currentColor" strokeWidth="1.17188" strokeMiterlimit="10" strokeLinecap="round"/>
       <path d="M10.6019 4.75666L7.13672 0.863525" stroke="currentColor" strokeWidth="1.17188" strokeMiterlimit="10" strokeLinecap="round"/>
     </g>
-    <path className="logo-eye-circle" d="M16.9961 4.88281C18.1826 4.88281 19.1445 3.92092 19.1445 2.73437C19.1445 1.54783 18.1826 0.585938 16.9961 0.585938C15.8095 0.585938 14.8477 1.54783 14.8477 2.73437C14.8477 3.92092 15.8095 4.88281 16.9961 4.88281Z" fill="currentColor" stroke="currentColor" strokeWidth="1.17188" strokeMiterlimit="10"/>
+    <path className={styles['logo-eye-circle']} d="M16.9961 4.88281C18.1826 4.88281 19.1445 3.92092 19.1445 2.73437C19.1445 1.54783 18.1826 0.585938 16.9961 0.585938C15.8095 0.585938 14.8477 1.54783 14.8477 2.73437C14.8477 3.92092 15.8095 4.88281 16.9961 4.88281Z" fill="currentColor" stroke="currentColor" strokeWidth="1.17188" strokeMiterlimit="10"/>
   </svg>
 );
 
@@ -80,11 +81,11 @@ export const Header = () => {
 
   return (
     <>
-      <header className={`header ${isScrolled ? 'header-scrolled' : ''} ${isMenuOpen ? 'header-menu-open' : ''}`}>
-        <div className="header-inner">
+      <header className={`${styles['header']} ${isScrolled ? styles['header-scrolled'] : ''} ${isMenuOpen ? styles['header-menu-open'] : ''}`}>
+        <div className={styles['header-inner']}>
           <Link
             to="/"
-            className={`logo-area ${isMenuOpen ? 'logo-area--hidden' : ''}`}
+            className={`${styles['logo-area']} ${isMenuOpen ? styles['logo-area--hidden'] : ''}`}
             onClick={() => {
               setIsMenuOpen(false);
               if (isOverlayOpen) closeOverlay();
@@ -95,22 +96,22 @@ export const Header = () => {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="nav-center desktop-only">
-            <ul className="nav-links">
-              <li><NavLink to="/" end className={({isActive}) => isActive ? 'nav-active' : ''}>{t('nav_hello')}</NavLink></li>
-              <li><NavLink to="/projects" className={({isActive}) => isActive ? 'nav-active' : ''}>{t('nav_projects')}</NavLink></li>
-              <li><NavLink to="/about" className={({isActive}) => isActive ? 'nav-active' : ''}>{t('nav_about')}</NavLink></li>
+          <nav className={`${styles['nav-center']} ${styles['desktop-only']}`}>
+            <ul className={styles['nav-links']}>
+              <li><NavLink to="/" end className={({isActive}) => isActive ? styles['nav-active'] : ''}>{t('nav_hello')}</NavLink></li>
+              <li><NavLink to="/projects" className={({isActive}) => isActive ? styles['nav-active'] : ''}>{t('nav_projects')}</NavLink></li>
+              <li><NavLink to="/about" className={({isActive}) => isActive ? styles['nav-active'] : ''}>{t('nav_about')}</NavLink></li>
               <li><a href="/cv-alex-salmeron.pdf" target="_blank" rel="noreferrer">{t('nav_resume')}</a></li>
             </ul>
           </nav>
 
           <div className="header-actions">
-            <div className="header-actions-group desktop-only">
+            <div className={`${styles['header-actions-group']} ${styles['desktop-only']}`}>
               <a 
                 href="https://dribbble.com/mefaltaunpixel" 
                 target="_blank" 
                 rel="noreferrer" 
-                className="header-social-link" 
+                className={styles['header-social-link']} 
                 aria-label="Dribbble"
               >
                 <Dribbble size={20} />
@@ -119,7 +120,7 @@ export const Header = () => {
                 href="https://www.linkedin.com/in/alexsalmeron/" 
                 target="_blank" 
                 rel="noreferrer" 
-                className="header-social-link" 
+                className={styles['header-social-link']} 
                 aria-label="LinkedIn"
               >
                 <Linkedin size={20} />
@@ -128,7 +129,7 @@ export const Header = () => {
                 href="https://www.figma.com/@mefaltaunpixel/" 
                 target="_blank" 
                 rel="noreferrer" 
-                className="header-social-link" 
+                className={styles['header-social-link']} 
                 aria-label="Figma"
               >
                 <Figma size={20} />
@@ -142,28 +143,28 @@ export const Header = () => {
                 onMouseEnter={(e) => {
                   e.currentTarget.href = ['mailto:', 'pixel', '@', 'mefaltaunpixel.es'].join('');
                 }}
-                className="header-social-link" 
+                className={styles['header-social-link']} 
                 aria-label="Email"
               >
                 <Mail size={20} />
               </a>
-              <span className="header-divider" aria-hidden="true" />
-              <button className="theme-toggle" onClick={toggleTheme} aria-label="Toggle theme">
+              <span className={styles['header-divider']} aria-hidden="true" />
+              <button className={styles['theme-toggle']} onClick={toggleTheme} aria-label="Toggle theme">
                 {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
               </button>
-              <div className="header-lang-switcher" role="group" aria-label="Language selector">
+              <div className={styles['header-lang-switcher']} role="group" aria-label="Language selector">
                 <button 
                   type="button" 
-                  className={`lang-btn ${language === 'es' ? 'is-active' : ''}`}
+                  className={`${styles['lang-btn']} ${language === 'es' ? styles['is-active'] : ''}`}
                   onClick={() => setLanguage('es')}
                   aria-label="Ver web en Español"
                 >
                   ES
                 </button>
-                <span className="lang-sep">/</span>
+                <span className={styles['lang-sep']}>/</span>
                 <button 
                   type="button" 
-                  className={`lang-btn ${language === 'en' ? 'is-active' : ''}`}
+                  className={`${styles['lang-btn']} ${language === 'en' ? styles['is-active'] : ''}`}
                   onClick={() => setLanguage('en')}
                   aria-label="View site in English"
                 >
@@ -172,15 +173,15 @@ export const Header = () => {
               </div>
             </div>
 
-            <div className="mobile-only menu-trigger" onClick={() => setIsMenuOpen(!isMenuOpen)} aria-label="Toggle menu" role="button">
+            <div className={`${styles['mobile-only']} ${styles['menu-trigger']}`} onClick={() => setIsMenuOpen(!isMenuOpen)} aria-label="Toggle menu" role="button">
               {isMenuOpen ? (
                 <X size={26} />
               ) : (
-                <span className="menu-dots-square" aria-hidden="true">
-                  <span className="menu-dot" />
-                  <span className="menu-dot" />
-                  <span className="menu-dot" />
-                  <span className="menu-dot" />
+                <span className={styles['menu-dots-square']} aria-hidden="true">
+                  <span className={styles['menu-dot']} />
+                  <span className={styles['menu-dot']} />
+                  <span className={styles['menu-dot']} />
+                  <span className={styles['menu-dot']} />
                 </span>
               )}
             </div>
@@ -191,15 +192,15 @@ export const Header = () => {
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div 
-            className="mobile-menu-overlay"
+            className={styles['mobile-menu-overlay']}
             initial="closed"
             animate="open"
             exit="closed"
             variants={menuVariants}
             transition={{ type: "spring", damping: 25, stiffness: 200 }}
           >
-            <div className="mobile-menu-content">
-              <nav className="mobile-nav">
+            <div className={styles['mobile-menu-content']}>
+              <nav className={styles['mobile-nav']}>
                 <NavLink to="/" end onClick={() => setIsMenuOpen(false)}>{t('nav_hello')}</NavLink>
                 <NavLink to="/projects" onClick={() => setIsMenuOpen(false)}>{t('nav_projects')}</NavLink>
                 <NavLink to="/about" onClick={() => setIsMenuOpen(false)}>{t('nav_about')}</NavLink>
@@ -216,9 +217,9 @@ export const Header = () => {
                 </a>
               </nav>
 
-              <div className="mobile-controls">
+              <div className={styles['mobile-controls']}>
                 <div 
-                  className="mobile-control-item" 
+                  className={styles['mobile-control-item']} 
                   onClick={() => setLanguage(language === 'es' ? 'en' : 'es')}
                   style={{ cursor: 'pointer' }}
                 >
@@ -227,13 +228,13 @@ export const Header = () => {
                     {language === 'es' ? 'ES' : 'EN'}
                   </span>
                 </div>
-                <div className="mobile-control-item" onClick={toggleTheme}>
+                <div className={styles['mobile-control-item']} onClick={toggleTheme}>
                   <span>{theme === 'light' ? t('theme_dark') : t('theme_light')}</span>
                   {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
                 </div>
               </div>
 
-              <div className="mobile-socials">
+              <div className={styles['mobile-socials']}>
                 <a href="https://www.linkedin.com/in/alexsalmeron/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
                   <Linkedin size={24} />
                 </a>

@@ -4,6 +4,8 @@ import { ArrowRight, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { getSoulResponse } from '../data/soul-knowledge';
 import { useSoulPlaceholder } from '../hooks/useSoulPlaceholder';
+import styles from './SoulOverlay.module.css';
+import soulPromptStyles from '../styles/soulPrompt.module.css';
 
 /* ─── Types ─── */
 interface Message {
@@ -26,7 +28,7 @@ const renderTextWithLinks = (text: string) => {
           href={mdMatch[2]}
           target={isInternal ? '_self' : '_blank'}
           rel={isInternal ? undefined : 'noopener noreferrer'}
-          className="cv-link"
+          className={styles['cv-link']}
           style={{ textDecoration: 'underline' }}
         >
           {mdMatch[1]}
@@ -45,7 +47,7 @@ const renderTextWithLinks = (text: string) => {
             href={subPart}
             target={isInternal ? '_self' : '_blank'}
             rel={isInternal ? undefined : 'noopener noreferrer'}
-            className="cv-link"
+            className={styles['cv-link']}
             style={{ textDecoration: 'underline', wordBreak: 'break-all' }}
           >
             {subPart}
@@ -226,13 +228,13 @@ export const SoulOverlay = ({
       const imgMatch = content.match(/\[img:(.*?)\]/);
       const after = content.split(']')[1]?.trim() || '';
       return (
-        <div className="message-with-image">
+        <div className={styles['message-with-image']}>
           {before && <p>{renderTextWithLinks(before)}</p>}
           {imgMatch && (
             <img
               src={imgMatch[1]}
               alt="Soul illustration"
-              className="chat-image"
+              className={styles['chat-image']}
             />
           )}
           {after && <p>{renderTextWithLinks(after)}</p>}
@@ -263,8 +265,8 @@ export const SoulOverlay = ({
           {otherLines.map(
             (line, i) => line.trim() && <p key={i}>{renderTextWithLinks(line)}</p>
           )}
-          <div className="table-container">
-            <table className="soul-table">
+          <div className={styles['table-container']}>
+            <table className={styles['soul-table']}>
               <thead>
                 <tr>
                   {headers.map((h, i) => (
@@ -302,7 +304,7 @@ export const SoulOverlay = ({
             href="/cv-alex-salmeron.pdf"
             target="_blank"
             rel="noreferrer"
-            className="cv-link"
+            className={styles['cv-link']}
             style={{ margin: '0 4px', textDecoration: 'underline' }}
           >
             cv-alex-salmeron.pdf
@@ -333,7 +335,7 @@ export const SoulOverlay = ({
     <>
       {/* Backdrop */}
       <motion.div
-        className="soul-drawer-backdrop"
+        className={styles['soul-drawer-backdrop']}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -344,7 +346,7 @@ export const SoulOverlay = ({
 
       {/* Right Drawer Panel */}
       <motion.aside
-        className="soul-drawer-panel"
+        className={styles['soul-drawer-panel']}
         role="dialog"
         aria-label="Soul AI Assistant"
         initial={{ x: '100%' }}
@@ -353,11 +355,11 @@ export const SoulOverlay = ({
         transition={{ type: 'spring', damping: 28, stiffness: 280 }}
       >
         {/* Drawer Header Actions */}
-        <div className="soul-drawer-header">
-          <div className="soul-drawer-actions">
+        <div className={styles['soul-drawer-header']}>
+          <div className={styles['soul-drawer-actions']}>
             <button
               onClick={onClose}
-              className="soul-drawer-action-btn"
+              className={styles['soul-drawer-action-btn']}
               aria-label="Close drawer"
               title={language === 'es' ? 'Cerrar' : 'Close'}
             >
@@ -367,25 +369,25 @@ export const SoulOverlay = ({
         </div>
 
         {/* Drawer Scrollable Content */}
-        <div className="soul-drawer-body">
-          <div className="soul-greeting">
-            <div className="soul-avatar-wrapper">
+        <div className={styles['soul-drawer-body']}>
+          <div className={styles['soul-greeting']}>
+            <div className={styles['soul-avatar-wrapper']}>
               <img
                 src="/soul-mascot.png"
                 alt="Soul mascot"
-                className="soul-avatar-img"
+                className={styles['soul-avatar-img']}
               />
             </div>
-            <h2 className="greeting-text">
+            <h2 className={styles['greeting-text']}>
               <span dangerouslySetInnerHTML={{ __html: greetingText }} />
             </h2>
-            <p className="soul-intro-text">{introText}</p>
-            <div className="suggestion-pills">
+            <p className={styles['soul-intro-text']}>{introText}</p>
+            <div className={styles['suggestion-pills']}>
               {SOUL_SUGGESTIONS.map((s) => (
                 <button
                   key={s.key}
                   type="button"
-                  className="suggestion-pill"
+                  className={styles['suggestion-pill']}
                   onClick={() => handleSend(s.label)}
                 >
                   {s.label}
@@ -395,34 +397,34 @@ export const SoulOverlay = ({
           </div>
 
           {messages.length > 0 && (
-            <div className="chat-history">
+            <div className={styles['chat-history']}>
               {messages.map((m) => (
                 <div
                   key={m.id}
-                  className={`chat-row chat-row--${m.role}`}
+                  className={`${styles['chat-row']} ${styles[`chat-row--${m.role}`]}`}
                 >
                   {m.role === 'assistant' && (
-                    <div className="role-indicator">
-                      <div className="dot" />
-                      <span className="role-name">Soul</span>
+                    <div className={styles['role-indicator']}>
+                      <div className={styles['dot']} />
+                      <span className={styles['role-name']}>Soul</span>
                     </div>
                   )}
-                  <div className={`message-bubble message-bubble--${m.role}`}>
+                  <div className={`message-bubble ${styles[`message-bubble--${m.role}`]}`}>
                     {renderMessage(m)}
                   </div>
                 </div>
               ))}
 
               {isTyping && (
-                <div className="chat-row chat-row--assistant typing">
-                  <div className="role-indicator">
-                    <div className="dot" />
-                    <span className="role-name">Soul</span>
+                <div className={`${styles['chat-row']} ${styles['chat-row--assistant']} typing`}>
+                  <div className={styles['role-indicator']}>
+                    <div className={styles['dot']} />
+                    <span className={styles['role-name']}>Soul</span>
                   </div>
-                  <div className="typing-bubbles">
-                    <span className="bubble" />
-                    <span className="bubble" />
-                    <span className="bubble" />
+                  <div className={styles['typing-bubbles']}>
+                    <span className={styles['bubble']} />
+                    <span className={styles['bubble']} />
+                    <span className={styles['bubble']} />
                   </div>
                 </div>
               )}
@@ -433,9 +435,9 @@ export const SoulOverlay = ({
         </div>
 
         {/* Drawer Footer Input */}
-        <div className="soul-drawer-footer">
+        <div className={soulPromptStyles['soul-drawer-footer']}>
           <form
-            className="hero-prompt-container soul-drawer-prompt-container"
+            className={`${soulPromptStyles['hero-prompt-container']} soul-drawer-prompt-container`}
             onSubmit={(e) => {
               e.preventDefault();
               handleSend(input);
@@ -452,12 +454,12 @@ export const SoulOverlay = ({
                   ? 'Pregunta cualquier cosa sobre Álex'
                   : 'Ask anything about Álex')
               }
-              className="hero-prompt-input"
+              className={soulPromptStyles['hero-prompt-input']}
             />
-            <div className="hero-prompt-actions">
+            <div className={soulPromptStyles['hero-prompt-actions']}>
               <button
                 type="submit"
-                className="prompt-submit-btn"
+                className={soulPromptStyles['prompt-submit-btn']}
                 disabled={!input.trim() || isTyping}
                 title="Send"
                 aria-label="Submit prompt"

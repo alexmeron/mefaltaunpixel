@@ -4,6 +4,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { useSoulOverlay } from '../context/SoulOverlayContext';
 import { useSoulPlaceholder } from '../hooks/useSoulPlaceholder';
+import soulPromptStyles from '../styles/soulPrompt.module.css';
+import styles from './FloatingSoulBar.module.css';
 
 export const FloatingSoulBar = () => {
   const location = useLocation();
@@ -17,7 +19,7 @@ export const FloatingSoulBar = () => {
   useEffect(() => {
     const handleScroll = () => {
       if (isHomePage) {
-        const targetEl = document.querySelector('.hero-card');
+        const targetEl = document.querySelector(`.${soulPromptStyles['hero-card']}`);
         if (targetEl) {
           const rect = targetEl.getBoundingClientRect();
           if (rect.bottom < 80 || window.scrollY > 300) {
@@ -54,25 +56,25 @@ export const FloatingSoulBar = () => {
     <AnimatePresence>
       {isVisible && (
         <motion.div
-          className="hero-floating-input-bar"
+          className={soulPromptStyles['hero-floating-input-bar']}
           initial={{ opacity: 0, y: 40, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 40, scale: 0.96 }}
           transition={{ duration: 0.25, ease: 'easeOut' }}
         >
-          <form className="hero-prompt-container soul-prompt-container" onSubmit={handleSubmit}>
+          <form className={`${soulPromptStyles['hero-prompt-container']} ${styles['soul-prompt-container']}`} onSubmit={handleSubmit}>
             <input
               type="text"
-              className="hero-prompt-input"
+              className={soulPromptStyles['hero-prompt-input']}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={placeholder}
               aria-label="Ask about Álex"
             />
-            <div className="hero-prompt-actions">
+            <div className={soulPromptStyles['hero-prompt-actions']}>
               <button
                 type="submit"
-                className="prompt-submit-btn"
+                className={soulPromptStyles['prompt-submit-btn']}
                 disabled={!query.trim()}
                 title="Send"
                 aria-label="Submit prompt"

@@ -6,6 +6,9 @@ import { PROJECTS_DATA } from '../data/projects-data';
 import { useLanguage } from '../context/LanguageContext';
 import { SEO } from '../components/SEO';
 import { ProjectLightbox, type LightboxScreen } from '../components/ProjectLightbox';
+import styles from './ProjectDetail.module.css';
+import pageLayoutStyles from '../styles/pageLayout.module.css';
+import browserChromeStyles from '../styles/browserChrome.module.css';
 
 interface CaseStudyScreen {
   number: string;
@@ -60,7 +63,7 @@ const CASE_STUDIES: Record<string, CaseStudyData> = {
     seoDesc: 'Waykout is a collaborative tourism platform to discover and book authentic local experiences in the Region of Murcia, Spain. Product design and MVP by Álex Salmerón.',
     title: 'Waykout',
     logoNode: (
-      <svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" className="waykout-logo">
+      <svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" className={styles['waykout-logo']}>
         <rect width="512" height="512" fill="#F6085A"/>
         <path d="M219.959 354.244H288.509C310.302 354.244 327.97 371.912 327.97 393.704V400.562L327.957 401.58C327.417 422.903 309.962 440.02 288.509 440.02H219.959C198.166 440.02 180.498 422.355 180.498 400.562V393.704L180.511 392.69C181.042 371.704 197.955 354.79 218.939 354.257L219.959 354.244ZM219.167 378.348C211.043 378.761 204.583 385.478 204.583 393.704V400.562L204.602 401.353C205.015 409.48 211.732 415.938 219.959 415.938H288.509C297.001 415.938 303.887 409.056 303.889 400.562V393.704L303.869 392.913C303.456 384.788 296.736 378.329 288.509 378.329H219.959L219.167 378.348Z" fill="white"/>
         <path d="M255.588 85.9156C325.174 85.9156 380.739 140.165 380.739 206.06C380.738 271.955 325.174 326.205 255.588 326.205C186.002 326.205 130.438 271.955 130.438 206.06C130.438 140.165 186.002 85.9156 255.588 85.9156Z" stroke="white" strokeWidth="26.6988"/>
@@ -599,12 +602,12 @@ export const ProjectDetail = () => {
 
   if (!caseStudy && !projectFallback) {
     return (
-      <div className="project-not-found page-wrapper">
-        <div className="site-container pt-32 text-center">
-          <h2 className="text-2xl font-serif text-text-primary">
+      <div className={`project-not-found ${pageLayoutStyles['page-wrapper']}`}>
+        <div className={`${pageLayoutStyles['site-container']} pt-32 text-center`}>
+          <h2 className={`text-2xl font-serif ${pageLayoutStyles['text-text-primary']}`}>
             {language === 'es' ? 'Proyecto no encontrado' : 'Project not found'}
           </h2>
-          <Link to="/projects" className="inline-block mt-6 text-sm text-text-secondary hover:underline">
+          <Link to="/projects" className={`inline-block mt-6 text-sm ${pageLayoutStyles['text-text-secondary']} hover:underline`}>
             {language === 'es' ? '← Volver a proyectos' : '← Back to projects'}
           </Link>
         </div>
@@ -661,18 +664,18 @@ export const ProjectDetail = () => {
   }));
 
   return (
-    <main className="project-detail-page page-wrapper">
+    <main className={`${styles['project-detail-page']} ${pageLayoutStyles['page-wrapper']}`}>
       <SEO title={activeData.seoTitle} description={activeData.seoDesc} />
 
       {/* ── Hero Section ────────────────────────────────────────────── */}
-      <section className="waykout-hero-section">
+      <section className={styles['waykout-hero-section']}>
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="waykout-hero-inner"
+          className={styles['waykout-hero-inner']}
         >
-          <Link to="/projects" className="waykout-back-link">
+          <Link to="/projects" className={styles['waykout-back-link']}>
             <svg
               width="16"
               height="16"
@@ -689,45 +692,45 @@ export const ProjectDetail = () => {
             <span>{language === 'es' ? 'Volver a proyectos' : 'Back to projects'}</span>
           </Link>
 
-          <div className="waykout-hero-title-row">
+          <div className={styles['waykout-hero-title-row']}>
             {activeData.logoNode}
-            <h1 className="waykout-title">{activeData.title}</h1>
+            <h1 className={styles['waykout-title']}>{activeData.title}</h1>
           </div>
 
-          <p className="waykout-lead">{activeData.lead[language]}</p>
+          <p className={styles['waykout-lead']}>{activeData.lead[language]}</p>
 
-          <p className="waykout-body">{activeData.body[language]}</p>
+          <p className={styles['waykout-body']}>{activeData.body[language]}</p>
 
           {/* ── Metadata Strip ──────────────────────────────────────── */}
-          <div className="waykout-meta-strip">
-            <div className="waykout-meta-group">
-              <div className="waykout-meta-item">
-                <span className="waykout-meta-label">
+          <div className={styles['waykout-meta-strip']}>
+            <div className={styles['waykout-meta-group']}>
+              <div className={styles['waykout-meta-item']}>
+                <span className={styles['waykout-meta-label']}>
                   {language === 'es' ? 'Categoría' : 'Category'}
                 </span>
-                <span className="waykout-meta-value">{activeData.meta.category}</span>
+                <span className={styles['waykout-meta-value']}>{activeData.meta.category}</span>
               </div>
-              <div className="waykout-meta-item">
-                <span className="waykout-meta-label">
+              <div className={styles['waykout-meta-item']}>
+                <span className={styles['waykout-meta-label']}>
                   {language === 'es' ? 'Año' : 'Year'}
                 </span>
-                <span className="waykout-meta-value">{activeData.meta.year}</span>
+                <span className={styles['waykout-meta-value']}>{activeData.meta.year}</span>
               </div>
-              <div className="waykout-meta-item">
-                <span className="waykout-meta-label">
+              <div className={styles['waykout-meta-item']}>
+                <span className={styles['waykout-meta-label']}>
                   {language === 'es' ? 'Rol' : 'Role'}
                 </span>
-                <span className="waykout-meta-value">{activeData.meta.role}</span>
+                <span className={styles['waykout-meta-value']}>{activeData.meta.role}</span>
               </div>
             </div>
 
             {activeData.meta.externalLink && (
-              <div className="waykout-meta-cta">
+              <div className={styles['waykout-meta-cta']}>
                 <a
                   href={activeData.meta.externalLink.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="visit-project-link"
+                  className={styles['visit-project-link']}
                 >
                   <span>{activeData.meta.externalLink.label[language]}</span>
                   <svg
@@ -752,7 +755,7 @@ export const ProjectDetail = () => {
 
       {/* ── Context & Insights Two-Column ───────────────────────────── */}
       {activeData.twoCol.length > 0 && (
-        <section className="waykout-two-col">
+        <section className={styles['waykout-two-col']}>
           {activeData.twoCol.map((col, i) => (
             <motion.div
               key={i}
@@ -760,10 +763,10 @@ export const ProjectDetail = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: i * 0.1 }}
-              className="waykout-col"
+              className={styles['waykout-col']}
             >
-              <h3 className="waykout-col-heading">{col.heading[language]}</h3>
-              <p className="waykout-col-text whitespace-pre-line">{col.text[language]}</p>
+              <h3 className={styles['waykout-col-heading']}>{col.heading[language]}</h3>
+              <p className={`${styles['waykout-col-text']} whitespace-pre-line`}>{col.text[language]}</p>
             </motion.div>
           ))}
         </section>
@@ -771,30 +774,30 @@ export const ProjectDetail = () => {
 
       {/* ── Showcase Screens ────────────────────────────────────────── */}
       {activeData.showcaseScreens.length > 0 && (
-        <section className="waykout-showcase-section">
+        <section className={styles['waykout-showcase-section']}>
           {activeData.showcaseScreens.map((item, idx) => (
             <motion.article
               key={item.number}
-              className="waykout-showcase-row"
+              className={styles['waykout-showcase-row']}
               initial={{ opacity: 0, y: 36 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.65 }}
             >
-              <div className="waykout-showcase-header">
-                <div className="waykout-showcase-header-content">
-                  <div className="waykout-showcase-meta">
-                    <span className="waykout-showcase-num">{item.number}</span>
-                    <span className="waykout-showcase-divider">/</span>
-                    <span className="waykout-showcase-tag">{item.tag[language]}</span>
+              <div className={styles['waykout-showcase-header']}>
+                <div className={styles['waykout-showcase-header-content']}>
+                  <div className={styles['waykout-showcase-meta']}>
+                    <span className={styles['waykout-showcase-num']}>{item.number}</span>
+                    <span className={styles['waykout-showcase-divider']}>/</span>
+                    <span className={styles['waykout-showcase-tag']}>{item.tag[language]}</span>
                   </div>
-                  <h3 className="waykout-showcase-title">{item.title[language]}</h3>
-                  <p className="waykout-showcase-desc">{item.desc[language]}</p>
+                  <h3 className={styles['waykout-showcase-title']}>{item.title[language]}</h3>
+                  <p className={styles['waykout-showcase-desc']}>{item.desc[language]}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setLightboxIndex(idx)}
-                  className="waykout-view-full-btn"
+                  className={styles['waykout-view-full-btn']}
                   title={language === 'es' ? 'Ver captura completa' : 'View full screenshot'}
                   aria-label={`${language === 'es' ? 'Ver completa' : 'View full'} ${item.number}: ${item.title[language]}`}
                 >
@@ -803,7 +806,7 @@ export const ProjectDetail = () => {
               </div>
 
               <div
-                className={`waykout-showcase-grey-box ${activeData.id === 'dribbble' ? 'dribbble-showcase-grey-box' : ''}`}
+                className={`${styles['waykout-showcase-grey-box']} ${activeData.id === 'dribbble' ? styles['dribbble-showcase-grey-box'] : ''}`}
                 onClick={() => setLightboxIndex(idx)}
                 role="button"
                 tabIndex={0}
@@ -816,29 +819,29 @@ export const ProjectDetail = () => {
                 aria-label={`Ampliar captura ${item.number}: ${item.title[language]}`}
               >
                 {activeData.id === 'dribbble' ? (
-                  <div className="dribbble-showcase-frame">
+                  <div className={styles['dribbble-showcase-frame']}>
                     <img
                       src={item.src}
                       alt={item.alt}
-                      className="dribbble-showcase-img"
+                      className={styles['dribbble-showcase-img']}
                       loading={idx < 2 ? 'eager' : 'lazy'}
                       decoding="async"
                     />
                   </div>
                 ) : (
-                  <div className="waykout-showcase-cropped-card">
-                    <div className="waykout-browser-bar">
-                      <div className="browser-dots">
-                        <span className="browser-dot dot-red"></span>
-                        <span className="browser-dot dot-yellow"></span>
-                        <span className="browser-dot dot-green"></span>
+                  <div className={styles['waykout-showcase-cropped-card']}>
+                    <div className={styles['waykout-browser-bar']}>
+                      <div className={browserChromeStyles['browser-dots']}>
+                        <span className={`${browserChromeStyles['browser-dot']} ${browserChromeStyles['dot-red']}`}></span>
+                        <span className={`${browserChromeStyles['browser-dot']} ${browserChromeStyles['dot-yellow']}`}></span>
+                        <span className={`${browserChromeStyles['browser-dot']} ${browserChromeStyles['dot-green']}`}></span>
                       </div>
                     </div>
-                    <div className="waykout-cropped-viewport">
+                    <div className={styles['waykout-cropped-viewport']}>
                       <img
                         src={item.src}
                         alt={item.alt}
-                        className="waykout-cropped-img"
+                        className={styles['waykout-cropped-img']}
                         loading={idx < 2 ? 'eager' : 'lazy'}
                         decoding="async"
                       />
@@ -858,19 +861,19 @@ export const ProjectDetail = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.7 }}
-          className="waykout-results"
+          className={styles['waykout-results']}
         >
-          <h3 className="waykout-results-heading">
+          <h3 className={styles['waykout-results-heading']}>
             {activeData.results.heading[language]}
           </h3>
-          <p className="waykout-results-body">
+          <p className={styles['waykout-results-body']}>
             {activeData.results.body[language]}
           </p>
-          <div className="results-grid">
+          <div className={styles['results-grid']}>
             {activeData.results.metrics.map((m, idx) => (
-              <div key={idx} className="results-card">
-                <div className="results-number">{language === 'es' ? m.numEs : m.numEn}</div>
-                <div className="results-label">{language === 'es' ? m.lblEs : m.lblEn}</div>
+              <div key={idx} className={styles['results-card']}>
+                <div className={styles['results-number']}>{language === 'es' ? m.numEs : m.numEn}</div>
+                <div className={styles['results-label']}>{language === 'es' ? m.lblEs : m.lblEn}</div>
               </div>
             ))}
           </div>
@@ -883,13 +886,13 @@ export const ProjectDetail = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="waykout-cta"
+          className={styles['waykout-cta']}
         >
           <a
             href={activeData.meta.externalLink.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="visit-project-link"
+            className={styles['visit-project-link']}
           >
             <span>{activeData.meta.externalLink.label[language]}</span>
             <svg

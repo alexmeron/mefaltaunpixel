@@ -5,6 +5,8 @@ import { SEO } from '../components/SEO';
 
 import iconsVar from '../assets/images/icons-var.png?format=webp&w=908';
 import modesImg from '../assets/images/modes.png?format=webp&w=1324';
+import styles from './Articles.module.css';
+import pageLayoutStyles from '../styles/pageLayout.module.css';
 
 interface Article {
   id: string;
@@ -74,39 +76,39 @@ export const Articles = () => {
   const { language, t } = useLanguage();
 
   return (
-    <main className="articles-page page-wrapper">
+    <main className={`${styles['articles-page']} ${pageLayoutStyles['page-wrapper']}`}>
       <SEO 
         title={t('seo_articles_title')} 
         description={t('seo_articles_desc')} 
       />
       
-      <header className="articles-header">
-        <div className="articles-title-container">
-          <h1 className="section-title">
+      <header className={styles['articles-header']}>
+        <div className={styles['articles-title-container']}>
+          <h1 className={styles['section-title']}>
             {t('articles_title')}
           </h1>
         </div>
       </header>
 
-      <section className="articles-list">
+      <section className={styles['articles-list']}>
         {ARTICLES.map((article) => (
           <div key={article.id}>
-            <Link to={`/articles/${article.id}`} className="article-item">
+            <Link to={`/articles/${article.id}`} className={styles['article-item']}>
               <div className="article-content">
-                <div className="article-meta">
-                  <span className="article-category">{article.category}</span>
+                <div className={styles['article-meta']}>
+                  <span className={styles['article-category']}>{article.category}</span>
                   <span className="meta-sep">•</span>
                   <span className="article-date">{article.date}</span>
                   <span className="meta-sep">•</span>
                   <span className="article-readtime">{article.readTime} {t('articles_min_read')}</span>
                 </div>
                 
-                <h2 className="article-title">{article.title[language]}</h2>
-                <p className="article-excerpt">{article.excerpt[language]}</p>
+                <h2 className={styles['article-title']}>{article.title[language]}</h2>
+                <p className={styles['article-excerpt']}>{article.excerpt[language]}</p>
               </div>
               
-              <div className="article-image-container">
-                <img src={article.image} alt={article.title[language]} className="article-image" />
+              <div className={styles['article-image-container']}>
+                <img src={article.image} alt={article.title[language]} className={styles['article-image']} />
               </div>
             </Link>
           </div>

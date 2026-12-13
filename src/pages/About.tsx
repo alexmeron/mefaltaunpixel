@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useLanguage } from '../context/LanguageContext';
 import { SEO } from '../components/SEO';
+import styles from './About.module.css';
 
 const CONTENT = {
   es: {
@@ -67,18 +68,18 @@ export const About = () => {
   }, []);
 
   return (
-    <main className="about-page">
+    <main className={styles['about-page']}>
       <SEO title={t('seo_about_title')} description={t('seo_about_desc')} />
       <section className="about-hero">
-        <div className="about-container-simple">
+        <div className={styles['about-container-simple']}>
           {/* Professional Narrative */}
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="about-text-content"
+            className={styles['about-text-content']}
           >
-            <h1 className="about-h1">{content.title}</h1>
+            <h1 className={styles['about-h1']}>{content.title}</h1>
             {content.professional.map((text, idx) => (
               <p key={idx} dangerouslySetInnerHTML={{ __html: text }} />
             ))}
@@ -90,20 +91,20 @@ export const About = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="about-image-hero"
+            className={styles['about-image-hero']}
             style={{ borderRadius: 0, overflow: 'visible' }}
           >
-            <div className="about-image-wrapper">
+            <div className={styles['about-image-wrapper']}>
               <img 
                 src="/alex-bronx.png" 
                 alt="Álex and Bronx" 
-                className="about-main-img" 
+                className={styles['about-main-img']} 
                 style={{ borderRadius: 0 }}
               />
               <img
                 src="/soul-mascot-purple.png?v=about"
                 alt="Punky Soul companion"
-                className="about-mascot-punky"
+                className={styles['about-mascot-punky']}
               />
             </div>
           </motion.div>
@@ -114,7 +115,7 @@ export const About = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="about-text-content"
+            className={styles['about-text-content']}
           >
             {content.personal.map((text, idx) => (
               <p key={idx} dangerouslySetInnerHTML={{ __html: text }} />
@@ -127,18 +128,18 @@ export const About = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="about-extra-section"
+            className={styles['about-extra-section']}
             style={{ marginTop: '120px' }}
           >
-            <h3 className="section-title-small">{content.booksTitle}</h3>
-            <div className="books-table-wrapper">
-              <table className="books-table">
+            <h3 className={styles['section-title-small']}>{content.booksTitle}</h3>
+            <div className={styles['books-table-wrapper']}>
+              <table className={styles['books-table']}>
                 <tbody>
                   {content.books.map((book, idx) => (
                     <tr key={idx}>
-                      <td className="book-title">{book.title}</td>
-                      <td className="book-author">{book.author}</td>
-                      <td className="book-tag"><span>{book.tag}</span></td>
+                      <td className={styles['book-title']}>{book.title}</td>
+                      <td className={styles['book-author']}>{book.author}</td>
+                      <td className={styles['book-tag']}><span>{book.tag}</span></td>
                     </tr>
                   ))}
                 </tbody>
@@ -152,11 +153,11 @@ export const About = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="about-extra-section"
+            className={styles['about-extra-section']}
             style={{ marginTop: '80px' }}
           >
-            <h3 className="section-title-small">{content.playlistTitle}</h3>
-            <div className="spotify-embed-wrapper">
+            <h3 className={styles['section-title-small']}>{content.playlistTitle}</h3>
+            <div className={styles['spotify-embed-wrapper']}>
               <iframe 
                 style={{ borderRadius: '12px' }} 
                 src="https://open.spotify.com/embed/playlist/4devtnWp35zEtCzx25BByX?utm_source=generator&theme=0" 

@@ -2,17 +2,18 @@ import React, { useState, useCallback } from 'react';
 import { ArrowRight, ArrowUp, ArrowDown, ArrowLeft } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { fireConfetti } from '../utils/confetti';
+import styles from './HeroStatement.module.css';
 
 // ── Toggle ────────────────────────────────────────────────────────────────────
 const InlineToggle = () => {
   const [on, setOn] = useState(true);
   return (
     <button
-      className={`hs-toggle${on ? ' hs-toggle--on' : ''}`}
+      className={`${styles['hs-toggle']}${on ? ` ${styles['hs-toggle--on']}` : ''}`}
       onClick={() => setOn(v => !v)}
       aria-label={on ? 'On' : 'Off'}
     >
-      <span className="hs-toggle-thumb" />
+      <span className={styles['hs-toggle-thumb']} />
     </button>
   );
 };
@@ -35,7 +36,7 @@ const InlineColorDot = () => {
 
   return (
     <button
-      className="hs-color-dot"
+      className={styles['hs-color-dot']}
       style={{ background: COLORS[idx] }}
       onClick={handleClick}
       aria-label="Change color"
@@ -49,7 +50,7 @@ const InlineCounter = () => {
   const [n, setN] = useState(15);
 
   return (
-    <button className="hs-counter" onClick={() => setN(v => v + 1)}>
+    <button className={styles['hs-counter']} onClick={() => setN(v => v + 1)}>
       {n}+
     </button>
   );
@@ -73,7 +74,7 @@ const InlineIconBtn = () => {
 
   return (
     <button
-      className={`hs-iconbtn${spinning ? ' hs-iconbtn--spin' : ''}`}
+      className={`${styles['hs-iconbtn']}${spinning ? ` ${styles['hs-iconbtn--spin']}` : ''}`}
       onClick={handleClick}
       aria-label="Icon button"
     >
@@ -89,7 +90,7 @@ const InlineStars = () => {
 
   return (
     <span 
-      className="hs-stars" 
+      className={styles['hs-stars']} 
       role="group" 
       aria-label="Rating stars"
       onMouseLeave={() => setHover(0)}
@@ -100,7 +101,7 @@ const InlineStars = () => {
           <button
             key={i}
             type="button"
-            className={`hs-star${isFilled ? ' hs-star--on' : ''}`}
+            className={`${styles['hs-star']}${isFilled ? ` ${styles['hs-star--on']}` : ''}`}
             onClick={(e) => {
               e.preventDefault();
               setRating(prev => (prev === i ? 0 : i));
@@ -122,7 +123,7 @@ export const HeroStatement = () => {
 
   if (language === 'es') {
     return (
-      <p className="hero-statement-text">
+      <p className={styles['hero-statement-text']}>
         Diseñador de producto con más de{' '}
         <InlineCounter />{' '}
         años de experiencia, combinando{' '}
@@ -138,7 +139,7 @@ export const HeroStatement = () => {
   }
 
   return (
-    <p className="hero-statement-text">
+    <p className={styles['hero-statement-text']}>
       Product designer with{' '}
       <InlineCounter />{' '}
       years of experience, combining{' '}

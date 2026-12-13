@@ -3,6 +3,8 @@ import { Heart } from 'lucide-react';
 
 import { motion, AnimatePresence } from 'framer-motion';
 import { useSoulOverlay } from '../context/SoulOverlayContext';
+import soulPromptStyles from '../styles/soulPrompt.module.css';
+import styles from './LikeButton.module.css';
 
 interface Particle {
   id: number;
@@ -78,13 +80,13 @@ export const LikeButton = () => {
   if (isOverlayOpen) return null;
 
   return (
-    <div className="floating-like-container">
-      <div className="particles-wrapper">
+    <div className={soulPromptStyles['floating-like-container']}>
+      <div className={styles['particles-wrapper']}>
         <AnimatePresence>
           {particles.map((p) => (
             <motion.div
               key={p.id}
-              className="heart-particle"
+              className={styles['heart-particle']}
               initial={{ x: 0, y: 0, opacity: 1, scale: 0.5 }}
               animate={{ 
                 x: Math.cos(p.angle) * (100 + Math.random() * 50), 
@@ -104,7 +106,7 @@ export const LikeButton = () => {
 
 
       <motion.button 
-        className={`like-button ${isLiked ? 'liked' : ''}`}
+        className={`${styles['like-button']} ${isLiked ? styles['liked'] : ''}`}
         onClick={handleLike}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
@@ -115,9 +117,9 @@ export const LikeButton = () => {
           fill={isLiked ? "var(--accent-pink)" : "rgba(150, 150, 150, 0.15)"} 
           stroke={isLiked ? "var(--accent-pink)" : "currentColor"} 
           strokeWidth={isLiked ? 0 : 2}
-          className="heart-icon"
+          className={styles['heart-icon']}
         />
-        <span className="like-count">{likes}</span>
+        <span className={styles['like-count']}>{likes}</span>
       </motion.button>
     </div>
   );

@@ -8,6 +8,9 @@ import coverUiFlow from '../assets/images/cover-ui-flow.png?format=webp&w=1800';
 import modesImg from '../assets/images/modes.png?format=webp&w=1324';
 import coverComponents from '../assets/images/cover-components.png?format=webp&w=1800';
 import iconsVar from '../assets/images/icons-var.png?format=webp&w=908';
+import editorialStyles from '../styles/editorial.module.css';
+import pageLayoutStyles from '../styles/pageLayout.module.css';
+import styles from './Resources.module.css';
 
 export const Resources = () => {
   const { language, t } = useLanguage();
@@ -118,19 +121,19 @@ export const Resources = () => {
   ];
 
   return (
-    <main className="resources-page page-wrapper">
+    <main className={`${editorialStyles['resources-page']} ${pageLayoutStyles['page-wrapper']}`}>
       <SEO 
         title={language === 'es' ? 'Recursos & Plugins de Figma — Álex Salmerón' : 'Resources & Figma Plugins — Álex Salmerón'}
         description={t('lab_title')}
       />
 
 
-      <div className="site-container">
-        <header className="col-span-full flex flex-col gap-48 pt-31 text-center site-desktop:pt-36 resources-page-header">
-          <h1 className="type-page-heading text-text-primary site-desktop:whitespace-pre-line">
+      <div className={pageLayoutStyles['site-container']}>
+        <header className={`col-span-full flex flex-col gap-48 pt-31 text-center site-desktop:pt-36 ${editorialStyles['resources-page-header']}`}>
+          <h1 className={`${pageLayoutStyles['type-page-heading']} ${pageLayoutStyles['text-text-primary']} ${styles['site-desktop:whitespace-pre-line']}`}>
             {language === 'es' ? 'Recursos creados para la comunidad de diseño' : 'Resources built for the design community'}
           </h1>
-          <div className="mx-auto w-full max-w-[620px] flex flex-col gap-6 text-left type-page-intro text-text-secondary">
+          <div className={`mx-auto w-full max-w-[620px] flex flex-col gap-6 text-left ${editorialStyles['type-page-intro']} ${pageLayoutStyles['text-text-secondary']}`}>
             <p>
               {language === 'es'
                 ? 'Plugins, librerías y herramientas desarrolladas a partir de mi experiencia en diseño de producto, Design Systems y optimización de flujos de trabajo. Creados para compartir conocimiento y ayudar a otros diseñadores a trabajar mejor.'
@@ -142,24 +145,24 @@ export const Resources = () => {
 
       <section 
         aria-labelledby="why-you-can-trust" 
-        className="site-container flex min-w-0 flex-col gap-16 site-desktop:gap-24 resources-america-section"
+        className={`${pageLayoutStyles['site-container']} flex min-w-0 flex-col gap-16 ${styles['site-desktop:gap-24']} ${styles['resources-america-section']}`}
       >
 
         <ul 
-          className="grid grid-cols-1 items-start gap-x-site-gutter gap-y-14 mobile:grid-cols-2 site-desktop:gap-y-26 resources-america-grid" 
+          className={`grid grid-cols-1 items-start gap-x-site-gutter gap-y-14 ${styles['mobile:grid-cols-2']} ${styles['site-desktop:gap-y-26']} ${styles['resources-america-grid']}`} 
           role="list"
         >
           {resourcesData.map((item) => (
             <li 
               key={item.id}
-              className="flex min-w-0 flex-col gap-6 resources-america-item"
+              className={`flex min-w-0 flex-col gap-6 ${styles['resources-america-item']}`}
             >
-              <div className="resources-bento-canvas">
+              <div className={styles['resources-bento-canvas']}>
                 <a 
                   href={item.url}
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="resources-bento-media-link"
+                  className={styles['resources-bento-media-link']}
                   aria-label={`Ver ${item.title} en Figma`}
                 >
                   {item.mediaType === 'video' ? (
@@ -170,7 +173,7 @@ export const Resources = () => {
                       muted 
                       loop 
                       playsInline 
-                      className="resources-bento-media" 
+                      className={styles['resources-bento-media']} 
                       onLoadedMetadata={(e) => {
                         const vid = e.currentTarget;
                         vid.playbackRate = 4.0;
@@ -188,13 +191,13 @@ export const Resources = () => {
                     <img 
                       src={item.imageSrc} 
                       alt={item.title} 
-                      className="resources-bento-media" 
+                      className={styles['resources-bento-media']} 
                       loading="lazy" 
                     />
                   )}
                 </a>
 
-                <span className="resources-bento-badge">
+                <span className={styles['resources-bento-badge']}>
                   {item.badge}
                 </span>
 
@@ -202,7 +205,7 @@ export const Resources = () => {
                   <div className="absolute right-6 bottom-6 z-20">
                     <button
                       type="button"
-                      className="resources-playback-btn inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full size-9 site-desktop:size-11 border border-black/10 dark:border-white/10 bg-white/70 dark:bg-black/60 text-text-primary backdrop-blur-frost hover:bg-white/90 dark:hover:bg-black/80 transition-transform hover:scale-105"
+                      className={`${styles['resources-playback-btn']} inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full size-9 ${styles['site-desktop:size-11']} border border-black/10 dark:border-white/10 bg-white/70 dark:bg-black/60 ${pageLayoutStyles['text-text-primary']} ${styles['backdrop-blur-frost']} hover:bg-white/90 dark:hover:bg-black/80 transition-transform hover:scale-105`}
                       onClick={(e) => {
                         e.preventDefault();
                         e.stopPropagation();
@@ -224,9 +227,9 @@ export const Resources = () => {
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inset-site-media-copy type-site-body text-text-secondary resources-media-text-link"
+                className={`${editorialStyles['inset-site-media-copy']} ${pageLayoutStyles['type-site-body']} ${pageLayoutStyles['text-text-secondary']} ${editorialStyles['resources-media-text-link']}`}
               >
-                <h3 className="inline font-normal text-text-primary">
+                <h3 className={`inline font-normal ${pageLayoutStyles['text-text-primary']}`}>
                   <span>{item.title}.</span>
                 </h3>
                 &nbsp;

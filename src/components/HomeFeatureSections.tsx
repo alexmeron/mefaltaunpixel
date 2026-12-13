@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
+import styles from './HomeFeatureSections.module.css';
+import pageLayoutStyles from '../styles/pageLayout.module.css';
 
 interface OrbitSphereProps {
   images: string[];
@@ -242,21 +244,21 @@ const OrbitSphere: React.FC<OrbitSphereProps> = ({ images, isPaused, onTogglePau
   }, [isPaused, images]);
 
   return (
-    <div ref={containerRef} className="federal-orbit-box">
-      <div className="orbit-canvas-wrapper" aria-hidden="true">
+    <div ref={containerRef} className={styles['federal-orbit-box']}>
+      <div className={styles['orbit-canvas-wrapper']} aria-hidden="true">
         <canvas
           ref={canvasRef}
-          className="orbit-canvas"
+          className={styles['orbit-canvas']}
         />
       </div>
       <p className="sr-only">{label}</p>
-      <div className="orbit-btn-container">
+      <div className={styles['orbit-btn-container']}>
         <button
           type="button"
           tabIndex={0}
           aria-label={isPaused ? "Play animation" : "Pause animation"}
           onClick={onTogglePause}
-          className="orbit-playback-btn"
+          className={styles['orbit-playback-btn']}
         >
           {isPaused ? (
             // Play fill icon
@@ -339,11 +341,11 @@ export const HomeFeatureSections: React.FC = () => {
   const text = language === 'es' ? copy.es : copy.en;
 
   return (
-    <section id="how-it-works" className="site-feature-container">
+    <section id="how-it-works" className={styles['site-feature-container']}>
       {/* SECTION 1: PROJECTS */}
-      <div className="site-feature-row">
+      <div className={styles['site-feature-row']}>
         {/* Col Start 3 (Media) */}
-        <div className="site-feature-media-col">
+        <div className={styles['site-feature-media-col']}>
           <OrbitSphere
             images={projectImages}
             isPaused={paused1}
@@ -353,9 +355,9 @@ export const HomeFeatureSections: React.FC = () => {
         </div>
 
         {/* Col Start 8 (Copy) */}
-        <div className="site-feature-copy-col">
-          <div className="site-feature-text-group">
-            <h2 className="type-feature-heading">
+        <div className={styles['site-feature-copy-col']}>
+          <div className={styles['site-feature-text-group']}>
+            <h2 className={styles['type-feature-heading']}>
               {text.projects.heading.split('\n').map((line, i) => (
                 <React.Fragment key={i}>
                   {line}
@@ -363,21 +365,21 @@ export const HomeFeatureSections: React.FC = () => {
                 </React.Fragment>
               ))}
             </h2>
-            <p className="type-site-body">
+            <p className={pageLayoutStyles['type-site-body']}>
               {text.projects.body}
             </p>
           </div>
-          <Link to={text.projects.link} className="site-underline-link">
+          <Link to={text.projects.link} className={styles['site-underline-link']}>
             {text.projects.cta}
           </Link>
         </div>
       </div>
 
       {/* SECTION 2: RESOURCES */}
-      <div className="site-feature-row">
+      <div className={styles['site-feature-row']}>
         {/* Col Start 3 (Media) */}
-        <div className="site-feature-media-col">
-          <div className="federal-orbit-box browser-dock-box">
+        <div className={styles['site-feature-media-col']}>
+          <div className={`${styles['federal-orbit-box']} ${styles['browser-dock-box']}`}>
             <svg aria-hidden="true" className="size-full" viewBox="0 0 453 453" fill="none">
               <g clipPath="url(#clip0_52_31647)">
                 <path d="M0 0H453V453H0V0Z" fill="url(#paint0_linear_52_31647)" />
@@ -452,9 +454,9 @@ export const HomeFeatureSections: React.FC = () => {
         </div>
 
         {/* Col Start 8 (Copy) */}
-        <div className="site-feature-copy-col">
-          <div className="site-feature-text-group">
-            <h2 className="type-feature-heading">
+        <div className={styles['site-feature-copy-col']}>
+          <div className={styles['site-feature-text-group']}>
+            <h2 className={styles['type-feature-heading']}>
               {text.resources.heading.split('\n').map((line, i) => (
                 <React.Fragment key={i}>
                   {line}
@@ -462,11 +464,11 @@ export const HomeFeatureSections: React.FC = () => {
                 </React.Fragment>
               ))}
             </h2>
-            <p className="type-site-body">
+            <p className={pageLayoutStyles['type-site-body']}>
               {text.resources.body}
             </p>
           </div>
-          <Link to={text.resources.link} className="site-underline-link">
+          <Link to={text.resources.link} className={styles['site-underline-link']}>
             {text.resources.cta}
           </Link>
         </div>

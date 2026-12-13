@@ -6,6 +6,8 @@ import { ArrowLeft, Clock, Calendar, Tag, Share2 } from 'lucide-react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 
 import iconsVar from '../assets/images/icons-var.png?format=webp&w=908';
+import styles from './ArticleDetail.module.css';
+import pageLayoutStyles from '../styles/pageLayout.module.css';
 
 export const ArticleDetail = () => {
   const { id, lang } = useParams<{ id: string, lang: string }>();
@@ -70,48 +72,48 @@ export const ArticleDetail = () => {
   const article = articlesData[id || ''] || articlesData['design-systems-scale'];
 
   return (
-    <main className="article-detail-page page-wrapper">
+    <main className={`${styles['article-detail-page']} ${pageLayoutStyles['page-wrapper']}`}>
       <SEO 
         title={`${article.title[language]} | Álex Salmerón`}
         description={article.title[language]}
       />
 
-      <motion.div className="reading-progress-bar" style={{ scaleX }} />
+      <motion.div className={styles['reading-progress-bar']} style={{ scaleX }} />
 
-      <div className="article-detail-container">
+      <div className={styles['article-detail-container']}>
         <header className="article-detail-header">
-          <div className="article-detail-meta">
-            <span className="detail-category">{article.category}</span>
+          <div className={styles['article-detail-meta']}>
+            <span className={styles['detail-category']}>{article.category}</span>
             <span className="meta-sep">•</span>
-            <div className="meta-item"><Calendar size={16} /> <span>{article.date}</span></div>
+            <div className={styles['meta-item']}><Calendar size={16} /> <span>{article.date}</span></div>
             <span className="meta-sep">•</span>
-            <div className="meta-item"><Clock size={16} /> <span>{article.readTime} min read</span></div>
+            <div className={styles['meta-item']}><Clock size={16} /> <span>{article.readTime} min read</span></div>
           </div>
 
-          <h1 className="article-detail-title">{article.title[language]}</h1>
+          <h1 className={styles['article-detail-title']}>{article.title[language]}</h1>
 
-          <div className="article-author-card">
-            <div className="author-info">
-              <span className="author-name">Álex Salmerón</span>
-              <span className="author-role">Product Designer</span>
+          <div className={styles['article-author-card']}>
+            <div className={styles['author-info']}>
+              <span className={styles['author-name']}>Álex Salmerón</span>
+              <span className={styles['author-role']}>Product Designer</span>
             </div>
           </div>
         </header>
 
-        <div className="article-detail-hero">
+        <div className={styles['article-detail-hero']}>
           <img src={article.image} alt={article.title[language]} />
         </div>
 
         <div 
-          className="article-detail-content"
+          className={styles['article-detail-content']}
           dangerouslySetInnerHTML={{ __html: article.content[language] }}
         />
 
-        <footer className="article-detail-footer">
-          <div className="footer-tags">
-            <div className="tag"><Tag size={14} /> Design Systems</div>
-            <div className="tag"><Tag size={14} /> Figma</div>
-            <div className="tag"><Tag size={14} /> DesignOps</div>
+        <footer className={styles['article-detail-footer']}>
+          <div className={styles['footer-tags']}>
+            <div className={styles['tag']}><Tag size={14} /> Design Systems</div>
+            <div className={styles['tag']}><Tag size={14} /> Figma</div>
+            <div className={styles['tag']}><Tag size={14} /> DesignOps</div>
           </div>
         </footer>
       </div>

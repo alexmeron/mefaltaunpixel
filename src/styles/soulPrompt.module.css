@@ -1,0 +1,336 @@
+.hero-card {
+  background-color: #F1F0F0;
+  border-radius: 40px;
+  width: 100%;
+  height: 640px;
+  min-height: 640px;
+  max-height: 640px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px 36px;
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+[data-theme='dark'] .hero-card {
+  background-color: #161616;
+  border: none;
+}
+
+@media (min-width: 1280px) {
+  .hero-card {
+    height: 650px;
+    min-height: 650px;
+    max-height: 650px;
+  }
+}
+
+@media (max-width: 1470px) {
+  .hero-card {
+    height: 650px;
+    min-height: 650px;
+    max-height: 650px;
+  }
+}
+
+@media (min-width: 1680px) {
+  .hero-card {
+    height: 820px;
+    min-height: 820px;
+    max-height: 820px;
+  }
+}
+
+.hero-prompt-container {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-prompt-container {
+  width: 100%;
+  max-width: 820px;
+  background-color: #FFFFFF;
+  border-radius: 9999px;
+  box-shadow: 0 4px 28px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  display: flex;
+  align-items: center;
+  padding: 12px 14px 12px 26px;
+  gap: 14px;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.4s ease;
+}
+
+.hero-prompt-container:focus-within {
+  box-shadow: 0 8px 36px rgba(0, 0, 0, 0.08);
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+[data-theme='dark'] .hero-prompt-container {
+  background-color: #222222;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 28px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme='dark'] .hero-prompt-container:focus-within {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.hero-prompt-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: var(--font-family);
+  font-size: 17px;
+  color: var(--text);
+  font-weight: 400;
+  min-width: 0;
+  caret-color: var(--text);
+}
+
+.hero-prompt-input::placeholder {
+  color: #8E8E93;
+  font-weight: 300;
+  font-size: inherit;
+}
+
+.hero-prompt-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.prompt-submit-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #0A192F;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+[data-theme='dark'] .prompt-submit-btn {
+  background-color: #FFFFFF;
+  color: #121212;
+}
+
+.prompt-submit-btn:hover:not(:disabled) {
+  transform: scale(1.06);
+}
+
+.prompt-submit-btn:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+@media (min-width: 1280px) {
+  .hero-card .hero-prompt-container {
+    padding: 22px 20px 22px 36px;
+    gap: 16px;
+    min-height: 90px;
+  }
+
+  .hero-card .hero-prompt-input {
+    font-size: 22px;
+  }
+
+  .hero-card .prompt-submit-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .hero-card .prompt-submit-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero-card {
+    height: 500px;
+    min-height: 500px;
+    max-height: 500px;
+    border-radius: 32px;
+    padding: 40px 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-card {
+    height: 520px;
+    min-height: 520px;
+    max-height: 520px;
+    border-radius: 28px;
+    padding: 32px 24px;
+    justify-content: center;
+  }
+  .hero-prompt-container {
+    padding: 8px 10px 8px 20px;
+    gap: 8px;
+  }
+  .hero-prompt-input {
+    font-size: 16px;
+  }
+  .prompt-submit-btn {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-card {
+    height: 480px;
+    min-height: 480px;
+    max-height: 480px;
+    border-radius: 24px;
+    padding: 24px 20px;
+    justify-content: center;
+  }
+  .hero-prompt-container {
+    padding: 6px 8px 6px 16px;
+  }
+  .hero-prompt-input {
+    font-size: 16px;
+  }
+}
+
+.floating-like-container {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .floating-like-container {
+    bottom: 24px;
+    right: 24px;
+  }
+}
+
+@media (max-width: 1024px) {
+  body:has(.hero-floating-input-bar) .floating-like-container {
+    display: none !important;
+  }
+}
+
+.soul-drawer-footer {
+  padding: 14px 16px;
+  border-top: none;
+  background: var(--bg);
+  flex-shrink: 0;
+}
+
+[data-theme='dark'] .soul-drawer-footer {
+  border-top: none;
+  background: #18191B;
+}
+
+.soul-drawer-footer .hero-prompt-container {
+  width: 100%;
+  max-width: 100%;
+  padding: 8px 10px 8px 18px;
+  gap: 10px;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background-color: #FFFFFF;
+}
+
+[data-theme='dark'] .soul-drawer-footer .hero-prompt-container {
+  background-color: #222327;
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+}
+
+.soul-drawer-footer .hero-prompt-input {
+  font-size: 16px;
+  font-weight: 400;
+  caret-color: var(--text);
+}
+
+.soul-drawer-footer .prompt-submit-btn {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+}
+
+.hero-floating-input-bar {
+  position: fixed;
+  bottom: 28px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 24px;
+  z-index: 1200;
+  pointer-events: none;
+}
+
+.hero-floating-input-bar .hero-prompt-container {
+  pointer-events: auto;
+  max-width: 780px;
+  min-height: 90px;
+  padding: 22px 20px 22px 36px;
+  gap: 16px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.14), 0 2px 10px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.hero-floating-input-bar .hero-prompt-input {
+  font-size: 22px;
+}
+
+.hero-floating-input-bar .prompt-submit-btn {
+  width: 44px;
+  height: 44px;
+}
+
+.hero-floating-input-bar .prompt-submit-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+[data-theme='dark'] .hero-floating-input-bar .hero-prompt-container {
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.7), 0 2px 12px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+@media (max-width: 1279px) {
+  .hero-floating-input-bar {
+    bottom: 22px;
+  }
+  .hero-floating-input-bar .hero-prompt-container {
+    max-width: 640px !important;
+    min-height: auto !important;
+    padding: 14px 12px 14px 22px !important;
+    gap: 12px !important;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+  .hero-floating-input-bar .hero-prompt-input {
+    font-size: 16px !important;
+    line-height: 1.4;
+  }
+  .hero-floating-input-bar .prompt-submit-btn {
+    width: 34px !important;
+    height: 34px !important;
+  }
+  .hero-floating-input-bar .prompt-submit-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+}

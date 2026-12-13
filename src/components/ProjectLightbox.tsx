@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
+import styles from './ProjectLightbox.module.css';
+import browserChromeStyles from '../styles/browserChrome.module.css';
 
 export interface LightboxScreen {
   id?: string | number;
@@ -90,7 +92,7 @@ export const ProjectLightbox: React.FC<ProjectLightboxProps> = ({
   return (
     <AnimatePresence>
       <motion.div 
-        className="project-lightbox-fullscreen"
+        className={styles['project-lightbox-fullscreen']}
         role="dialog"
         aria-modal="true"
         aria-label={current.title}
@@ -100,18 +102,18 @@ export const ProjectLightbox: React.FC<ProjectLightboxProps> = ({
         transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
       >
         {/* ── Top Bar: clean header with close X at top right ── */}
-        <header className="lightbox-fullscreen-topbar">
-          <div className="lightbox-topbar-left">
+        <header className={styles['lightbox-fullscreen-topbar']}>
+          <div className={styles['lightbox-topbar-left']}>
             {current.tag && (
-              <span className="lightbox-topbar-project-tag">{current.tag}</span>
+              <span className={styles['lightbox-topbar-project-tag']}>{current.tag}</span>
             )}
           </div>
 
-          <div className="lightbox-topbar-right">
+          <div className={styles['lightbox-topbar-right']}>
             <button
               type="button"
               onClick={onClose}
-              className="lightbox-close-btn"
+              className={styles['lightbox-close-btn']}
               aria-label="Cerrar modal"
               title="Cerrar (Esc)"
             >
@@ -121,28 +123,28 @@ export const ProjectLightbox: React.FC<ProjectLightboxProps> = ({
         </header>
 
         {/* ── Main Split View ── */}
-        <div className="lightbox-fullscreen-split">
+        <div className={styles['lightbox-fullscreen-split']}>
           {/* Left: Scrollable grey canvas containing the browser mockup */}
-          <div className="lightbox-split-preview-col">
-            <div className="lightbox-split-preview" ref={scrollRef}>
-              <div className="lightbox-browser-frame">
-                <div className="lightbox-browser-bar">
-                  <div className="browser-dots">
-                    <span className="browser-dot dot-red"></span>
-                    <span className="browser-dot dot-yellow"></span>
-                    <span className="browser-dot dot-green"></span>
+          <div className={styles['lightbox-split-preview-col']}>
+            <div className={styles['lightbox-split-preview']} ref={scrollRef}>
+              <div className={styles['lightbox-browser-frame']}>
+                <div className={styles['lightbox-browser-bar']}>
+                  <div className={browserChromeStyles['browser-dots']}>
+                    <span className={`${browserChromeStyles['browser-dot']} ${browserChromeStyles['dot-red']}`}></span>
+                    <span className={`${browserChromeStyles['browser-dot']} ${browserChromeStyles['dot-yellow']}`}></span>
+                    <span className={`${browserChromeStyles['browser-dot']} ${browserChromeStyles['dot-green']}`}></span>
                   </div>
                   {current.url && (
-                    <span className="lightbox-browser-url">{current.url}</span>
+                    <span className={styles['lightbox-browser-url']}>{current.url}</span>
                   )}
                 </div>
 
-                <div className="lightbox-image-scroll-view">
+                <div className={styles['lightbox-image-scroll-view']}>
                   <img
                     key={current.src}
                     src={current.src}
                     alt={current.alt || current.title}
-                    className="lightbox-full-img"
+                    className={styles['lightbox-full-img']}
                     loading="eager"
                   />
                 </div>
@@ -151,25 +153,25 @@ export const ProjectLightbox: React.FC<ProjectLightboxProps> = ({
 
             {/* Stepper centered horizontally within the preview div */}
             {screens.length > 1 && (
-              <div className="lightbox-floating-stepper">
+              <div className={styles['lightbox-floating-stepper']}>
                 <button
                   type="button"
                   onClick={handlePrev}
                   disabled={index === 0}
-                  className="lightbox-stepper-btn"
+                  className={styles['lightbox-stepper-btn']}
                   aria-label="Captura anterior"
                   title={index === 0 ? undefined : "Anterior (←)"}
                 >
                   <ChevronLeft size={18} />
                 </button>
-                <span className="lightbox-stepper-counter">
+                <span className={styles['lightbox-stepper-counter']}>
                   {index + 1} <span className="opacity-40">/</span> {screens.length}
                 </span>
                 <button
                   type="button"
                   onClick={handleNext}
                   disabled={index === screens.length - 1}
-                  className="lightbox-stepper-btn"
+                  className={styles['lightbox-stepper-btn']}
                   aria-label="Captura siguiente"
                   title={index === screens.length - 1 ? undefined : "Siguiente (→)"}
                 >
@@ -180,33 +182,33 @@ export const ProjectLightbox: React.FC<ProjectLightboxProps> = ({
           </div>
 
           {/* Right: Sidebar with title, description, and action button */}
-          <aside className="lightbox-split-sidebar">
-            <div className="lightbox-sidebar-inner">
-              <div className="lightbox-sidebar-meta">
+          <aside className={styles['lightbox-split-sidebar']}>
+            <div className={styles['lightbox-sidebar-inner']}>
+              <div className={styles['lightbox-sidebar-meta']}>
                 {current.number && (
-                  <span className="lightbox-sidebar-num">{current.number}</span>
+                  <span className={styles['lightbox-sidebar-num']}>{current.number}</span>
                 )}
                 {current.number && current.tag && (
-                  <span className="lightbox-sidebar-divider">/</span>
+                  <span className={styles['lightbox-sidebar-divider']}>/</span>
                 )}
                 {current.tag && (
-                  <span className="lightbox-sidebar-tag">{current.tag}</span>
+                  <span className={styles['lightbox-sidebar-tag']}>{current.tag}</span>
                 )}
               </div>
 
-              <h2 className="lightbox-sidebar-title">{current.title}</h2>
+              <h2 className={styles['lightbox-sidebar-title']}>{current.title}</h2>
 
               {current.desc && (
-                <p className="lightbox-sidebar-desc">{current.desc}</p>
+                <p className={styles['lightbox-sidebar-desc']}>{current.desc}</p>
               )}
 
               {current.ctaHref && (
-                <div className="lightbox-sidebar-action">
+                <div className={styles['lightbox-sidebar-action']}>
                   <a
                     href={current.ctaHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="lightbox-sidebar-cta"
+                    className={styles['lightbox-sidebar-cta']}
                   >
                     <span>{current.ctaText || 'Visitar proyecto'}</span>
                     <ArrowUpRight size={18} />
