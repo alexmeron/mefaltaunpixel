@@ -1,42 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.mefaltaunpixel.es</loc>
+    <loc>https://mefaltaunpixel.es/</loc>
     <priority>1.0</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://www.mefaltaunpixel.es/projects</loc>
+    <loc>https://mefaltaunpixel.es/projects/</loc>
     <priority>0.9</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://www.mefaltaunpixel.es/about</loc>
+    <loc>https://mefaltaunpixel.es/about/</loc>
     <priority>0.8</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://www.mefaltaunpixel.es/resources</loc>
+    <loc>https://mefaltaunpixel.es/resources/</loc>
     <priority>0.8</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://www.mefaltaunpixel.es/project/waykout</loc>
+    <loc>https://mefaltaunpixel.es/project/waykout/</loc>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://www.mefaltaunpixel.es/project/animal-rescue</loc>
+    <loc>https://mefaltaunpixel.es/project/animal-rescue/</loc>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://www.mefaltaunpixel.es/project/gaztelugatxe-tracker</loc>
+    <loc>https://mefaltaunpixel.es/project/gaztelugatxe-tracker/</loc>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://www.mefaltaunpixel.es/project/dribbble</loc>
+    <loc>https://mefaltaunpixel.es/project/dribbble/</loc>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>

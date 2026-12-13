@@ -205,29 +205,6 @@
   }
 }
 
-.floating-like-container {
-  position: fixed;
-  bottom: 40px;
-  right: 40px;
-  z-index: 1000;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-@media (max-width: 768px) {
-  .floating-like-container {
-    bottom: 24px;
-    right: 24px;
-  }
-}
-
-@media (max-width: 1024px) {
-  body:has(.hero-floating-input-bar) .floating-like-container {
-    display: none !important;
-  }
-}
-
 .soul-drawer-footer {
   padding: 14px 16px;
   border-top: none;

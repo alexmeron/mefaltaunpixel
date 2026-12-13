@@ -8,8 +8,9 @@ interface SEOProps {
 
 export const SEO: React.FC<SEOProps> = ({ title, description }) => {
   const location = useLocation();
-  const baseUrl = "https://www.mefaltaunpixel.es";
-  const canonicalUrl = `${baseUrl}${location.pathname}`;
+  const baseUrl = "https://mefaltaunpixel.es";
+  // GitHub Pages serves every route as a directory, so canonical URLs end in "/"
+  const canonicalUrl = `${baseUrl}${location.pathname.replace(/\/?$/, '/')}`;
 
   useEffect(() => {
     // Update Document Title
@@ -75,24 +76,24 @@ export const SEO: React.FC<SEOProps> = ({ title, description }) => {
       "@graph": [
         {
           "@type": "WebSite",
-          "@id": "https://www.mefaltaunpixel.es/#website",
-          "url": "https://www.mefaltaunpixel.es",
+          "@id": "https://mefaltaunpixel.es/#website",
+          "url": "https://mefaltaunpixel.es",
           "name": "Álex Salmerón",
           "alternateName": ["Alex Salmeron", "mefaltaunpixel", "mefaltaunpixel.es"],
           "publisher": {
-            "@id": "https://www.mefaltaunpixel.es/#person"
+            "@id": "https://mefaltaunpixel.es/#person"
           },
           "inLanguage": ["es", "en"]
         },
         {
           "@type": "Person",
-          "@id": "https://www.mefaltaunpixel.es/#person",
+          "@id": "https://mefaltaunpixel.es/#person",
           "name": "Álex Salmerón",
           "alternateName": "Alex Salmeron",
-          "url": "https://www.mefaltaunpixel.es",
+          "url": "https://mefaltaunpixel.es",
           "jobTitle": "Senior Product Designer",
           "description": description,
-          "image": "https://www.mefaltaunpixel.es/og-image.png",
+          "image": "https://mefaltaunpixel.es/og-image.png",
           "address": {
             "@type": "PostalAddress",
             "addressLocality": "Murcia",

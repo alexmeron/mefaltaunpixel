@@ -9,7 +9,6 @@ const ProjectDetail = lazy(() => import('./pages/ProjectDetail').then(m => ({ de
 const Resources = lazy(() => import('./pages/Resources').then(m => ({ default: m.Resources })));
 const Projects = lazy(() => import('./pages/Projects').then(m => ({ default: m.Projects })));
 
-import { LikeButton } from './components/LikeButton';
 import { FloatingSoulBar } from './components/FloatingSoulBar';
 import { SoulOverlay } from './components/SoulOverlay';
 import { LanguageProvider } from './context/LanguageContext';
@@ -66,7 +65,6 @@ const AppContent = () => {
         </Routes>
       </Suspense>
       <FloatingSoulBar />
-      <LikeButton />
 
       {/* Soul Right Drawer when queried from any page */}
       <AnimatePresence>

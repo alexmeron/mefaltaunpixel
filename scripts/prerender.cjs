@@ -246,23 +246,23 @@ const SCHEMA_DATA = {
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://www.mefaltaunpixel.es/#website",
-      "url": "https://www.mefaltaunpixel.es",
+      "@id": "https://mefaltaunpixel.es/#website",
+      "url": "https://mefaltaunpixel.es",
       "name": "Álex Salmerón",
       "alternateName": ["Alex Salmeron", "mefaltaunpixel", "mefaltaunpixel.es"],
       "publisher": {
-        "@id": "https://www.mefaltaunpixel.es/#person"
+        "@id": "https://mefaltaunpixel.es/#person"
       },
       "inLanguage": ["es", "en"]
     },
     {
       "@type": "Person",
-      "@id": "https://www.mefaltaunpixel.es/#person",
+      "@id": "https://mefaltaunpixel.es/#person",
       "name": "Álex Salmerón",
       "alternateName": "Alex Salmeron",
       "jobTitle": "Senior Product Designer",
-      "url": "https://www.mefaltaunpixel.es",
-      "image": "https://www.mefaltaunpixel.es/og-image.png",
+      "url": "https://mefaltaunpixel.es",
+      "image": "https://mefaltaunpixel.es/og-image.png",
       "description": "Senior Product Designer based in Murcia, Spain, with 15+ years of experience. Specialized in Visual Design, Design Systems and DesignOps.",
       "address": {
         "@type": "PostalAddress",
@@ -337,6 +337,13 @@ function prerender() {
 
   const template = fs.readFileSync(templatePath, 'utf8');
 
+  // GitHub Pages serves 404.html for any URL without a file
+  fs.writeFileSync(
+    path.join(DIST_DIR, '404.html'),
+    template.replace('<meta name="robots" content="index, follow" />', '<meta name="robots" content="noindex" />'),
+    'utf8'
+  );
+
   ROUTES.forEach(route => {
     const seo = getNestedValue(SEO_DATA, route.seoKey);
     const content = HTML_CONTENT[route.contentKey];
@@ -352,8 +359,8 @@ function prerender() {
     html = html.replace(/<html lang=".*?">/, '<html lang="en">');
 
     // 1.5 Inject canonical (and robots noindex for articles)
-    const baseUrl = 'https://www.mefaltaunpixel.es';
-    const canonicalUrl = route.path === '' ? baseUrl : `${baseUrl}/${route.path}`;
+    const baseUrl = 'https://mefaltaunpixel.es';
+    const canonicalUrl = route.path === '' ? `${baseUrl}/` : `${baseUrl}/${route.path}/`;
     
     const seoLinks = `<link rel="canonical" href="${canonicalUrl}" />`;
     html = html.replace('<!-- SEO_LINKS -->', seoLinks);
@@ -421,7 +428,7 @@ function prerender() {
 
 function generateSitemap() {
   console.log('Generating sitemap.xml...');
-  const baseUrl = 'https://www.mefaltaunpixel.es';
+  const baseUrl = 'https://mefaltaunpixel.es';
 
   const pages = [
     { path: '', priority: '1.0', changefreq: 'weekly' },
@@ -438,7 +445,7 @@ function generateSitemap() {
   xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
 
   pages.forEach(page => {
-    const currentUrl = page.path === '' ? baseUrl : `${baseUrl}/${page.path}`;
+    const currentUrl = page.path === '' ? `${baseUrl}/` : `${baseUrl}/${page.path}/`;
     xml += '  <url>\n';
     xml += `    <loc>${currentUrl}</loc>\n`;
     xml += `    <priority>${page.priority}</priority>\n`;
