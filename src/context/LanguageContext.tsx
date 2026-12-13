@@ -1,33 +1,39 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useEffect } from 'react';
+
+import { useLocation, useNavigate } from 'react-router-dom';
+import { getLanguage, localizePath } from '../i18n';
+
+export const LANGUAGE_CHOICE_KEY = 'mefaltaunpixel_lang';
 
 export type Language = 'es' | 'en';
 
 interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
+  localize: (path: string) => string;
   t: (key: string) => string;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [language, setLanguageState] = useState<Language>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('mefaltaunpixel_lang') as Language;
-      if (saved === 'es' || saved === 'en') return saved;
-      // Detect browser language
-      const browserLang = navigator.language?.toLowerCase() ?? '';
-      if (browserLang.startsWith('es')) return 'es';
-    }
-    return 'en';
-  });
+  const location = useLocation();
+  const navigate = useNavigate();
+  const language = getLanguage(location.pathname);
 
+  // Only called on an explicit choice (header selector or suggestion banner)
   const setLanguage = (lang: Language) => {
-    setLanguageState(lang);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('mefaltaunpixel_lang', lang);
+    try {
+      localStorage.setItem(LANGUAGE_CHOICE_KEY, lang);
+    } catch {
+      // Storage can be blocked; switching must still work
+    }
+    if (lang !== language) {
+      navigate(localizePath(location.pathname, lang) + location.search + location.hash);
     }
   };
+
+  const localize = (path: string) => localizePath(path, language);
 
   const translations: Record<Language, Record<string, string>> = {
     es: {
@@ -172,16 +178,10 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   useEffect(() => {
     document.documentElement.lang = language;
-    document.title = t('seo_home_title');
-    
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute('content', t('seo_home_desc'));
-    }
   }, [language]);
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, t }}>
+    <LanguageContext.Provider value={{ language, setLanguage, localize, t }}>
       {children}
     </LanguageContext.Provider>
   );

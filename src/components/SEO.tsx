@@ -1,5 +1,8 @@
-import React, { useEffect } from 'react';
+import React, { useContext, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { useLanguage } from '../context/LanguageContext';
+import { buildSchema, urlFor } from '../seo';
+import { SeoCollector } from '../seoCollector';
 
 interface SEOProps {
   title: string;
@@ -8,9 +11,14 @@ interface SEOProps {
 
 export const SEO: React.FC<SEOProps> = ({ title, description }) => {
   const location = useLocation();
-  const baseUrl = "https://mefaltaunpixel.es";
-  // GitHub Pages serves every route as a directory, so canonical URLs end in "/"
-  const canonicalUrl = `${baseUrl}${location.pathname.replace(/\/?$/, '/')}`;
+  const { language } = useLanguage();
+  const canonicalUrl = urlFor(location.pathname, language);
+  const englishUrl = urlFor(location.pathname, 'en');
+  const spanishUrl = urlFor(location.pathname, 'es');
+
+  // Effects do not run when prerendering, so hand the values over during render
+  const collected = useContext(SeoCollector);
+  if (collected) Object.assign(collected, { title, description });
 
   useEffect(() => {
     // Update Document Title
@@ -51,15 +59,30 @@ export const SEO: React.FC<SEOProps> = ({ title, description }) => {
     updateMeta('meta[property="og:description"]', 'content', description);
     updateMeta('meta[property="og:type"]', 'content', 'website');
     updateMeta('meta[property="og:url"]', 'content', canonicalUrl);
-    updateMeta('meta[property="og:locale"]', 'content', 'en_US');
+    updateMeta('meta[property="og:locale"]', 'content', language === 'es' ? 'es_ES' : 'en_US');
+
+    updateMeta('meta[property="og:locale:alternate"]', 'content', language === 'es' ? 'en_US' : 'es_ES');
+
+    // Twitter Card
+    updateMeta('meta[property="twitter:title"]', 'content', title);
+    updateMeta('meta[property="twitter:description"]', 'content', description);
+    updateMeta('meta[property="twitter:url"]', 'content', canonicalUrl);
 
     // Canonical
     updateLink('canonical', canonicalUrl);
 
-    // Language attribute on html tag
-    document.documentElement.lang = 'en';
-
-  }, [title, description, canonicalUrl]);
+    // Alternate language versions
+    [['en', englishUrl], ['es', spanishUrl], ['x-default', englishUrl]].forEach(([hreflang, href]) => {
+      let element = document.querySelector(`link[rel="alternate"][hreflang="${hreflang}"]`);
+      if (!element) {
+        element = document.createElement('link');
+        element.setAttribute('rel', 'alternate');
+        element.setAttribute('hreflang', hreflang);
+        document.head.appendChild(element);
+      }
+      element.setAttribute('href', href);
+    });
+  }, [title, description, canonicalUrl, englishUrl, spanishUrl, language]);
 
   useEffect(() => {
     // Schema.org Person JSON-LD
@@ -71,69 +94,7 @@ export const SEO: React.FC<SEOProps> = ({ title, description }) => {
       schemaScript.id = schemaId;
       document.head.appendChild(schemaScript);
     }
-    schemaScript.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebSite",
-          "@id": "https://mefaltaunpixel.es/#website",
-          "url": "https://mefaltaunpixel.es",
-          "name": "Álex Salmerón",
-          "alternateName": ["Alex Salmeron", "mefaltaunpixel", "mefaltaunpixel.es"],
-          "publisher": {
-            "@id": "https://mefaltaunpixel.es/#person"
-          },
-          "inLanguage": ["es", "en"]
-        },
-        {
-          "@type": "Person",
-          "@id": "https://mefaltaunpixel.es/#person",
-          "name": "Álex Salmerón",
-          "alternateName": "Alex Salmeron",
-          "url": "https://mefaltaunpixel.es",
-          "jobTitle": "Senior Product Designer",
-          "description": description,
-          "image": "https://mefaltaunpixel.es/og-image.png",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Murcia",
-            "addressRegion": "Murcia",
-            "addressCountry": "ES"
-          },
-          "knowsAbout": [
-            "Product Design",
-            "Design Systems",
-            "DesignOps",
-            "Visual Design",
-            "UX Research",
-            "Figma",
-            "UI Design",
-            "Prototyping",
-            "Component Libraries",
-            "Design Tokens"
-          ],
-          "hasOccupation": {
-            "@type": "Occupation",
-            "name": "Senior Product Designer",
-            "occupationLocation": {
-              "@type": "City",
-              "name": "Murcia"
-            },
-            "skills": "Product Design, Design Systems, DesignOps, Figma, Visual Design, UX Research"
-          },
-          "worksFor": {
-            "@type": "Organization",
-            "name": "Cella Medical Solutions"
-          },
-          "sameAs": [
-            "https://www.linkedin.com/in/alexsalmeron/",
-            "https://dribbble.com/mefaltaunpixel",
-            "https://www.figma.com/@mefaltaunpixel",
-            "https://x.com/mefaltaunpixel"
-          ]
-        }
-      ]
-    });
+    schemaScript.textContent = JSON.stringify(buildSchema(description));
   }, [description]);
 
   return null;

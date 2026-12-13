@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { stripLanguage } from '../i18n';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { useSoulOverlay } from '../context/SoulOverlayContext';
@@ -11,8 +12,9 @@ export const FloatingSoulBar = () => {
   const location = useLocation();
   const { isOpen, openOverlay } = useSoulOverlay();
   const [query, setQuery] = useState('');
-  const isHomePage = location.pathname === '/' || location.pathname === '';
-  const isAboutPage = location.pathname.startsWith('/about');
+  const pagePath = stripLanguage(location.pathname);
+  const isHomePage = pagePath === '/';
+  const isAboutPage = pagePath.startsWith('/about');
   const [isScrolled, setIsScrolled] = useState(false);
   const placeholder = useSoulPlaceholder(query);
 
@@ -57,6 +59,7 @@ export const FloatingSoulBar = () => {
       {isVisible && (
         <motion.div
           className={soulPromptStyles['hero-floating-input-bar']}
+          data-floating-soul-bar
           initial={{ opacity: 0, y: 40, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 40, scale: 0.96 }}

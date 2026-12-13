@@ -97,13 +97,13 @@ export const About = () => {
             <div className={styles['about-image-wrapper']}>
               <img 
                 src="/alex-bronx.png" 
-                alt="Álex and Bronx" 
+                alt={language === 'es' ? 'Álex y Bronx' : 'Álex and Bronx'} 
                 className={styles['about-main-img']} 
                 style={{ borderRadius: 0 }}
               />
               <img
                 src="/soul-mascot-purple.png?v=about"
-                alt="Punky Soul companion"
+                alt={language === 'es' ? 'Mascota punki de Soul' : 'Punky Soul companion'}
                 className={styles['about-mascot-punky']}
               />
             </div>

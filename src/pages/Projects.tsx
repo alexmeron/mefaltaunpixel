@@ -21,7 +21,7 @@ interface ProjectItem {
 }
 
 export const Projects = () => {
-  const { language } = useLanguage();
+  const { language, localize } = useLanguage();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -138,7 +138,7 @@ export const Projects = () => {
     return (
       <li key={item.id} className={styles['project-card-item']}>
         <Link
-          to={item.href!}
+          to={localize(item.href!)}
           className={`${styles['project-card-media']} ${item.id === 'dribbble' ? styles['project-card-media-dribbble'] : ''}`}
           aria-label={`Ver proyecto ${item.title}`}
         >
@@ -173,7 +173,7 @@ export const Projects = () => {
         </Link>
 
         <Link
-          to={item.href!}
+          to={localize(item.href!)}
           className={`${editorialStyles['inset-site-media-copy']} ${pageLayoutStyles['type-site-body']} ${pageLayoutStyles['text-text-secondary']} ${editorialStyles['resources-media-text-link']}`}
         >
           <h3 className={`inline font-normal ${pageLayoutStyles['text-text-primary']}`}>

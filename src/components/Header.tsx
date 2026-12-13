@@ -20,7 +20,7 @@ const LogoIcon = () => (
 export const Header = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { language, setLanguage, t } = useLanguage();
+  const { language, setLanguage, localize, t } = useLanguage();
   const { isOpen: isOverlayOpen, closeOverlay } = useSoulOverlay();
 
   const [isScrolled, setIsScrolled] = React.useState(false);
@@ -84,7 +84,7 @@ export const Header = () => {
       <header className={`${styles['header']} ${isScrolled ? styles['header-scrolled'] : ''} ${isMenuOpen ? styles['header-menu-open'] : ''}`}>
         <div className={styles['header-inner']}>
           <Link
-            to="/"
+            to={localize('/')}
             className={`${styles['logo-area']} ${isMenuOpen ? styles['logo-area--hidden'] : ''}`}
             onClick={() => {
               setIsMenuOpen(false);
@@ -98,9 +98,9 @@ export const Header = () => {
           {/* Desktop Nav */}
           <nav className={`${styles['nav-center']} ${styles['desktop-only']}`}>
             <ul className={styles['nav-links']}>
-              <li><NavLink to="/" end className={({isActive}) => isActive ? styles['nav-active'] : ''}>{t('nav_hello')}</NavLink></li>
-              <li><NavLink to="/projects" className={({isActive}) => isActive ? styles['nav-active'] : ''}>{t('nav_projects')}</NavLink></li>
-              <li><NavLink to="/about" className={({isActive}) => isActive ? styles['nav-active'] : ''}>{t('nav_about')}</NavLink></li>
+              <li><NavLink to={localize('/')} end className={({isActive}) => isActive ? styles['nav-active'] : ''}>{t('nav_hello')}</NavLink></li>
+              <li><NavLink to={localize('/projects')} className={({isActive}) => isActive ? styles['nav-active'] : ''}>{t('nav_projects')}</NavLink></li>
+              <li><NavLink to={localize('/about')} className={({isActive}) => isActive ? styles['nav-active'] : ''}>{t('nav_about')}</NavLink></li>
               <li><a href="/cv-alex-salmeron.pdf" target="_blank" rel="noreferrer">{t('nav_resume')}</a></li>
             </ul>
           </nav>
@@ -201,9 +201,9 @@ export const Header = () => {
           >
             <div className={styles['mobile-menu-content']}>
               <nav className={styles['mobile-nav']}>
-                <NavLink to="/" end onClick={() => setIsMenuOpen(false)}>{t('nav_hello')}</NavLink>
-                <NavLink to="/projects" onClick={() => setIsMenuOpen(false)}>{t('nav_projects')}</NavLink>
-                <NavLink to="/about" onClick={() => setIsMenuOpen(false)}>{t('nav_about')}</NavLink>
+                <NavLink to={localize('/')} end onClick={() => setIsMenuOpen(false)}>{t('nav_hello')}</NavLink>
+                <NavLink to={localize('/projects')} onClick={() => setIsMenuOpen(false)}>{t('nav_projects')}</NavLink>
+                <NavLink to={localize('/about')} onClick={() => setIsMenuOpen(false)}>{t('nav_about')}</NavLink>
                 <a href="/cv-alex-salmeron.pdf" target="_blank" rel="noreferrer">{t('nav_resume')}</a>
                 <a 
                   href="#contact" 

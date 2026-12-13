@@ -20,7 +20,7 @@ interface PassConfig {
 }
 
 export const Hero = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const navigate = useNavigate();
   const { openOverlay } = useSoulOverlay();
   const [query, setQuery] = useState('');
@@ -102,7 +102,7 @@ export const Hero = () => {
           H
           <img
             src="/soul-mascot-yellow.webp"
-            alt="Sitting Soul Companion"
+            alt={language === 'es' ? 'Mascota de Soul sentada' : 'Sitting Soul Companion'}
             className={styles['hero-mascot-sitting']}
             width="44"
             height="44"
@@ -173,8 +173,8 @@ export const Hero = () => {
         <p className={styles['hero-subtitle']}>{t('hero_subtitle')}</p>
 
         <form className={soulPromptStyles['hero-prompt-container']} onSubmit={handleSubmit}>
-          <img src="/soul-mascot-purple.png?v=6" alt="Soul companion" className={styles['hero-prompt-mascot-purple']} />
-          <img src="/soul-mascot-swat.png?v=green2" alt="Tactical Soul Mascot" className={styles['hero-mascot-swat']} />
+          <img src="/soul-mascot-purple.png?v=6" alt={language === 'es' ? 'Mascota de Soul' : 'Soul companion'} className={styles['hero-prompt-mascot-purple']} />
+          <img src="/soul-mascot-swat.png?v=green2" alt={language === 'es' ? 'Mascota táctica de Soul' : 'Tactical Soul Mascot'} className={styles['hero-mascot-swat']} />
           <input
             ref={heroInputRef}
             autoFocus

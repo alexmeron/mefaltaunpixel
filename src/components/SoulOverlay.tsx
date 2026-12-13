@@ -233,7 +233,7 @@ export const SoulOverlay = ({
           {imgMatch && (
             <img
               src={imgMatch[1]}
-              alt="Soul illustration"
+              alt={language === 'es' ? 'Ilustración de Soul' : 'Soul illustration'}
               className={styles['chat-image']}
             />
           )}
@@ -374,7 +374,7 @@ export const SoulOverlay = ({
             <div className={styles['soul-avatar-wrapper']}>
               <img
                 src="/soul-mascot.png"
-                alt="Soul mascot"
+                alt={language === 'es' ? 'Mascota de Soul' : 'Soul mascot'}
                 className={styles['soul-avatar-img']}
               />
             </div>

@@ -17,7 +17,7 @@ interface CaseStudyScreen {
   desc: { es: string; en: string };
   url: string;
   src: string;
-  alt: string;
+  alt: { es: string; en: string };
 }
 
 interface CaseStudyMetric {
@@ -29,8 +29,8 @@ interface CaseStudyMetric {
 
 interface CaseStudyData {
   id: string;
-  seoTitle: string;
-  seoDesc: string;
+  seoTitle: { es: string; en: string };
+  seoDesc: { es: string; en: string };
   title: string;
   logoNode?: React.ReactNode;
   lead: { es: string; en: string };
@@ -59,8 +59,11 @@ interface CaseStudyData {
 const CASE_STUDIES: Record<string, CaseStudyData> = {
   waykout: {
     id: 'waykout',
-    seoTitle: 'Waykout | Product Design Project by Álex Salmerón',
-    seoDesc: 'Waykout is a collaborative tourism platform to discover and book authentic local experiences in the Region of Murcia, Spain. Product design and MVP by Álex Salmerón.',
+    seoTitle: { en: 'Waykout | Product Design Project by Álex Salmerón', es: 'Waykout | Proyecto de diseño de producto por Álex Salmerón' },
+    seoDesc: {
+      en: 'Waykout is a collaborative tourism platform to discover and book authentic local experiences in the Region of Murcia, Spain. Product design and MVP by Álex Salmerón.',
+      es: 'Waykout es una plataforma de turismo colaborativo para descubrir y reservar experiencias locales auténticas en la Región de Murcia. Diseño de producto y MVP por Álex Salmerón.',
+    },
     title: 'Waykout',
     logoNode: (
       <svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" className={styles['waykout-logo']}>
@@ -117,7 +120,7 @@ const CASE_STUDIES: Record<string, CaseStudyData> = {
         },
         url: 'waykout.com',
         src: '/wayk-mages/5.webp',
-        alt: 'Waykout Marketplace Homepage',
+        alt: { en: 'Waykout Marketplace Homepage', es: 'Página de inicio del marketplace de Waykout' },
       },
       {
         number: '02',
@@ -132,7 +135,7 @@ const CASE_STUDIES: Record<string, CaseStudyData> = {
         },
         url: 'waykout.com/experiencias/murcia',
         src: '/wayk-mages/2.webp',
-        alt: 'Waykout Catalog and Filters',
+        alt: { en: 'Waykout Catalog and Filters', es: 'Catálogo y filtros de Waykout' },
       },
       {
         number: '03',
@@ -147,7 +150,7 @@ const CASE_STUDIES: Record<string, CaseStudyData> = {
         },
         url: 'waykout.com/experiencia/senderismo-moratalla',
         src: '/wayk-mages/3.webp',
-        alt: 'Waykout Experience Detail',
+        alt: { en: 'Waykout Experience Detail', es: 'Detalle de una experiencia en Waykout' },
       },
       {
         number: '04',
@@ -162,7 +165,7 @@ const CASE_STUDIES: Record<string, CaseStudyData> = {
         },
         url: 'waykout.com/cuenta/perfil',
         src: '/wayk-mages/7.webp',
-        alt: 'Waykout User Profile',
+        alt: { en: 'Waykout User Profile', es: 'Perfil de usuario en Waykout' },
       },
       {
         number: '05',
@@ -177,7 +180,7 @@ const CASE_STUDIES: Record<string, CaseStudyData> = {
         },
         url: 'waykout.com/publica-experiencia',
         src: '/wayk-mages/4.webp',
-        alt: 'Waykout Host Portal',
+        alt: { en: 'Waykout Host Portal', es: 'Portal de anfitriones de Waykout' },
       },
       {
         number: '06',
@@ -192,7 +195,7 @@ const CASE_STUDIES: Record<string, CaseStudyData> = {
         },
         url: 'waykout.com/auth/flow',
         src: '/wayk-mages/1.webp',
-        alt: 'Waykout User Flow and Auth',
+        alt: { en: 'Waykout User Flow and Auth', es: 'Flujo de usuario y autenticación de Waykout' },
       },
       {
         number: '07',
@@ -207,7 +210,7 @@ const CASE_STUDIES: Record<string, CaseStudyData> = {
         },
         url: 'figma.com/@waykout/design-system',
         src: '/wayk-mages/6.webp',
-        alt: 'Waykout Design System and UI Tokens',
+        alt: { en: 'Waykout Design System and UI Tokens', es: 'Sistema de diseño y tokens de interfaz de Waykout' },
       },
     ],
     results: {
@@ -227,8 +230,11 @@ const CASE_STUDIES: Record<string, CaseStudyData> = {
 
   'gaztelugatxe-tracker': {
     id: 'gaztelugatxe-tracker',
-    seoTitle: 'Gaztelugatxe Tickets Tracker | Automation Case Study by Álex Salmerón',
-    seoDesc: 'Rastreador y automatizador de reservas para San Juan de Gaztelugatxe ante cancelaciones en tiempo real. Side project por Álex Salmerón.',
+    seoTitle: { en: 'Gaztelugatxe Tickets Tracker | Automation Case Study by Álex Salmerón', es: 'Gaztelugatxe Tickets Tracker | Caso de estudio de automatización por Álex Salmerón' },
+    seoDesc: {
+      en: 'Real-time booking tracker and automation for San Juan de Gaztelugatxe that catches cancellations. A side project by Álex Salmerón.',
+      es: 'Rastreador y automatizador de reservas para San Juan de Gaztelugatxe ante cancelaciones en tiempo real. Side project por Álex Salmerón.',
+    },
     title: 'Gaztelugatxe Tickets Tracker',
     logoNode: (
       <div className="w-14 h-14 rounded-2xl bg-[#4F46E5] flex items-center justify-center text-white flex-shrink-0 shadow-sm">
@@ -283,7 +289,7 @@ const CASE_STUDIES: Record<string, CaseStudyData> = {
         },
         url: '127.0.0.1:5000/gaztelugatxe',
         src: '/resources-images/gaztelugatxe-monitor.webp',
-        alt: 'Gaztelugatxe Tickets Tracker Dashboard y Logs',
+        alt: { en: 'Gaztelugatxe Tickets Tracker dashboard and logs', es: 'Gaztelugatxe Tickets Tracker Dashboard y Logs' },
       },
     ],
     results: {
@@ -303,8 +309,11 @@ const CASE_STUDIES: Record<string, CaseStudyData> = {
 
   'animal-rescue': {
     id: 'animal-rescue',
-    seoTitle: 'Ayuda Incendios Madrid y Ávila 2025 | Case Study por Álex Salmerón',
-    seoDesc: 'Plataforma con IA nacida durante los incendios de Madrid y Ávila 2025 para emparejar casos de rescate animal y personas voluntarias por cercanía y necesidad.',
+    seoTitle: { en: 'Madrid and Ávila 2025 Wildfire Aid | Case Study by Álex Salmerón', es: 'Ayuda Incendios Madrid y Ávila 2025 | Caso de estudio por Álex Salmerón' },
+    seoDesc: {
+      en: 'AI-built platform created during the 2025 Madrid and Ávila wildfires to match animal rescue cases with volunteers by proximity and need.',
+      es: 'Plataforma con IA nacida durante los incendios de Madrid y Ávila 2025 para emparejar casos de rescate animal y personas voluntarias por cercanía y necesidad.',
+    },
     title: 'Ayuda Incendios Madrid y Ávila 2025',
     lead: {
       es: '¿Cómo conectar rápidamente una necesidad con la ayuda disponible en una situación de emergencia?',
@@ -349,7 +358,7 @@ const CASE_STUDIES: Record<string, CaseStudyData> = {
         },
         url: 'incendio.sepv.es/monitor',
         src: '/resources-images/animales-incendios-monitor-grid.webp',
-        alt: 'Ayuda Incendios Madrid y Ávila 2025 - Monitor general y filtros multiespecie',
+        alt: { en: 'Madrid and Ávila 2025 wildfire aid - Overview monitor and multi-species filters', es: 'Ayuda Incendios Madrid y Ávila 2025 - Monitor general y filtros multiespecie' },
       },
       {
         number: '02',
@@ -364,7 +373,7 @@ const CASE_STUDIES: Record<string, CaseStudyData> = {
         },
         url: 'incendio.sepv.es/match',
         src: '/resources-images/animales-incendios-matching-cards.webp',
-        alt: 'Ayuda Incendios Madrid y Ávila 2025 - Tarjetas de matching y cercanía en km',
+        alt: { en: 'Madrid and Ávila 2025 wildfire aid - Matching cards with distance in km', es: 'Ayuda Incendios Madrid y Ávila 2025 - Tarjetas de matching y cercanía en km' },
       },
       {
         number: '03',
@@ -379,7 +388,7 @@ const CASE_STUDIES: Record<string, CaseStudyData> = {
         },
         url: 'incendio.sepv.es/cruces',
         src: '/resources-images/animales-incendios-modal-matching.webp',
-        alt: 'Ayuda Incendios Madrid y Ávila 2025 - Modal de peticiones compatibles para voluntarios',
+        alt: { en: 'Madrid and Ávila 2025 wildfire aid - Compatible requests dialog for volunteers', es: 'Ayuda Incendios Madrid y Ávila 2025 - Modal de peticiones compatibles para voluntarios' },
       },
       {
         number: '04',
@@ -394,7 +403,7 @@ const CASE_STUDIES: Record<string, CaseStudyData> = {
         },
         url: 'incendio.sepv.es/mapa',
         src: '/resources-images/animales-incendios-mapa-interactivo.webp',
-        alt: 'Ayuda Incendios Madrid y Ávila 2025 - Mapa interactivo y cruces territoriales',
+        alt: { en: 'Madrid and Ávila 2025 wildfire aid - Interactive map and territorial matches', es: 'Ayuda Incendios Madrid y Ávila 2025 - Mapa interactivo y cruces territoriales' },
       },
       {
         number: '05',
@@ -409,7 +418,7 @@ const CASE_STUDIES: Record<string, CaseStudyData> = {
         },
         url: 'incendio.sepv.es/admin',
         src: '/resources-images/animales-incendios-admin-gestion.webp',
-        alt: 'Ayuda Incendios Madrid y Ávila 2025 - Gestor de anuncios y resueltos',
+        alt: { en: 'Madrid and Ávila 2025 wildfire aid - Listings and resolved cases manager', es: 'Ayuda Incendios Madrid y Ávila 2025 - Gestor de anuncios y resueltos' },
       },
     ],
     results: {
@@ -429,8 +438,11 @@ const CASE_STUDIES: Record<string, CaseStudyData> = {
 
   dribbble: {
     id: 'dribbble',
-    seoTitle: 'Dribbble Explorations & UI Design | Álex Salmerón',
-    seoDesc: 'Colección de conceptos de diseño de producto, sistemas de diseño, dashboards y microinteracciones por Álex Salmerón.',
+    seoTitle: { en: 'Dribbble Explorations & UI Design | Álex Salmerón', es: 'Exploraciones de UI en Dribbble | Álex Salmerón' },
+    seoDesc: {
+      en: 'A collection of product design concepts, design systems, dashboards and microinteractions by Álex Salmerón.',
+      es: 'Colección de conceptos de diseño de producto, sistemas de diseño, dashboards y microinteracciones por Álex Salmerón.',
+    },
     title: 'Dribbble Explorations',
     logoNode: (
       <div className="w-14 h-14 rounded-2xl bg-[#EA4C89] flex items-center justify-center text-white flex-shrink-0 shadow-sm">
@@ -489,7 +501,7 @@ const CASE_STUDIES: Record<string, CaseStudyData> = {
         },
         url: 'dribbble.com/shots/27813070-Orders-list-Drawer-details',
         src: '/dribbble-shots/shot-1-orders-list-drawer-dark.webp',
-        alt: 'Orders list + Drawer details in dark mode',
+        alt: { en: 'Orders list + Drawer details in dark mode', es: 'Lista de pedidos y panel de detalle en modo oscuro' },
       },
       {
         number: '02',
@@ -504,7 +516,7 @@ const CASE_STUDIES: Record<string, CaseStudyData> = {
         },
         url: 'dribbble.com/shots/27812292-Orders-list-Drawer-details',
         src: '/dribbble-shots/shot-2-orders-list-drawer-light.webp',
-        alt: 'Orders list + Drawer details in light mode',
+        alt: { en: 'Orders list + Drawer details in light mode', es: 'Lista de pedidos y panel de detalle en modo claro' },
       },
       {
         number: '03',
@@ -519,7 +531,7 @@ const CASE_STUDIES: Record<string, CaseStudyData> = {
         },
         url: 'dribbble.com/shots/27813062-New-order-notification-Light-theme',
         src: '/dribbble-shots/shot-3-new-order-notification-light.webp',
-        alt: 'New order notification in light theme',
+        alt: { en: 'New order notification in light theme', es: 'Notificación de nuevo pedido en tema claro' },
       },
       {
         number: '04',
@@ -534,7 +546,7 @@ const CASE_STUDIES: Record<string, CaseStudyData> = {
         },
         url: 'dribbble.com/shots/27812770-Details-order-Drawer-Light-mode',
         src: '/dribbble-shots/shot-4-details-drawer-light.webp',
-        alt: 'Details order drawer in light mode',
+        alt: { en: 'Details order drawer in light mode', es: 'Panel de detalle de pedido en modo claro' },
       },
       {
         number: '05',
@@ -549,7 +561,7 @@ const CASE_STUDIES: Record<string, CaseStudyData> = {
         },
         url: 'dribbble.com/shots/27812767-Details-order-Drawer-Dark-mode',
         src: '/dribbble-shots/shot-5-details-drawer-dark.webp',
-        alt: 'Details order drawer in dark mode',
+        alt: { en: 'Details order drawer in dark mode', es: 'Panel de detalle de pedido en modo oscuro' },
       },
       {
         number: '06',
@@ -564,7 +576,7 @@ const CASE_STUDIES: Record<string, CaseStudyData> = {
         },
         url: 'dribbble.com/shots/27810764-Table-Skeleton-Date-Range-Picker-Light',
         src: '/dribbble-shots/shot-6-table-skeleton-picker-light.webp',
-        alt: 'Table Skeleton and Date Range Picker in light mode',
+        alt: { en: 'Table Skeleton and Date Range Picker in light mode', es: 'Esqueleto de tabla y selector de fechas en modo claro' },
       },
       {
         number: '07',
@@ -579,7 +591,7 @@ const CASE_STUDIES: Record<string, CaseStudyData> = {
         },
         url: 'dribbble.com/shots/27810825-Table-order-list-Light',
         src: '/dribbble-shots/shot-7-table-order-list-light.webp',
-        alt: 'Table order list in light theme',
+        alt: { en: 'Table order list in light theme', es: 'Tabla de pedidos en tema claro' },
       },
     ],
   },
@@ -587,7 +599,7 @@ const CASE_STUDIES: Record<string, CaseStudyData> = {
 
 export const ProjectDetail = () => {
   const { id } = useParams<{ id: string }>();
-  const { language } = useLanguage();
+  const { language, localize } = useLanguage();
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   useEffect(() => {
@@ -607,7 +619,7 @@ export const ProjectDetail = () => {
           <h2 className={`text-2xl font-serif ${pageLayoutStyles['text-text-primary']}`}>
             {language === 'es' ? 'Proyecto no encontrado' : 'Project not found'}
           </h2>
-          <Link to="/projects" className={`inline-block mt-6 text-sm ${pageLayoutStyles['text-text-secondary']} hover:underline`}>
+          <Link to={localize('/projects')} className={`inline-block mt-6 text-sm ${pageLayoutStyles['text-text-secondary']} hover:underline`}>
             {language === 'es' ? '← Volver a proyectos' : '← Back to projects'}
           </Link>
         </div>
@@ -618,8 +630,8 @@ export const ProjectDetail = () => {
   // Construct active data (either rich caseStudy or fallback generated data)
   const activeData: CaseStudyData = caseStudy || {
     id: projectFallback!.id,
-    seoTitle: `${projectFallback!.title} | Álex Salmerón`,
-    seoDesc: projectFallback!.description[language],
+    seoTitle: { es: `${projectFallback!.title} | Álex Salmerón`, en: `${projectFallback!.title} | Álex Salmerón` },
+    seoDesc: projectFallback!.description,
     title: projectFallback!.title,
     lead: {
       es: projectFallback!.intro.es,
@@ -658,14 +670,14 @@ export const ProjectDetail = () => {
     desc: s.desc[language],
     url: s.url,
     src: s.src,
-    alt: s.alt,
+    alt: s.alt[language],
     ctaHref: activeData.meta.externalLink?.href,
     ctaText: activeData.meta.externalLink?.label[language],
   }));
 
   return (
     <main className={`${styles['project-detail-page']} ${pageLayoutStyles['page-wrapper']}`}>
-      <SEO title={activeData.seoTitle} description={activeData.seoDesc} />
+      <SEO title={activeData.seoTitle[language]} description={activeData.seoDesc[language]} />
 
       {/* ── Hero Section ────────────────────────────────────────────── */}
       <section className={styles['waykout-hero-section']}>
@@ -675,7 +687,7 @@ export const ProjectDetail = () => {
           transition={{ duration: 0.6 }}
           className={styles['waykout-hero-inner']}
         >
-          <Link to="/projects" className={styles['waykout-back-link']}>
+          <Link to={localize('/projects')} className={styles['waykout-back-link']}>
             <svg
               width="16"
               height="16"
@@ -822,7 +834,7 @@ export const ProjectDetail = () => {
                   <div className={styles['dribbble-showcase-frame']}>
                     <img
                       src={item.src}
-                      alt={item.alt}
+                      alt={item.alt[language]}
                       className={styles['dribbble-showcase-img']}
                       loading={idx < 2 ? 'eager' : 'lazy'}
                       decoding="async"
@@ -840,7 +852,7 @@ export const ProjectDetail = () => {
                     <div className={styles['waykout-cropped-viewport']}>
                       <img
                         src={item.src}
-                        alt={item.alt}
+                        alt={item.alt[language]}
                         className={styles['waykout-cropped-img']}
                         loading={idx < 2 ? 'eager' : 'lazy'}
                         decoding="async"

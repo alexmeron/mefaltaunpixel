@@ -73,7 +73,7 @@ const ARTICLES: Article[] = [
 ];
 
 export const Articles = () => {
-  const { language, t } = useLanguage();
+  const { language, localize, t } = useLanguage();
 
   return (
     <main className={`${styles['articles-page']} ${pageLayoutStyles['page-wrapper']}`}>
@@ -93,7 +93,7 @@ export const Articles = () => {
       <section className={styles['articles-list']}>
         {ARTICLES.map((article) => (
           <div key={article.id}>
-            <Link to={`/articles/${article.id}`} className={styles['article-item']}>
+            <Link to={localize(`/articles/${article.id}`)} className={styles['article-item']}>
               <div className="article-content">
                 <div className={styles['article-meta']}>
                   <span className={styles['article-category']}>{article.category}</span>

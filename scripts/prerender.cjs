@@ -1,435 +1,144 @@
 const fs = require('fs');
 const path = require('path');
+const { pathToFileURL } = require('url');
 
 const DIST_DIR = path.join(__dirname, '../dist');
+const SERVER_ENTRY = path.join(__dirname, '../dist-ssr/entry-server.js');
 
-// Define SEO metadata
-const SEO_DATA = {
-  home: {
-    title: "Álex Salmerón — Senior Product Designer & Design Systems Specialist",
-    desc: "Portfolio of Álex Salmerón, Senior Product Designer based in Murcia, Spain. 15+ years of experience in Visual Design, Design Systems and DesignOps. Helping teams build consistent, scalable digital products."
-  },
-  about: {
-    title: "About Álex Salmerón — Senior Product Designer & DesignOps",
-    desc: "Discover Álex Salmerón's 15+ year journey in Product Design. Specialist in Design Systems, Figma, and scalable UI. Living in Spain, passionate about active life."
-  },
-  resources: {
-    title: "Recursos creados para la comunidad de diseño — Álex Salmerón",
-    desc: "Plugins, librerías y herramientas desarrolladas a partir de mi experiencia en diseño de producto, Design Systems y optimización de flujos de trabajo. Creados para compartir conocimiento y ayudar a otros diseñadores a trabajar mejor."
-  },
-  projects: {
-    title: "Senior Product Designer Portfolio & Case Studies — Álex Salmerón",
-    desc: "Explore UX, Product Design and Design Systems case studies by Álex Salmerón. 15+ years solving complex problems with user-centered design, Figma, and AI.",
-    waykout: {
-      title: "Waykout Case Study — Product Design by Álex Salmerón",
-      desc: "Waykout is a collaborative tourism platform for authentic local experiences in Murcia, Spain. Full product design and MVP by Álex Salmerón, Senior Product Designer."
-    },
-    animal_rescue: {
-      title: "Ayuda Incendios Madrid y Ávila 2025 | Product Design & AI — Álex Salmerón",
-      desc: "Plataforma con IA para emparejar avisos de auxilio animal por cercanía y necesidad durante los incendios de Madrid y Ávila. Side project por Álex Salmerón."
-    },
-    gaztelugatxe_tracker: {
-      title: "Gaztelugatxe Tickets Tracker — Automation & Case Study by Álex Salmerón",
-      desc: "Rastreador y automatizador de reservas para San Juan de Gaztelugatxe ante cancelaciones en tiempo real. Side project por Álex Salmerón."
-    },
-    dribbble: {
-      title: "Dribbble Explorations & UI Design | Álex Salmerón",
-      desc: "Colección de conceptos de diseño de producto, sistemas de diseño, dashboards y microinteracciones por Álex Salmerón."
-    }
-  },
-  articles: {
-    title: "Articles by Álex Salmerón — Design Systems, Figma & Product Design",
-    desc: "Articles and reflections by Álex Salmerón on Design Systems, Figma workflows, DesignOps and the future of product design. Written from 15+ years of experience."
-  },
-  articles_list: {
-    'design-systems-scale': {
-      title: "Design Systems at Scale: The Xnorb Case | Álex Salmerón",
-      desc: "How Álex Salmerón built a design system that allows 50+ designers to work synchronously without losing visual consistency. Practical insights on DesignOps and scalable systems."
-    },
-    'figma-variables-workflow': {
-      title: "Figma Variables: A Paradigm Shift in Design Systems | Álex Salmerón",
-      desc: "Álex Salmerón explores how Figma Variables have changed the way we structure design files. From styles to design logic — a practical guide for design system practitioners."
-    },
-    'product-design-future': {
-      title: "The Future of Product Design in the AI Era | Álex Salmerón",
-      desc: "Reflections by Álex Salmerón on how artificial intelligence is redefining the role of product designers. What skills will matter most and how to stay relevant."
-    }
-  }
-};
+const PROJECTS = ['waykout', 'animal-rescue', 'gaztelugatxe-tracker', 'dribbble'];
 
-// HTML Fallbacks for each page
-const HTML_CONTENT = {
-  home: `
-    <header>
-      <h1>Álex Salmerón — Senior Product Designer</h1>
-      <p>Product Designer based in Murcia, Spain, with 15+ years of experience. Specialized in Visual Design, Design Systems and DesignOps. Helping teams and companies build consistent, scalable and maintainable digital products.</p>
-      <nav>
-        <a href="/">Work</a> | <a href="/about">About</a>
-      </nav>
-    </header>
-    <main>
-      <section id="projects">
-        <h2>Featured Design Projects by Álex Salmerón</h2>
-        <article>
-          <h3>Waykout — Product Design Case Study</h3>
-          <p>A collaborative tourism platform for discovering and booking authentic local experiences in the Region of Murcia, Spain. Full product design and MVP led by Álex Salmerón.</p>
-          <p>Lead Product Designer &amp; Co-founder — 2024</p>
-          <a href="/project/waykout">View Waykout Case Study</a>
-        </article>
-      </section>
-      <section id="lab">
-        <h2>Design Resources &amp; Figma Tools by Álex Salmerón</h2>
-        <p>A small space to experiment without constraints and share resources with the design community. Used by 500+ designers worldwide.</p>
-        <ul>
-          <li><strong>Variables Timeline Figma Plugin:</strong> Track every variable update, author and value directly inside your Figma file.</li>
-          <li><strong>Unlimited Modes for Figma:</strong> Create and manage unlimited variable modes without plan limits.</li>
-          <li><strong>UI Flow Documentation:</strong> Annotations on user flows and component behavior to reduce design-to-development gaps.</li>
-        </ul>
-      </section>
-      <section id="skills">
-        <h2>Skills &amp; Tools</h2>
-        <p>Product Design (end-to-end) / Visual Design / Design Systems / DesignOps / Systems Thinking / Prototyping / UX Research / Figma / Zeroheight / Git / GitHub / HTML / CSS</p>
-      </section>
-    </main>
-  `,
-  about: `
-    <header>
-      <h1>About Álex Salmerón — Product Designer based in Murcia</h1>
-    </header>
-    <main>
-      <section>
-        <h2>Professional Journey</h2>
-        <p>I am Álex Salmerón, a Senior Product Designer based in Murcia, Spain. Since 2007, I have been helping companies create efficient, accessible and consistent digital products. I specialize in Visual Design, Design Systems and DesignOps, combining strategy, research and user-centered design to deliver solutions aligned with both business and product objectives.</p>
-        <p>Currently working at Cella Medical Solutions as Senior Product Designer, focused on UX Research for surgical planning tools and evolving their Design System using Figma, Zeroheight and AI workflows.</p>
-      </section>
-      <section>
-        <h2>Experience</h2>
-        <ul>
-          <li>Cella Medical Solutions — Senior Product Designer (2025–Present)</li>
-          <li>DisplayNote — Senior Product Designer (2020–2025)</li>
-          <li>StaymyWay / Operto — Senior Product Designer (2018–2020)</li>
-          <li>Erasmusu — Product Designer (2017–2018)</li>
-          <li>Droiders / Streye — UI/UX Designer (2015–2017)</li>
-        </ul>
-      </section>
-    </main>
-  `,
-  resources: `
-    <header>
-      <h1>Resources built for the design community — Álex Salmerón</h1>
-      <p>Plugins, libraries, and tools developed from my experience in Product Design, Design Systems, and workflow optimization. Created to share knowledge and help other designers work better.</p>
-    </header>
-    <main>
-      <section>
-        <h2>Figma Plugins &amp; Design System Resources</h2>
-        <article>
-          <h3>Variables Timeline</h3>
-          <p>Real-time change log for Figma variables. Track every update, author, and value—right inside your file.</p>
-        </article>
-        <article>
-          <h3>UI Flow Documentation Sample</h3>
-          <p>UI flow documentation in Figma. Annotations on user flows and component behavior.</p>
-        </article>
-        <article>
-          <h3>Infinite Variable Modes</h3>
-          <p>Create and manage unlimited variable modes in Figma. Build scalable design systems without limits.</p>
-        </article>
-        <article>
-          <h3>Component Documentation Structure</h3>
-          <p>Figma workflow structure to build understandable component libraries.</p>
-        </article>
-        <article>
-          <h3>Components Explorer</h3>
-          <p>Find and manage all your components in one place. Instantly locate instances.</p>
-        </article>
-        <article>
-          <h3>Icon Library with Variables</h3>
-          <p>Control your entire icon library with variables.</p>
-        </article>
-      </section>
-    </main>
-  `,
-  projects: `
-    <header>
-      <h1>Projects shaping better digital experiences — Álex Salmerón</h1>
-      <p>A selection of projects exploring Product Design, Design Systems, and new ways to connect design, technology, and AI to solve real-world problems.</p>
-    </header>
-    <main>
-      <section>
-        <article>
-          <h2><a href="/project/waykout">Waykout — Collaborative Tourism Platform</a></h2>
-          <p>Full product design and MVP for a collaborative tourism platform to discover and book authentic local experiences in Spain.</p>
-        </article>
-      </section>
-    </main>
-  `,
-  articles: `
-    <header>
-      <h1>Articles by Álex Salmerón — Design Systems, Figma &amp; Product Design</h1>
-    </header>
-    <main>
-      <article>
-        <h2><a href="/articles/design-systems-scale">Design Systems at Scale: The Xnorb Case</a></h2>
-        <p>How Álex Salmerón built a design system that allows 50+ designers to work synchronously without losing visual consistency.</p>
-      </article>
-      <article>
-        <h2><a href="/articles/figma-variables-workflow">Figma Variables: A Paradigm Shift in Design Systems</a></h2>
-        <p>How Figma Variables changed the way we structure design files — from styles to design logic.</p>
-      </article>
-      <article>
-        <h2><a href="/articles/product-design-future">The Future of Product Design in the AI Era</a></h2>
-        <p>Reflections on how artificial intelligence is redefining the role of product designers.</p>
-      </article>
-    </main>
-  `,
-  project_waykout: `
-    <header>
-      <h1>Waykout — Collaborative Tourism Platform — Case Study by Álex Salmerón</h1>
-    </header>
-    <main>
-      <p>Waykout is a marketplace for authentic local tourist experiences in the Region of Murcia, Spain. Full product design, UX research and MVP led by Álex Salmerón, Senior Product Designer and co-founder.</p>
-      <p>The design focused on removing barriers to entry for hosts and travelers in a low-digitized sector, implementing passwordless authentication, AI-assisted publishing, and a comprehensive Figma UI Kit.</p>
-    </main>
-  `,
-  project_animal_rescue: `
-    <header>
-      <h1>Ayuda Incendios Madrid y Ávila 2025 — Case Study by Álex Salmerón</h1>
-    </header>
-    <main>
-      <p>Plataforma de matching ágil para conectar avisos de auxilio y rescate animal con personas voluntarias durante los incendios de Madrid y Ávila 2025.</p>
-    </main>
-  `,
-  project_gaztelugatxe_tracker: `
-    <header>
-      <h1>Gaztelugatxe Tickets Tracker — Case Study by Álex Salmerón</h1>
-    </header>
-    <main>
-      <p>Rastreador y automatizador de reservas en tiempo real para cancelaciones en San Juan de Gaztelugatxe.</p>
-    </main>
-  `,
-  project_dribbble: `
-    <header>
-      <h1>Dribbble Explorations &amp; UI Design — Álex Salmerón</h1>
-    </header>
-    <main>
-      <p>Colección de conceptos de diseño de producto, sistemas de interfaz, data grids y flujos móviles compartidos en Dribbble por Álex Salmerón.</p>
-    </main>
-  `,
-  article_ds: `
-    <header>
-      <h1>Design Systems at Scale: The Xnorb Case — by Álex Salmerón</h1>
-    </header>
-    <main>
-      <p>How Álex Salmerón built a multi-brand design system that allows more than 50 designers to work synchronously without losing visual consistency. Practical insights on DesignOps, token architecture and component governance.</p>
-    </main>
-  `,
-  article_variables: `
-    <header>
-      <h1>Figma Variables: A Paradigm Shift in Design Systems — by Álex Salmerón</h1>
-    </header>
-    <main>
-      <p>Álex Salmerón explores how Figma Variables have forever changed the way we structure design files. It's no longer about styles — it's about design logic, token architecture and scalable systems.</p>
-    </main>
-  `,
-  article_ai: `
-    <header>
-      <h1>The Future of Product Design in the AI Era — by Álex Salmerón</h1>
-    </header>
-    <main>
-      <p>Reflections by Álex Salmerón on how artificial intelligence is redefining the role of product designers and what skills will matter most in the coming years.</p>
-    </main>
-  `
-};
-
-const SCHEMA_DATA = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://mefaltaunpixel.es/#website",
-      "url": "https://mefaltaunpixel.es",
-      "name": "Álex Salmerón",
-      "alternateName": ["Alex Salmeron", "mefaltaunpixel", "mefaltaunpixel.es"],
-      "publisher": {
-        "@id": "https://mefaltaunpixel.es/#person"
-      },
-      "inLanguage": ["es", "en"]
-    },
-    {
-      "@type": "Person",
-      "@id": "https://mefaltaunpixel.es/#person",
-      "name": "Álex Salmerón",
-      "alternateName": "Alex Salmeron",
-      "jobTitle": "Senior Product Designer",
-      "url": "https://mefaltaunpixel.es",
-      "image": "https://mefaltaunpixel.es/og-image.png",
-      "description": "Senior Product Designer based in Murcia, Spain, with 15+ years of experience. Specialized in Visual Design, Design Systems and DesignOps.",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Murcia",
-        "addressRegion": "Murcia",
-        "addressCountry": "ES"
-      },
-      "knowsAbout": [
-        "Product Design",
-        "Design Systems",
-        "DesignOps",
-        "Visual Design",
-        "UX Research",
-        "Figma",
-        "UI Design",
-        "Prototyping",
-        "Component Libraries",
-        "Design Tokens"
-      ],
-      "hasOccupation": {
-        "@type": "Occupation",
-        "name": "Senior Product Designer",
-        "occupationLocation": {
-          "@type": "City",
-          "name": "Murcia"
-        },
-        "skills": "Product Design, Design Systems, DesignOps, Figma, Visual Design, UX Research"
-      },
-      "worksFor": {
-        "@type": "Organization",
-        "name": "Cella Medical Solutions"
-      },
-      "sameAs": [
-        "https://www.linkedin.com/in/alexsalmeron/",
-        "https://dribbble.com/mefaltaunpixel",
-        "https://www.figma.com/@mefaltaunpixel",
-        "https://x.com/mefaltaunpixel"
-      ]
-    }
-  ]
-};
-
+// Route -> source module of its lazy page, to link that page's CSS
 const ROUTES = [
-  { path: '', seoKey: 'home', contentKey: 'home' },
-  { path: 'about', seoKey: 'about', contentKey: 'about' },
-  { path: 'resources', seoKey: 'resources', contentKey: 'resources' },
-  { path: 'projects', seoKey: 'projects', contentKey: 'projects' },
-  { path: 'project/waykout', seoKey: 'projects.waykout', contentKey: 'project_waykout' },
-  { path: 'project/animal-rescue', seoKey: 'projects.animal_rescue', contentKey: 'project_animal_rescue' },
-  { path: 'project/gaztelugatxe-tracker', seoKey: 'projects.gaztelugatxe_tracker', contentKey: 'project_gaztelugatxe_tracker' },
-  { path: 'project/dribbble', seoKey: 'projects.dribbble', contentKey: 'project_dribbble' }
+  { path: '' },
+  { path: 'about', module: 'src/pages/About.tsx' },
+  { path: 'resources', module: 'src/pages/Resources.tsx' },
+  { path: 'projects', module: 'src/pages/Projects.tsx' },
+  ...PROJECTS.map(id => ({ path: `project/${id}`, module: 'src/pages/ProjectDetail.tsx' })),
 ];
 
-function ensureDirSync(dirPath) {
-  if (!fs.existsSync(dirPath)) {
-    fs.mkdirSync(dirPath, { recursive: true });
-  }
+// Known legacy URLs -> their current page
+const LEGACY = {
+  soul: '',
+  articles: '',
+  'articles/design-systems-scale': '',
+  'articles/figma-variables-workflow': '',
+  'articles/product-design-future': '',
+};
+const REDIRECTS = {
+  ...LEGACY,
+  en: '',
+  ...Object.fromEntries(ROUTES.filter(r => r.path).map(r => [`en/${r.path}`, r.path])),
+  ...Object.fromEntries(Object.entries(LEGACY).flatMap(([from, to]) => [[`en/${from}`, to], [`es/${from}`, `es/${to}`]])),
+};
+
+function writePage(routePath, html) {
+  const dir = path.join(DIST_DIR, routePath);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf8');
 }
 
-function getNestedValue(obj, keyPath) {
-  return keyPath.split('.').reduce((acc, part) => acc && acc[part], obj);
+const escapeAttr = value => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+function cssFor(manifest, key, seen = new Set()) {
+  const chunk = manifest[key];
+  if (!chunk || seen.has(key)) return [];
+  seen.add(key);
+  return [...(chunk.imports || []).flatMap(k => cssFor(manifest, k, seen)), ...(chunk.css || [])];
 }
 
-function prerender() {
+function setMeta(html, attribute, value) {
+  const pattern = new RegExp(`(<meta ${attribute} content=")[^"]*(")`);
+  if (!pattern.test(html)) throw new Error(`Missing <meta ${attribute}> in index.html`);
+  return html.replace(pattern, (_, start, end) => start + escapeAttr(value) + end);
+}
+
+async function prerender() {
   console.log('Starting static pre-rendering...');
+  const { render, urlFor, buildSchema } = await import(pathToFileURL(SERVER_ENTRY).href);
+  const template = fs.readFileSync(path.join(DIST_DIR, 'index.html'), 'utf8');
+  const manifest = JSON.parse(fs.readFileSync(path.join(DIST_DIR, '.vite/manifest.json'), 'utf8'));
 
-  const templatePath = path.join(DIST_DIR, 'index.html');
-  if (!fs.existsSync(templatePath)) {
-    console.error('Build template (dist/index.html) not found. Run vite build first.');
-    process.exit(1);
-  }
-
-  const template = fs.readFileSync(templatePath, 'utf8');
-
-  // GitHub Pages serves 404.html for any URL without a file
+  // GitHub Pages serves 404.html for any URL without a file. It boots the app,
+  // and React Router redirects unknown routes.
   fs.writeFileSync(
     path.join(DIST_DIR, '404.html'),
-    template.replace('<meta name="robots" content="index, follow" />', '<meta name="robots" content="noindex" />'),
+    template
+      .replace('<!-- SEO_LINKS -->', '')
+      .replace('<meta name="robots" content="index, follow" />', '<meta name="robots" content="noindex" />'),
     'utf8'
   );
 
-  ROUTES.forEach(route => {
-    const seo = getNestedValue(SEO_DATA, route.seoKey);
-    const content = HTML_CONTENT[route.contentKey];
+  for (const route of ROUTES) {
+    for (const lang of ['en', 'es']) {
+      const pathname = `${lang === 'es' ? '/es' : ''}/${route.path}`.replace(/(.)\/$/, '$1');
+      const { html: markup, meta } = await render(pathname);
+      if (!meta.title || !meta.description) throw new Error(`No SEO metadata for ${pathname}`);
 
-    if (!seo || !content) {
-      console.warn(`Missing SEO or Content for route: ${route.path}`);
-      return;
+      const canonical = urlFor(pathname, lang);
+      const seoLinks = [
+        `<link rel="canonical" href="${canonical}" />`,
+        `<link rel="alternate" hreflang="en" href="${urlFor(pathname, 'en')}" />`,
+        `<link rel="alternate" hreflang="es" href="${urlFor(pathname, 'es')}" />`,
+        `<link rel="alternate" hreflang="x-default" href="${urlFor(pathname, 'en')}" />`,
+        ...[...new Set(route.module ? cssFor(manifest, route.module) : [])]
+          .filter(file => !template.includes(file))
+          .map(file => `<link rel="stylesheet" crossorigin href="/${file}">`),
+        // Entrance animations start hidden; without JavaScript they must be visible
+        '<noscript><style>#root [style*="opacity:0"]{opacity:1!important;transform:none!important}</style></noscript>',
+      ].join('\n    ');
+
+      let html = template
+        .replace(/<html lang=".*?">/, `<html lang="${lang}">`)
+        .replace(/<title>.*?<\/title>/, () => `<title>${escapeAttr(meta.title)}</title>`)
+        .replace(
+          /(<script type="application\/ld\+json" id="schema-person">)[\s\S]*?(<\/script>)/,
+          (_, start, end) => start + JSON.stringify(buildSchema(meta.description)).replace(/</g, '\\u003c') + end
+        );
+      html = setMeta(html, 'name="description"', meta.description);
+      for (const prefix of ['property="og:', 'property="twitter:']) {
+        html = setMeta(html, `${prefix}title"`, meta.title);
+        html = setMeta(html, `${prefix}description"`, meta.description);
+        html = setMeta(html, `${prefix}url"`, canonical);
+      }
+      html = setMeta(html, 'property="og:locale"', lang === 'es' ? 'es_ES' : 'en_US');
+      html = setMeta(html, 'property="og:locale:alternate"', lang === 'es' ? 'en_US' : 'es_ES');
+      // Stylesheets go after the main one to keep the cascade order of the client
+      html = html.replace('<!-- SEO_LINKS -->', '').replace('</head>', () => `  ${seoLinks}\n  </head>`);
+      html = html.replace('<div id="root"></div>', () => `<div id="root">${markup}</div>`);
+
+      writePage(pathname.slice(1), html);
+      console.log(`Pre-rendered: ${canonical}`);
     }
+  }
 
-    let html = template;
+  // Instant redirects for legacy URLs: search engines treat them as permanent
+  for (const [from, to] of Object.entries(REDIRECTS)) {
+    const lang = to.startsWith('es/') ? 'es' : 'en';
+    const target = urlFor(`/${to}`, lang);
+    const local = new URL(target).pathname;
+    writePage(from, `<!doctype html>
+<html lang="${lang}">
+<head>
+<meta charset="UTF-8">
+<title>Álex Salmerón</title>
+<link rel="canonical" href="${target}">
+<script>location.replace(${JSON.stringify(local)} + location.search + location.hash)</script>
+<meta http-equiv="refresh" content="0; url=${local}">
+</head>
+<body><a href="${local}">${target}</a></body>
+</html>
+`);
+  }
+  console.log(`Legacy redirects: ${Object.keys(REDIRECTS).length}`);
 
-    // 1. Set html lang attribute
-    html = html.replace(/<html lang=".*?">/, '<html lang="en">');
-
-    // 1.5 Inject canonical (and robots noindex for articles)
-    const baseUrl = 'https://mefaltaunpixel.es';
-    const canonicalUrl = route.path === '' ? `${baseUrl}/` : `${baseUrl}/${route.path}/`;
-    
-    const seoLinks = `<link rel="canonical" href="${canonicalUrl}" />`;
-    html = html.replace('<!-- SEO_LINKS -->', seoLinks);
-
-    // 1.6 Update robots meta tag for articles
-    if (route.path.startsWith('articles')) {
-      html = html.replace(
-        /<meta name="robots" content="index, follow" \/>/,
-        '<meta name="robots" content="noindex, nofollow" />'
-      );
-    }
-
-    // 2. Set title
-    html = html.replace(/<title>.*?<\/title>/, `<title>${seo.title}</title>`);
-
-    // 3. Set description
-    html = html.replace(
-      /<meta name="description" content=".*?" \/>/,
-      `<meta name="description" content="${seo.desc}" />`
-    );
-    html = html.replace(
-      /<meta name="description" content=".*?">/,
-      `<meta name="description" content="${seo.desc}">`
-    );
-
-    // 4. Update Open Graph and Twitter
-    html = html.replace(/<meta property="og:title" content=".*?" \/>/g, `<meta property="og:title" content="${seo.title}" />`);
-    html = html.replace(/<meta property="og:description" content=".*?" \/>/g, `<meta property="og:description" content="${seo.desc}" />`);
-    html = html.replace(/<meta property="og:url" content=".*?" \/>/g, `<meta property="og:url" content="${canonicalUrl}" />`);
-    html = html.replace(/<meta property="twitter:title" content=".*?" \/>/g, `<meta property="twitter:title" content="${seo.title}" />`);
-    html = html.replace(/<meta property="twitter:description" content=".*?" \/>/g, `<meta property="twitter:description" content="${seo.desc}" />`);
-    html = html.replace(/<meta property="twitter:url" content=".*?" \/>/g, `<meta property="twitter:url" content="${canonicalUrl}" />`);
-
-    // 5. Inject Schema.org
-    const schemaScript = `
-    <script type="application/ld+json">
-      ${JSON.stringify(SCHEMA_DATA, null, 2)}
-    </script>`;
-    html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, schemaScript);
-
-    // 6. Inject fallback HTML
-    html = html.replace(
-      /<div id="root">[\s\S]*?<\/div>/,
-      `<div id="root"><div class="sr-only-fallback">${content}</div></div>`
-    );
-
-    // 7. Save file
-    const outputDir = route.path === '' ? DIST_DIR : path.join(DIST_DIR, route.path);
-    ensureDirSync(outputDir);
-    fs.writeFileSync(path.join(outputDir, 'index.html'), html, 'utf8');
-    console.log(`Pre-rendered: /${route.path}`);
-  });
-
-  generateSitemap();
-
-  // For the SPA fallback, the root dist/index.html is already the template
-  // We can just leave it as it was generated by Vite, so it handles client-side correctly.
-  // Wait, if it exists, Cloudflare will serve it for / . 
-  // Since we no longer use worker.ts to redirect /, the root dist/index.html WILL BE SERVED correctly for /.
-  // Our prerender script just overwrote dist/index.html with the pre-rendered home page!
-  // This is PERFECT.
-
+  generateSitemap(urlFor);
+  fs.rmSync(path.join(DIST_DIR, '.vite'), { recursive: true });
+  fs.rmSync(path.dirname(SERVER_ENTRY), { recursive: true });
   console.log('Pre-rendering finished successfully!');
 }
 
-function generateSitemap() {
+function generateSitemap(urlFor) {
   console.log('Generating sitemap.xml...');
-  const baseUrl = 'https://mefaltaunpixel.es';
-
   const pages = [
     { path: '', priority: '1.0', changefreq: 'weekly' },
     { path: 'projects', priority: '0.9', changefreq: 'weekly' },
@@ -444,10 +153,9 @@ function generateSitemap() {
   let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
   xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
 
-  pages.forEach(page => {
-    const currentUrl = page.path === '' ? `${baseUrl}/` : `${baseUrl}/${page.path}/`;
+  pages.flatMap(page => ['en', 'es'].map(lang => ({ ...page, lang }))).forEach(page => {
     xml += '  <url>\n';
-    xml += `    <loc>${currentUrl}</loc>\n`;
+    xml += `    <loc>${urlFor(`/${page.path}`, page.lang)}</loc>\n`;
     xml += `    <priority>${page.priority}</priority>\n`;
     xml += `    <changefreq>${page.changefreq}</changefreq>\n`;
     xml += '  </url>\n';
@@ -461,4 +169,7 @@ function generateSitemap() {
   console.log('Sitemap.xml written successfully to dist/ and public/');
 }
 
-prerender();
+prerender().catch(error => {
+  console.error(error);
+  process.exit(1);
+});

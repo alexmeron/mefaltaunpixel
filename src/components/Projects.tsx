@@ -17,12 +17,12 @@ const Balloon = ({ className }: { className?: string }) => (
 );
 
 export const Projects = () => {
-  const { t } = useLanguage();
+  const { t, localize } = useLanguage();
   return (
     <section className={`${styles['projects']} ${pageLayoutStyles['page-wrapper']}`}>
       <div className={styles['projects-list']}>
         {/* Waykout — Large */}
-        <Link to="/project/waykout" className={styles['project-item']}>
+        <Link to={localize('/project/waykout')} className={styles['project-item']}>
           <div className={`${styles['project-image']} ${styles['large']} ${styles['project-waykout']}`}>
             <div className={styles['project-waykout-content']}>
               <div className={styles['project-waykout-text']}>

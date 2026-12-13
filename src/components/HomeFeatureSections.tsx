@@ -278,7 +278,7 @@ const OrbitSphere: React.FC<OrbitSphereProps> = ({ images, isPaused, onTogglePau
 };
 
 export const HomeFeatureSections: React.FC = () => {
-  const { language } = useLanguage();
+  const { language, localize } = useLanguage();
   const [paused1, setPaused1] = useState(false);
   const [paused2, setPaused2] = useState(false);
 
@@ -369,7 +369,7 @@ export const HomeFeatureSections: React.FC = () => {
               {text.projects.body}
             </p>
           </div>
-          <Link to={text.projects.link} className={styles['site-underline-link']}>
+          <Link to={localize(text.projects.link)} className={styles['site-underline-link']}>
             {text.projects.cta}
           </Link>
         </div>
@@ -468,7 +468,7 @@ export const HomeFeatureSections: React.FC = () => {
               {text.resources.body}
             </p>
           </div>
-          <Link to={text.resources.link} className={styles['site-underline-link']}>
+          <Link to={localize(text.resources.link)} className={styles['site-underline-link']}>
             {text.resources.cta}
           </Link>
         </div>

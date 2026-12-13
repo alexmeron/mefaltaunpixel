@@ -740,9 +740,9 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "star project",
     ],
     responseEn:
-      "Álex's flagship and most featured project is **Waykout**, a collaborative tourism platform designed to discover and book authentic local experiences in Spain. He led the complete product design from idea validation to MVP launch—designing passwordless magic-link onboarding, an AI-assisted publishing flow, and a modular design system in Figma.\n\nYou can view the full case study here:\nhttps://www.mefaltaunpixel.es/project/waykout",
+      "Álex's flagship and most featured project is **Waykout**, a collaborative tourism platform designed to discover and book authentic local experiences in Spain. He led the complete product design from idea validation to MVP launch—designing passwordless magic-link onboarding, an AI-assisted publishing flow, and a modular design system in Figma.\n\nYou can view the full case study here:\nhttps://mefaltaunpixel.es/project/waykout/",
     responseEs:
-      "El proyecto más destacado de Álex es **Waykout**, una plataforma de turismo colaborativo para descubrir y reservar experiencias locales auténticas en España. Lideró el diseño de producto completo desde la validación de la idea hasta el lanzamiento del MVP, implementando onboarding sin contraseñas con magic links, publicación asistida por IA y un completo Design System modular en Figma.\n\nPuedes ver el caso de estudio en detalle aquí:\nhttps://www.mefaltaunpixel.es/project/waykout",
+      "El proyecto más destacado de Álex es **Waykout**, una plataforma de turismo colaborativo para descubrir y reservar experiencias locales auténticas en España. Lideró el diseño de producto completo desde la validación de la idea hasta el lanzamiento del MVP, implementando onboarding sin contraseñas con magic links, publicación asistida por IA y un completo Design System modular en Figma.\n\nPuedes ver el caso de estudio en detalle aquí:\nhttps://mefaltaunpixel.es/es/project/waykout/",
   },
   {
     keywords: ["displaynote", "past", "experience", "experiencia", "anterior"],
