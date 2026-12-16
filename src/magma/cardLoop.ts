@@ -129,12 +129,12 @@ const LOOPS: Record<string, Loop> = {
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export function useCardLoop(id: string, card: RefObject<HTMLElement | null>, index: number) {
+export function useCardLoop(id: string, card: RefObject<HTMLElement | null>, index: number, paused = false) {
   useEffect(() => {
     const el = card.current
     const loop = LOOPS[id]
     const stage = el?.querySelector<HTMLElement>('[data-stage]')
-    if (!el || !loop || !stage || reduced()) return
+    if (!el || !loop || !stage || reduced() || paused) return
 
     let ctrl: AbortController | null = null
     let visible = false
@@ -177,5 +177,5 @@ export function useCardLoop(id: string, card: RefObject<HTMLElement | null>, ind
       el.removeEventListener('pointerleave', release); el.removeEventListener('focusout', release)
       document.removeEventListener('visibilitychange', onVis)
     }
-  }, [id, card, index])
+  }, [id, card, index, paused])
 }
