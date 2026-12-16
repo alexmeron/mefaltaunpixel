@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { stripLanguage } from '../i18n';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -13,39 +13,10 @@ export const FloatingSoulBar = () => {
   const { isOpen, openOverlay } = useSoulOverlay();
   const [query, setQuery] = useState('');
   const pagePath = stripLanguage(location.pathname);
-  const isHomePage = pagePath === '/';
-  const isAboutPage = pagePath.startsWith('/about');
-  const [isScrolled, setIsScrolled] = useState(false);
   const placeholder = useSoulPlaceholder(query);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      if (isHomePage) {
-        const targetEl = document.querySelector(`.${soulPromptStyles['hero-card']}`);
-        if (targetEl) {
-          const rect = targetEl.getBoundingClientRect();
-          if (rect.bottom < 80 || window.scrollY > 300) {
-            setIsScrolled(true);
-          } else if (window.scrollY < 120) {
-            setIsScrolled(false);
-          }
-          return;
-        }
-      }
-      // On other pages (Projects, Resources, Articles, etc.): visible once scrolled
-      setIsScrolled(window.scrollY > 220);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [isHomePage]);
-
-  // Determine visibility:
-  // - On About: always visible
-  // - On other pages: visible whenever scrolled
-  // - When overlay drawer is open: hidden
-  const isVisible = !isOpen && (isAboutPage || isScrolled);
+  // Always pinned to the bottom, except while the drawer is open or on Magma (its own layout)
+  const isVisible = !isOpen && !pagePath.startsWith('/projects/magma');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

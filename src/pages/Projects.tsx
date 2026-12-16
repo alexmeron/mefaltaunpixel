@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Dribbble, ArrowUpRight, Lock } from 'lucide-react';
 import { SEO } from '../components/SEO';
@@ -7,10 +7,11 @@ import styles from './Projects.module.css';
 import editorialStyles from '../styles/editorial.module.css';
 import pageLayoutStyles from '../styles/pageLayout.module.css';
 
+const MagmaCover = lazy(() => import('../magma/MagmaCover'));
+
 interface ProjectItem {
   id: string;
   title: string;
-  descEs: string;
   descEn: string;
   imageSrc?: string;
   imageWebp?: string;
@@ -18,10 +19,12 @@ interface ProjectItem {
   isPlaceholder?: boolean;
   isDribbble?: boolean;
   isLocked?: boolean;
+  /** A live cover instead of an image. */
+  cover?: 'magma';
 }
 
 export const Projects = () => {
-  const { language, localize } = useLanguage();
+  const { localize } = useLanguage();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -31,7 +34,6 @@ export const Projects = () => {
     {
       id: 'waykout',
       title: 'Waykout',
-      descEs: 'Plataforma de turismo colaborativo para descubrir y reservar experiencias locales auténticas en España. Diseño de producto completo desde la validación de la idea hasta el MVP.',
       descEn: 'Collaborative tourism platform to discover and book authentic local experiences in Spain. Full product design from idea validation to MVP launch.',
       imageSrc: '/resources-images/waykout-preview.png',
       imageWebp: '/resources-images/waykout-preview.webp',
@@ -41,7 +43,6 @@ export const Projects = () => {
     {
       id: 'dribbble',
       title: 'Dribbble',
-      descEs: 'Exploraciones visuales, prototipos interactivos y conceptos de diseño de producto.',
       descEn: 'Visual explorations, interactive prototypes, and product design concepts.',
       imageSrc: '/dribbble-shots/shot-7-table-order-list-light.webp',
       imageWebp: '/dribbble-shots/shot-7-table-order-list-light.webp',
@@ -51,7 +52,6 @@ export const Projects = () => {
     {
       id: 'cella-medical',
       title: 'Cella Medical Solutions',
-      descEs: 'Investigación UX y evolución del sistema de diseño para herramientas de planificación quirúrgica 3D guiadas por IA. Actualmente en desarrollo.',
       descEn: 'UX research and design system evolution for AI-guided 3D surgical planning tools. Currently in progress.',
       isPlaceholder: true,
       isLocked: true,
@@ -59,9 +59,9 @@ export const Projects = () => {
     {
       id: 'magma-design-system',
       title: 'Magma Design System',
-      descEs: 'Sistema de diseño multimarca, arquitectura de componentes en Storybook, tokens semánticos y sincronización de diseño a código. Próximamente.',
-      descEn: 'Multibrand design system, Storybook component library, semantic tokens, and design-to-code synchronization. Coming soon.',
-      isPlaceholder: true,
+      descEn: 'A React component library with liquid physics: Switch, Slider, Tabs and more. Semantic tokens, Base UI accessibility and an interactive configurator for each component.',
+      href: '/projects/magma',
+      cover: 'magma',
     }
   ];
 
@@ -69,7 +69,6 @@ export const Projects = () => {
     {
       id: 'animal-rescue',
       title: 'Ayuda Incendios Madrid y Ávila 2025',
-      descEs: 'Plataforma de coordinación de ayuda animal, desarrollada con IA durante los incendios de Madrid y Ávila para conectar necesidades y recursos cercanos.',
       descEn: 'Animal aid coordination platform, built with AI during the Madrid and Ávila wildfires to connect needs with nearby resources.',
       imageSrc: '/resources-images/animales-incendios-preview.png',
       imageWebp: '/resources-images/animales-incendios-preview.webp',
@@ -79,7 +78,6 @@ export const Projects = () => {
     {
       id: 'gaztelugatxe-tracker',
       title: 'Gaztelugatxe Tickets Tracker',
-      descEs: 'Rastreador y automatizador de reservas para San Juan de Gaztelugatxe. Monitoriza cancelaciones en tiempo real por fecha y tramo horario, alerta al instante y completa la reserva en el formulario oficial tras confirmar.',
       descEn: 'Real-time ticket tracker and booking automation for San Juan de Gaztelugatxe. Monitors slot releases, alerts the user, and auto-submits reservations upon confirmation.',
       imageSrc: '/resources-images/gaztelugatxe-preview.png',
       imageWebp: '/resources-images/gaztelugatxe-preview.webp',
@@ -90,9 +88,12 @@ export const Projects = () => {
 
   const renderProjectCard = (item: ProjectItem) => {
     if (item.isPlaceholder) {
+      // A placeholder that already has a destination keeps its look but becomes a link
+      const Wrapper = (item.href ? Link : 'div') as unknown as React.ComponentType<Record<string, unknown>>;
+      const wrapperProps = item.href ? { to: localize(item.href), 'aria-label': item.title } : {};
       return (
         <li key={item.id} className={styles['project-card-item']}>
-          <div className={`${styles['project-card-media']} ${styles['project-placeholder-card']}`}>
+          <Wrapper {...wrapperProps} className={`${styles['project-card-media']} ${styles['project-placeholder-card']}`}>
             <div className={styles['project-placeholder-wireframe']} aria-hidden="true">
               <div className="w-full flex items-center justify-between pb-3 border-b border-black/[0.06] dark:border-white/[0.08]">
                 <div className="flex items-center gap-1.5">
@@ -112,25 +113,29 @@ export const Projects = () => {
               </div>
             </div>
 
-            <div className={styles['project-placeholder-center']}>
+            {!item.href && <div className={styles['project-placeholder-center']}>
               <span className={styles['project-placeholder-pill']}>
                 {item.isLocked && (
                   <Lock size={12} strokeWidth={2.2} className="shrink-0" style={{ marginRight: '8px' }} aria-hidden="true" />
                 )}
-                <span>{language === 'es' ? 'Próximamente' : 'Coming soon'}</span>
+                <span>{'Coming soon'}</span>
               </span>
-            </div>
-          </div>
+            </div>}
+          </Wrapper>
 
-          <div className={`${editorialStyles['inset-site-media-copy']} ${pageLayoutStyles['type-site-body']} ${pageLayoutStyles['text-text-secondary']}`}>
+          <Wrapper
+            {...wrapperProps}
+            aria-label={undefined}
+            className={`${editorialStyles['inset-site-media-copy']} ${pageLayoutStyles['type-site-body']} ${pageLayoutStyles['text-text-secondary']} ${item.href ? editorialStyles['resources-media-text-link'] : ''}`}
+          >
             <h3 className={`inline font-normal ${pageLayoutStyles['text-text-primary']}`}>
               <span>{item.title}.</span>
             </h3>
             &nbsp;
             <p className="inline">
-              <span>{language === 'es' ? item.descEs : item.descEn}</span>
+              <span>{item.descEn}</span>
             </p>
-          </div>
+          </Wrapper>
         </li>
       );
     }
@@ -139,10 +144,12 @@ export const Projects = () => {
       <li key={item.id} className={styles['project-card-item']}>
         <Link
           to={localize(item.href!)}
-          className={`${styles['project-card-media']} ${item.id === 'dribbble' ? styles['project-card-media-dribbble'] : ''}`}
+          className={`${styles['project-card-media']} ${item.id === 'dribbble' ? styles['project-card-media-dribbble'] : ''} ${item.cover ? styles['project-card-media-cover'] : ''}`}
           aria-label={`Ver proyecto ${item.title}`}
         >
-          {item.imageSrc ? (
+          {item.cover === 'magma' ? (
+            <Suspense fallback={null}><MagmaCover /></Suspense>
+          ) : item.imageSrc ? (
             <picture>
               {item.imageWebp && <source srcSet={item.imageWebp} type="image/webp" />}
               <img
@@ -159,7 +166,7 @@ export const Projects = () => {
                 <div className="flex items-center gap-1.5">
                   <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
                   <span className={`text-[11px] font-medium tracking-wider uppercase ${pageLayoutStyles['text-text-secondary']}`}>
-                    {language === 'es' ? 'Match Activo' : 'Active Match'}
+                    {'Active Match'}
                   </span>
                 </div>
                 <div className="w-16 h-2 rounded bg-emerald-500/20" />
@@ -181,7 +188,7 @@ export const Projects = () => {
           </h3>
           &nbsp;
           <p className="inline">
-            <span>{language === 'es' ? item.descEs : item.descEn}</span>
+            <span>{item.descEn}</span>
           </p>
         </Link>
       </li>
@@ -191,24 +198,18 @@ export const Projects = () => {
   return (
     <main className={`${editorialStyles['resources-page']} ${pageLayoutStyles['page-wrapper']}`}>
       <SEO
-        title={language === 'es'
-          ? 'Portfolio de Diseño de Producto y Casos de Estudio — Álex Salmerón'
-          : 'Senior Product Designer Portfolio & Case Studies — Álex Salmerón'}
-        description={language === 'es'
-          ? 'Explora casos de estudio de UX, diseño de producto y Design Systems por Álex Salmerón. +15 años resolviendo problemas complejos con diseño, Figma e IA.'
-          : 'Explore UX, Product Design and Design Systems case studies by Álex Salmerón. 15+ years solving complex problems with user-centered design, Figma, and AI.'}
+        title={'Senior Product Designer Portfolio & Case Studies — Álex Salmerón'}
+        description={'Explore UX, Product Design and Design Systems case studies by Álex Salmerón. 15+ years solving complex problems with user-centered design, Figma, and AI.'}
       />
 
       <div className={pageLayoutStyles['site-container']}>
         <header className={`col-span-full flex flex-col gap-48 pt-31 text-center site-desktop:pt-36 ${editorialStyles['resources-page-header']}`}>
           <h1 className={`${pageLayoutStyles['type-page-heading']} ${pageLayoutStyles['text-text-primary']}`}>
-            {language === 'es' ? 'Proyectos que dan forma a mejores experiencias digitales' : 'Projects shaping better digital experiences'}
+            {'Projects shaping better digital experiences'}
           </h1>
           <div className={`mx-auto w-full max-w-[620px] flex flex-col gap-6 text-left ${editorialStyles['type-page-intro']} ${pageLayoutStyles['text-text-secondary']}`}>
             <p>
-              {language === 'es'
-                ? 'Una colección de exploraciones en la intersección del diseño de producto, los sistemas de diseño, la tecnología y la IA. Enfocado en crear experiencias digitales reflexivas, simplificar la complejidad y descubrir nuevas formas de resolver problemas relevantes a través del diseño.'
-                : 'A collection of explorations at the intersection of Product Design, Design Systems, technology, and AI. Focused on creating thoughtful digital experiences, simplifying complexity, and uncovering new ways to solve meaningful problems through design.'}
+              {'A collection of explorations at the intersection of Product Design, Design Systems, technology, and AI. Focused on creating thoughtful digital experiences, simplifying complexity, and uncovering new ways to solve meaningful problems through design.'}
             </p>
           </div>
         </header>
@@ -220,7 +221,7 @@ export const Projects = () => {
       >
         <div className="flex items-center justify-center text-center">
           <h2 className={styles['project-section-title']}>
-            {language === 'es' ? 'Proyectos destacados' : 'Featured Projects'}
+            {'Featured Projects'}
           </h2>
         </div>
 
@@ -233,7 +234,7 @@ export const Projects = () => {
       <section className={`${pageLayoutStyles['site-container']} ${styles['project-section-container']} pt-16 site-desktop:pt-28`}>
         <div className="border-t border-[var(--border)] pt-12 site-desktop:pt-16 flex items-center justify-center text-center">
           <h2 className={styles['project-section-title']}>
-            {language === 'es' ? 'Cosas que he creado' : "Things I've Built"}
+            {"Things I've Built"}
           </h2>
         </div>
 

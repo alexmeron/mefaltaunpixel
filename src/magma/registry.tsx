@@ -1,0 +1,42 @@
+import type { ComponentType } from 'react'
+import { ProgressDemo } from './demos/ProgressDemo'
+import { CalendarDemo } from './demos/CalendarDemo'
+import { SpinnerDemo } from './demos/SpinnerDemo'
+import { ButtonDemo } from './demos/ButtonDemo'
+import { DialogDemo } from './demos/DialogDemo'
+import { DrawerDemo } from './demos/DrawerDemo'
+import { StepperDemo } from './demos/StepperDemo'
+import { TableDemo } from './demos/TableDemo'
+import { InputDemo } from './demos/InputDemo'
+import { CheckboxDemo } from './demos/CheckboxDemo';
+import { SelectDemo } from './demos/SelectDemo';
+import { SliderDemo } from './demos/SliderDemo'
+import { SwitchDemo } from './demos/SwitchDemo'
+import { TabsDemo } from './demos/TabsDemo'
+import { ToastDemo } from './demos/ToastDemo'
+import { TooltipDemo } from './demos/TooltipDemo'
+
+interface DemoEntry {
+  Demo: ComponentType
+  /** Renders an <Inspector>, so its card gets a settings button. */
+  configurable?: boolean
+}
+
+export const DEMOS: Record<string, DemoEntry> = {
+  button: { Demo: ButtonDemo },
+  input: { Demo: InputDemo },
+  checkbox: { Demo: CheckboxDemo },
+  switch: { Demo: SwitchDemo, configurable: true },
+  slider: { Demo: SliderDemo, configurable: true },
+  select: { Demo: SelectDemo },
+  tabs: { Demo: TabsDemo, configurable: true },
+  table: { Demo: TableDemo },
+  tooltip: { Demo: TooltipDemo },
+  calendar: { Demo: CalendarDemo },
+  spinner: { Demo: SpinnerDemo },
+  progress: { Demo: ProgressDemo },
+  toast: { Demo: ToastDemo },
+  dialog: { Demo: DialogDemo },
+  drawer: { Demo: DrawerDemo },
+  stepper: { Demo: StepperDemo },
+}

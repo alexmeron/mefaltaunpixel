@@ -1,0 +1,5 @@
+.cover { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; background: radial-gradient(120% 80% at 50% 0%, #1d1d21 0%, #111113 60%); pointer-events: none; }
+.stack { display: flex; flex-direction: column; align-items: center; gap: 56px; width: 100%; transform: scale(1.35); transform-origin: center; }
+.slider { width: min(300px, 70%); }
+.switch { transform: scale(1.6); }
+@media (max-width: 480px) { .stack { transform: scale(1); } }

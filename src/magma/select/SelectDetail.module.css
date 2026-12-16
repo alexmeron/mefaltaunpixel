@@ -1,0 +1,2 @@
+.box { display: flex; align-items: center; width: min(320px, 100%); min-height: 320px; }
+.variant { width: min(320px, 100%); min-height: 330px; margin: 0 auto; padding: 8px 0; }

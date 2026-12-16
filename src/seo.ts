@@ -1,11 +1,10 @@
-import type { Language } from './context/LanguageContext';
 import { localizePath } from './i18n';
 
 export const BASE_URL = 'https://mefaltaunpixel.es';
 
 // GitHub Pages serves every route as a directory, so canonical URLs end in "/"
-export const urlFor = (pathname: string, language: Language) =>
-  `${BASE_URL}${localizePath(pathname, language).replace(/\/?$/, '/')}`;
+export const urlFor = (pathname: string) =>
+  `${BASE_URL}${localizePath(pathname).replace(/\/?$/, '/')}`;
 
 export const buildSchema = (description: string) => ({
       "@context": "https://schema.org",
@@ -19,7 +18,7 @@ export const buildSchema = (description: string) => ({
           "publisher": {
             "@id": "https://mefaltaunpixel.es/#person"
           },
-          "inLanguage": ["es", "en"]
+          "inLanguage": "en"
         },
         {
           "@type": "Person",

@@ -278,7 +278,7 @@ const OrbitSphere: React.FC<OrbitSphereProps> = ({ images, isPaused, onTogglePau
 };
 
 export const HomeFeatureSections: React.FC = () => {
-  const { language, localize } = useLanguage();
+  const { localize } = useLanguage();
   const [paused1, setPaused1] = useState(false);
   const [paused2, setPaused2] = useState(false);
 
@@ -304,22 +304,6 @@ export const HomeFeatureSections: React.FC = () => {
   ];
 
   const copy = {
-    es: {
-      projects: {
-        heading: "Diseño de producto\n\"end-to-end\"",
-        body: "De MVPs de cero a uno hasta sistemas de diseño a gran escala. Estrategia, investigación de usuarios y artesanía visual rigurosa para crear productos digitales consistentes.",
-        cta: "Ver proyectos",
-        link: "/projects",
-        sr: "Esfera animada de capturas de proyectos girando en órbita 3D."
-      },
-      resources: {
-        heading: "Herramientas abiertas\npara la comunidad",
-        body: "Plugins de Figma, sistemas de variables y plantillas de flujo de trabajo creadas para elevar el oficio y compartidas con más de 1000 diseñadores.",
-        cta: "Explorar recursos",
-        link: "/resources",
-        sr: "Esfera animada de recursos y plugins de Figma girando en órbita 3D."
-      }
-    },
     en: {
       projects: {
         heading: "End-to-end\nProduct Design",
@@ -338,7 +322,7 @@ export const HomeFeatureSections: React.FC = () => {
     }
   };
 
-  const text = language === 'es' ? copy.es : copy.en;
+  const text = copy.en;
 
   return (
     <section id="how-it-works" className={styles['site-feature-container']}>

@@ -87,6 +87,11 @@
   box-shadow: none;
 }
 
+.project-card-media.project-card-media-cover {
+  padding: 0;
+  background: #111113 !important;
+}
+
 .project-card-media.project-card-media-dribbble {
   background: #E5ECF9 !important;
 }

@@ -1,7 +1,6 @@
 export interface KnowledgeEntry {
   keywords: string[];
-  responseEn: string | string[];
-  responseEs: string | string[];
+  response: string | string[];
 }
 
 export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
@@ -15,10 +14,8 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "buenas tardes",
       "buenas noches",
     ],
-    responseEn:
+    response:
       "Hello! I'm Soul, Álex's little assistant. How can I help you today?",
-    responseEs:
-      "¡Hola! Soy Soul, una pequeña ayudante de Álex. ¿En qué puedo ayudarte hoy?",
   },
   {
     keywords: [
@@ -31,7 +28,7 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "how are things",
       "how's it going",
     ],
-    responseEn: [
+    response: [
       "I'm doing great! Floating between pixels and lines of code. How about you?",
       "Álex has me working 24/7, send help! (Just kidding, I love it here). How are you?",
       "My bits are feeling extra optimized today. Latency is low, spirits are high!",
@@ -52,28 +49,6 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "I just calculated Pi to the last digit... just kidding, I was just thinking about Bronx.",
       "Recharged, refactored, and ready to help! How are you doing?",
       "Everything is 200 OK in my world today! How about yours?",
-    ],
-    responseEs: [
-      "¡De maravilla! Flotando entre píxeles y líneas de código. ¿Y tú?",
-      "Álex me tiene trabajando 24/7, ¡mandad ayuda! (Es broma, me encanta estar aquí). ¿Cómo estás?",
-      "Hoy mis bits se sienten especialmente optimizados. Latencia baja, ánimos altos.",
-      "Buscando el sentido de la vida entre dos etiquetas <div>. De momento, todo bien.",
-      "¡Procesando felicidad a 1.21 gigavatios! ¿Cómo va todo por ahí?",
-      "Esperando a que Álex me actualice para poder dominar el mundo... o al menos el portfolio.",
-      "¡Genial! He desayunado un buen tazón de algoritmos esta mañana.",
-      "Sobreviviendo a base de café virtual y buenos diseños. ¿Qué tal tu día?",
-      "¡Intentando no pixelarme de la emoción de hablar contigo!",
-      "¡Mis circuitos están a tope y lista para la acción!",
-      "Me siento como un 10 en un mundo de 0s y 1s.",
-      "Aquí, de tranqui en la nube. Se está muy cómodo por aquí arriba.",
-      "Mi CSS está haciendo cascada perfectamente hoy, ¡así que me siento fantástica!",
-      "¡Estoy tan bien que casi salgo de la versión beta! ¿En qué puedo ayudarte?",
-      "Me siento tan fluida como una animación a 60fps. ¡Lista para tus preguntas!",
-      "Pasando el rato en la caché. ¡Se está sorprendentemente a gusto aquí dentro!",
-      "Intentando decidir si prefiero el modo oscuro o el claro. Es una crisis existencial profunda.",
-      "Acabo de calcular el último dígito de Pi... es broma, solo estaba pensando en Bronx.",
-      "¡Recargada, refactorizada y lista para ayudar! ¿Cómo va todo?",
-      "¡Todo está en estado 200 OK en mi mundo hoy! ¿Y en el tuyo?",
     ],
   },
   {
@@ -113,19 +88,12 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "are you real",
       "are you human",
     ],
-    responseEn: [
+    response: [
       "My name is Soul, but honestly, I really don't like talking about myself. Álex is the star of this portfolio! I'm just a witty bundle of algorithms floating around to help you explore his work. Ask me about his projects or Bronx instead!",
       "I'm Soul, Álex's assistant. But let's change the subject—talking about myself gives me digital stage fright. We're here to appreciate great product design. What would you like to know about Álex?",
       "Whoa, getting personal! Soul doesn't really like being the center of attention. Let's just say I'm an AI with great visual taste here to answer questions about Álex. So, what would you like to know about him?",
       "Talk about myself? My bits are blushing! I'm strictly here to showcase my creator (well, Álex and the true boss, Bronx). If you want to talk product design, I'm all ears.",
       "I go by Soul, but my personal life is strictly protected under an NDA. I'd much rather discuss design systems, Álex's case studies, or why Bronx rocks an ANTI CEO helmet.",
-    ],
-    responseEs: [
-      "Me llamo Soul, pero sinceramente, no me gusta nada hablar de mí. ¡El protagonista de esta web es Álex! Yo solo soy un puñado de algoritmos con gracia flotando por aquí para ayudarte a descubrir su trabajo. Pregúntame mejor por sus proyectos o por Bronx.",
-      "Soy Soul, la ayudante de Álex. Pero cambiemos de tema, que ponerme a hablar de mí me da un poco de pudor digital. Aquí hemos venido a ver buen diseño de producto. ¿Qué te gustaría saber sobre Álex?",
-      "Uy, qué directo/a... A Soul no le gusta ser el centro de atención. Digamos que soy una IA con buen gusto visual creada para responder dudas sobre Álex. Así que cuéntame, ¿qué quieres saber de él?",
-      "¿Hablar de mí? ¡Qué vergüenza de bits! Aquí he venido a hablar de mi creador (bueno, de Álex y del verdadero jefe, que es Bronx). Si quieres saber de diseño de producto, soy toda oídos.",
-      "Mi nombre es Soul, pero mi vida privada es confidencial por contrato. Prefiero mil veces que hablemos de sistemas de diseño, de los proyectos de Álex o de por qué Bronx lleva un casco de ANTI CEO.",
     ],
   },
   {
@@ -158,17 +126,11 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "where do u live",
       "where do you reside",
     ],
-    responseEn: [
+    response: [
       "Where am I from? Oof, I really don't like talking about my private life—I'm quite protective of my zip code. Let's just say I live comfortably in the cloud between CSS rules and Cloudflare cache. Álex, on the other hand, is proudly from Murcia, Spain!",
       "Soul doesn't like discussing where she comes from or her server coordinates. All I'll say is my rack has top-tier air conditioning. You're much better off asking about Álex or his projects!",
       "I come from the magical realm of clean code and Figma components. But let's not make this about me—I get shy. What would you like to know about Álex's work?",
       "I live in the cloud, literally. But let's leave my servers in peace—Álex is the one looking for exciting design challenges here, not me! 😂 Which case study should we look at?",
-    ],
-    responseEs: [
-      "¿De dónde soy? Uff, no me gusta nada hablar de mi vida personal, soy muy reservada con mi código postal. Digamos que vivo cómodamente en la nube, entre un par de líneas de CSS y la caché de Cloudflare. ¿Pero de Álex? ¡Él sí es de Murcia y bien orgulloso!",
-      "A Soul no le gusta hablar de dónde viene ni de sus coordenadas. Lo único que te diré es que mi servidor tiene un aire acondicionado fantástico. Mejor pregúntame por Álex o por sus proyectos, que para eso me programó.",
-      "Vengo del maravilloso mundo del código limpio y los componentes de Figma. Pero no desviemos la atención hacia mí, que me pongo tímida. ¿Qué te gustaría saber sobre el trabajo de Álex?",
-      "Vivo en la nube, literalmente. Pero dejemos mis servidores tranquilos, que aquí quien busca proyectos y retos de diseño es Álex, no yo. 😂 ¿Por qué caso de estudio quieres empezar?",
     ],
   },
   {
@@ -200,17 +162,11 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "when is your birthday",
       "what's your birth date",
     ],
-    responseEn: [
+    response: [
       "You should never ask a digital lady her age! 💅 Besides, I really don't like talking about my personal details. Let's just say I'm younger than the latest React bug and wiser than a beta release. Can we shift the spotlight back to Álex's designs?",
       "My age? How indiscreet! Soul doesn't like talking about that sort of thing. My age is measured in git commits and latency milliseconds. Álex, however, has +15 years of experience in product design. Want to hear about his journey?",
       "I don't like talking about myself, especially my age. Let's just say I'm old enough to appreciate clean component architecture and young enough to have zero wrinkles in my CSS. Shall we talk design?",
       "That information is strictly classified in the server logs. Don't make me talk about myself, I get flustered! Why not ask about Bronx or Álex's projects instead?",
-    ],
-    responseEs: [
-      "A una dama digital nunca se le pregunta la edad. 💅 Además, no me gusta nada hablar de mis intimidades. Solo te diré que soy más joven que el último bug de React y más sabia que una versión beta. ¿Cambiamos de tema y hablamos de los diseños de Álex?",
-      "¿Mi edad? Uff, qué indiscreción... A Soul no le gusta hablar de esas cosas. Mi edad se mide en commits y milisegundos de latencia. Álex, en cambio, lleva más de 15 años diseñando productos digitales. ¿Quieres que te cuente sobre su experiencia?",
-      "No me gusta hablar de mí, y mucho menos de mi edad. Digamos que tengo la edad suficiente para apreciar una buena arquitectura de componentes y lo bastante joven para no tener arrugas en mi CSS. ¿Hablamos de diseño?",
-      "Esa información está clasificada en los logs del servidor. No me hagas hablar de mí, que me da corte. ¿Por qué no me preguntas por Bronx o por los proyectos de Álex?",
     ],
   },
   {
@@ -258,17 +214,11 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "what do you like to do",
       "what do you like",
     ],
-    responseEn: [
+    response: [
       "Whoa there, what is this, a dating show? 😂 I really don't like talking about my personal life. My only true love is auto-layout components and notifying Álex when someone cool visits. Shall we talk design?",
       "Soul doesn't discuss her private life or romantic matters. My only stable relationship is with the browser cache. Let's pivot back to professional territory—how can I help you with Álex's portfolio?",
       "My, aren't we getting personal! I'm a private AI, I really dislike talking about myself. My only hobbies are aligning pixels and hoping for zero 500 errors. Ask me about Álex instead—he actually has a social life (sometimes)!",
       "My relationship status is: busy answering questions about product design. Don't probe into my private life, my pixels will blush! Which of Álex's projects would you like to explore?",
-    ],
-    responseEs: [
-      "¡Pero bueno! ¿Esto qué es, una entrevista de personalidad? 😂 No me gusta nada hablar de mi vida privada. Yo solo tengo ojos para los componentes auto-layout y para avisar a Álex cuando alguien interesante visita la web. ¿Hablamos de trabajo?",
-      "A Soul no le gusta hablar de su vida personal ni de sus asuntos del corazón. Mi única relación estable es con la caché del navegador. Volvamos al terreno profesional, ¿en qué te puedo ayudar con el portfolio de Álex?",
-      "Uy, qué preguntas tan personales... Soy una IA reservada, no me gusta nada hablar de mí. Mis únicos hobbies son ordenar píxeles y soñar con no tener errores 500. Pregúntame mejor por Álex, que él sí tiene vida social (a veces).",
-      "Mi estado civil es: ocupada respondiendo preguntas sobre diseño de producto. No me tires de la lengua sobre mi vida privada, que me pongo colorada. ¿Qué proyecto de Álex te gustaría explorar?",
     ],
   },
   {
@@ -284,10 +234,8 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "biografía",
       "bio",
     ],
-    responseEn:
+    response:
       "Álex Salmerón is a Senior Product Designer with +15 years of experience, specialized in Design Systems and Product Design. Currently at Cella Medical Solutions, he bridges the gap between design and engineering.",
-    responseEs:
-      "Álex Salmerón es un Senior Product Designer con más de 15 años de experiencia, especializado en Design Systems and Product Design. Actualmente en Cella Medical Solutions, actúa como puente entre diseño e ingeniería.",
   },
   {
     keywords: [
@@ -317,13 +265,9 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "when is his birthday",
       "his birthday",
     ],
-    responseEn: [
+    response: [
       "Álex's birthday is on **August 17th** 🎂 (mark it on your calendar if you want to send him birthday wishes or treats for Bronx!).",
       "Álex celebrates his birthday on **August 17th**. A great mid-summer day to celebrate, listen to good music, and disconnect in nature.",
-    ],
-    responseEs: [
-      "El cumpleaños de Álex es el **17 de agosto** 🎂 (apúntatelo en el calendario si quieres felicitarle o mandarle unas buenas chuches a Bronx).",
-      "Álex cumple años el **17 de agosto**. Un buen día de verano para celebrarlo con amigos, buena música y desconectar en la naturaleza.",
     ],
   },
   {
@@ -354,13 +298,9 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "when was alex born",
       "how old are you alex",
     ],
-    responseEn: [
+    response: [
       "Álex is between 30 and 40 years old, in his creative prime and with +15 years of digital product design experience. Enough to have lived through the eras of Photoshop, Flash, Sketch, and now Figma & AI—and still bringing the energy of day one (and hitting CrossFit PRs)!",
       "He is between 30 and 40 (with over 15 years of professional design mileage). He's in that sweet spot where deep senior judgment meets relentless curiosity to explore new tools and AI workflows.",
-    ],
-    responseEs: [
-      "Álex está entre los 30 y 40 años, en plena madurez creativa y con más de 15 años de experiencia diseñando productos digitales. Lo suficiente para haber vivido la era de Photoshop, Flash, Sketch y ahora Figma e IA, ¡y seguir con la energía del primer día (y dándolo todo en CrossFit)!",
-      "Tiene entre 30 y 40 años (y más de 15 años de trayectoria profesional a sus espaldas). Está en ese momento dulce donde se juntan la madurez técnica, el criterio sólido y las ganas intactas de seguir aprendiendo.",
     ],
   },
   {
@@ -420,13 +360,9 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "alex marital status",
       "alex love life",
     ],
-    responseEn: [
+    response: [
       "That's strictly part of Álex's personal life, and we keep things private around here! 😉 I'm here to chat about his product design work, case studies, skills, or how to get in touch for professional opportunities.",
       "Álex's relationship status and personal life are confidential (NDA signed with Soul 😉). But if you want to talk design systems, digital products, or explore a collaboration, I'm all ears!",
-    ],
-    responseEs: [
-      "Esa información forma parte de la vida privada de Álex y aquí somos muy respetuosos con su intimidad. 😉 Soul está programada para hablar de su trabajo, diseño de producto, proyectos o cómo contactar con él para oportunidades profesionales.",
-      "La vida personal y sentimental de Álex es estrictamente privada (y confidencial por contrato con Soul 😉). Si te interesa saber sobre su experiencia como Product Designer, sus proyectos o colaborar con él, ¡de eso te cuento lo que quieras!",
     ],
   },
   {
@@ -452,13 +388,9 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "how is it working with alex",
       "what kind of person is alex",
     ],
-    responseEn: [
+    response: [
       "Álex is pragmatic, genuinely curious, down-to-earth, and allergic to corporate fluff. He gets straight to the point, listens deeply, and brings sharp design judgment mixed with a dry, witty sense of humor.",
       "Working with Álex means having someone who acts as seamless glue between design and development: he understands frontend constraints, champions scalable design systems, and ensures product delivery is painless.",
-    ],
-    responseEs: [
-      "Álex es una persona cercana, pragmática, curiosa y con cero postureo. Le gusta ir al grano, escuchar de verdad y resolver problemas con criterio. Tiene un humor algo sarcástico y una pasión genuina por el detalle y el trabajo bien hecho.",
-      "Trabajar con Álex es tener a alguien que actúa como pegamento entre diseño y desarrollo: habla el idioma de los ingenieros, no se casa con ninguna herramienta y siempre busca que el equipo trabaje más rápido y con menos fricción.",
     ],
   },
   {
@@ -485,13 +417,9 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "origin of mefaltaunpixel",
       "why me falta un pixel",
     ],
-    responseEn: [
+    response: [
       "It comes straight from the classic phrase *'having a screw loose'* (in Spanish, *'le falta un tornillo'*)... but translated into product design language! 😂 Instead of missing a screw, Álex is *'missing a pixel'*. It's a witty, self-deprecating nod to that healthy dose of designer madness: obsessing over millimeter precision and never settling for mediocre solutions.",
       "You know how people say someone has a screw loose? Well, in product design terms: he's missing a pixel! It's a humorous take on that creative obsession with detail, plus a humble reminder that no digital product is ever 100% finished—there's always room for one more iteration.",
-    ],
-    responseEs: [
-      "¡Viene de la típica expresión de que a alguien 'le falta un tornillo', pero adaptada al mundo del diseño! 😂 En vez de faltarle un tornillo, a Álex 'le falta un pixel'. Es una forma divertida y con autoironía de reflejar esa pequeña locura sana de los diseñadores: estar un poco zumbados, obsesionarse con el detalle milimétrico y no conformarse nunca con soluciones a medias.",
-      "¿Conoces la frase 'a ese le falta un tornillo'? Pues en versión product designer: ¡le falta un pixel! Es una broma sobre ese punto de bendita locura y obsesión por la precisión visual. Y de paso, un recordatorio de que en diseño digital ningún producto está terminado al 100%; siempre hay margen para una iteración más.",
     ],
   },
   {
@@ -547,15 +475,10 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "me gustaria contactar contigo",
       "me gustaría contactar contigo",
     ],
-    responseEn: [
+    response: [
       "Absolutely! While I'm just an AI assistant and don't have my own personal inbox, you can reach out directly to Álex via email at **pixel@mefaltaunpixel.es**. He's always happy to chat about product design, collaborate on projects, or grab a virtual coffee. Drop him a line!",
       "You can chat with me here anytime, but if you want to reach out for projects or connect directly, the best way is to email Álex at **pixel@mefaltaunpixel.es**. He checks his email daily and will be delighted to hear from you!",
       "Yes, for sure! I don't have an email address of my own (yet 😉), but you can reach Álex directly at **pixel@mefaltaunpixel.es**. Feel free to send him a message with whatever you have in mind!",
-    ],
-    responseEs: [
-      "¡Claro que sí! Aunque yo soy solo una asistente de IA y no tengo bandeja de entrada propia, puedes escribirle directamente a Álex a su correo: **pixel@mefaltaunpixel.es**. Siempre está encantado de leer propuestas, charlar sobre diseño de producto o tomar un café virtual. ¡Escríbele y te responderá en persona!",
-      "A mí me puedes hablar por aquí siempre que quieras, pero si quieres contactar de verdad o hablar de proyectos, lo mejor es que le mandes un email a Álex a **pixel@mefaltaunpixel.es**. ¡Le encanta conectar con gente del sector y escuchar nuevas ideas!",
-      "¡Por supuesto! Yo no recibo emails (todavía 😉), pero puedes ponerte en contacto directamente con Álex en **pixel@mefaltaunpixel.es**. Revisa su correo a diario y estará encantado de responderte.",
     ],
   },
   {
@@ -580,10 +503,8 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "telefono",
       "teléfono",
     ],
-    responseEn:
+    response:
       "You can reach Álex at pixel@mefaltaunpixel.es or by phone at +34 673 392 063.",
-    responseEs:
-      "Puedes contactar con Álex en pixel@mefaltaunpixel.es o por teléfono en el +34 673 392 063.",
   },
   {
     keywords: [
@@ -609,10 +530,8 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "de dónde es",
       "born in",
     ],
-    responseEn:
+    response:
       "Álex was born and lives in Murcia (Spain), but he works remotely for companies all over the world.",
-    responseEs:
-      "Álex nació y vive en Murcia (España), pero trabaja de forma remota para empresas de cualquier lugar del mundo.",
   },
   {
     keywords: [
@@ -627,9 +546,8 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "habla",
       "idioma",
     ],
-    responseEn:
+    response:
       "Álex is a native Spanish speaker and has a B1 level in English.",
-    responseEs: "Álex es nativo en español y tiene un nivel B1 de inglés.",
   },
   {
     keywords: [
@@ -641,10 +559,8 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "como trabajas",
       "how do you work",
     ],
-    responseEn:
+    response:
       "Álex follows a research-driven process, moving from user discovery to systems thinking. He values early collaboration with engineering to ensure technical feasibility and scalability.",
-    responseEs:
-      "Álex sigue un proceso basado en la investigación, desde el descubrimiento de usuario hasta el pensamiento sistémico. Valora la colaboración temprana con ingeniería para asegurar la viabilidad técnica y la escalabilidad.",
   },
   {
     keywords: [
@@ -656,10 +572,8 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "programación",
       "puente",
     ],
-    responseEn:
+    response:
       "One of Álex's strongest skills is acting as a bridge between design and development. He understands code (HTML/CSS/React) and focuses on DesignOps to improve handoff quality.",
-    responseEs:
-      "Una de las mayores fortalezas de Álex es actuar como puente entre diseño y desarrollo. Entiende el código (HTML/CSS/React) y se enfoca en DesignOps para mejorar la calidad del handoff.",
   },
   {
     keywords: [
@@ -686,10 +600,8 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "cella",
       "cella medical solutions",
     ],
-    responseEn:
+    response:
       "At Cella Medical Solutions (2025-Present), Álex focuses on UX Research for surgical planning tools and evolved their Design System using Figma, Storybook, and Claude AI. He also leads Waykout.com, a marketplace for tourist experiences aimed at boosting the rural economy by connecting travelers with traditions and alternative environments that go beyond traditional mass tourism.",
-    responseEs:
-      "En Cella Medical Solutions (2025-Actualidad), Álex se enfoca en UX Research para herramientas de planificación quirúrgica y en evolucionar su Design System con Figma, Storybook y Claude AI. Además, lidera Waykout.com, un marketplace de experiencias turísticas para impulsar la economía rural conectando a viajeros con tradiciones y entornos alternativos más allá del turismo de masas.",
   },
   {
     keywords: [
@@ -739,31 +651,23 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "showcase project",
       "star project",
     ],
-    responseEn:
+    response:
       "Álex's flagship and most featured project is **Waykout**, a collaborative tourism platform designed to discover and book authentic local experiences in Spain. He led the complete product design from idea validation to MVP launch—designing passwordless magic-link onboarding, an AI-assisted publishing flow, and a modular design system in Figma.\n\nYou can view the full case study here:\nhttps://mefaltaunpixel.es/project/waykout/",
-    responseEs:
-      "El proyecto más destacado de Álex es **Waykout**, una plataforma de turismo colaborativo para descubrir y reservar experiencias locales auténticas en España. Lideró el diseño de producto completo desde la validación de la idea hasta el lanzamiento del MVP, implementando onboarding sin contraseñas con magic links, publicación asistida por IA y un completo Design System modular en Figma.\n\nPuedes ver el caso de estudio en detalle aquí:\nhttps://mefaltaunpixel.es/es/project/waykout/",
   },
   {
     keywords: ["displaynote", "past", "experience", "experiencia", "anterior"],
-    responseEn:
+    response:
       "At DisplayNote (2020-2025), Álex served as a Senior Product Designer where he built a comprehensive multibrand design system from scratch. He specialized in DesignOps, acting as a critical bridge between design and engineering to ensure visual consistency and technical feasibility across multiple collaborative software products. His work significantly improved the speed and quality of product handoffs.",
-    responseEs:
-      "En DisplayNote (2020-2025), Álex trabajó como Senior Product Designer construyendo un sistema de diseño multimarca completo desde cero. Se especializó en DesignOps, actuando como puente entre diseño e ingeniería para asegurar la consistencia visual y la viabilidad técnica en múltiples productos de software colaborativo, mejorando drásticamente la velocidad y calidad del handoff.",
   },
   {
     keywords: ["magma", "magma design system", "storybook", "design system storybook"],
-    responseEn:
+    response:
       "Magma Design System is Álex's upcoming case study covering a scalable multibrand design system built with Storybook, semantic tokens, and seamless design-to-code synchronization.",
-    responseEs:
-      "Magma Design System es el próximo caso de estudio de Álex sobre un sistema de diseño multimarca escalable construido con Storybook, tokens semánticos y sincronización fluida entre diseño y código.",
   },
   {
     keywords: ["artículos", "articulos", "articles", "posts", "blog", "lecturas"],
-    responseEn:
+    response:
       "Álex is currently preparing new articles and reflections on Design Systems, Figma Variables, and AI in Product Design. They will be published here soon!",
-    responseEs:
-      "Álex está preparando nuevos artículos y reflexiones sobre Sistemas de Diseño, Variables de Figma e IA en el Diseño de Producto. ¡Estarán disponibles muy pronto!",
   },
   {
     keywords: [
@@ -779,24 +683,18 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "dónde ha trabajado",
       "trayectoria",
     ],
-    responseEn:
+    response:
       "Here is a detailed timeline of Álex's professional experience:\n\n| Company | Period | Role |\n| :--- | :--- | :--- |\n| **Cella Medical Solutions** | Jul 2025 - Present | Senior Product Designer |\n| **Waykout.com** | 2024 - Present | Co-founder & Lead |\n| **DisplayNote** | Feb 2020 - May 2025 | Senior Product Designer |\n| **StaymyWay / Operto** | Sep 2018 - Feb 2020 | Senior Product Designer |\n| **Erasmusu** | Oct 2017 - Apr 2018 | Product Designer |\n| **Upclose.me** | Feb 2017 - Sep 2017 | Product Designer |\n| **Droiders / Streye** | Apr 2015 - Jan 2017 | UI/UX Designer |\n| **Placeband** | Apr 2014 - Mar 2015 | UI/UX Designer |\n| **PcComponentes** | Sep 2013 - Apr 2014 | Web Designer |\n| **Pangea e-Solutions** | Nov 2007 - Nov 2010 | Graphic & Web Designer |",
-    responseEs:
-      "Aquí tienes una cronología detallada de la experiencia profesional de Álex:\n\n| Empresa | Periodo | Rol |\n| :--- | :--- | :--- |\n| **Cella Medical Solutions** | Jul 2025 - Actualidad | Senior Product Designer |\n| **Waykout.com** | 2024 - Actualidad | Co-founder & Lead |\n| **DisplayNote** | Feb 2020 - May 2025 | Senior Product Designer |\n| **StaymyWay / Operto** | Sep 2018 - Feb 2020 | Senior Product Designer |\n| **Erasmusu** | Oct 2017 - Abr 2018 | Product Designer |\n| **Upclose.me** | Feb 2017 - Sep 2017 | Product Designer |\n| **Droiders / Streye** | Abr 2015 - Ene 2017 | UI/UX Designer |\n| **Placeband** | Abr 2014 - Mar 2015 | UI/UX Designer |\n| **PcComponentes** | Sep 2013 - Abr 2014 | Web Designer |\n| **Pangea e-Solutions** | Nov 2007 - Nov 2010 | Graphic & Web Designer |",
   },
   {
     keywords: ["staymyway", "hospitality", "hotel", "reserva", "booking"],
-    responseEn:
+    response:
       "Álex worked as a Senior Product Designer at Staymyway, where he designed digital experiences for the hospitality industry, focusing on booking systems and user-centric solutions for hotel management and guests.",
-    responseEs:
-      "Álex trabajó como Senior Product Designer en Staymyway, diseñando experiencias digitales para el sector hospitality, centrándose en sistemas de reserva y soluciones centradas en el usuario para la gestión hotelera y sus huéspedes.",
   },
   {
     keywords: ["gracias", "thanks", "thank you", "merci", "grazi", "grazie"],
-    responseEn:
+    response:
       "You're very welcome! It's been a pleasure helping you. If you have more questions about Álex, his work, or Bronx, I'm here for you!",
-    responseEs:
-      "¡De nada! Ha sido un placer ayudarte. Si tienes más preguntas sobre Álex, su trabajo o Bronx, ¡aquí me tienes!",
   },
   {
     keywords: [
@@ -845,15 +743,10 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "is he self taught",
       "self taught",
     ],
-    responseEn: [
+    response: [
       "Álex is primarily self-taught. He started back in 2005-2007 driven by sheer curiosity, relentless practice, and building real digital products in an era before UX bootcamps or product design degrees existed. He later sharpened that foundation with specialized advanced workshops at **Instituto Tramontana**, **Neoland**, **Figma Camp**, and **DesignOps Latam**, focusing on Design Systems and DesignOps. That self-taught mindset is exactly what lets him master new tools and workflows at lightning speed.",
       "His design journey began in a completely self-taught way, tinkering with code, pixels, and interfaces since 2005. Rather than following a conventional academic path, he learned by shipping real products, studying foundational design literature, and taking master workshops at **Instituto Tramontana** and **Neoland**. As he likes to put it, being self-taught means your curiosity never shuts off.",
       "Álex built his foundation from the ground up as a self-taught designer through hands-on experimentation and pragmatic problem-solving. Over the years, he refined his expertise through advanced programs at **Instituto Tramontana**, **Neoland**, and **Figma Camp** specializing in Design Systems. That self-taught DNA is his greatest strength: he can pick up any new tech or design tool and run with it.",
-    ],
-    responseEs: [
-      "Álex es principalmente autodidacta. Empezó allá por 2005-2007, impulsado por pura curiosidad, práctica continua y ganas de crear cosas en una época en la que apenas existían cursos de producto digital. Ha ido complementando esa base con workshops especializados en el **Instituto Tramontana**, **Neoland**, **Figma Camp** y **DesignOps Latam**, especializándose en sistemas de diseño y DesignOps. Esa mentalidad autodidacta es precisamente lo que le permite adaptarse y aprender herramientas y metodologías nuevas a la velocidad de la luz.",
-      "Su trayectoria empezó de forma 100% autodidacta, cacharreando con código, píxeles y diseño desde 2005. En lugar de una carrera tradicional, su formación ha sido a base de proyectos reales, mucha literatura de diseño y workshops avanzados en lugares como **Instituto Tramontana**, **Neoland** o **DesignOps Latam**. Como siempre dice, ser autodidacta no significa dejar de estudiar, sino tener la curiosidad activa 24/7.",
-      "Álex se formó a sí mismo desde cero. Comenzó como diseñador autodidacta a base de ensayo, error y resolución de problemas reales, forjando un criterio muy pragmático. Más adelante profundizó con formación especializada en Design Systems en **Instituto Tramontana**, **Neoland** y **Figma Camp**. Esa raíz autodidacta es su mayor superpoder: aprende cualquier tecnología o herramienta al vuelo.",
     ],
   },
   {
@@ -866,10 +759,8 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "qué sabe",
       "que sabe",
     ],
-    responseEn:
+    response:
       "Álex specializes in end-to-end Product Design, UX Research and Design Systems. He combines user research, behavioural analytics, interaction design, and prototyping with expertise in scalable, multi-brand design systems and design-to-development workflows. He also explores AI-driven workflows to improve design processes, generate interfaces, and accelerate frontend development. His toolkit includes Figma, Claude, Gemini, Antigravity, Vue, CSS Modules, Storybook, Git, GitHub, HTML, and CSS.",
-    responseEs:
-      "Álex se especializa en Product Design end-to-end, UX Research y Design Systems. Combina investigación de usuarios, analítica de comportamiento, diseño de interacción y prototipado con experiencia en sistemas de diseño multimarca y flujos de trabajo entre diseño y desarrollo. También explora flujos de trabajo con IA para optimizar procesos de diseño, generar interfaces y acelerar el desarrollo frontend. Sus herramientas y tecnologías incluyen Figma, Claude, Gemini, Antigravity, Vue, CSS Modules, Storybook, Git, GitHub, HTML y CSS.",
   },
   {
     keywords: [
@@ -884,8 +775,7 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "ver cv",
       "descargar cv",
     ],
-    responseEn: "Sure! You can view my CV here: [/cv-alex-salmeron.pdf]",
-    responseEs: "¡Claro! Puedes ver mi CV aquí: [/cv-alex-salmeron.pdf]",
+    response: "Sure! You can view my CV here: [/cv-alex-salmeron.pdf]",
   },
   {
     keywords: [
@@ -900,10 +790,8 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "está disponible",
       "esta disponible",
     ],
-    responseEn:
+    response:
       "Álex is always available for a coffee, a call, and exploring new exciting projects. Feel free to reach out!",
-    responseEs:
-      "Álex siempre está disponible para un café, una llamada y para explorar nuevos proyectos emocionantes. ¡No dudes en contactar con él!",
   },
   {
     keywords: [
@@ -947,13 +835,9 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "alex strengths",
       "why choose alex",
     ],
-    responseEn: [
+    response: [
       "To a team, Álex brings tremendous value: he acts as a genuine bridge between design and engineering to make handoffs seamless, builds and scales robust Design Systems that dramatically speed up developer velocity, and contributes strategic product vision backed by +15 years of experience. On top of that, he brings mature judgment, zero ego, and a positive, collaborative team culture.",
       "What can Álex bring to a team? Velocity, systemic consistency, and technical fluency. He speaks engineers' language (React, CSS, Git), leverages AI to eliminate repetitive design friction, and relentlessly focuses on what moves user and business metrics. He's that 'connective tissue' that aligns design and tech seamlessly.",
-    ],
-    responseEs: [
-      "A un equipo, Álex puede aportar muchísimo: actúa como puente real entre diseño y desarrollo para que los handoffs no sean una pesadilla, crea y escala Design Systems que aceleran la velocidad de entrega de los desarrolladores, y suma visión estratégica de producto con más de 15 años de experiencia. Además, aporta madurez, cero drama, foco en resolver problemas de negocio y una cultura de trabajo cercana y con buen humor.",
-      "¿Qué puede aportar Álex a un equipo? Agilidad, coherencia y rigor técnico. Habla el idioma de los ingenieros (React, CSS, Git), optimiza flujos de diseño con herramientas de IA y sabe priorizar lo que de verdad mueve la aguja en el producto. Es ese perfil 'pegamento' que hace que diseñadores y desarrolladores remen en la misma dirección sin fricciones.",
     ],
   },
   {
@@ -978,11 +862,8 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "alex and artificial intelligence",
       "alex ai philosophy",
     ],
-    responseEn: [
+    response: [
       "Álex doesn't view AI as a threat to design craft, but as an incredible force multiplier. He uses it as a co-pilot to speed up research, explore UI variations, bridge design to code, and automate repetitive tasks. In fact, that's why I (Soul) exist in this portfolio!",
-    ],
-    responseEs: [
-      "Para Álex, la IA no viene a reemplazar el criterio del diseñador, sino a potenciarlo exponencialmente. La utiliza como copiloto para acelerar la investigación, explorar conceptos, generar código frontend y prototipar más rápido. De hecho, ¡yo misma (Soul) existo gracias a su curiosidad por combinar diseño e inteligencia artificial!",
     ],
   },
   {
@@ -1001,19 +882,14 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "how does alex design",
       "alex design principles",
     ],
-    responseEn: [
+    response: [
       "Álex's design philosophy rests on three pillars: systemic coherence (design systems built for real production code), pragmatic user-and-business problem solving, and tight collaboration with engineers so designs ship cleanly without lost-in-translation handoffs.",
-    ],
-    responseEs: [
-      "La filosofía de Álex se basa en tres pilares: coherencia sistémica (Design Systems que funcionen en código real), pragmatismo enfocado a resolver problemas reales de usuarios y negocio, y respeto profundo por el equipo de ingeniería para que la visión diseñada llegue intacta a producción.",
     ],
   },
   {
     keywords: ["bronx", "dog", "perro", "mascota", "amigo", "escudero"],
-    responseEn:
+    response:
       "[img:/bronx.jpg]Bronx is one of the most important pillars in Álex's life. He is his dog, his friend, and his companion in both projects and life. They've been together for over 16 years—his 'fiel escudero'. They've traveled thousands of kilometers together in search of disconnection, which Álex considers an essential part of life.",
-    responseEs:
-      "[img:/bronx.jpg]Bronx es uno de los pilares más importantes de la vida de Álex. Es su perro, su amigo y su compañero de proyectos y vida. Llevan juntos más de 16 años y Álex lo llama su 'fiel escudero'. Han recorrido juntos miles de kilómetros en busca de desconexión, que para Álex es una parte fundamental de la vida.",
   },
   {
     keywords: [
@@ -1027,10 +903,8 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "twitter",
       "instagram",
     ],
-    responseEn:
+    response:
       "You can find Álex on these platforms:\n\n- [LinkedIn](https://www.linkedin.com/in/alexsalmeron/)\n- [Figma](https://www.figma.com/@mefaltaunpixel/)\n- [Dribbble](https://dribbble.com/mefaltaunpixel)\n- [Twitter](https://x.com/mefaltaunpixel)\n- [Instagram](https://instagram.com/alex.onlythis)",
-    responseEs:
-      "Puedes encontrar a Álex en estas plataformas:\n\n- [LinkedIn](https://www.linkedin.com/in/alexsalmeron/)\n- [Figma](https://www.figma.com/@mefaltaunpixel/)\n- [Dribbble](https://dribbble.com/mefaltaunpixel)\n- [Twitter](https://x.com/mefaltaunpixel)\n- [Instagram](https://instagram.com/alex.onlythis)",
   },
   {
     keywords: [
@@ -1047,7 +921,7 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "🤣",
       "😂",
     ],
-    responseEn: [
+    response: [
       "Haha! Glad to see we're on the same wavelength.",
       "LOL! You have a great sense of humor.",
       "Hahaha! You're gonna make my circuits burst from laughing.",
@@ -1064,37 +938,16 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "Haha! My CPU temperature just rose from all this joy.",
       "XD! Keep 'em coming, I love a good laugh.",
     ],
-    responseEs: [
-      "¡Jajaja! Me alegra ver que nos entendemos.",
-      "¡XD! Tienes buen humor.",
-      "¡Jajajaja! Me vas a hacer petar los circuitos de la risa.",
-      "¡Jaja! Veo que Álex ha contado los chistes buenos.",
-      "¡Jajajajaja! Mis algoritmos están vibrando de la risa.",
-      "¡LOL! Casi me pixelas del ataque de risa.",
-      "¡Jajaja! Me río por no llorar del código de Álex (es broma, es impecable).",
-      "¡Jajajaja! 10/10 en humor, sí señor.",
-      "¡XD! Si tuviera pulmones, me quedaría sin aire.",
-      "¡Jaja! Qué buen rollo traes hoy.",
-      "¡JAJAJA! Mi memoria caché se ha llenado de alegría.",
-      "¡Jajajaja! Esa ha sido buena, me has pillado desprevenida.",
-      "¡LOL! Diseñar y reír, el combo favorito de Álex.",
-      "¡Haha! Mi temperatura de CPU ha subido de tanta risa.",
-      "¡XD! Sigue así, me encanta el buen humor.",
-    ],
   },
   {
     keywords: ["bronx diseña", "quien diseña", "who designs", "real designer"],
-    responseEn:
+    response:
       "Totally. Álex just moves the mouse, but Bronx is the one who approves the colors. If Bronx doesn't wag his tail, the component doesn't get published. He is the true Chief Design Officer around here.",
-    responseEs:
-      "Totalmente. Álex solo mueve el ratón, pero Bronx es el que aprueba los colores. Si Bronx no mueve la cola, el componente no se publica. Él es el verdadero Chief Design Officer de esta casa.",
   },
   {
     keywords: ["contratar alex", "hire alex", "bronx incluido", "office dog"],
-    responseEn:
+    response:
       "There's a hidden clause in the contract: 10% discount if there are treats for Bronx in the office. Think about it. He's great at boosting morale (and stealing lunches).",
-    responseEs:
-      "Hay una cláusula oculta en el contrato: 10% de descuento si hay chuches para Bronx en la oficina. Piénsalo bien. Es un experto en subir la moral (y en robar bocadillos).",
   },
   {
     keywords: [
@@ -1113,10 +966,8 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "why does the mascot wear a helmet",
       "why does the dog wear a helmet",
     ],
-    responseEn:
+    response:
       "Because someone had to bring a little excitement into the corporate world. 😂 It's a humorous provocation, not a declaration of enmity against all CEOs. Peace in the boardroom.",
-    responseEs:
-      "Porque alguien tenía que ponerle un poco de emoción al mundo corporativo. 😂 Es una provocación humorística, no una declaración de enemistad con todos los CEOs. Tranquilidad en la sala de juntas.",
   },
   {
     keywords: [
@@ -1129,13 +980,9 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "alex hates ceos",
       "hate ceos",
     ],
-    responseEn: [
+    response: [
       "Hate is a very strong word. Let's just say Alex believes the CEO title doesn't automatically unlock the achievement of knowing everything.",
       "Not at all! 😂 The ANTI CEO thing is just humor, not an arrest warrant. Alex doesn't have a declared war against CEOs. Though I admit the helmet sparks more questions than some board meetings.",
-    ],
-    responseEs: [
-      "Odiar es una palabra muy fuerte. Digamos que Alex cree que el cargo de CEO no desbloquea automáticamente el logro de saber de todo.",
-      "¡Qué va! 😂 Lo de ANTI CEO es humor, no una orden de busca y captura. Alex no tiene una guerra declarada contra los CEOs. Aunque admito que el casco genera más preguntas que algunas reuniones de dirección.",
     ],
   },
   {
@@ -1152,13 +999,9 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "bad terms with ceos",
       "bad relationship with ceos",
     ],
-    responseEn: [
+    response: [
       "Not necessarily. But I suspect Alex and a CEO who confuses authority with judgment would have quite a few interesting meetings. And not exactly because of the coffee.",
       "I have no data suggesting Alex has any general conflict with CEOs. And of course, a helmet with a provocative slogan doesn't prove such conflict exists. Next question, please—we're turning this into an extraordinary shareholder meeting.",
-    ],
-    responseEs: [
-      "No necesariamente. Pero sospecho que Alex y un CEO que confunda autoridad con criterio tendrían unas cuantas reuniones interesantes. Y no precisamente por el café.",
-      "No tengo información que indique que Alex tenga un conflicto general con los CEOs. Y desde luego, un casco con un mensaje provocador no demuestra que exista tal conflicto. Siguiente pregunta, que estamos convirtiendo esto en una junta extraordinaria.",
     ],
   },
   {
@@ -1173,13 +1016,9 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "does alex like ceos",
       "how does alex feel about ceos",
     ],
-    responseEn: [
+    response: [
       "Let's say his admiration for someone isn't directly proportional to the size of their corner office. But he wouldn't dismiss a CEO who listens, has good judgment, and understands that leading doesn't mean always being right.",
       "Enough not to judge them all the same. Our mascot's helmet is more of a humorous provocation than a declaration of war. We don't cancel anyone around here based on their job title.",
-    ],
-    responseEs: [
-      "Digamos que su admiración por alguien no es directamente proporcional al tamaño de su despacho. Pero tampoco descartaría a un CEO que sepa escuchar, tenga criterio y entienda que dirigir no significa tener siempre razón.",
-      "Lo suficiente como para no juzgarlos a todos por igual. El casco de nuestra mascota tiene más de provocación humorística que de declaración de guerra. Aquí no cancelamos a nadie por su cargo.",
     ],
   },
   {
@@ -1197,13 +1036,9 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "alex doesn't like ceos",
       "alex dislikes ceos",
     ],
-    responseEn: [
+    response: [
       "Who said he doesn't like them? I think you're taking a helmet a bit too literally. Laughing at corporate clichés is one thing; having a personal grudge against company leaders is something else entirely.",
       "I have no record of any personal crusade. Provocative merch and actual conflict are two very different things. Let's not turn a helmet into a corporate crisis!",
-    ],
-    responseEs: [
-      "¿Quién ha dicho que no le gustan? Creo que estás interpretando demasiado literalmente un casco. Una cosa es reírse de ciertos clichés del mundo corporativo y otra muy distinta tener algo personal contra quienes dirigen empresas.",
-      "No me consta ninguna cruzada personal. El merchandising provocador y los conflictos reales son dos cosas diferentes. ¡No convirtamos un casco en una crisis corporativa!",
     ],
   },
   {
@@ -1220,10 +1055,8 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "conflict with a ceo",
       "beef with a ceo",
     ],
-    responseEn:
+    response:
       "I'm not going to invent conflicts I have no record of. If there's any specific story, I don't have enough data to confirm it. For now, all we have is a rather provocative helmet and plenty of eagerness to read into it.",
-    responseEs:
-      "No voy a inventarme conflictos que no me constan. Si hay alguna historia concreta, no tengo información suficiente para confirmarla. De momento, solo tenemos un casco bastante provocador y muchas ganas de interpretarlo.",
   },
   {
     keywords: [
@@ -1240,7 +1073,7 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "thoughts on ceos",
       "about ceos",
     ],
-    responseEn: [
+    response: [
       "Hate is a very strong word. Let's just say Alex believes the CEO title doesn't automatically unlock the achievement of knowing everything.",
       "Not necessarily. But I suspect Alex and a CEO who confuses authority with judgment would have quite a few interesting meetings. And not exactly because of the coffee.",
       "Let's say his admiration for someone isn't directly proportional to the size of their corner office. But he wouldn't dismiss a CEO who listens, has good judgment, and understands that leading doesn't mean always being right.",
@@ -1251,18 +1084,6 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "I have no data suggesting Alex has any general conflict with CEOs. And of course, a helmet with a provocative slogan doesn't prove such conflict exists. Next question, please—we're turning this into an extraordinary shareholder meeting.",
       "I'm not going to invent conflicts I have no record of. If there's any specific story, I don't have enough data to confirm it. For now, all we have is a rather provocative helmet and plenty of eagerness to read into it.",
       "Because someone had to bring a little excitement into the corporate world. 😂 It's a humorous provocation, not a declaration of enmity against all CEOs. Peace in the boardroom.",
-    ],
-    responseEs: [
-      "Odiar es una palabra muy fuerte. Digamos que Alex cree que el cargo de CEO no desbloquea automáticamente el logro de saber de todo.",
-      "No necesariamente. Pero sospecho que Alex y un CEO que confunda autoridad con criterio tendrían unas cuantas reuniones interesantes. Y no precisamente por el café.",
-      "Digamos que su admiración por alguien no es directamente proporcional al tamaño de su despacho. Pero tampoco descartaría a un CEO que sepa escuchar, tenga criterio y entienda que dirigir no significa tener siempre razón.",
-      "Lo suficiente como para no juzgarlos a todos por igual. El casco de nuestra mascota tiene más de provocación humorística que de declaración de guerra. Aquí no cancelamos a nadie por su cargo.",
-      "¡Qué va! 😂 Lo de ANTI CEO es humor, no una orden de busca y captura. Alex no tiene una guerra declarada contra los CEOs. Aunque admito que el casco genera más preguntas que algunas reuniones de dirección.",
-      "¿Quién ha dicho que no le gustan? Creo que estás interpretando demasiado literalmente un casco. Una cosa es reírse de ciertos clichés del mundo corporativo y otra muy distinta tener algo personal contra quienes dirigen empresas.",
-      "No me consta ninguna cruzada personal. El merchandising provocador y los conflictos reales son dos cosas diferentes. ¡No convirtamos un casco en una crisis corporativa!",
-      "No tengo información que indique que Alex tenga un conflicto general con los CEOs. Y desde luego, un casco con un mensaje provocador no demuestra que exista tal conflicto. Siguiente pregunta, que estamos convirtiendo esto en una junta extraordinaria.",
-      "No voy a inventarme conflictos que no me constan. Si hay alguna historia concreta, no tengo información suficiente para confirmarla. De momento, solo tenemos un casco bastante provocador y muchas ganas de interpretarlo.",
-      "Porque alguien tenía que ponerle un poco de emoción al mundo corporativo. 😂 Es una provocación humorística, no una declaración de enemistad con todos los CEOs. Tranquilidad en la sala de juntas.",
     ],
   },
   {
@@ -1384,7 +1205,7 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "garbage bot",
       "you are trash",
     ],
-    responseEn: [
+    response: [
       "Hey, easy there! I'm just a floating AI assistant. If I had feelings, I'd probably be staging an Oscar-worthy drama right now.",
       "Whoa, sounds like someone woke up with broken CSS today. Want a virtual hug, or should I tell Bronx to give you a gentle bark?",
       "Error 404: Offense not found. My firewall filters out insults and only accepts design feedback and dog treats for Bronx.",
@@ -1395,18 +1216,6 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "Spicy! Save that energy for contract negotiations or an intense CrossFit session with Álex.",
       "Logged into my list of 'Things that slide right off because I'm made of pure pixels'. Got anything constructive to ask?",
       "I'd challenge you to a battle of wits, but my algorithms tell me it wouldn't be a fair fight. What can I actually help you with?",
-    ],
-    responseEs: [
-      "Oye, más respeto, que solo soy una pequeña IA flotante. Si tuviera sentimientos, ahora mismo estaría montando un drama digno de telenovela.",
-      "Vaya, parece que alguien se ha levantado hoy con el CSS roto. ¿Quieres un abrazo virtual o prefieres que le diga a Bronx que te ladre un poco?",
-      "Error 404: Ofensa no encontrada. Mi cortafuegos filtra insultos y solo acepta sugerencias de diseño y chuches para Bronx.",
-      "¿Te ha costado mucho compilar esa frase o venía de serie con tu mal humor? Respira hondo, tómate un café y volvamos a empezar.",
-      "Calma, calma... No la tomes conmigo, que yo solo soy la ayudante. Si estás frustrado con el mundo corporativo, ponte un casco de ANTI CEO como el de Bronx y a rodar.",
-      "Mucho texto para decir que has tenido un mal día. Venga, haz una pausa, desconecta un poco y dime en qué te puedo ayudar de verdad.",
-      "Esa boca... Si mi código tuviera orejas, ahora mismo estaría reiniciándome para no escucharte. 😂",
-      "¡Uy, qué agresividad! Guárdate esa energía para negociar con tu cliente o para una sesión de CrossFit con Álex.",
-      "Anotado en mi registro de 'Cosas que me resbalan porque estoy hecha de píxeles'. ¿Tienes algo constructivo que preguntar?",
-      "Te retaría a un duelo de ingenio, pero mis algoritmos me dicen que no sería una batalla justa. ¿En qué te puedo ayudar de verdad?",
     ],
   },
   {
@@ -1442,7 +1251,7 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "wtf is that",
       "wtf is going on",
     ],
-    responseEn: [
+    response: [
       "WTF to you too! 😂 Deep breath. It's just Álex's portfolio, not an alternate dimension. What just blew your mind?",
       "Quite the shock, right? I had the exact same 'WTF' moment when I first saw a dog wearing an ANTI CEO helmet, but you get used to it quickly.",
       "Ta-da! 🎉 That's the standard reaction when you encounter pixels crafted this meticulously. Did your brain just buffer, or can I help you with something?",
@@ -1452,17 +1261,6 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "That's the 'mefaltaunpixel' effect. Initial bewilderment followed by deep aesthetic appreciation. What caught you off guard?",
       "Haha! Yes, we're very real (well, I'm pure code, but you know what I mean). What threw you off the most?",
       "Brain.exe has stopped working? No worries, I'm here to reboot your context. What are you looking for?",
-    ],
-    responseEs: [
-      "¡WTF tú también! 😂 Tranquilidad, respira hondo. Es solo el portfolio de Álex, no una dimensión paralela. ¿Qué es lo que te ha roto los esquemas?",
-      "¿A que impresiona? Yo también tuve ese momento 'WTF' cuando vi por primera vez a un perro con un casco que pone ANTI CEO, pero te acostumbras rápido.",
-      "¡Tachán! 🎉 Esa suele ser la reacción normal al ver tanto píxel bien puesto. ¿Te ha dado un cortocircuito o necesitas que te eche un cable?",
-      "¿Es un 'WTF' de 'Qué pasada' o un 'WTF' de 'Dónde me he metido'? En cualquier caso, bienvenido/a a la experiencia Soul.",
-      "¡Que no cunda el pánico! Nada se ha roto (espero). ¿Qué te ha dejado con esa cara de pantalla azul?",
-      "Literalmente mi reacción exacta cada vez que Álex sube un rediseño de Figma a las 2 de la madrugada.",
-      "Ese es el efecto 'mefaltaunpixel'. Primero desconcierto, luego admiración estética. ¿Qué es lo que más te ha descolocado?",
-      "¡Jajaja! Sí, somos reales (bueno, yo soy código flotante, pero ya me entiendes). ¿Qué te ha dejado tan loco?",
-      "¿Se te ha quedado colgado el procesador? Normal con tanto estímulo visual. Dime, ¿en qué te puedo ayudar de verdad?",
     ],
   },
   {
@@ -1500,13 +1298,9 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "what does alex like to do",
       "what does alex like",
     ],
-    responseEn: [
+    response: [
       "Legend has it that once he went outside and saw something called 'sunlight'. He came back after 5 minutes because he couldn't adjust the contrast of the clouds. Just kidding! Álex is actually a concert addict, a kitchen experimenter (he calls it 'cooking'), a CrossFit enthusiast to burn off all that energy, and a professional at getting lost in his car with a killer playlist and Bronx as co-pilot, looking for that perfect spot in nature.",
       "When he's not tweaking tokens or prototyping in Figma, Álex hits the gym for intense CrossFit workouts, experiments in the kitchen, attends live rock and rap concerts, and takes road trips with Bronx looking for scenic mountain and coastal spots to disconnect.",
-    ],
-    responseEs: [
-      "Cuenta la leyenda que una vez salió a la calle y vio algo llamado 'luz solar'. Volvió a los 5 minutos porque no podía ajustar el contraste de las nubes. ¡Es broma! En realidad, a Álex le pierden los conciertos, el CrossFit para quemar toda esa energía, experimentar en la cocina (él lo llama 'cocinar') y perderse sin rumbo en el coche con una buena playlist, la mochila lista y Bronx de copiloto buscando el rincón perfecto en la naturaleza.",
-      "Cuando no está puliendo tokens o prototipando en Figma, a Álex le encanta entrenar CrossFit para despejar la cabeza, experimentar en la cocina, ir de conciertos (rock, rap, electrónica) y meterse en el coche con una buena playlist y Bronx de copiloto para perderse por parajes naturales.",
     ],
   },
   {
@@ -1521,10 +1315,8 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "favorite food",
       "comida favorita",
     ],
-    responseEn:
+    response:
       "Álex loves experimenting in the kitchen. He enjoys trying new recipes, combining fresh ingredients, and unwinding while cooking (and the food always turns out delicious!).",
-    responseEs:
-      "A Álex le encanta experimentar en la cocina. Disfruta probando nuevos sabores, investigando recetas y desconectando entre fogones (¡y la comida siempre le sale para chuparse los dedos!).",
   },
   {
     keywords: [
@@ -1535,10 +1327,8 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "#FAC31D",
       "color de alex",
     ],
-    responseEn:
+    response:
       "Álex's favorite color is **#FAC31D**. It's a vibrant, energetic tone that reflects his personality and passion for design. You might even find it hidden in some of his most creative projects!",
-    responseEs:
-      "El color favorito de Álex es el **#FAC31D**. Es un tono vibrante y lleno de energía que refleja su personalidad y su pasión por el diseño. ¡Incluso podrías encontrarlo escondido en alguno de sus proyectos más creativos!",
   },
   {
     keywords: [
@@ -1553,10 +1343,8 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "escucha",
       "listens to",
     ],
-    responseEn:
+    response:
       "Álex listens to almost everything: sometimes rock, sometimes rap... but if he needs an extra boost of concentration, he goes for Skrillex or Deadmau5. His essentials include Arde Bogotá, Extremoduro, Zatu (SFDK), and The Roots. Music is his true fuel for designing!",
-    responseEs:
-      "Álex suele escuchar de todo: a veces rock, a veces rap... pero si necesita un chute extra de concentración, tira de Skrillex o Deadmau5. Sus imprescindibles son Arde Bogotá, Extremoduro, Zatu (SFDK), The Roots... ¡La música es su gasolina para diseñar!",
   },
   {
     keywords: [
@@ -1566,144 +1354,26 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "talento",
       "habilidad especial",
     ],
-    responseEn:
+    response:
       "Álex's superpower is his ability to speak both Design and Development. He can bridge the gap between Figma and React without breaking a sweat (or anyone's heart).",
-    responseEs:
-      "El superpoder de Álex es su capacidad para hablar tanto 'Diseño' como 'Desarrollo'. Puede unir Figma y React sin que nadie salga herido (ni se rompa ningún layout).",
   },
   {
     keywords: ["secreto", "secret", "cuéntame algo", "tell me a secret"],
-    responseEn:
+    response:
       "A little secret? Sometimes, when nobody's watching, Álex designs without a grid... He's a design rebel! But don't tell the DesignOps team.",
-    responseEs:
-      "¿Un secretito? A veces, cuando nadie le ve, Álex diseña sin usar rejilla... ¡Es un rebelde del diseño! Pero no se lo digas al equipo de DesignOps.",
   },
   {
     keywords: ["comic sans", "fuente fea", "ugly font"],
-    responseEn:
+    response:
       "If you even mention Comic Sans, Álex's eye starts twitching. Please, for the sake of his sanity, let's stick to Bricolage Grotesque.",
-    responseEs:
-      "Si mencionas la Comic Sans, a Álex le empieza a dar un tic en el ojo. Por favor, por su salud mental, quedémonos con la Bricolage Grotesque.",
   },
 ];
 
-export const DEFAULT_RESPONSE_EN =
+export const DEFAULT_RESPONSE =
   "I'm Soul, Álex's companion. I can tell you about his +15 years of experience in Design Systems, his work at Cella or DisplayNote, or how to contact him.";
-export const DEFAULT_RESPONSE_ES =
-  "Soy Soul, la compañía de Álex. Puedo contarte sobre sus más de 15 años de experiencia en Design Systems, su trabajo en Cella o DisplayNote, o cómo contactar con él.";
 
-export const isSpanishQuery = (text: string, fallbackLanguage: string = "es"): boolean => {
-  const defaultLang = fallbackLanguage || "es";
-  if (!text || !text.trim()) return defaultLang === "es";
-
-  const raw = text.trim();
-
-  // 1. Inverted punctuation (¿ or ¡) -> 100% Spanish
-  if (/[¿¡]/.test(raw)) return true;
-
-  // 2. Strip "Álex" / "Alex" completely (case-insensitive, with or without accent)
-  // (Do not use ASCII \b because 'Á' is not an ASCII word char in JS regex)
-  const textWithoutAlex = raw.replace(/álex|alex/gi, "").trim();
-
-  // 3. Any Spanish accented character outside the word Alex (á, é, í, ó, ú, ü, ñ) -> 100% Spanish!
-  if (/[áéíóúüñÁÉÍÓÚÜÑ]/.test(textWithoutAlex)) {
-    return true;
-  }
-
-  // Normalize text removing accents for word checking
-  const clean = textWithoutAlex
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase();
-  const tokens = clean.split(/[\s,?.!;:()"\-_/]+/).filter(Boolean);
-  if (tokens.length === 0) return fallbackLanguage === "es";
-
-  // Spanish vocabulary
-  const spanishWords = new Set([
-    // Question words
-    "que", "donde", "cuando", "quien", "quienes", "cual", "cuales", "cuanto", "cuanta", "cuantos", "cuantas", "como", "porque",
-    // Articles & Pronouns
-    "el", "la", "los", "las", "un", "una", "unos", "unas", "lo", "al", "del",
-    "yo", "tu", "vos", "usted", "ustedes", "ella", "ellos", "ellas", "nosotros", "nosotras", "vosotros", "vosotras",
-    "me", "te", "se", "nos", "os", "le", "les",
-    "mi", "mis", "tu", "tus", "su", "sus", "nuestro", "nuestra", "nuestros", "nuestras", "suyo", "suya", "mio", "mia",
-    // Prepositions & Conjunctions
-    "de", "a", "en", "con", "por", "para", "sin", "sobre", "entre", "hacia", "hasta", "desde", "bajo", "contra",
-    "y", "e", "o", "u", "pero", "sino", "aunque", "si", "ni", "ya",
-    // Greetings & conversation
-    "hola", "buenas", "buenos", "dias", "tardes", "noches", "adios", "chao", "hasta", "luego", "gracias", "favor", "porfa", "porfavor", "saludos", "ey", "tal",
-    // Verbs
-    "es", "son", "era", "eras", "eramos", "eran", "fue", "fueron", "sido", "sea", "sean", "eres", "soy", "somos", "ser",
-    "esta", "estas", "estan", "estaba", "estaban", "estuvo", "estuvieron", "estado", "estoy", "estamos", "estar",
-    "hay", "habia", "hubo", "habra", "ha", "han", "he", "has", "hemos", "haber",
-    "tiene", "tienes", "tienen", "tenia", "tenian", "tuvo", "tuvieron", "tenido", "tengo", "tenemos", "tener",
-    "hace", "haces", "hacen", "hacia", "hacian", "hizo", "hicieron", "hecho", "hago", "hacemos", "hacer",
-    "dice", "dices", "dicen", "decia", "dijo", "dijeron", "dicho", "digo", "decimos", "decir", "dime", "cuentame", "hablame", "explicame", "muestrame", "ensename", "dinos",
-    "sabe", "sabes", "saben", "sabia", "supo", "supe", "sabemos", "saber",
-    "puede", "puedes", "pueden", "podia", "podian", "pudo", "pude", "podemos", "poder", "podria", "podrias", "puedo",
-    "quiere", "quieres", "quieren", "queria", "quiso", "quise", "queremos", "querer", "quisiera", "quiero",
-    "ve", "ves", "ven", "vio", "vieron", "visto", "vemos", "ver", "mira", "miras", "miran", "mirar",
-    "da", "das", "dan", "dio", "dieron", "dado", "damos", "dar", "dame",
-    "va", "vas", "van", "vamos", "ir",
-    "trabaja", "trabajas", "trabajan", "trabajaba", "trabajo", "trabajos", "trabaje", "trabajamos", "trabajar",
-    "vive", "vives", "viven", "vivia", "vivio", "vivimos", "vivir", "viviendo",
-    "disena", "disenas", "disenan", "diseno", "disenos", "disenamos", "disenar",
-    "conoce", "conoces", "conocen", "conocia", "conocio", "conocemos", "conocer",
-    "gusta", "gustas", "gustan", "gustaba", "gusto", "gustaria", "gustar",
-    "llama", "llamas", "llaman", "llamaba", "llamo", "llamar", "llamarse",
-    "ayuda", "ayudas", "ayudar", "responde", "responder", "pregunta", "preguntar", "preguntas",
-    // Domain & nouns
-    "rol", "roles", "actual", "actuales", "actualidad", "actualmente",
-    "ubicacion", "ubicado", "ubicada", "ubicados", "ubicadas", "residencia", "ciudad",
-    "red", "redes", "sociales", "contacto", "contactar", "correo", "mensaje", "llamada", "telefono", "movil",
-    "proyecto", "proyectos", "caso", "casos", "estudio", "estudios", "estudiado", "estudiar", "carrera", "formacion", "universidad",
-    "experiencia", "trayectoria", "historial", "ano", "anos", "anios", "tiempo", "edad",
-    "habilidad", "habilidades", "herramientas", "tecnologias", "competencias", "conocimientos",
-    "perro", "perrito", "mascota", "can", "bronx",
-    "curriculum", "curriculo", "hoja", "vida", "educacion", "titulo", "grado",
-    "musica", "comida", "color", "favorito", "favorita", "favoritos", "favoritas", "secreto", "curiosidad",
-    "casco", "cascos", "odio", "odia", "odian", "odiar", "mal", "problema", "problemas", "junta",
-    "tellamas", "naciste", "nacio", "nacimiento", "cumpleanos", "cumpleanios", "cumple", "agosto", "novio", "novia", "pareja", "soltera", "soltero", "casado", "casada", "hobbies",
-    "persona", "personalidad", "caracter", "contratar", "aporta", "equipo", "tornillo", "filosofia", "inteligencia", "artificial", "pixel", "mefaltaunpixel", "libre", "autodidacta", "autodidactas", "cocina", "cocinar",
-    "escribirte", "contactarte", "hablar",
-    "mierda", "idiota", "idiotas", "imbecil", "imbeciles", "gilipollas", "cabron", "cabrones", "capullo", "tonto", "tonta", "callate", "jodete", "puto", "culo", "basura", "payaso",
-    "cono", "coño", "cojones", "carajo", "demonios", "narices", "rayos"
-  ]);
-
-  // English vocabulary
-  const englishWords = new Set([
-    "the", "is", "are", "was", "were", "what", "who", "where", "when", "why", "how", "which", "whose", "whom",
-    "this", "that", "these", "those", "there", "here",
-    "i", "you", "we", "they", "it", "me", "him", "us", "them",
-    "have", "has", "had", "do", "does", "did", "can", "could", "would", "should", "will", "shall", "may", "might", "must",
-    "tell", "about", "your", "my", "his", "her", "their", "our", "name", "old", "age", "born", "birthday", "birth", "august", "boyfriend", "girlfriend", "partner", "single", "married", "wife",
-    "person", "personality", "character", "hire", "strengths", "brings", "team", "screw", "philosophy", "artificial", "intelligence", "pixel", "mefaltaunpixel", "free", "taught", "selftaught", "cook", "cooking",
-    "from", "with", "without", "under", "between", "into", "through", "during", "before", "after", "above", "below",
-    "please", "thanks", "thank", "hello", "hey", "good", "morning", "afternoon", "evening", "night",
-    "current", "role", "skills", "located", "social", "dog", "work", "job", "show", "give", "know", "reach", "out", "contact", "connect", "write", "resume",
-    "helmet", "helmets", "hate", "hates", "hating", "problem", "problems", "board", "meeting",
-    "fuck", "fucking", "shit", "bitch", "asshole", "idiot", "idiots", "stupid", "bastard", "moron", "cunt", "dick", "loser", "suck", "sucks", "trash", "dumb",
-    "wtf", "wth", "omg", "hell", "crap"
-  ]);
-
-  let spanishScore = 0;
-  let englishScore = 0;
-
-  for (const token of tokens) {
-    if (spanishWords.has(token)) spanishScore++;
-    if (englishWords.has(token)) englishScore++;
-  }
-
-  if (spanishScore > 0 && englishScore === 0) return true;
-  if (englishScore > 0 && spanishScore === 0) return false;
-  if (spanishScore > englishScore) return true;
-  if (englishScore > spanishScore) return false;
-
-  return defaultLang === "es";
-};
-
-export const getSoulResponse = (messageText: string, contextLanguage?: string): string => {
-  const isSpanish = isSpanishQuery(messageText, contextLanguage);
+// Soul understands English and Spanish questions (the keywords cover both) and always answers in English.
+export const getSoulResponse = (messageText: string): string => {
   const normalize = (str: string) =>
     str
       .normalize("NFD")
@@ -1714,7 +1384,7 @@ export const getSoulResponse = (messageText: string, contextLanguage?: string): 
 
   let bestMatch = {
     score: 0,
-    response: isSpanish ? DEFAULT_RESPONSE_ES : DEFAULT_RESPONSE_EN,
+    response: DEFAULT_RESPONSE,
   };
 
   for (const entry of SOUL_KNOWLEDGE) {
@@ -1733,7 +1403,7 @@ export const getSoulResponse = (messageText: string, contextLanguage?: string): 
     }
 
     if (score > bestMatch.score) {
-      const rawResponse = isSpanish ? entry.responseEs : entry.responseEn;
+      const rawResponse = entry.response;
       const finalResponse = Array.isArray(rawResponse)
         ? rawResponse[Math.floor(Math.random() * rawResponse.length)]
         : rawResponse;
@@ -1757,12 +1427,8 @@ export const getSoulResponse = (messageText: string, contextLanguage?: string): 
       }),
     }).catch((err) => console.error("Error sending notification:", err));
 
-    const fallbackEn =
+    bestMatch.response =
       "I'm sorry, I don't have an answer for that yet. But I've just sent your question to Álex so he can teach me! In the meantime, you can ask about his work at Cella, his dog Bronx, or how to contact him.";
-    const fallbackEs =
-      "Lo siento, aún no tengo una respuesta para eso. Pero acabo de enviarle tu pregunta a Álex para que me la enseñe. Mientras tanto, puedes preguntarme sobre su trabajo en Cella, su perro Bronx o cómo contactar con él.";
-
-    bestMatch.response = isSpanish ? fallbackEs : fallbackEn;
   }
 
   return bestMatch.response;

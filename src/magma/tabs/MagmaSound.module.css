@@ -1,0 +1,27 @@
+.player { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 24px; background: var(--mg-surface); border-radius: var(--mg-radius); box-shadow: var(--mg-shadow-card); }
+.body { width: 100%; min-height: 290px; display: grid; place-items: center; overflow: hidden; }
+.view { width: 100%; text-align: center; }
+.album { display: block; width: 184px; height: 184px; margin: 0 auto 22px; border-radius: 16px; box-shadow: 0 16px 35px rgb(0 0 0 / 0.28); }
+.title { font-size: 20px; letter-spacing: -0.5px; font-weight: 550; color: var(--text-primary); }
+.artist { margin-top: 6px; font-size: var(--text-sm); color: var(--text-secondary); }
+.lyrics { display: flex; flex-direction: column; gap: 13px; font-size: 15px; letter-spacing: -0.3px; }
+.lyrics div { color: var(--text-disabled); transition: color 400ms, transform 400ms; }
+.lyrics .current { color: var(--text-primary); font-weight: 500; transform: scale(1.05); }
+.queue { max-width: 370px; margin: auto; }
+.song { display: flex; align-items: center; gap: 13px; width: 100%; padding: 12px; border: 0; border-radius: 12px; background: none; font: inherit; color: var(--text-primary); text-align: left; cursor: pointer; }
+.song:hover, .selected { background: var(--surface-hover); }
+.song:focus-visible { outline: var(--border-width-focus) solid var(--border-focus); outline-offset: 2px; }
+.song span { flex: 1; }
+.song em { font-size: var(--text-xs); font-style: normal; color: var(--text-secondary); }
+.thumb { width: 44px; height: 44px; border-radius: 8px; }
+.controls { display: flex; align-items: center; justify-content: center; gap: 36px; width: 100%; }
+.transport { width: min(100%, 360px); }
+.times { display: flex; justify-content: space-between; margin: 10px 0 14px; font-size: var(--text-xs); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.buttons { display: flex; justify-content: center; align-items: center; gap: 28px; }
+.volume { display: flex; flex-direction: column; align-items: center; gap: 12px; height: 150px; color: var(--text-secondary); }
+.vRoot { flex: 1; min-height: 0; }
+.vControl { display: flex; justify-content: center; width: 24px; height: 100%; cursor: pointer; touch-action: none; }
+.vTrack { position: relative; width: 4px; height: 100%; border-radius: var(--radius-full); background: var(--surface-pressed); }
+.vIndicator { position: absolute; left: 0; right: 0; bottom: 0; border-radius: var(--radius-full); background: var(--text-primary); }
+.vThumb { width: 14px; height: 14px; border-radius: 50%; background: var(--switch-thumb); box-shadow: var(--shadow-thumb); outline: 0; }
+.vThumb:focus-visible { outline: var(--border-width-focus) solid var(--border-focus); outline-offset: 2px; }

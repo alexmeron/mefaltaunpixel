@@ -1,0 +1,115 @@
+.root {
+  --button-height: var(--control-height-md);
+  --button-padding: 12px;
+  --button-icon: var(--icon-md);
+  --button-font: var(--text-md);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--button-height);
+  padding: 0 var(--button-padding);
+  font-size: var(--button-font);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+  touch-action: manipulation;
+  border-radius: var(--radius-md);
+  border: var(--border-width) solid transparent;
+  background: var(--button-bg);
+  color: var(--button-fg);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    opacity var(--duration-base) var(--ease-out);
+}
+
+.root[data-size='sm'] { --button-height: var(--control-height-sm); --button-padding: 10px; --button-icon: var(--icon-sm); --button-font: var(--text-sm); }
+.root[data-size='lg'] { --button-height: var(--control-height-lg); --button-padding: 16px; --button-icon: var(--icon-lg); --button-font: var(--text-lg); border-radius: var(--radius-lg); }
+.root[data-size='xl'] { --button-height: var(--control-height-xl); --button-padding: 20px; --button-icon: var(--icon-lg); --button-font: var(--text-lg); border-radius: var(--radius-lg); }
+.root[data-size='sm'] { border-radius: var(--radius-sm); }
+
+.root[data-full-width] { display: flex; width: 100%; }
+.root[data-icon-only] { width: var(--button-height); padding: 0; }
+
+/* Variants: tone changes only, hover lightens, press deepens. */
+.root[data-variant='primary'] {
+  --button-bg: var(--action-bg);
+  --button-fg: var(--action-text);
+  box-shadow: var(--shadow-sm);
+}
+.root[data-variant='secondary'] {
+  --button-bg: var(--surface-default);
+  --button-fg: var(--text-primary);
+  border-color: var(--border-default);
+}
+.root[data-variant='outline'] {
+  --button-bg: transparent;
+  --button-fg: var(--text-primary);
+  border-color: var(--border-default);
+}
+.root[data-variant='ghost'] {
+  --button-bg: transparent;
+  --button-fg: var(--text-secondary);
+}
+.root[data-variant='destructive'] {
+  --button-bg: var(--danger-bg);
+  --button-fg: var(--danger-text);
+}
+
+@media (hover: hover) {
+  .root[data-variant='primary']:hover:not([data-disabled]) { --button-bg: var(--action-bg-hover); }
+  .root[data-variant='secondary']:hover:not([data-disabled]) { --button-bg: var(--surface-hover); }
+  .root[data-variant='outline']:hover:not([data-disabled]) { --button-bg: var(--surface-hover); }
+  .root[data-variant='ghost']:hover:not([data-disabled]) { --button-bg: var(--surface-hover); --button-fg: var(--text-primary); }
+  .root[data-variant='destructive']:hover:not([data-disabled]) { --button-bg: var(--danger-bg-hover); }
+}
+.root[data-variant='primary']:active:not([data-disabled]) { --button-bg: var(--action-bg-pressed); }
+.root[data-variant='secondary']:active:not([data-disabled]) { --button-bg: var(--surface-pressed); }
+.root[data-variant='outline']:active:not([data-disabled]) { --button-bg: var(--surface-pressed); }
+.root[data-variant='ghost']:active:not([data-disabled]) { --button-bg: var(--surface-pressed); --button-fg: var(--text-primary); }
+.root[data-variant='destructive']:active:not([data-disabled]) { --button-bg: var(--danger-bg-pressed); }
+
+.root:focus-visible {
+  outline: var(--border-width-focus) solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.root[data-disabled]:not([data-loading]) {
+  cursor: not-allowed;
+  --button-fg: var(--text-disabled);
+  box-shadow: none;
+}
+.root[data-disabled]:not([data-loading])[data-variant='primary'],
+.root[data-disabled]:not([data-loading])[data-variant='destructive'] { --button-bg: var(--surface-default); }
+
+.root[data-loading] { cursor: progress; }
+
+.content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+.content svg { width: var(--button-icon); height: var(--button-icon); flex: none; }
+.root[data-icon-only] .content svg { width: calc(var(--button-icon) + 1px); height: calc(var(--button-icon) + 1px); }
+.root[data-loading] .content { opacity: 0; }
+
+.spinner {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out);
+}
+.spinner svg { width: var(--button-icon); height: var(--button-icon); animation: spin 800ms linear infinite; }
+.root[data-loading] .spinner { opacity: 1; transform: scale(1); }
+
+@keyframes spin { to { transform: rotate(360deg); } }

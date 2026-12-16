@@ -1,0 +1,5 @@
+.box { width: min(320px, 100%); min-height: 200px; display: flex; align-items: center; }
+.states { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px 18px; padding: 24px; background: var(--surface-default); border-radius: var(--radius-lg); box-shadow: inset 0 0 0 var(--border-width) var(--border-subtle); }
+.form { display: grid; gap: 18px; max-width: 420px; padding: 24px; background: var(--surface-default); border-radius: var(--radius-lg); box-shadow: inset 0 0 0 var(--border-width) var(--border-subtle); }
+.title { margin: 0; font-size: var(--text-xl); font-weight: var(--weight-semibold); color: var(--text-primary); }
+@media (max-width: 560px) { .states { grid-template-columns: 1fr; } }

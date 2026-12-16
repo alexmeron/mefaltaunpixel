@@ -4,6 +4,7 @@ import { Sun, Moon, Menu, X, Linkedin, Figma, Dribbble, Mail } from 'lucide-reac
 import { useLanguage } from '../context/LanguageContext';
 import { useSoulOverlay } from '../context/SoulOverlayContext';
 import { motion, AnimatePresence } from 'framer-motion';
+import { daylightAt, guessCoords } from '../utils/daylight';
 import styles from './Header.module.css';
 
 const LogoIcon = () => (
@@ -20,33 +21,27 @@ const LogoIcon = () => (
 export const Header = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { language, setLanguage, localize, t } = useLanguage();
+  const { localize, t } = useLanguage();
   const { isOpen: isOverlayOpen, closeOverlay } = useSoulOverlay();
 
   const [isScrolled, setIsScrolled] = React.useState(false);
   const [theme, setTheme] = React.useState('light');
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
 
-  // Auto-theme logic (Spain Time)
+  // Auto theme: dark between sunset and sunrise where the visitor is.
   React.useEffect(() => {
-    const checkTheme = () => {
-      // Create date in Spain timezone
-      const now = new Date();
-      const spainTime = new Intl.DateTimeFormat('en-GB', {
-        timeZone: 'Europe/Madrid',
-        hour: 'numeric',
-        hour12: false
-      }).format(now);
-      
-      const hour = parseInt(spainTime, 10);
-      const isNight = hour >= 20 || hour < 8;
-      const initialTheme = isNight ? 'dark' : 'light';
-      
-      setTheme(initialTheme);
-      document.documentElement.setAttribute('data-theme', initialTheme);
+    const coords = guessCoords();
+    let timer: ReturnType<typeof setTimeout>;
+    const apply = () => {
+      const { isNight, nextChange } = daylightAt(coords);
+      const next = isNight ? 'dark' : 'light';
+      setTheme(next);
+      document.documentElement.setAttribute('data-theme', next);
+      // Switch again at the next sunrise or sunset (a manual choice lasts until then)
+      if (nextChange !== null) timer = setTimeout(apply, Math.min(nextChange - Date.now() + 1000, 2 ** 31 - 1));
     };
-
-    checkTheme();
+    apply();
+    return () => clearTimeout(timer);
   }, []);
 
   React.useEffect(() => {
@@ -152,25 +147,6 @@ export const Header = () => {
               <button className={styles['theme-toggle']} onClick={toggleTheme} aria-label="Toggle theme">
                 {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
               </button>
-              <div className={styles['header-lang-switcher']} role="group" aria-label="Language selector">
-                <button 
-                  type="button" 
-                  className={`${styles['lang-btn']} ${language === 'es' ? styles['is-active'] : ''}`}
-                  onClick={() => setLanguage('es')}
-                  aria-label="Ver web en Español"
-                >
-                  ES
-                </button>
-                <span className={styles['lang-sep']}>/</span>
-                <button 
-                  type="button" 
-                  className={`${styles['lang-btn']} ${language === 'en' ? styles['is-active'] : ''}`}
-                  onClick={() => setLanguage('en')}
-                  aria-label="View site in English"
-                >
-                  EN
-                </button>
-              </div>
             </div>
 
             <div className={`${styles['mobile-only']} ${styles['menu-trigger']}`} onClick={() => setIsMenuOpen(!isMenuOpen)} aria-label="Toggle menu" role="button">
@@ -213,21 +189,11 @@ export const Header = () => {
                     window.location.href = ['mailto:', 'pixel', '@', 'mefaltaunpixel.es'].join('');
                   }}
                 >
-                  {language === 'es' ? 'Contacto' : 'Contact'}
+                  {'Contact'}
                 </a>
               </nav>
 
               <div className={styles['mobile-controls']}>
-                <div 
-                  className={styles['mobile-control-item']} 
-                  onClick={() => setLanguage(language === 'es' ? 'en' : 'es')}
-                  style={{ cursor: 'pointer' }}
-                >
-                  <span>{language === 'es' ? 'Idioma' : 'Language'}</span>
-                  <span className="mobile-lang-tag" style={{ fontSize: '15px', fontWeight: 600 }}>
-                    {language === 'es' ? 'ES' : 'EN'}
-                  </span>
-                </div>
                 <div className={styles['mobile-control-item']} onClick={toggleTheme}>
                   <span>{theme === 'light' ? t('theme_dark') : t('theme_light')}</span>
                   {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}

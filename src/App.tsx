@@ -3,12 +3,11 @@ import { Routes, Route, Navigate, useParams, useLocation } from 'react-router-do
 import { AnimatePresence } from 'framer-motion';
 import { Header } from './components/Header';
 import { Home } from './pages/Home';
-import { About, ProjectDetail, Projects, Resources } from './lazyPages';
+import { About, Magma, MagmaCheckbox, MagmaComponent, MagmaSelect, MagmaSlider, MagmaSwitch, MagmaInput, MagmaToast, MagmaButton, MagmaCalendar, MagmaSpinner, MagmaProgress, MagmaDialog, MagmaDrawer, MagmaStepper, MagmaTable, MagmaTabs, MagmaTooltip, ProjectDetail, Projects, Resources } from './lazyPages';
 
 import { FloatingSoulBar } from './components/FloatingSoulBar';
 import { SoulOverlay } from './components/SoulOverlay';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
-import { LanguageSuggestion } from './components/LanguageSuggestion';
 import { stripLanguage } from './i18n';
 import { SoulOverlayProvider, useSoulOverlay } from './context/SoulOverlayContext';
 
@@ -28,8 +27,7 @@ const AppContent = () => {
   const { isOpen, closeOverlay, initialQuery, overlayId } = useSoulOverlay();
   const location = useLocation();
   const { localize } = useLanguage();
-  // Routes are declared once; /es/... renders the same tree, so switching language does not remount it
-  const pagePath = stripLanguage(location.pathname);
+  const pagePath = location.pathname;
 
   // Close drawer if navigating to another page (e.g. project detail)
   useEffect(() => {
@@ -38,17 +36,39 @@ const AppContent = () => {
     }
   }, [pagePath]);
 
+  // The Spanish site is gone: old /es/... URLs go to their English page
+  if (stripLanguage(location.pathname) !== location.pathname) {
+    return <Navigate to={stripLanguage(location.pathname) + location.search + location.hash} replace />;
+  }
+
   return (
     <>
-      <LanguageSuggestion />
       <Header />
       <Suspense fallback={null}>
-        <Routes location={{ ...location, pathname: pagePath }}>
+        <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/soul" element={<Navigate to={localize('/')} replace />} />
           <Route path="/resources" element={<Resources />} />
           <Route path="/projects" element={<Projects />} />
+          <Route path="/projects/magma" element={<Magma />} />
+          <Route path="/projects/magma/slider" element={<MagmaSlider />} />
+          <Route path="/projects/magma/checkbox" element={<MagmaCheckbox />} />
+          <Route path="/projects/magma/select" element={<MagmaSelect />} />
+          <Route path="/projects/magma/switch" element={<MagmaSwitch />} />
+          <Route path="/projects/magma/tabs" element={<MagmaTabs />} />
+          <Route path="/projects/magma/dialog" element={<MagmaDialog />} />
+          <Route path="/projects/magma/stepper" element={<MagmaStepper />} />
+          <Route path="/projects/magma/calendar" element={<MagmaCalendar />} />
+          <Route path="/projects/magma/spinner" element={<MagmaSpinner />} />
+          <Route path="/projects/magma/progress" element={<MagmaProgress />} />
+          <Route path="/projects/magma/table" element={<MagmaTable />} />
+          <Route path="/projects/magma/button" element={<MagmaButton />} />
+          <Route path="/projects/magma/drawer" element={<MagmaDrawer />} />
+          <Route path="/projects/magma/toast" element={<MagmaToast />} />
+          <Route path="/projects/magma/input" element={<MagmaInput />} />
+          <Route path="/projects/magma/tooltip" element={<MagmaTooltip />} />
+          <Route path="/projects/magma/:id" element={<MagmaComponent />} />
           {/* Articles temporarily hidden - redirecting to home */}
           <Route path="/articles" element={<Navigate to={localize('/')} replace />} />
           <Route path="/articles/:id" element={<Navigate to={localize('/')} replace />} />

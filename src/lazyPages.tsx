@@ -16,8 +16,50 @@ export const ProjectDetail = lazyPage(() => import('./pages/ProjectDetail').then
 export const Resources = lazyPage(() => import('./pages/Resources').then((m) => m.Resources));
 export const Projects = lazyPage(() => import('./pages/Projects').then((m) => m.Projects));
 
+export const Magma = lazyPage(() => import('./magma/MagmaPage').then((m) => m.MagmaPage));
+
+export const MagmaSlider = lazyPage(() => import('./magma/slider/SliderDetailPage').then((m) => m.SliderDetailPage));
+
+export const MagmaCheckbox = lazyPage(() => import('./magma/checkbox/CheckboxDetailPage').then((m) => m.CheckboxDetailPage));
+export const MagmaSelect = lazyPage(() => import('./magma/select/SelectDetailPage').then((m) => m.SelectDetailPage));
+export const MagmaSwitch = lazyPage(() => import('./magma/switch/SwitchDetailPage').then((m) => m.SwitchDetailPage));
+
+export const MagmaTooltip = lazyPage(() => import('./magma/tooltip/TooltipDetailPage').then((m) => m.TooltipDetailPage));
+export const MagmaInput = lazyPage(() => import('./magma/input/InputDetailPage').then((m) => m.InputDetailPage));
+export const MagmaToast = lazyPage(() => import('./magma/toast/ToastDetailPage').then((m) => m.ToastDetailPage));
+export const MagmaDialog = lazyPage(() => import('./magma/dialog/DialogDetailPage').then((m) => m.DialogDetailPage));
+export const MagmaCalendar = lazyPage(() => import('./magma/calendar/CalendarDetailPage').then((m) => m.CalendarDetailPage));
+export const MagmaSpinner = lazyPage(() => import('./magma/spinner/SpinnerDetailPage').then((m) => m.SpinnerDetailPage));
+export const MagmaProgress = lazyPage(() => import('./magma/progress/ProgressDetailPage').then((m) => m.ProgressDetailPage));
+export const MagmaTable = lazyPage(() => import('./magma/datatable/DataTableDetailPage').then((m) => m.DataTableDetailPage));
+export const MagmaStepper = lazyPage(() => import('./magma/stepper/StepperDetailPage').then((m) => m.StepperDetailPage));
+export const MagmaButton = lazyPage(() => import('./magma/button/ButtonDetailPage').then((m) => m.ButtonDetailPage));
+export const MagmaDrawer = lazyPage(() => import('./magma/drawer/DrawerDetailPage').then((m) => m.DrawerDetailPage));
+export const MagmaTabs = lazyPage(() => import('./magma/tabs/TabsDetailPage').then((m) => m.TabsDetailPage));
+
+export const MagmaComponent = lazyPage(() => import('./magma/detail/ComponentDetailPage').then((m) => m.ComponentDetailPage));
+
 export const preloadPage = (pathname: string) => {
-  const section = stripLanguage(pathname).split('/')[1];
+  const bare = stripLanguage(pathname).replace(/\/$/, '');
+  if (bare === '/projects/magma') return Magma.preload();
+  if (bare === '/projects/magma/slider') return MagmaSlider.preload();
+  if (bare === '/projects/magma/checkbox') return MagmaCheckbox.preload();
+  if (bare === '/projects/magma/select') return MagmaSelect.preload();
+  if (bare === '/projects/magma/switch') return MagmaSwitch.preload();
+  if (bare === '/projects/magma/tabs') return MagmaTabs.preload();
+  if (bare === '/projects/magma/dialog') return MagmaDialog.preload();
+  if (bare === '/projects/magma/calendar') return MagmaCalendar.preload();
+  if (bare === '/projects/magma/spinner') return MagmaSpinner.preload();
+  if (bare === '/projects/magma/progress') return MagmaProgress.preload();
+  if (bare === '/projects/magma/table') return MagmaTable.preload();
+  if (bare === '/projects/magma/stepper') return MagmaStepper.preload();
+  if (bare === '/projects/magma/button') return MagmaButton.preload();
+  if (bare === '/projects/magma/drawer') return MagmaDrawer.preload();
+  if (bare === '/projects/magma/toast') return MagmaToast.preload();
+  if (bare === '/projects/magma/input') return MagmaInput.preload();
+  if (bare === '/projects/magma/tooltip') return MagmaTooltip.preload();
+  if (bare.startsWith('/projects/magma/')) return MagmaComponent.preload();
+  const section = bare.split('/')[1];
   const page = { about: About, project: ProjectDetail, resources: Resources, projects: Projects }[section];
   return page ? page.preload() : Promise.resolve();
 };

@@ -20,32 +20,13 @@ const EXAMPLES_EN = [
   "Can I see his resume?"
 ];
 
-const EXAMPLES_ES = [
-  "Pregunta cualquier cosa sobre Álex",
-  "¿Cuál es el rol actual de Álex?",
-  "¿Dónde está ubicado Álex?",
-  "¿Cuáles son sus principales habilidades?",
-  "¿Quién es Bronx?",
-  "¿Dónde puedo encontrarle en redes sociales?",
-  "¿Cómo puedo contactar con Álex?",
-  "¿Cuál es la mejor forma de llegar a él?",
-  "¿Cuál es su proceso de diseño?",
-  "Cuéntame sobre su trabajo en Cella",
-  "Cuéntame sobre su trabajo en DisplayNote",
-  "¿Dónde estudió Álex?",
-  "¿Qué idiomas habla?",
-  "¿Cómo trabaja con los desarrolladores?",
-  "¿Está Álex disponible para nuevos proyectos?",
-  "¿Puedo ver su currículum?"
-];
-
 export const useSoulPlaceholder = (input: string = '') => {
   const { language } = useLanguage();
   const [displayedPlaceholder, setDisplayedPlaceholder] = useState("");
   const [placeholderIndex, setPlaceholderIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
 
-  const EXAMPLES = language === 'es' ? EXAMPLES_ES : EXAMPLES_EN;
+  const EXAMPLES = EXAMPLES_EN;
 
   useEffect(() => {
     // Reset on language change

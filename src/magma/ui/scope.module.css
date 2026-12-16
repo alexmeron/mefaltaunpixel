@@ -1,0 +1,22 @@
+/* Isolates Magma components from the portfolio's global styles (serif headings,
+   input sizes, body type). Zero-specificity resets so component classes always win. */
+.scope {
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  font-weight: var(--weight-regular);
+  font-style: normal;
+  line-height: 1.5;
+  letter-spacing: var(--tracking-tight);
+  text-transform: none;
+  text-align: left;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+:where(.scope) *,
+:where(.scope) *::before,
+:where(.scope) *::after { box-sizing: border-box; }
+:where(.scope) :is(button, input) { font: inherit; letter-spacing: inherit; color: inherit; margin: 0; }
+:where(.scope) button { background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:where(.scope) svg { display: block; }
+:where(.scope) :is(h1, h2, h3, h4, h5, h6, p) { font-family: inherit; margin: 0; }

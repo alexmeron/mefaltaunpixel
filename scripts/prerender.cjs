@@ -7,12 +7,33 @@ const SERVER_ENTRY = path.join(__dirname, '../dist-ssr/entry-server.js');
 
 const PROJECTS = ['waykout', 'animal-rescue', 'gaztelugatxe-tracker', 'dribbble'];
 
+// Magma components with the generic detail page (the Slider and the Switch have their own)
+const MAGMA_COMPONENTS = ['button', 'input', 'tabs', 'tooltip', 'toast', 'table'];
+
 // Route -> source module of its lazy page, to link that page's CSS
 const ROUTES = [
   { path: '' },
   { path: 'about', module: 'src/pages/About.tsx' },
   { path: 'resources', module: 'src/pages/Resources.tsx' },
   { path: 'projects', module: 'src/pages/Projects.tsx' },
+  { path: 'projects/magma', module: 'src/magma/MagmaPage.tsx' },
+  { path: 'projects/magma/slider', module: 'src/magma/slider/SliderDetailPage.tsx' },
+  { path: 'projects/magma/checkbox', module: 'src/magma/checkbox/CheckboxDetailPage.tsx' },
+  { path: 'projects/magma/select', module: 'src/magma/select/SelectDetailPage.tsx' },
+  { path: 'projects/magma/switch', module: 'src/magma/switch/SwitchDetailPage.tsx' },
+  { path: 'projects/magma/input', module: 'src/magma/input/InputDetailPage.tsx' },
+  { path: 'projects/magma/toast', module: 'src/magma/toast/ToastDetailPage.tsx' },
+  { path: 'projects/magma/dialog', module: 'src/magma/dialog/DialogDetailPage.tsx' },
+  { path: 'projects/magma/calendar', module: 'src/magma/calendar/CalendarDetailPage.tsx' },
+  { path: 'projects/magma/progress', module: 'src/magma/progress/ProgressDetailPage.tsx' },
+  { path: 'projects/magma/spinner', module: 'src/magma/spinner/SpinnerDetailPage.tsx' },
+  { path: 'projects/magma/table', module: 'src/magma/datatable/DataTableDetailPage.tsx' },
+  { path: 'projects/magma/stepper', module: 'src/magma/stepper/StepperDetailPage.tsx' },
+  { path: 'projects/magma/button', module: 'src/magma/button/ButtonDetailPage.tsx' },
+  { path: 'projects/magma/drawer', module: 'src/magma/drawer/DrawerDetailPage.tsx' },
+  { path: 'projects/magma/tabs', module: 'src/magma/tabs/TabsDetailPage.tsx' },
+  { path: 'projects/magma/tooltip', module: 'src/magma/tooltip/TooltipDetailPage.tsx' },
+  ...MAGMA_COMPONENTS.map(id => ({ path: `projects/magma/${id}`, module: 'src/magma/detail/ComponentDetailPage.tsx' })),
   ...PROJECTS.map(id => ({ path: `project/${id}`, module: 'src/pages/ProjectDetail.tsx' })),
 ];
 
@@ -28,7 +49,7 @@ const REDIRECTS = {
   ...LEGACY,
   en: '',
   ...Object.fromEntries(ROUTES.filter(r => r.path).map(r => [`en/${r.path}`, r.path])),
-  ...Object.fromEntries(Object.entries(LEGACY).flatMap(([from, to]) => [[`en/${from}`, to], [`es/${from}`, `es/${to}`]])),
+  ...Object.fromEntries(Object.entries(LEGACY).flatMap(([from, to]) => [[`en/${from}`, to]])),
 };
 
 function writePage(routePath, html) {
@@ -69,55 +90,48 @@ async function prerender() {
   );
 
   for (const route of ROUTES) {
-    for (const lang of ['en', 'es']) {
-      const pathname = `${lang === 'es' ? '/es' : ''}/${route.path}`.replace(/(.)\/$/, '$1');
-      const { html: markup, meta } = await render(pathname);
-      if (!meta.title || !meta.description) throw new Error(`No SEO metadata for ${pathname}`);
+    const pathname = `/${route.path}`.replace(/(.)\/$/, '$1');
+    const { html: markup, meta } = await render(pathname);
+    if (!meta.title || !meta.description) throw new Error(`No SEO metadata for ${pathname}`);
 
-      const canonical = urlFor(pathname, lang);
-      const seoLinks = [
-        `<link rel="canonical" href="${canonical}" />`,
-        `<link rel="alternate" hreflang="en" href="${urlFor(pathname, 'en')}" />`,
-        `<link rel="alternate" hreflang="es" href="${urlFor(pathname, 'es')}" />`,
-        `<link rel="alternate" hreflang="x-default" href="${urlFor(pathname, 'en')}" />`,
-        ...[...new Set(route.module ? cssFor(manifest, route.module) : [])]
-          .filter(file => !template.includes(file))
-          .map(file => `<link rel="stylesheet" crossorigin href="/${file}">`),
-        // Entrance animations start hidden; without JavaScript they must be visible
-        '<noscript><style>#root [style*="opacity:0"]{opacity:1!important;transform:none!important}</style></noscript>',
-      ].join('\n    ');
+    const canonical = urlFor(pathname);
+    const seoLinks = [
+      `<link rel="canonical" href="${canonical}" />`,
+      ...[...new Set(route.module ? cssFor(manifest, route.module) : [])]
+        .filter(file => !template.includes(file))
+        .map(file => `<link rel="stylesheet" crossorigin href="/${file}">`),
+      // Entrance animations start hidden; without JavaScript they must be visible
+      '<noscript><style>#root [style*="opacity:0"]{opacity:1!important;transform:none!important}</style></noscript>',
+    ].join('\n    ');
 
-      let html = template
-        .replace(/<html lang=".*?">/, `<html lang="${lang}">`)
-        .replace(/<title>.*?<\/title>/, () => `<title>${escapeAttr(meta.title)}</title>`)
-        .replace(
-          /(<script type="application\/ld\+json" id="schema-person">)[\s\S]*?(<\/script>)/,
-          (_, start, end) => start + JSON.stringify(buildSchema(meta.description)).replace(/</g, '\\u003c') + end
-        );
-      html = setMeta(html, 'name="description"', meta.description);
-      for (const prefix of ['property="og:', 'property="twitter:']) {
-        html = setMeta(html, `${prefix}title"`, meta.title);
-        html = setMeta(html, `${prefix}description"`, meta.description);
-        html = setMeta(html, `${prefix}url"`, canonical);
-      }
-      html = setMeta(html, 'property="og:locale"', lang === 'es' ? 'es_ES' : 'en_US');
-      html = setMeta(html, 'property="og:locale:alternate"', lang === 'es' ? 'en_US' : 'es_ES');
-      // Stylesheets go after the main one to keep the cascade order of the client
-      html = html.replace('<!-- SEO_LINKS -->', '').replace('</head>', () => `  ${seoLinks}\n  </head>`);
-      html = html.replace('<div id="root"></div>', () => `<div id="root">${markup}</div>`);
-
-      writePage(pathname.slice(1), html);
-      console.log(`Pre-rendered: ${canonical}`);
+    let html = template
+      .replace(/<html lang=".*?">/, '<html lang="en">')
+      .replace(/<title>.*?<\/title>/, () => `<title>${escapeAttr(meta.title)}</title>`)
+      .replace(
+        /(<script type="application\/ld\+json" id="schema-person">)[\s\S]*?(<\/script>)/,
+        (_, start, end) => start + JSON.stringify(buildSchema(meta.description)).replace(/</g, '\\u003c') + end
+      );
+    html = setMeta(html, 'name="description"', meta.description);
+    for (const prefix of ['property="og:', 'property="twitter:']) {
+      html = setMeta(html, `${prefix}title"`, meta.title);
+      html = setMeta(html, `${prefix}description"`, meta.description);
+      html = setMeta(html, `${prefix}url"`, canonical);
     }
+    html = setMeta(html, 'property="og:locale"', 'en_US');
+    // Stylesheets go after the main one to keep the cascade order of the client
+    html = html.replace('<!-- SEO_LINKS -->', '').replace('</head>', () => `  ${seoLinks}\n  </head>`);
+    html = html.replace('<div id="root"></div>', () => `<div id="root">${markup}</div>`);
+
+    writePage(pathname.slice(1), html);
+    console.log(`Pre-rendered: ${canonical}`);
   }
 
   // Instant redirects for legacy URLs: search engines treat them as permanent
   for (const [from, to] of Object.entries(REDIRECTS)) {
-    const lang = to.startsWith('es/') ? 'es' : 'en';
-    const target = urlFor(`/${to}`, lang);
+    const target = urlFor(`/${to}`);
     const local = new URL(target).pathname;
     writePage(from, `<!doctype html>
-<html lang="${lang}">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <title>Álex Salmerón</title>
@@ -142,6 +156,11 @@ function generateSitemap(urlFor) {
   const pages = [
     { path: '', priority: '1.0', changefreq: 'weekly' },
     { path: 'projects', priority: '0.9', changefreq: 'weekly' },
+    { path: 'projects/magma', priority: '0.8', changefreq: 'monthly' },
+    { path: 'projects/magma/slider', priority: '0.7', changefreq: 'monthly' },
+    { path: 'projects/magma/switch', priority: '0.7', changefreq: 'monthly' },
+    { path: 'projects/magma/tabs', priority: '0.7', changefreq: 'monthly' },
+    ...MAGMA_COMPONENTS.map(id => ({ path: `projects/magma/${id}`, priority: '0.6', changefreq: 'monthly' })),
     { path: 'about', priority: '0.8', changefreq: 'weekly' },
     { path: 'resources', priority: '0.8', changefreq: 'weekly' },
     { path: 'project/waykout', priority: '0.8', changefreq: 'monthly' },
@@ -153,9 +172,9 @@ function generateSitemap(urlFor) {
   let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
   xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
 
-  pages.flatMap(page => ['en', 'es'].map(lang => ({ ...page, lang }))).forEach(page => {
+  pages.forEach(page => {
     xml += '  <url>\n';
-    xml += `    <loc>${urlFor(`/${page.path}`, page.lang)}</loc>\n`;
+    xml += `    <loc>${urlFor(`/${page.path}`)}</loc>\n`;
     xml += `    <priority>${page.priority}</priority>\n`;
     xml += `    <changefreq>${page.changefreq}</changefreq>\n`;
     xml += '  </url>\n';

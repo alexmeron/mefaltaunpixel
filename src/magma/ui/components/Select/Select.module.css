@@ -1,0 +1,29 @@
+/* The Magma Select, as it first appeared in the gallery: 38px trigger, 14px text, soft hover. No borders. */
+.trigger {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font: inherit; font-size: 14px; height: 38px; min-width: 120px; padding: 0 12px;
+  border-radius: 10px; border: 0; background: var(--mg-surface-2); color: var(--mg-fg);
+  cursor: pointer; transition: background-color 0.15s;
+}
+.trigger:hover { background: var(--mg-hover); }
+.trigger:focus-visible { outline: 2px solid var(--mg-fg); outline-offset: 2px; }
+.compact { min-width: 72px; }
+.full { width: 100%; }
+.chevron { flex-shrink: 0; color: var(--mg-muted); transition: transform 0.2s var(--mg-ease); }
+.chevronOpen { transform: rotate(180deg); }
+.positioner { z-index: 200; }
+.menu {
+  min-width: var(--anchor-width); max-height: min(280px, var(--available-height)); overflow: auto;
+  padding: 4px; border-radius: 12px; background: var(--mg-surface-2); border: 0;
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.25);
+  transition: opacity 0.14s, transform 0.14s; transform-origin: var(--transform-origin);
+}
+.menu[data-starting-style], .menu[data-ending-style] { opacity: 0; transform: translateY(-4px) scale(0.98); }
+.menu:focus-visible { outline: 0; }
+.list { list-style: none; margin: 0; padding: 0; }
+.item {
+  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  font: inherit; font-size: 14px; color: var(--mg-fg); text-align: left; white-space: nowrap;
+  background: none; border: 0; padding: 8px 10px; border-radius: 8px; cursor: pointer;
+}
+.item:hover, .item:focus-visible { background: var(--mg-hover); outline: 0; }

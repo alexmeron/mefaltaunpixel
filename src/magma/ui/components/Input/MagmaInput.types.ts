@@ -1,0 +1,32 @@
+import type { ReactNode } from 'react'
+import type { MagmaInputSize, MagmaInputState } from './Input.defaults'
+
+export interface MagmaInputProps {
+  size?: MagmaInputSize
+  state?: MagmaInputState
+  /** Caption above the field, also its accessible name. */
+  label?: string
+  /** Help text under the field. In the error and success states it carries the message. */
+  description?: string
+  placeholder?: string
+  type?: string
+  name?: string
+  /** Icon before the text. */
+  leading?: ReactNode
+  /** Icon after the text. The error and success states show their own icon instead. */
+  trailing?: ReactNode
+  value?: string
+  defaultValue?: string
+  onValueChange?: (value: string) => void
+  clearable?: boolean
+  clearLabel?: string
+  /** Shows "n/max" under the field and enforces the max. */
+  counter?: boolean
+  maxLength?: number
+  disabled?: boolean
+  readOnly?: boolean
+  /** Orange focus. Off by default: the focus is neutral. */
+  accent?: boolean
+  'aria-label'?: string
+  className?: string
+}

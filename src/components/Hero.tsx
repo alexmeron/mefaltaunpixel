@@ -1,10 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { useSoulOverlay } from '../context/SoulOverlayContext';
-import { useSoulPlaceholder } from '../hooks/useSoulPlaceholder';
 import styles from './Hero.module.css';
 import homeHeroStyles from '../styles/homeHero.module.css';
 import soulPromptStyles from '../styles/soulPrompt.module.css';
@@ -20,20 +16,9 @@ interface PassConfig {
 }
 
 export const Hero = () => {
-  const { t, language } = useLanguage();
-  const navigate = useNavigate();
-  const { openOverlay } = useSoulOverlay();
-  const [query, setQuery] = useState('');
+  const { t } = useLanguage();
   const [pass, setPass] = useState<PassConfig | null>(null);
   const heroRef = useRef<HTMLElement>(null);
-  const heroInputRef = useRef<HTMLInputElement>(null);
-
-  const heroPlaceholder = useSoulPlaceholder(query);
-
-  useEffect(() => {
-    // Focus hero input so cursor blinks immediately on landing
-    heroInputRef.current?.focus();
-  }, []);
 
   useEffect(() => {
     let timeoutId: ReturnType<typeof setTimeout>;
@@ -82,13 +67,6 @@ export const Hero = () => {
     };
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!query.trim()) return;
-    openOverlay(query.trim());
-    setQuery('');
-  };
-
   const renderHeroTitle = () => {
     const title = t('hero_title');
     const hIndex = title.indexOf('H');
@@ -102,7 +80,7 @@ export const Hero = () => {
           H
           <img
             src="/soul-mascot-yellow.webp"
-            alt={language === 'es' ? 'Mascota de Soul sentada' : 'Sitting Soul Companion'}
+            alt={'Sitting Soul Companion'}
             className={styles['hero-mascot-sitting']}
             width="44"
             height="44"
@@ -172,31 +150,6 @@ export const Hero = () => {
         <h1 className={styles['hero-title']}>{renderHeroTitle()}</h1>
         <p className={styles['hero-subtitle']}>{t('hero_subtitle')}</p>
 
-        <form className={soulPromptStyles['hero-prompt-container']} onSubmit={handleSubmit}>
-          <img src="/soul-mascot-purple.png?v=6" alt={language === 'es' ? 'Mascota de Soul' : 'Soul companion'} className={styles['hero-prompt-mascot-purple']} />
-          <img src="/soul-mascot-swat.png?v=green2" alt={language === 'es' ? 'Mascota táctica de Soul' : 'Tactical Soul Mascot'} className={styles['hero-mascot-swat']} />
-          <input
-            ref={heroInputRef}
-            autoFocus
-            type="text"
-            className={soulPromptStyles['hero-prompt-input']}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={heroPlaceholder}
-            aria-label="Ask about Álex"
-          />
-          <div className={soulPromptStyles['hero-prompt-actions']}>
-            <button
-              type="submit"
-              className={soulPromptStyles['prompt-submit-btn']}
-              disabled={!query.trim()}
-              title="Send"
-              aria-label="Submit prompt"
-            >
-              <ArrowRight size={18} />
-            </button>
-          </div>
-        </form>
       </div>
     </section>
   );

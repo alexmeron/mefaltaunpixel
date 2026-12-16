@@ -1,0 +1,76 @@
+/* Provisional previews. All colours come from the --mg-* variables of the Magma root. */
+.row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.col { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.between { display: flex; justify-content: space-between; align-items: center; }
+.muted { color: var(--mg-muted); font-size: 13px; }
+.grow { flex: 1; text-align: left; }
+
+/* Button */
+.btn { font: inherit; font-size: 14px; font-weight: 500; height: 36px; padding: 0 16px; border-radius: 10px; border: 1px solid transparent; cursor: pointer; transition: transform 0.12s var(--mg-ease), background 0.15s, box-shadow 0.15s; }
+.btn:active { transform: scale(0.96); }
+.btnSm { height: 30px; padding: 0 12px; font-size: 13px; }
+.btnSecondary { background: var(--mg-surface-2); color: var(--mg-fg); border-color: var(--mg-line); box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+.btnSecondary:hover { background: var(--mg-hover); }
+
+/* Input */
+.field { display: flex; flex-direction: column; gap: 8px; width: min(240px, 100%); }
+.label { font-size: 12px; color: var(--mg-muted); }
+.input { font: inherit; font-size: 14px; height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--mg-line); background: var(--mg-surface-2); color: var(--mg-fg); outline: none; transition: border-color 0.15s, box-shadow 0.15s; }
+.input::placeholder { color: var(--mg-faint); }
+.input:focus { border-color: var(--mg-fg); box-shadow: 0 0 0 3px var(--mg-ring); }
+
+/* Checkbox */
+.check { display: flex; align-items: center; gap: 10px; font: inherit; font-size: 14px; color: var(--mg-fg); background: none; border: 0; cursor: pointer; padding: 0; }
+.box { width: 18px; height: 18px; border-radius: 6px; border: 1px solid var(--mg-line-strong); display: grid; place-items: center; color: var(--mg-bg); background: var(--mg-surface-2); transition: background 0.15s, border-color 0.15s; }
+.boxOn { background: var(--mg-fg); border-color: var(--mg-fg); }
+
+/* Select + Date picker */
+.selectWrap { position: relative; width: min(220px, 100%); }
+.select { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; font: inherit; font-size: 14px; height: 38px; padding: 0 12px; border-radius: 10px; border: 0; background: var(--mg-surface-2); color: var(--mg-fg); cursor: pointer; transition: background-color 0.15s; }
+.select:hover { background: var(--mg-hover); }
+.menu { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 5; list-style: none; margin: 0; padding: 4px; border-radius: 12px; background: var(--mg-surface-2); border: 0; box-shadow: 0 16px 40px rgb(0 0 0 / 0.25); }
+.menuCal { padding: 12px; width: 252px; right: auto; }
+.menuItem { width: 100%; display: flex; justify-content: space-between; align-items: center; font: inherit; font-size: 14px; color: var(--mg-fg); background: none; border: 0; padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+.menuItem:hover { background: var(--mg-hover); }
+
+/* Tabs */
+.tabs { display: inline-flex; padding: 4px; border-radius: 12px; background: var(--mg-hover); gap: 2px; }
+.tab { position: relative; font: inherit; font-size: 14px; color: var(--mg-muted); background: none; border: 0; padding: 7px 16px; border-radius: 9px; cursor: pointer; transition: color 0.15s; }
+.tabOn { color: var(--mg-fg); }
+.tabPill { position: absolute; inset: 0; border-radius: 9px; background: var(--mg-surface-2); box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 0 0 1px var(--mg-line); }
+.tabLabel { position: relative; }
+
+/* Tooltip */
+.tipWrap { position: relative; display: inline-flex; }
+.tip { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translate(-50%, 4px) scale(0.96); font-size: 12px; padding: 6px 10px; border-radius: 8px; background: var(--mg-fg); color: var(--mg-bg); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.15s, transform 0.18s var(--mg-ease); }
+.tipWrap:hover .tip, .tipWrap:focus-within .tip { opacity: 1; transform: translate(-50%, 0) scale(1); }
+
+
+/* Calendar */
+.cal { width: 100%; max-width: 252px; }
+.calHead { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 500; margin-bottom: 12px; }
+.calNav { display: flex; gap: 8px; color: var(--mg-muted); }
+.calGrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+.calDow { font-size: 11px; color: var(--mg-faint); padding-bottom: 6px; }
+.day { font: inherit; font-size: 13px; font-variant-numeric: tabular-nums; aspect-ratio: 1; border-radius: 8px; border: 0; background: none; color: var(--mg-fg); cursor: pointer; transition: background 0.12s; }
+.day:hover { background: var(--mg-hover); }
+.dayOn, .dayOn:hover { background: var(--mg-fg); color: var(--mg-bg); }
+
+
+
+/* Toast */
+.toastArea { position: relative; width: 100%; height: 100%; min-height: 120px; display: flex; align-items: center; justify-content: center; }
+.toastStack { position: absolute; bottom: 0; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
+.toast { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; padding: 9px 14px; border-radius: 10px; background: var(--mg-fg); color: var(--mg-bg); box-shadow: var(--mg-shadow-pop); }
+.toastDot { width: 6px; height: 6px; border-radius: 50%; background: var(--mg-accent); }
+
+/* Table */
+.table { width: 100%; max-width: 520px; border-collapse: collapse; font-size: 14px; }
+.table th { text-align: left; font-weight: 400; font-size: 12px; color: var(--mg-muted); padding: 0 0 10px; border-bottom: 1px solid var(--mg-line); }
+.table td { padding: 11px 0; border-bottom: 1px solid var(--mg-line); }
+.table tr:last-child td { border-bottom: 0; }
+.num { text-align: right !important; font-variant-numeric: tabular-nums; }
+.status { font-size: 12px; color: var(--mg-muted); display: inline-flex; align-items: center; gap: 6px; }
+.status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--mg-line-strong); }
+.statusOn { color: var(--mg-fg); }
+.statusOn::before { background: var(--mg-accent); }

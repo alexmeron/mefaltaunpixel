@@ -13,7 +13,7 @@ import pageLayoutStyles from '../styles/pageLayout.module.css';
 import styles from './Resources.module.css';
 
 export const Resources = () => {
-  const { language, t } = useLanguage();
+  const { t } = useLanguage();
   const [pausedItems, setPausedItems] = useState<Record<string, boolean>>({});
   const videoRef = useRef<HTMLVideoElement>(null);
   const componentsVideoRef = useRef<HTMLVideoElement>(null);
@@ -47,11 +47,9 @@ export const Resources = () => {
     {
       id: 'variables-timeline',
       type: 'plugin',
-      badge: language === 'es' ? 'Plugin de Figma' : 'Figma Plugin',
+      badge: 'Figma Plugin',
       title: 'Variables Timeline',
-      desc: language === 'es' 
-        ? 'Historial de cambios en tiempo real para variables de Figma. Rastrea cada actualización, autor y valor directamente dentro de tu archivo.'
-        : 'Real-time change log for Figma variables. Track every update, author, and value—right inside your file.',
+      desc: 'Real-time change log for Figma variables. Track every update, author, and value—right inside your file.',
       url: 'https://www.figma.com/community/plugin/1600155199369592947/variables-timeline',
       mediaType: 'video',
       videoSrc: '/videos/variables.webm',
@@ -60,11 +58,9 @@ export const Resources = () => {
     {
       id: 'ui-flow',
       type: 'resource',
-      badge: language === 'es' ? 'Recurso' : 'Resource',
+      badge: 'Resource',
       title: 'UI Flow Documentation Sample',
-      desc: language === 'es'
-        ? 'Documentación de flujos de UI en Figma. Anotaciones sobre flujos de usuario y comportamiento de componentes para reducir la brecha entre diseño y desarrollo.'
-        : 'UI flow documentation in Figma. Annotations on user flows and component behavior to reduce design-to-development gaps.',
+      desc: 'UI flow documentation in Figma. Annotations on user flows and component behavior to reduce design-to-development gaps.',
       url: 'https://www.figma.com/community/file/1643193230719352715/ui-flow-documentation-sample',
       mediaType: 'image',
       imageSrc: coverUiFlow
@@ -72,11 +68,9 @@ export const Resources = () => {
     {
       id: 'component-documentation',
       type: 'resource',
-      badge: language === 'es' ? 'Recurso' : 'Resource',
+      badge: 'Resource',
       title: 'Component Documentation Structure',
-      desc: language === 'es'
-        ? 'Estructura de documentación de componentes. Metodología de flujo en Figma para construir librerías de componentes entendibles y mantenibles.'
-        : 'Component documentation structure. Figma workflow structure to build understandable and maintainable component libraries.',
+      desc: 'Component documentation structure. Figma workflow structure to build understandable and maintainable component libraries.',
       url: 'https://www.figma.com/community/file/1643181196052145946/component-documentation-sample',
       mediaType: 'image',
       imageSrc: coverComponents
@@ -84,11 +78,9 @@ export const Resources = () => {
     {
       id: 'components-explorer',
       type: 'plugin',
-      badge: language === 'es' ? 'Plugin de Figma' : 'Figma Plugin',
+      badge: 'Figma Plugin',
       title: 'Components Explorer',
-      desc: language === 'es'
-        ? 'Encuentra y gestiona todos tus componentes en un solo lugar. Localiza instancias al instante y mira dónde se utilizan en tu archivo.'
-        : 'Find and manage all your components in one place. Instantly locate instances and see where they’re used across your file.',
+      desc: 'Find and manage all your components in one place. Instantly locate instances and see where they’re used across your file.',
       url: 'https://www.figma.com/community/plugin/1505449538275448157/components-explorer',
       mediaType: 'video',
       videoSrc: '/videos/components.webm',
@@ -97,11 +89,9 @@ export const Resources = () => {
     {
       id: 'infinite-modes',
       type: 'resource',
-      badge: language === 'es' ? 'Recurso' : 'Resource',
+      badge: 'Resource',
       title: 'Infinite Variable Modes',
-      desc: language === 'es'
-        ? 'Crea y gestiona modos de variables ilimitados en Figma. Construye sistemas de diseño escalables, flexibles y consistentes sin límites de plan.'
-        : 'Create and manage unlimited variable modes in Figma. Build scalable, flexible, and consistent design systems—without plan limits.',
+      desc: 'Create and manage unlimited variable modes in Figma. Build scalable, flexible, and consistent design systems—without plan limits.',
       url: 'https://www.figma.com/community/file/1445434350337332622/infinite-variable-modes',
       mediaType: 'image',
       imageSrc: modesImg
@@ -109,11 +99,9 @@ export const Resources = () => {
     {
       id: 'icon-library',
       type: 'resource',
-      badge: language === 'es' ? 'Recurso' : 'Resource',
+      badge: 'Resource',
       title: 'Icon Library with Variables',
-      desc: language === 'es'
-        ? 'Controla toda tu librería de iconos mediante variables. Asegura consistencia y actualizaciones flexibles en todos tus proyectos.'
-        : 'Control your entire icon library with variables. Ensure consistency and flexible updates across projects.',
+      desc: 'Control your entire icon library with variables. Ensure consistency and flexible updates across projects.',
       url: 'https://www.figma.com/community/file/1445427402991631750',
       mediaType: 'image',
       imageSrc: iconsVar
@@ -123,7 +111,7 @@ export const Resources = () => {
   return (
     <main className={`${editorialStyles['resources-page']} ${pageLayoutStyles['page-wrapper']}`}>
       <SEO 
-        title={language === 'es' ? 'Recursos & Plugins de Figma — Álex Salmerón' : 'Resources & Figma Plugins — Álex Salmerón'}
+        title={'Resources & Figma Plugins — Álex Salmerón'}
         description={t('lab_title')}
       />
 
@@ -131,13 +119,11 @@ export const Resources = () => {
       <div className={pageLayoutStyles['site-container']}>
         <header className={`col-span-full flex flex-col gap-48 pt-31 text-center site-desktop:pt-36 ${editorialStyles['resources-page-header']}`}>
           <h1 className={`${pageLayoutStyles['type-page-heading']} ${pageLayoutStyles['text-text-primary']} ${styles['site-desktop:whitespace-pre-line']}`}>
-            {language === 'es' ? 'Recursos creados para la comunidad de diseño' : 'Resources built for the design community'}
+            {'Resources built for the design community'}
           </h1>
           <div className={`mx-auto w-full max-w-[620px] flex flex-col gap-6 text-left ${editorialStyles['type-page-intro']} ${pageLayoutStyles['text-text-secondary']}`}>
             <p>
-              {language === 'es'
-                ? 'Plugins, librerías y herramientas desarrolladas a partir de mi experiencia en diseño de producto, Design Systems y optimización de flujos de trabajo. Creados para compartir conocimiento y ayudar a otros diseñadores a trabajar mejor.'
-                : 'Plugins, libraries, and tools developed from my experience in Product Design, Design Systems, and workflow optimization. Created to share knowledge and help other designers work better.'}
+              {'Plugins, libraries, and tools developed from my experience in Product Design, Design Systems, and workflow optimization. Created to share knowledge and help other designers work better.'}
             </p>
           </div>
         </header>

@@ -1,0 +1,28 @@
+/* Neutral: surfaces, text and focus are the Magma tokens. Everything scales from --size. */
+.root {
+  --size: 48px;
+  display: inline-flex; align-items: center; gap: 4px; padding: calc(var(--size) * 0.125); color: var(--text-primary); font-family: var(--font-sans);
+  background: var(--surface-default); border-radius: var(--radius-full); box-shadow: 0 0 0 var(--border-width) color-mix(in srgb, var(--text-primary) 5%, transparent);
+  user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.root[data-size='sm'] { --size: 40px; }
+.root[data-size='lg'] { --size: 56px; }
+.root[data-size='xl'] { --size: 64px; }
+
+.step {
+  display: grid; place-items: center; flex: none; width: var(--size); height: var(--size); padding: 0; color: inherit; background: var(--surface-hover);
+  border: 0; border-radius: 50%; cursor: pointer; touch-action: none; transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+@media (hover: hover) { .step:hover { background: var(--surface-pressed); } }
+.step[aria-disabled='true'] { color: var(--text-disabled); }
+.step:focus-visible, .value:focus-visible { outline: var(--border-width-focus) solid var(--border-focus); outline-offset: 3px; border-radius: 24px; }
+.symbol { width: calc(var(--size) * 0.375); height: calc(var(--size) * 0.375); fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; pointer-events: none; }
+
+.value { position: relative; display: grid; place-items: center; min-width: calc(var(--size) * 1.5); height: var(--size); padding-inline: calc(var(--size) * 0.375); overflow: hidden; }
+.value[data-drag] { cursor: ns-resize; touch-action: none; }
+.value[data-grabbing] { cursor: grabbing; }
+.digits { position: relative; width: calc(var(--n) * var(--size) * 0.375); height: var(--size); pointer-events: none; }
+.column { position: absolute; top: 0; width: calc(var(--size) * 0.375); height: var(--size); overflow: hidden; }
+.digit { position: absolute; inset: 0; display: grid; place-items: center; font-size: calc(var(--size) * 0.583); font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) { .step { transition: none; } }
