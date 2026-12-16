@@ -121,9 +121,9 @@ export const Resources = () => {
           <h1 className={`${pageLayoutStyles['type-page-heading']} ${pageLayoutStyles['text-text-primary']} ${styles['site-desktop:whitespace-pre-line']}`}>
             {'Resources built for the design community'}
           </h1>
-          <div className={`mx-auto w-full max-w-[620px] flex flex-col gap-6 text-left ${editorialStyles['type-page-intro']} ${pageLayoutStyles['text-text-secondary']}`}>
+          <div className={`mx-auto w-full max-w-[1100px] flex flex-col gap-6 text-left ${editorialStyles['type-page-intro']} ${editorialStyles['type-page-intro-wide']} ${pageLayoutStyles['text-text-secondary']}`}>
             <p>
-              {'Plugins, libraries, and tools developed from my experience in Product Design, Design Systems, and workflow optimization. Created to share knowledge and help other designers work better.'}
+              {'Plugins, libraries, and tools born from my work in Product Design and Design Systems. A small space to experiment without constraints and share with the community. Used by 1000+ designers worldwide.'}
             </p>
           </div>
         </header>
@@ -133,6 +133,11 @@ export const Resources = () => {
         aria-labelledby="why-you-can-trust" 
         className={`${pageLayoutStyles['site-container']} flex min-w-0 flex-col gap-16 ${styles['site-desktop:gap-24']} ${styles['resources-america-section']}`}
       >
+        <div className="flex items-center justify-center text-center">
+          <h2 id="why-you-can-trust" className={styles['resources-section-title']}>
+            {'Featured Resources'}
+          </h2>
+        </div>
 
         <ul 
           className={`grid grid-cols-1 items-start gap-x-site-gutter gap-y-14 ${styles['mobile:grid-cols-2']} ${styles['site-desktop:gap-y-26']} ${styles['resources-america-grid']}`} 

@@ -1,6 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
+const MagmaCover = lazy(() => import('../magma/MagmaCover'));
 import styles from './HomeFeatureSections.module.css';
 import pageLayoutStyles from '../styles/pageLayout.module.css';
 
@@ -306,14 +307,14 @@ export const HomeFeatureSections: React.FC = () => {
   const copy = {
     en: {
       projects: {
-        heading: "End-to-end\nProduct Design",
+        heading: "End-to-end\nDigital Product Design",
         body: "From zero-to-one MVPs to large-scale enterprise design systems. Grounded in user research, systems thinking, and meticulous visual craft.",
         cta: "See projects",
         link: "/projects",
         sr: "Animated 3D sphere of product previews rotating in space."
       },
       resources: {
-        heading: "Open tools for the\ndesign community",
+        heading: "Design Resources & Tools\nfor the Design Community",
         body: "Figma plugins, variable libraries, and workflow documentation built to elevate the craft—used by 1000+ product designers worldwide.",
         cta: "Explore resources",
         link: "/resources",
@@ -330,12 +331,9 @@ export const HomeFeatureSections: React.FC = () => {
       <div className={styles['site-feature-row']}>
         {/* Col Start 3 (Media) */}
         <div className={styles['site-feature-media-col']}>
-          <OrbitSphere
-            images={projectImages}
-            isPaused={paused1}
-            onTogglePause={() => setPaused1(!paused1)}
-            label={text.projects.sr}
-          />
+          <div className={styles['feature-cover']} role="img" aria-label="Magma Motion Design System">
+            <Suspense fallback={null}><MagmaCover /></Suspense>
+          </div>
         </div>
 
         {/* Col Start 8 (Copy) */}

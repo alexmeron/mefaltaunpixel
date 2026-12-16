@@ -40,6 +40,19 @@
   gap: 24px;
 }
 
+.site-feature-text-group p {
+  font-weight: 400;
+}
+
+.feature-cover {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 28px;
+  overflow: hidden;
+}
+
 .federal-orbit-box {
   position: relative;
   aspect-ratio: 1 / 1;
@@ -124,11 +137,11 @@
 }
 
 .type-feature-heading {
-  font-family: var(--font-family);
-  font-size: 40px;
-  font-weight: 450;
-  line-height: 42px;
-  letter-spacing: -0.025em;
+  font-family: var(--font-serif);
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 38px;
+  letter-spacing: -0.035em;
   color: var(--text);
   margin: 0;
 }

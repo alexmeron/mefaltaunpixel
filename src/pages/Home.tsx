@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Hero } from '../components/Hero';
 import { Skills } from '../components/Skills';
 import { HomeFeatureSections } from '../components/HomeFeatureSections';
+import { ExperienceTable } from '../components/ExperienceTable';
 import { HeroStatement } from '../components/HeroStatement';
 import { SEO } from '../components/SEO';
 import { useLanguage } from '../context/LanguageContext';
@@ -30,6 +31,7 @@ export const Home = () => {
         </motion.div>
       </section>
       <HomeFeatureSections />
+      <ExperienceTable />
       <Skills />
     </main>
   );

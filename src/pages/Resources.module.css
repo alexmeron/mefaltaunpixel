@@ -149,3 +149,21 @@ ul.resources-america-grid {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
+
+.resources-section-title {
+  font-family: var(--font-serif);
+  font-size: 48px;
+  line-height: 56px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin: 0;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .resources-section-title {
+    font-size: 32px;
+    line-height: 40px;
+  }
+}

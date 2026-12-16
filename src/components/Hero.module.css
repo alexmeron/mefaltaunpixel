@@ -1,4 +1,5 @@
 .hero-title {
+  display: block;
   font-family: var(--font-serif);
 }
 .hero-radial-dots {
@@ -90,22 +91,29 @@
 }
 .hero-mascot-sitting {
   position: absolute;
-  bottom: calc(100% - 0.26em);
+  bottom: calc(100% - 0.07em - 8px);
   left: 50%;
   transform: translateX(-50%);
-  width: 0.78em;
+  width: 0.9em;
   height: auto;
   pointer-events: none;
   z-index: 5;
 }
 .hero-subtitle {
   font-family: var(--font-family);
-  font-size: 28px;
+  font-size: clamp(22px, 2.6vw, 36px);
   font-weight: 300;
   line-height: 1.35;
   color: #121212;
   margin-bottom: 52px;
-  max-width: 720px;
+  max-width: none;
+  width: 100%;
+  white-space: nowrap;
+}
+@media (max-width: 768px) {
+  .hero-subtitle {
+    white-space: normal;
+  }
 }
 [data-theme='dark'] .hero-subtitle {
   color: #A0A0A0;
@@ -177,7 +185,6 @@
     line-height: 1.1;
   }
   .hero-subtitle {
-    font-size: 22px;
     margin-bottom: 36px;
   }
 }
@@ -211,4 +218,58 @@
     height: 72px;
     bottom: calc(100% - 10px);
   }
+}
+
+/* Plain hero: no card background, dots or animated blur. */
+.hero-card-plain {
+  background: none !important;
+  border: none !important;
+  height: auto !important;
+  min-height: 680px !important;
+  max-height: none !important;
+  padding: 96px 0 72px;
+  overflow: visible;
+}
+.hero-soul-prompt {
+  width: 100%;
+  max-width: 720px;
+}
+@media (min-width: 1680px) {
+  .hero-card-plain { min-height: 820px !important; }
+}
+@media (max-width: 768px) {
+  .hero-card-plain { padding: 56px 0 40px; min-height: 520px !important; }
+  .hero-subtitle { margin-bottom: 32px; }
+}
+
+.hero-magma-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 6px 14px 6px 6px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #121212;
+  background: rgba(0, 0, 0, 0.05);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+.hero-magma-pill:hover { background: rgba(0, 0, 0, 0.09); }
+[data-theme='dark'] .hero-magma-pill { color: #FFFFFF; background: rgba(255, 255, 255, 0.08); }
+[data-theme='dark'] .hero-magma-pill:hover { background: rgba(255, 255, 255, 0.14); }
+.hero-magma-pill-badge {
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: #2563EB;
+  color: #FFFFFF;
+}
+[data-theme='dark'] .hero-magma-pill-badge { background: #3B82F6; color: #FFFFFF; }
+@media (min-width: 1025px) {
+  .hero-card-plain { margin-top: 80px; margin-bottom: -60px; }
 }

@@ -662,7 +662,7 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
   {
     keywords: ["magma", "magma design system", "storybook", "design system storybook"],
     response:
-      "Magma Design System is Álex's upcoming case study covering a scalable multibrand design system built with Storybook, semantic tokens, and seamless design-to-code synchronization.",
+      "Magma Motion Design System is Álex's upcoming case study covering a scalable multibrand design system built with Storybook, semantic tokens, and seamless design-to-code synchronization.",
   },
   {
     keywords: ["artículos", "articulos", "articles", "posts", "blog", "lecturas"],

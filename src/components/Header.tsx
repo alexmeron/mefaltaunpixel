@@ -95,6 +95,7 @@ export const Header = () => {
             <ul className={styles['nav-links']}>
               <li><NavLink to={localize('/')} end className={({isActive}) => isActive ? styles['nav-active'] : ''}>{t('nav_hello')}</NavLink></li>
               <li><NavLink to={localize('/projects')} className={({isActive}) => isActive ? styles['nav-active'] : ''}>{t('nav_projects')}</NavLink></li>
+              <li><NavLink to={localize('/resources')} className={({isActive}) => isActive ? styles['nav-active'] : ''}>{t('nav_resources')}</NavLink></li>
               <li><NavLink to={localize('/about')} className={({isActive}) => isActive ? styles['nav-active'] : ''}>{t('nav_about')}</NavLink></li>
               <li><a href="/cv-alex-salmeron.pdf" target="_blank" rel="noreferrer">{t('nav_resume')}</a></li>
             </ul>
@@ -179,6 +180,7 @@ export const Header = () => {
               <nav className={styles['mobile-nav']}>
                 <NavLink to={localize('/')} end onClick={() => setIsMenuOpen(false)}>{t('nav_hello')}</NavLink>
                 <NavLink to={localize('/projects')} onClick={() => setIsMenuOpen(false)}>{t('nav_projects')}</NavLink>
+                <NavLink to={localize('/resources')} onClick={() => setIsMenuOpen(false)}>{t('nav_resources')}</NavLink>
                 <NavLink to={localize('/about')} onClick={() => setIsMenuOpen(false)}>{t('nav_about')}</NavLink>
                 <a href="/cv-alex-salmeron.pdf" target="_blank" rel="noreferrer">{t('nav_resume')}</a>
                 <a 

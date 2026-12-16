@@ -42,7 +42,7 @@ export const Projects = () => {
     },
     {
       id: 'magma-design-system',
-      title: 'Magma Design System',
+      title: 'Magma Motion Design System',
       descEn: 'A React component library with liquid physics: Switch, Slider, Tabs and more. Semantic tokens, Base UI accessibility and an interactive configurator for each component.',
       href: '/projects/magma',
       cover: 'magma',
@@ -148,7 +148,10 @@ export const Projects = () => {
           aria-label={`Ver proyecto ${item.title}`}
         >
           {item.cover === 'magma' ? (
-            <Suspense fallback={null}><MagmaCover /></Suspense>
+            <>
+              <Suspense fallback={null}><MagmaCover /></Suspense>
+              <span className={styles['project-card-badge-new']}>New</span>
+            </>
           ) : item.imageSrc ? (
             <picture>
               {item.imageWebp && <source srcSet={item.imageWebp} type="image/webp" />}
@@ -207,7 +210,7 @@ export const Projects = () => {
           <h1 className={`${pageLayoutStyles['type-page-heading']} ${pageLayoutStyles['text-text-primary']}`}>
             {'Projects shaping better digital experiences'}
           </h1>
-          <div className={`mx-auto w-full max-w-[620px] flex flex-col gap-6 text-left ${editorialStyles['type-page-intro']} ${pageLayoutStyles['text-text-secondary']}`}>
+          <div className={`mx-auto w-full max-w-[1100px] flex flex-col gap-6 text-left ${editorialStyles['type-page-intro']} ${editorialStyles['type-page-intro-wide']} ${pageLayoutStyles['text-text-secondary']}`}>
             <p>
               {'A collection of explorations at the intersection of Product Design, Design Systems, technology, and AI. Focused on creating thoughtful digital experiences, simplifying complexity, and uncovering new ways to solve meaningful problems through design.'}
             </p>

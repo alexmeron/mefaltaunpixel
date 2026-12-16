@@ -41,6 +41,10 @@
   margin-right: auto;
 }
 
+.type-page-intro.type-page-intro-wide {
+  max-width: 1100px;
+}
+
 .type-page-intro p {
   margin: 0;
   font-size: 24px;

@@ -1,0 +1,73 @@
+.experience-section {
+  max-width: 1400px;
+  margin: 0 auto 80px;
+  width: 100%;
+  padding: 0 var(--page-padding, 80px);
+  box-sizing: border-box;
+}
+.experience-title {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text);
+  opacity: 0.4;
+  margin: 0 0 32px;
+}
+.experience-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.experience-table tr {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+[data-theme='dark'] .experience-table tr {
+  border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+.experience-table td {
+  padding: 20px 0;
+  font-size: 18px;
+}
+.experience-company {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  width: 40%;
+}
+.experience-company-name {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  margin: 0;
+}
+.experience-role {
+  opacity: 0.6;
+  width: 30%;
+}
+.experience-period {
+  text-align: right;
+  width: 30%;
+}
+.experience-period span {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 4px 12px;
+  background: rgba(0, 0, 0, 0.03);
+  border-radius: 100px;
+  white-space: nowrap;
+}
+[data-theme='dark'] .experience-period span {
+  background: rgba(255, 255, 255, 0.03);
+}
+@media (max-width: 1024px) {
+  .experience-section { padding: 0 var(--page-padding, 40px); }
+}
+@media (max-width: 768px) {
+  .experience-section { padding: 0 20px; }
+  .experience-table td { font-size: 15px; padding: 14px 0; }
+  .experience-role { display: none; }
+  .experience-company { width: 55%; }
+  .experience-period { width: 45%; }
+}

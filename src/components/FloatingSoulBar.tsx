@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { stripLanguage } from '../i18n';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -15,8 +15,27 @@ export const FloatingSoulBar = () => {
   const pagePath = stripLanguage(location.pathname);
   const placeholder = useSoulPlaceholder(query);
 
+  // On the home the hero already has its own prompt: the floating bar only appears once it scrolls out of view.
+  const isHome = pagePath === '/';
+  const [heroPromptGone, setHeroPromptGone] = useState(false);
+
+  useEffect(() => {
+    if (!isHome) return;
+    const check = () => {
+      const el = document.querySelector('[data-hero-soul-prompt]');
+      setHeroPromptGone(!el || el.getBoundingClientRect().bottom < 0);
+    };
+    check();
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    return () => {
+      window.removeEventListener('scroll', check);
+      window.removeEventListener('resize', check);
+    };
+  }, [isHome]);
+
   // Always pinned to the bottom, except while the drawer is open or on Magma (its own layout)
-  const isVisible = !isOpen && !pagePath.startsWith('/projects/magma');
+  const isVisible = !isOpen && (!isHome || heroPromptGone) && !pagePath.startsWith('/projects/magma');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
