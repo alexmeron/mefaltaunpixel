@@ -1,5 +1,45 @@
-.cover { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; background: radial-gradient(120% 80% at 50% 0%, #1d1d21 0%, #111113 60%); pointer-events: none; }
-.stack { display: flex; flex-direction: column; align-items: center; gap: 56px; width: 100%; transform: scale(1.35); transform-origin: center; }
-.slider { width: min(300px, 70%); }
-.switch { transform: scale(1.6); }
-@media (max-width: 480px) { .stack { transform: scale(1); } }
+/* Dark by default; the light board follows the portfolio's theme (data-mg-theme). */
+.cover {
+  --cv-bg: radial-gradient(110% 80% at 50% 0%, #26262b 0%, #131315 62%, #0e0e10 100%);
+  --cv-dot: rgba(255, 255, 255, 0.08);
+  --cv-tile: rgba(255, 255, 255, 0.05);
+  --cv-edge: rgba(255, 255, 255, 0.07);
+  --cv-drop: 0 14px 30px -14px rgba(0, 0, 0, 0.6);
+  position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; background: var(--cv-bg); pointer-events: none; color: #eeeef1;
+}
+.cover[data-mg-theme='light'] {
+  --cv-bg: radial-gradient(110% 80% at 50% 0%, #ffffff 0%, #f1f1f3 62%, #e8e8eb 100%);
+  --cv-dot: rgba(0, 0, 0, 0.09);
+  --cv-tile: #ffffff;
+  --cv-edge: rgba(0, 0, 0, 0.07);
+  --cv-drop: 0 14px 30px -16px rgba(0, 0, 0, 0.18);
+  color: #29292e;
+}
+/* A faint dot grid that fades towards the edges. */
+.grid { position: absolute; inset: 0; background-image: radial-gradient(var(--cv-dot) 1px, transparent 1px); background-size: 22px 22px; mask-image: radial-gradient(70% 70% at 50% 50%, #000 0%, transparent 100%); }
+.board { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; width: min(400px, 84%); justify-self: center; }
+.tile { min-width: 0; display: grid; place-items: center; min-height: 78px; padding: 16px 20px; border-radius: 18px; background: var(--cv-tile); box-shadow: 0 0 0 1px var(--cv-edge), var(--cv-drop); }
+.wide { width: 100%; }
+.slide { padding: 20px 24px 18px; }
+.slide > * { width: 100%; }
+.tools { min-height: 70px; overflow: visible; }
+.row { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 0.7fr) minmax(0, 1.6fr); gap: 14px; }
+.row .tile { min-height: 76px; padding: 8px; }
+
+/* A diagonal cascade: every tile sits a step further right than the one above. Offsets only translate, so hover maths stay exact. */
+.board { width: min(460px, 90%); }
+.board > * { width: 76%; justify-self: start; }
+.board > .wide { width: 76%; }
+.board > :nth-child(2) { margin-left: 8%; }
+.board > :nth-child(3) { margin-left: 16%; }
+.board > :nth-child(4) { margin-left: 24%; }
+
+/* The stepper scales from --size; a smaller one keeps it inside its tile. */
+.row .fit.fit[data-size] { --size: 30px; max-width: 100%; }
+
+/* Three tabs need more room than a cascade step gives: slightly wider tile, smaller labels, never wider than the tile. */
+.board > .tabsTile { width: 84%; padding: 12px 14px; --text-md: 12.5px; }
+.tabsTile > * { max-width: 100%; }
+
+/* The whole composition is turned 30° (a little smaller so the corners stay inside the card). */
+.board { transform: rotate(-30deg) scale(1.056); transform-origin: center; }

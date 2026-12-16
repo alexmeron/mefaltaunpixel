@@ -36,11 +36,11 @@ export const MagmaPage = () => {
             </div>
 
             <p className={styles.lead}>A motion design system of components with liquid physics, designed to be felt</p>
-            <p className={styles.body}>A collection of 16 carefully crafted React components, exploring interaction, motion and visual precision.</p>
+            <p className={styles.body}>A collection of 16 carefully crafted components, exploring interaction, motion and visual precision.</p>
 
             <div className={styles.metaStrip}>
               <div className={styles.metaGroup}>
-                <div className={styles.metaItem}><span className={styles.metaLabel}>Category</span><span className={styles.metaValue}>Design System / React</span></div>
+                <div className={styles.metaItem}><span className={styles.metaLabel}>Category</span><span className={styles.metaValue}>Design System</span></div>
                 <div className={styles.metaItem}><span className={styles.metaLabel}>Year</span><span className={styles.metaValue}>2026</span></div>
                 <div className={styles.metaItem}><span className={styles.metaLabel}>Role</span><span className={styles.metaValue}>Designer &amp; Developer</span></div>
               </div>

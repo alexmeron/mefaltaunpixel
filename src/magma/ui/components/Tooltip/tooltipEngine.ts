@@ -147,13 +147,24 @@ export class TooltipEngine {
     if (!btn) return
     this.fill(measure, this.tools()[i])
     const size = measure.getBoundingClientRect()
-    const w = Math.ceil(size.width)
-    const h = Math.ceil(size.height)
     const r = btn.getBoundingClientRect()
     const parent = root.getBoundingClientRect()
-    const anchor = r.left - parent.left + r.width / 2 - 1
-    const top = r.top - parent.top - 1
-    const x = clamp(anchor - w / 2, 10, parent.width - w - 12)
+    // Inside a rotated or scaled parent the viewport rects no longer match the tooltip's own coordinates: use the
+    // layout (offset) geometry there. Untransformed, the original measures apply unchanged.
+    const turned = root.offsetWidth > 0 && Math.abs(parent.width / root.offsetWidth - 1) > 0.002
+    let w = Math.ceil(size.width)
+    let h = Math.ceil(size.height)
+    let anchor = r.left - parent.left + r.width / 2 - 1
+    let top = r.top - parent.top - 1
+    if (turned) {
+      let left = 0, above = 0
+      for (let n: HTMLElement | null = btn; n && n !== root; n = n.offsetParent as HTMLElement | null) { left += n.offsetLeft; above += n.offsetTop }
+      w = Math.ceil(measure.offsetWidth); h = Math.ceil(measure.offsetHeight)
+      anchor = left + btn.offsetWidth / 2 - 1
+      top = above - 1
+    }
+    const bounds = turned ? root.offsetWidth : parent.width
+    const x = clamp(anchor - w / 2, 10, bounds - w - 12)
     const gap = c.offset + (this.type === 2 ? 0 : 4)
     const y = top - h - gap
     const dest: Geometry = { x, y, w, h, arrowX: anchor - x, length: 5, lean: 0, power: 0, opacity: 1 }

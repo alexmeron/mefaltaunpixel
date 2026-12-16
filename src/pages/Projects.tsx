@@ -41,6 +41,13 @@ export const Projects = () => {
       isPlaceholder: false,
     },
     {
+      id: 'magma-design-system',
+      title: 'Magma Design System',
+      descEn: 'A React component library with liquid physics: Switch, Slider, Tabs and more. Semantic tokens, Base UI accessibility and an interactive configurator for each component.',
+      href: '/projects/magma',
+      cover: 'magma',
+    },
+    {
       id: 'dribbble',
       title: 'Dribbble',
       descEn: 'Visual explorations, interactive prototypes, and product design concepts.',
@@ -55,13 +62,6 @@ export const Projects = () => {
       descEn: 'UX research and design system evolution for AI-guided 3D surgical planning tools. Currently in progress.',
       isPlaceholder: true,
       isLocked: true,
-    },
-    {
-      id: 'magma-design-system',
-      title: 'Magma Design System',
-      descEn: 'A React component library with liquid physics: Switch, Slider, Tabs and more. Semantic tokens, Base UI accessibility and an interactive configurator for each component.',
-      href: '/projects/magma',
-      cover: 'magma',
     }
   ];
 
