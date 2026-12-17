@@ -36,7 +36,7 @@ export const MagmaPage = () => {
             </div>
 
             <p className={styles.lead}>A motion design system of components with liquid physics, designed to be felt</p>
-            <p className={styles.body}>A collection of 16 carefully crafted components, exploring interaction, motion and visual precision.</p>
+            <p className={styles.body}>A collection of 17 carefully crafted components, exploring interaction, motion and visual precision.</p>
 
             <div className={styles.metaStrip}>
               <div className={styles.metaGroup}>
@@ -53,7 +53,7 @@ export const MagmaPage = () => {
         <section className={styles.closing}>
           <h2 className={styles.closingTitle}>Motion with purpose. Details that make a difference.</h2>
           <p className={styles.closingText}>
-            Magma is a study in restraint. Sixteen components, each one tuned until the details stop being noticeable and start being felt.
+            Magma is a study in restraint. Seventeen components, each one tuned until the details stop being noticeable and start being felt.
           </p>
         </section>
       </main>

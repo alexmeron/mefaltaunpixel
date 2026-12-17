@@ -17,7 +17,7 @@ const copy = {
     eyebrow: (n: string) => `Component ${n}`,
     lede: (name: string) => `An interactive preview of the ${name} component.`,
     seoTitle: (name: string) => `Magma ${name} — React component · Álex Salmerón`,
-    seoDesc: (name: string) => `Interactive preview of the ${name} component from Magma, a collection of 16 React components.`,
+    seoDesc: (name: string) => `Interactive preview of the ${name} component from Magma, a collection of 17 React components.`,
     prev: 'Previous',
     next: 'Next',
   },

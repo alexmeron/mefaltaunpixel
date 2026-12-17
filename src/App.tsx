@@ -3,7 +3,7 @@ import { Routes, Route, Navigate, useParams, useLocation } from 'react-router-do
 import { AnimatePresence } from 'framer-motion';
 import { Header } from './components/Header';
 import { Home } from './pages/Home';
-import { About, Magma, MagmaCheckbox, MagmaComponent, MagmaSelect, MagmaSlider, MagmaSwitch, MagmaInput, MagmaToast, MagmaButton, MagmaCalendar, MagmaSpinner, MagmaProgress, MagmaDialog, MagmaDrawer, MagmaStepper, MagmaTable, MagmaTabs, MagmaTooltip, ProjectDetail, Projects, Resources } from './lazyPages';
+import { About, Magma, MagmaCheckbox, MagmaComponent, MagmaSelect, MagmaSlider, MagmaSwitch, MagmaInput, MagmaToast, MagmaButton, MagmaCalendar, MagmaSpinner, MagmaProgress, MagmaDialog, MagmaDrawer, MagmaStepper, MagmaTable, MagmaTabs, MagmaTooltip, MagmaAnimatedIcons, ProjectDetail, Projects, Resources } from './lazyPages';
 
 import { FloatingSoulBar } from './components/FloatingSoulBar';
 import { SoulOverlay } from './components/SoulOverlay';
@@ -68,6 +68,7 @@ const AppContent = () => {
           <Route path="/projects/magma/toast" element={<MagmaToast />} />
           <Route path="/projects/magma/input" element={<MagmaInput />} />
           <Route path="/projects/magma/tooltip" element={<MagmaTooltip />} />
+          <Route path="/projects/magma/animated-icons" element={<MagmaAnimatedIcons />} />
           <Route path="/projects/magma/:id" element={<MagmaComponent />} />
           {/* Articles temporarily hidden - redirecting to home */}
           <Route path="/articles" element={<Navigate to={localize('/')} replace />} />

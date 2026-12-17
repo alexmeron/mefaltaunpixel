@@ -33,6 +33,7 @@ const ROUTES = [
   { path: 'projects/magma/drawer', module: 'src/magma/drawer/DrawerDetailPage.tsx' },
   { path: 'projects/magma/tabs', module: 'src/magma/tabs/TabsDetailPage.tsx' },
   { path: 'projects/magma/tooltip', module: 'src/magma/tooltip/TooltipDetailPage.tsx' },
+  { path: 'projects/magma/animated-icons', module: 'src/magma/animated-icons/AnimatedIconsDetailPage.tsx' },
   ...MAGMA_COMPONENTS.map(id => ({ path: `projects/magma/${id}`, module: 'src/magma/detail/ComponentDetailPage.tsx' })),
   ...PROJECTS.map(id => ({ path: `project/${id}`, module: 'src/pages/ProjectDetail.tsx' })),
 ];
@@ -160,6 +161,7 @@ function generateSitemap(urlFor) {
     { path: 'projects/magma/slider', priority: '0.7', changefreq: 'monthly' },
     { path: 'projects/magma/switch', priority: '0.7', changefreq: 'monthly' },
     { path: 'projects/magma/tabs', priority: '0.7', changefreq: 'monthly' },
+    { path: 'projects/magma/animated-icons', priority: '0.6', changefreq: 'monthly' },
     ...MAGMA_COMPONENTS.map(id => ({ path: `projects/magma/${id}`, priority: '0.6', changefreq: 'monthly' })),
     { path: 'about', priority: '0.8', changefreq: 'weekly' },
     { path: 'resources', priority: '0.8', changefreq: 'weekly' },
