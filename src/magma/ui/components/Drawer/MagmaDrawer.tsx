@@ -21,7 +21,7 @@ const EASE: Record<MagmaDrawerVariant, (t: number) => number> = {
 }
 const DURATION: Record<MagmaDrawerVariant, number> = { magma: 480, soft: 300, flat: 220 }
 
-interface Gesture { id: number; start: number; last: number; time: number; v: number; dx: number }
+interface Gesture { id: number; base: number; start: number; last: number; time: number; v: number; dx: number }
 /** Pulling the drawer this far to the left (px) dismisses it: it flies off to the right. */
 const PULL_DISMISS = 36
 /** A press on one of these belongs to the control, not to the drag. */
@@ -51,7 +51,7 @@ export function MagmaDrawer(props: MagmaDrawerProps) {
   const backdrop = useRef<HTMLDivElement | null>(null)
   const shape = useRef<SVGPathElement | null>(null)
   const s = useRef({
-    x: 0, edge: 0, ev: 0, target: 0, center: 0.5, busy: false, last: 0, raf: 0,
+    x: 0, edge: 0, ev: 0, target: 0, center: 0.5, busy: false, closing: false, last: 0, raf: 0,
     gesture: null as Gesture | null, anim: null as { stop: () => void } | null, pushEl: null as HTMLElement | null,
   })
 
@@ -136,9 +136,11 @@ export function MagmaDrawer(props: MagmaDrawerProps) {
 
   const close = useCallback(() => {
     const st = s.current
-    if (!popup.current || st.busy) return
+    // Only a dismissal already under way blocks: opening and springing back are interruptible.
+    if (!popup.current || st.closing) return
+    st.closing = true
     st.gesture = null
-    slideTo(width() + 2, () => setOpenRef.current(false))
+    slideTo(width() + 2, () => { st.closing = false; setOpenRef.current(false) })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   const api = useMemo(() => ({ close }), [close])
@@ -151,6 +153,7 @@ export function MagmaDrawer(props: MagmaDrawerProps) {
       cancelAnimationFrame(st.raf)
       st.anim?.stop()
       st.busy = false
+      st.closing = false
       st.gesture = null
       if (st.pushEl) { st.pushEl.style.transform = ''; st.pushEl.style.transformOrigin = ''; st.pushEl = null }
       return
@@ -175,9 +178,11 @@ export function MagmaDrawer(props: MagmaDrawerProps) {
     const st = s.current
     const target = e.target as Element
     // Events from portalled children (menus) bubble here through React: only the drawer's own surface drags it.
-    if (st.busy || st.gesture || e.button !== 0 || !flags().drag || !popup.current?.contains(target) || target.closest(CONTROLS)) return
+    if (st.closing || st.gesture || e.button !== 0 || !flags().drag || !popup.current?.contains(target) || target.closest(CONTROLS)) return
     if (e.pointerType === 'mouse') e.preventDefault() // no text selection while pulling
-    st.gesture = { id: e.pointerId, start: e.clientX, last: e.clientX, time: performance.now(), v: 0, dx: 0 }
+    // Grabbing it mid-animation takes over from wherever it is.
+    if (st.busy) { st.anim?.stop(); st.busy = false }
+    st.gesture = { id: e.pointerId, base: Math.max(0, st.x), start: e.clientX, last: e.clientX, time: performance.now(), v: 0, dx: 0 }
     st.center = clamp((e.clientY - popup.current.getBoundingClientRect().top) / popup.current.offsetHeight, 0.15, 0.85)
     e.currentTarget.setPointerCapture(e.pointerId)
   }
@@ -192,7 +197,8 @@ export function MagmaDrawer(props: MagmaDrawerProps) {
     g.v = (e.clientX - g.last) / Math.max(1, now - g.time)
     g.last = e.clientX
     g.time = now
-    st.x = dx >= 0 ? Math.min(dx, width()) : f.resist ? -28 * (1 - Math.exp(dx / 100)) : 0
+    const pos = g.base + dx
+    st.x = pos >= 0 ? Math.min(pos, width()) : f.resist ? -28 * (1 - Math.exp(pos / 100)) : 0
     st.target = f.liquid ? clamp(dx * 0.35, -f.amp, f.amp) : 0
   }
   const up = (e: PointerEvent<HTMLElement>) => {
