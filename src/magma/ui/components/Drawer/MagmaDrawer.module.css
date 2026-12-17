@@ -4,7 +4,7 @@
 .backdrop { position: absolute; inset: 0; background: rgb(0 0 0 / 0.55); pointer-events: auto; }
 .drawer {
   position: absolute; top: 12px; right: 12px; bottom: 12px; display: flex; flex-direction: column; width: min(350px, calc(100% - 48px));
-  isolation: isolate; pointer-events: auto; color: var(--text-primary); will-change: transform;
+  isolation: isolate; pointer-events: auto; touch-action: pan-y; color: var(--text-primary); will-change: transform;
 }
 .drawer:focus { outline: none; }
 .surface { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; overflow: visible; pointer-events: none; filter: drop-shadow(-12px 0 25px rgb(0 0 0 / 0.3)); }

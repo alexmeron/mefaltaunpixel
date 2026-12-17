@@ -24,6 +24,8 @@ const DURATION: Record<MagmaDrawerVariant, number> = { magma: 480, soft: 300, fl
 interface Gesture { id: number; start: number; last: number; time: number; v: number; dx: number }
 /** Pulling the drawer this far to the left (px) dismisses it: it flies off to the right. */
 const PULL_DISMISS = 36
+/** A press on one of these belongs to the control, not to the drag. */
+const CONTROLS = 'button, a, input, textarea, select, label, [contenteditable], [role="slider"], [role="switch"], [role="checkbox"], [role="radio"], [role="tab"], [role="combobox"]'
 
 /**
  * Magma Drawer. Base UI gives the portal, focus trap, focus restoration, Escape and outside press;
@@ -171,7 +173,10 @@ export function MagmaDrawer(props: MagmaDrawerProps) {
 
   const down = (e: PointerEvent<HTMLElement>) => {
     const st = s.current
-    if (st.busy || !flags().drag || (e.target as HTMLElement).closest('button') || !popup.current) return
+    const target = e.target as Element
+    // Events from portalled children (menus) bubble here through React: only the drawer's own surface drags it.
+    if (st.busy || st.gesture || e.button !== 0 || !flags().drag || !popup.current?.contains(target) || target.closest(CONTROLS)) return
+    if (e.pointerType === 'mouse') e.preventDefault() // no text selection while pulling
     st.gesture = { id: e.pointerId, start: e.clientX, last: e.clientX, time: performance.now(), v: 0, dx: 0 }
     st.center = clamp((e.clientY - popup.current.getBoundingClientRect().top) / popup.current.offsetHeight, 0.15, 0.85)
     e.currentTarget.setPointerCapture(e.pointerId)
@@ -210,10 +215,10 @@ export function MagmaDrawer(props: MagmaDrawerProps) {
       <Dialog.Portal container={root ?? undefined}>
         <div className={`${scope.scope} ${styles.overlay}`}>
           <Dialog.Backdrop ref={backdrop} className={styles.backdrop} />
-          <Dialog.Popup ref={attachPopup} className={[styles.drawer, className].filter(Boolean).join(' ')} data-variant={variant} initialFocus={initialFocus}>
+          <Dialog.Popup ref={attachPopup} className={[styles.drawer, className].filter(Boolean).join(' ')} data-variant={variant} initialFocus={initialFocus} {...drag}>
             <svg className={styles.surface} aria-hidden><path ref={shape} className={styles.shape} /></svg>
-            <div className={styles.handle} hidden={!(props.dragToDismiss ?? DRAWER_DEFAULTS.dragToDismiss)} aria-hidden {...drag} />
-            <div className={styles.head} {...drag}>
+            <div className={styles.handle} hidden={!(props.dragToDismiss ?? DRAWER_DEFAULTS.dragToDismiss)} aria-hidden />
+            <div className={styles.head}>
               <Dialog.Close className={styles.close} aria-label={closeLabel}><X aria-hidden /></Dialog.Close>
               <Dialog.Title className={styles.title}>{title}</Dialog.Title>
               {description && <Dialog.Description className={styles.description}>{description}</Dialog.Description>}
