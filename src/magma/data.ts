@@ -27,6 +27,7 @@ const items: [string, MagmaSize][] = [
   ['Input', 'sm'],
   ['Stepper', 'sm'],
   ['Animated Icons', 'sm'],
+  ['File Upload', 'sm'],
 ];
 
 export const MAGMA_COMPONENTS: MagmaComponent[] = items.map(([name, size], i) => ({

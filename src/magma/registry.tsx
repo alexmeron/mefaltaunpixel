@@ -7,6 +7,7 @@ import { DialogDemo } from './demos/DialogDemo'
 import { DrawerDemo } from './demos/DrawerDemo'
 import { StepperDemo } from './demos/StepperDemo'
 import { AnimatedIconsDemo } from './demos/AnimatedIconsDemo'
+import { FileUploadDemo } from './demos/FileUploadDemo'
 import { TableDemo } from './demos/TableDemo'
 import { InputDemo } from './demos/InputDemo'
 import { CheckboxDemo } from './demos/CheckboxDemo';
@@ -41,4 +42,5 @@ export const DEMOS: Record<string, DemoEntry> = {
   drawer: { Demo: DrawerDemo },
   stepper: { Demo: StepperDemo },
   'animated-icons': { Demo: AnimatedIconsDemo },
+  'file-upload': { Demo: FileUploadDemo },
 }
