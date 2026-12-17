@@ -21,7 +21,7 @@ const renderTextWithLinks = (text: string) => {
   return mdParts.map((mdPart, i) => {
     const mdMatch = mdPart.match(/\[(.*?)\]\((.*?)\)/);
     if (mdMatch) {
-      const isInternal = mdMatch[2].startsWith('/') || mdMatch[2].includes('mefaltaunpixel.es');
+      const isInternal = !mdMatch[2].startsWith('mailto:') && (mdMatch[2].startsWith('/') || mdMatch[2].includes('mefaltaunpixel.es'));
       return (
         <a
           key={`md-${i}`}
@@ -67,7 +67,9 @@ const renderTextWithLinks = (text: string) => {
   });
 };
 
-const buildResponse = (messageText: string): string => getSoulResponse(messageText);
+const buildResponse = (messageText: string, lang?: string): string => {
+  return getSoulResponse(messageText, lang);
+};
 
 /* ─── Soul Right Drawer Component ─── */
 export const SoulOverlay = ({
@@ -102,14 +104,23 @@ export const SoulOverlay = ({
     const hour = new Date().getHours();
     let timeGreeting = "";
 
+    if (language === 'es') {
+      if (hour >= 5 && hour < 12) timeGreeting = "Buenos días";
+      else if (hour >= 12 && hour < 20) timeGreeting = "Buenas tardes";
+      else timeGreeting = "Buenas noches";
+      return `${timeGreeting}. <span translate="no">Soy Soul</span>.<br />¿Qué quieres saber sobre Álex?`;
+    }
+
     if (hour >= 5 && hour < 12) timeGreeting = "Good morning";
     else if (hour >= 12 && hour < 20) timeGreeting = "Good afternoon";
     else timeGreeting = "Good evening";
     return `${timeGreeting}. <span translate="no">I’m Soul</span>.<br />What do you want to know about Álex?`;
-  }, []);
+  }, [language]);
 
   const introText =
-    "Hi! I'm here to answer any questions about Alex, his experience, and the way he works. You can choose one of the suggested prompts or simply ask me anything you'd like to know.";
+    language === 'es'
+      ? "¡Hola! Estoy aquí para responder cualquier pregunta sobre Alex, su experiencia y su forma de trabajar. Puedes elegir uno de los prompts sugeridos o preguntarme directamente lo que quieras saber."
+      : "Hi! I'm here to answer any questions about Alex, his experience, and the way he works. You can choose one of the suggested prompts or simply ask me anything you'd like to know.";
 
   const SOUL_SUGGESTIONS = [
     { label: `👤 ${t('soul_suggestion_about')}`, key: "about" },
@@ -150,7 +161,7 @@ export const SoulOverlay = ({
     let isMounted = true;
     const timer = setTimeout(() => {
       if (!isMounted) return;
-      const response = buildResponse(trimmedInitial);
+      const response = buildResponse(trimmedInitial, language);
       const assistantMessage: Message = {
         id: `assistant-${Date.now()}`,
         role: 'assistant',
@@ -193,7 +204,7 @@ export const SoulOverlay = ({
     setIsTyping(true);
 
     setTimeout(() => {
-      const response = buildResponse(messageText.trim());
+      const response = buildResponse(messageText.trim(), language);
       const assistantMessage: Message = {
         id: `assistant-${Date.now()}`,
         role: 'assistant',
@@ -222,7 +233,7 @@ export const SoulOverlay = ({
           {imgMatch && (
             <img
               src={imgMatch[1]}
-              alt={'Soul illustration'}
+              alt={language === 'es' ? 'Ilustración de Soul' : 'Soul illustration'}
               className={styles['chat-image']}
             />
           )}
@@ -350,7 +361,7 @@ export const SoulOverlay = ({
               onClick={onClose}
               className={styles['soul-drawer-action-btn']}
               aria-label="Close drawer"
-              title={'Close'}
+              title={language === 'es' ? 'Cerrar' : 'Close'}
             >
               <X size={18} />
             </button>
@@ -363,7 +374,7 @@ export const SoulOverlay = ({
             <div className={styles['soul-avatar-wrapper']}>
               <img
                 src="/soul-mascot.png"
-                alt={'Soul mascot'}
+                alt={language === 'es' ? 'Mascota de Soul' : 'Soul mascot'}
                 className={styles['soul-avatar-img']}
               />
             </div>
@@ -439,7 +450,9 @@ export const SoulOverlay = ({
               onChange={(e) => setInput(e.target.value)}
               placeholder={
                 drawerPlaceholder ||
-                ('Ask anything about Álex')
+                (language === 'es'
+                  ? 'Pregunta cualquier cosa sobre Álex'
+                  : 'Ask anything about Álex')
               }
               className={soulPromptStyles['hero-prompt-input']}
             />

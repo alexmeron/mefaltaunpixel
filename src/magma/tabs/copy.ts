@@ -23,6 +23,28 @@ const copy = {
     soundDesc: 'Tabs in a real product context.',
     sound: { tabs: ['Now playing', 'Lyrics', 'Queue'], tablist: 'Player views', position: 'Position', volume: 'Volume', previous: 'Previous', next: 'Next', play: 'Play', pause: 'Pause' },
   },
+  es: {
+    lede: 'Unas tabs con indicador líquido: se estira, suelta su cola y aterriza con un pequeño muelle. Tres variantes, dos presets y todo ajustable.',
+    seoTitle: 'Magma Tabs — configurador de indicador líquido · Álex Salmerón',
+    seoDesc: 'Configurador interactivo de las Tabs de Magma: variantes pill, segmented y underline, con duración, adherencia, residuo, liberación y más.',
+    canvas: 'Lienzo interactivo',
+    hint: 'Pulsa una tab o arrastra el indicador',
+    copyConfig: 'Copiar configuración',
+    copied: 'Copiado',
+    play: 'Reproducir',
+    pause: 'Pausar',
+    custom: 'Personalizado',
+    preset: 'Preset',
+    presetNames: { silk: 'Silk', magma: 'Magma' },
+    variantNames: { pill: 'Pill', segmented: 'Segmented', underline: 'Underline' },
+    sections: { appearance: 'Apariencia', liquid: 'Movimiento líquido', advanced: 'Avanzado' },
+    fields: { variant: 'Variante', accent: 'Acento', slow: 'Cámara lenta · 3.5×' },
+    motion: { duration: 'Duración', adhesion: 'Adherencia', residue: 'Residuo', release: 'Liberación', neck: 'Cuello', elasticity: 'Elasticidad', amplitude: 'Amplitud', frequency: 'Frecuencia', decay: 'Decaimiento' },
+    demoTabs: ['Resumen', 'Actividad', 'Ajustes', 'Más'],
+    soundTitle: 'Magma Sound',
+    soundDesc: 'Tabs en un contexto de producto real.',
+    sound: { tabs: ['Sonando', 'Letra', 'Cola'], tablist: 'Vistas del reproductor', position: 'Posición', volume: 'Volumen', previous: 'Anterior', next: 'Siguiente', play: 'Reproducir', pause: 'Pausar' },
+  },
 } as const
 
 export const getCopy = (language: Language) => copy[language]

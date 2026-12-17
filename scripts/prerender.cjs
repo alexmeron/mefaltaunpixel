@@ -50,7 +50,7 @@ const REDIRECTS = {
   ...LEGACY,
   en: '',
   ...Object.fromEntries(ROUTES.filter(r => r.path).map(r => [`en/${r.path}`, r.path])),
-  ...Object.fromEntries(Object.entries(LEGACY).flatMap(([from, to]) => [[`en/${from}`, to]])),
+  ...Object.fromEntries(Object.entries(LEGACY).flatMap(([from, to]) => [[`en/${from}`, to], [`es/${from}`, `es/${to}`]])),
 };
 
 function writePage(routePath, html) {
@@ -91,48 +91,55 @@ async function prerender() {
   );
 
   for (const route of ROUTES) {
-    const pathname = `/${route.path}`.replace(/(.)\/$/, '$1');
-    const { html: markup, meta } = await render(pathname);
-    if (!meta.title || !meta.description) throw new Error(`No SEO metadata for ${pathname}`);
+    for (const lang of ['en', 'es']) {
+      const pathname = `${lang === 'es' ? '/es' : ''}/${route.path}`.replace(/(.)\/$/, '$1');
+      const { html: markup, meta } = await render(pathname);
+      if (!meta.title || !meta.description) throw new Error(`No SEO metadata for ${pathname}`);
 
-    const canonical = urlFor(pathname);
-    const seoLinks = [
-      `<link rel="canonical" href="${canonical}" />`,
-      ...[...new Set(route.module ? cssFor(manifest, route.module) : [])]
-        .filter(file => !template.includes(file))
-        .map(file => `<link rel="stylesheet" crossorigin href="/${file}">`),
-      // Entrance animations start hidden; without JavaScript they must be visible
-      '<noscript><style>#root [style*="opacity:0"]{opacity:1!important;transform:none!important}</style></noscript>',
-    ].join('\n    ');
+      const canonical = urlFor(pathname, lang);
+      const seoLinks = [
+        `<link rel="canonical" href="${canonical}" />`,
+        `<link rel="alternate" hreflang="en" href="${urlFor(pathname, 'en')}" />`,
+        `<link rel="alternate" hreflang="es" href="${urlFor(pathname, 'es')}" />`,
+        `<link rel="alternate" hreflang="x-default" href="${urlFor(pathname, 'en')}" />`,
+        ...[...new Set(route.module ? cssFor(manifest, route.module) : [])]
+          .filter(file => !template.includes(file))
+          .map(file => `<link rel="stylesheet" crossorigin href="/${file}">`),
+        // Entrance animations start hidden; without JavaScript they must be visible
+        '<noscript><style>#root [style*="opacity:0"]{opacity:1!important;transform:none!important}</style></noscript>',
+      ].join('\n    ');
 
-    let html = template
-      .replace(/<html lang=".*?">/, '<html lang="en">')
-      .replace(/<title>.*?<\/title>/, () => `<title>${escapeAttr(meta.title)}</title>`)
-      .replace(
-        /(<script type="application\/ld\+json" id="schema-person">)[\s\S]*?(<\/script>)/,
-        (_, start, end) => start + JSON.stringify(buildSchema(meta.description)).replace(/</g, '\\u003c') + end
-      );
-    html = setMeta(html, 'name="description"', meta.description);
-    for (const prefix of ['property="og:', 'property="twitter:']) {
-      html = setMeta(html, `${prefix}title"`, meta.title);
-      html = setMeta(html, `${prefix}description"`, meta.description);
-      html = setMeta(html, `${prefix}url"`, canonical);
+      let html = template
+        .replace(/<html lang=".*?">/, `<html lang="${lang}">`)
+        .replace(/<title>.*?<\/title>/, () => `<title>${escapeAttr(meta.title)}</title>`)
+        .replace(
+          /(<script type="application\/ld\+json" id="schema-person">)[\s\S]*?(<\/script>)/,
+          (_, start, end) => start + JSON.stringify(buildSchema(meta.description)).replace(/</g, '\\u003c') + end
+        );
+      html = setMeta(html, 'name="description"', meta.description);
+      for (const prefix of ['property="og:', 'property="twitter:']) {
+        html = setMeta(html, `${prefix}title"`, meta.title);
+        html = setMeta(html, `${prefix}description"`, meta.description);
+        html = setMeta(html, `${prefix}url"`, canonical);
+      }
+      html = setMeta(html, 'property="og:locale"', lang === 'es' ? 'es_ES' : 'en_US');
+      html = setMeta(html, 'property="og:locale:alternate"', lang === 'es' ? 'en_US' : 'es_ES');
+      // Stylesheets go after the main one to keep the cascade order of the client
+      html = html.replace('<!-- SEO_LINKS -->', '').replace('</head>', () => `  ${seoLinks}\n  </head>`);
+      html = html.replace('<div id="root"></div>', () => `<div id="root">${markup}</div>`);
+
+      writePage(pathname.slice(1), html);
+      console.log(`Pre-rendered: ${canonical}`);
     }
-    html = setMeta(html, 'property="og:locale"', 'en_US');
-    // Stylesheets go after the main one to keep the cascade order of the client
-    html = html.replace('<!-- SEO_LINKS -->', '').replace('</head>', () => `  ${seoLinks}\n  </head>`);
-    html = html.replace('<div id="root"></div>', () => `<div id="root">${markup}</div>`);
-
-    writePage(pathname.slice(1), html);
-    console.log(`Pre-rendered: ${canonical}`);
   }
 
   // Instant redirects for legacy URLs: search engines treat them as permanent
   for (const [from, to] of Object.entries(REDIRECTS)) {
-    const target = urlFor(`/${to}`);
+    const lang = to.startsWith('es/') ? 'es' : 'en';
+    const target = urlFor(`/${to}`, lang);
     const local = new URL(target).pathname;
     writePage(from, `<!doctype html>
-<html lang="en">
+<html lang="${lang}">
 <head>
 <meta charset="UTF-8">
 <title>Álex Salmerón</title>
@@ -174,9 +181,9 @@ function generateSitemap(urlFor) {
   let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
   xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
 
-  pages.forEach(page => {
+  pages.flatMap(page => ['en', 'es'].map(lang => ({ ...page, lang }))).forEach(page => {
     xml += '  <url>\n';
-    xml += `    <loc>${urlFor(`/${page.path}`)}</loc>\n`;
+    xml += `    <loc>${urlFor(`/${page.path}`, page.lang)}</loc>\n`;
     xml += `    <priority>${page.priority}</priority>\n`;
     xml += `    <changefreq>${page.changefreq}</changefreq>\n`;
     xml += '  </url>\n';

@@ -1,5 +1,6 @@
 import React, { useState, useCallback } from 'react';
 import { ArrowRight, ArrowUp, ArrowDown, ArrowLeft } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 import { fireConfetti } from '../utils/confetti';
 import styles from './HeroStatement.module.css';
 
@@ -118,7 +119,24 @@ const InlineStars = () => {
 
 // ── Main ──────────────────────────────────────────────────────────────────────
 export const HeroStatement = () => {
-  
+  const { language } = useLanguage();
+
+  if (language === 'es') {
+    return (
+      <p className={styles['hero-statement-text']}>
+        Diseñador de producto con{' '}
+        <InlineCounter />{' '}
+        años de experiencia, combinando{' '}
+        <InlineColorDot />{' '}
+        diseño de producto,{' '}
+        <InlineToggle />{' '}
+        sistemas de diseño y flujos de trabajo potenciados por IA para ayudar a equipos{' '}
+        <InlineIconBtn />{' '}
+        a construir mejores productos digitales, trabajar de forma más eficiente y escalar con consistencia.{' '}
+        <InlineStars />
+      </p>
+    );
+  }
 
   return (
     <p className={styles['hero-statement-text']}>

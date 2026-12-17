@@ -21,7 +21,7 @@ const LogoIcon = () => (
 export const Header = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { localize, t } = useLanguage();
+  const { language, setLanguage, localize, t } = useLanguage();
   const { isOpen: isOverlayOpen, closeOverlay } = useSoulOverlay();
 
   const [isScrolled, setIsScrolled] = React.useState(false);
@@ -148,6 +148,25 @@ export const Header = () => {
               <button className={styles['theme-toggle']} onClick={toggleTheme} aria-label="Toggle theme">
                 {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
               </button>
+              <div className={styles['header-lang-switcher']} role="group" aria-label="Language selector">
+                <button 
+                  type="button" 
+                  className={`${styles['lang-btn']} ${language === 'es' ? styles['is-active'] : ''}`}
+                  onClick={() => setLanguage('es')}
+                  aria-label="Ver web en Español"
+                >
+                  ES
+                </button>
+                <span className={styles['lang-sep']}>/</span>
+                <button 
+                  type="button" 
+                  className={`${styles['lang-btn']} ${language === 'en' ? styles['is-active'] : ''}`}
+                  onClick={() => setLanguage('en')}
+                  aria-label="View site in English"
+                >
+                  EN
+                </button>
+              </div>
             </div>
 
             <div className={`${styles['mobile-only']} ${styles['menu-trigger']}`} onClick={() => setIsMenuOpen(!isMenuOpen)} aria-label="Toggle menu" role="button">
@@ -191,11 +210,21 @@ export const Header = () => {
                     window.location.href = ['mailto:', 'pixel', '@', 'mefaltaunpixel.es'].join('');
                   }}
                 >
-                  {'Contact'}
+                  {language === 'es' ? 'Contacto' : 'Contact'}
                 </a>
               </nav>
 
               <div className={styles['mobile-controls']}>
+                <div 
+                  className={styles['mobile-control-item']} 
+                  onClick={() => setLanguage(language === 'es' ? 'en' : 'es')}
+                  style={{ cursor: 'pointer' }}
+                >
+                  <span>{language === 'es' ? 'Idioma' : 'Language'}</span>
+                  <span className="mobile-lang-tag" style={{ fontSize: '15px', fontWeight: 600 }}>
+                    {language === 'es' ? 'ES' : 'EN'}
+                  </span>
+                </div>
                 <div className={styles['mobile-control-item']} onClick={toggleTheme}>
                   <span>{theme === 'light' ? t('theme_dark') : t('theme_light')}</span>
                   {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}

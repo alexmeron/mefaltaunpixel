@@ -7,13 +7,14 @@ import { MagmaShell } from './MagmaShell';
 import styles from './Magma.module.css';
 
 export const MagmaPage = () => {
-  const { localize } = useLanguage();
+  const { language, localize } = useLanguage();
+  const x = (en: string, es: string) => (language === 'es' ? es : en);
 
   return (
     <MagmaShell>
       <SEO
         title="Motion Design System - Magma"
-        description={'Magma is a motion design system: React interface components with liquid physics, tactile interactions and precise animation you can feel.'}
+        description={x('Magma is a motion design system: React interface components with liquid physics, tactile interactions and precise animation you can feel.', 'Magma es un sistema de diseño de motion: componentes de interfaz en React con física líquida, interacciones táctiles y una animación precisa que se siente.')}
       />
 
       <main id="top">
@@ -23,7 +24,7 @@ export const MagmaPage = () => {
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <line x1="19" y1="12" x2="5" y2="12" /><polyline points="12 19 5 12 12 5" />
               </svg>
-              <span>Back to projects</span>
+              <span>{x('Back to projects', 'Volver a proyectos')}</span>
             </Link>
 
             <div className={styles.titleRow}>
@@ -35,14 +36,14 @@ export const MagmaPage = () => {
               <h1 className={styles.title}>Magma</h1>
             </div>
 
-            <p className={styles.lead}>A motion design system of components with liquid physics, designed to be felt</p>
-            <p className={styles.body}>A collection of 17 carefully crafted components, exploring interaction, motion and visual precision.</p>
+            <p className={styles.lead}>{x('A motion design system of components with liquid physics, designed to be felt', 'Un sistema de diseño de motion con componentes de física líquida, pensados para sentirse')}</p>
+            <p className={styles.body}>{x('A collection of 17 carefully crafted components, exploring interaction, motion and visual precision.', 'Una colección de 17 componentes hechos con mimo, que exploran la interacción, el movimiento y la precisión visual.')}</p>
 
             <div className={styles.metaStrip}>
               <div className={styles.metaGroup}>
-                <div className={styles.metaItem}><span className={styles.metaLabel}>Category</span><span className={styles.metaValue}>Design System</span></div>
-                <div className={styles.metaItem}><span className={styles.metaLabel}>Year</span><span className={styles.metaValue}>2026</span></div>
-                <div className={styles.metaItem}><span className={styles.metaLabel}>Role</span><span className={styles.metaValue}>Designer &amp; Developer</span></div>
+                <div className={styles.metaItem}><span className={styles.metaLabel}>{x('Category', 'Categoría')}</span><span className={styles.metaValue}>Design System</span></div>
+                <div className={styles.metaItem}><span className={styles.metaLabel}>{x('Year', 'Año')}</span><span className={styles.metaValue}>2026</span></div>
+                <div className={styles.metaItem}><span className={styles.metaLabel}>{x('Role', 'Rol')}</span><span className={styles.metaValue}>Designer &amp; Developer</span></div>
               </div>
             </div>
           </motion.div>
@@ -51,20 +52,20 @@ export const MagmaPage = () => {
         <Gallery />
 
         <section className={styles.closing}>
-          <h2 className={styles.closingTitle}>Motion with purpose. Details that make a difference.</h2>
+          <h2 className={styles.closingTitle}>{x('Motion with purpose. Details that make a difference.', 'Movimiento con propósito. Detalles que marcan la diferencia.')}</h2>
           <p className={styles.closingText}>
-            Magma is a study in restraint. Seventeen components, each one tuned until the details stop being noticeable and start being felt.
+            {x('Magma is a study in restraint. Seventeen components, each one tuned until the details stop being noticeable and start being felt.', 'Magma es un ejercicio de contención. Diecisiete componentes, cada uno afinado hasta que los detalles dejan de verse y empiezan a sentirse.')}
           </p>
         </section>
       </main>
 
       <footer className={styles.footer}>
         <div className={styles.footerInner}>
-          <p>Designed and built by Alex Salmerón.</p>
+          <p>{x('Designed and built by Alex Salmerón.', 'Diseñado y desarrollado por Alex Salmerón.')}</p>
           <nav className={styles.footerLinks} aria-label="Footer">
             <Link to={localize('/')}>Portfolio</Link>
-            <Link to={localize('/projects')}>Projects</Link>
-            <Link to={localize('/resources')}>Resources</Link>
+            <Link to={localize('/projects')}>{x('Projects', 'Proyectos')}</Link>
+            <Link to={localize('/resources')}>{x('Resources', 'Recursos')}</Link>
           </nav>
         </div>
       </footer>

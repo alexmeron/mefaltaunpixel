@@ -6,7 +6,17 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://mefaltaunpixel.es/es/</loc>
+    <priority>1.0</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://mefaltaunpixel.es/projects/</loc>
+    <priority>0.9</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://mefaltaunpixel.es/es/projects/</loc>
     <priority>0.9</priority>
     <changefreq>weekly</changefreq>
   </url>
@@ -16,7 +26,17 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://mefaltaunpixel.es/es/projects/magma/</loc>
+    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://mefaltaunpixel.es/projects/magma/slider/</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://mefaltaunpixel.es/es/projects/magma/slider/</loc>
     <priority>0.7</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -26,7 +46,17 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://mefaltaunpixel.es/es/projects/magma/switch/</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://mefaltaunpixel.es/projects/magma/tabs/</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://mefaltaunpixel.es/es/projects/magma/tabs/</loc>
     <priority>0.7</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -36,7 +66,17 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://mefaltaunpixel.es/es/projects/magma/animated-icons/</loc>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://mefaltaunpixel.es/projects/magma/button/</loc>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://mefaltaunpixel.es/es/projects/magma/button/</loc>
     <priority>0.6</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -46,7 +86,17 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://mefaltaunpixel.es/es/projects/magma/input/</loc>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://mefaltaunpixel.es/projects/magma/tabs/</loc>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://mefaltaunpixel.es/es/projects/magma/tabs/</loc>
     <priority>0.6</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -56,7 +106,17 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://mefaltaunpixel.es/es/projects/magma/tooltip/</loc>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://mefaltaunpixel.es/projects/magma/toast/</loc>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://mefaltaunpixel.es/es/projects/magma/toast/</loc>
     <priority>0.6</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -66,7 +126,17 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://mefaltaunpixel.es/es/projects/magma/table/</loc>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://mefaltaunpixel.es/about/</loc>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://mefaltaunpixel.es/es/about/</loc>
     <priority>0.8</priority>
     <changefreq>weekly</changefreq>
   </url>
@@ -76,7 +146,17 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://mefaltaunpixel.es/es/resources/</loc>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://mefaltaunpixel.es/project/waykout/</loc>
+    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://mefaltaunpixel.es/es/project/waykout/</loc>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -86,12 +166,27 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://mefaltaunpixel.es/es/project/animal-rescue/</loc>
+    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://mefaltaunpixel.es/project/gaztelugatxe-tracker/</loc>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://mefaltaunpixel.es/es/project/gaztelugatxe-tracker/</loc>
+    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://mefaltaunpixel.es/project/dribbble/</loc>
+    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://mefaltaunpixel.es/es/project/dribbble/</loc>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>

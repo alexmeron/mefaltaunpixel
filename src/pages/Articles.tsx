@@ -13,9 +13,11 @@ interface Article {
   date: string;
   readTime: string;
   title: {
+    es: string;
     en: string;
   };
   excerpt: {
+    es: string;
     en: string;
   };
   image: string;
@@ -28,9 +30,11 @@ const ARTICLES: Article[] = [
     date: 'Apr 24, 2024',
     readTime: '8',
     title: {
+      es: 'Sistemas de Diseño a escala: El caso Xnorb',
       en: 'Design Systems at Scale: The Xnorb Case'
     },
     excerpt: {
+      es: 'Cómo construimos un sistema que permite a más de 50 diseñadores trabajar de forma síncrona sin perder la consistencia.',
       en: 'How we built a system that allows more than 50 designers to work synchronously without losing consistency.'
     },
     image: '/original-ds.webp',
@@ -41,9 +45,11 @@ const ARTICLES: Article[] = [
     date: 'Mar 12, 2024',
     readTime: '12',
     title: {
+      es: 'Figma Variables: Un cambio de paradigma en el flujo de diseño',
       en: 'Figma Variables: A Paradigm Shift in Design Workflow'
     },
     excerpt: {
+      es: 'Guía completa sobre cómo implementar variables para mejorar el traspaso a desarrollo y la flexibilidad del producto.',
       en: 'Comprehensive guide on how to implement variables to improve development handoff and product flexibility.'
     },
     image: iconsVar,
@@ -54,9 +60,11 @@ const ARTICLES: Article[] = [
     date: 'Jan 15, 2024',
     readTime: '6',
     title: {
+      es: 'El futuro del Diseño de Producto en la era de la IA',
       en: 'The Future of Product Design in the AI Era'
     },
     excerpt: {
+      es: 'Reflexiones sobre cómo la inteligencia artificial está redefiniendo nuestro rol como diseñadores y creadores.',
       en: 'Reflections on how artificial intelligence is redefining our role as designers and creators.'
     },
     image: modesImg,

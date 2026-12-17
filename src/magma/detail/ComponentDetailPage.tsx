@@ -21,6 +21,15 @@ const copy = {
     prev: 'Previous',
     next: 'Next',
   },
+  es: {
+    back: 'Magma',
+    eyebrow: (n: string) => `Componente ${n}`,
+    lede: (name: string) => `Una vista interactiva del componente ${name}.`,
+    seoTitle: (name: string) => `Magma ${name} — componente de React · Álex Salmerón`,
+    seoDesc: (name: string) => `Vista interactiva del componente ${name} de Magma, una colección de 17 componentes de React.`,
+    prev: 'Anterior',
+    next: 'Siguiente',
+  },
 } as const;
 
 export const ComponentDetailPage = () => {

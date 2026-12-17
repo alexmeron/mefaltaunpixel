@@ -5,7 +5,7 @@ import pageLayoutStyles from '../styles/pageLayout.module.css';
 
 export const Skills = () => {
 
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   return (
     <>
 
@@ -42,7 +42,7 @@ export const Skills = () => {
                 e.currentTarget.href = ['mailto:', 'pixel', '@', 'mefaltaunpixel.es'].join('');
               }}
               className={`${styles['footer-bold']} ${styles['footer-email']}`}
-              title={'Send email'}
+              title={language === 'es' ? 'Enviar correo' : 'Send email'}
             >
               <span className={styles['email-obfuscated']}>se.lexipnuatlafem@lexip</span>
             </a>

@@ -1,10 +1,15 @@
 import React, { createContext, useContext, useEffect } from 'react';
 
-// The site is English only. The context stays as the single place for shared strings and paths.
-export type Language = 'en';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { getLanguage, localizePath } from '../i18n';
+
+export const LANGUAGE_CHOICE_KEY = 'mefaltaunpixel_lang';
+
+export type Language = 'es' | 'en';
 
 interface LanguageContextType {
   language: Language;
+  setLanguage: (lang: Language) => void;
   localize: (path: string) => string;
   t: (key: string) => string;
 }
@@ -12,10 +17,93 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const language: Language = 'en';
-  const localize = (path: string) => path;
+  const location = useLocation();
+  const navigate = useNavigate();
+  const language = getLanguage(location.pathname);
+
+  // Only called on an explicit choice (header selector or suggestion banner)
+  const setLanguage = (lang: Language) => {
+    try {
+      localStorage.setItem(LANGUAGE_CHOICE_KEY, lang);
+    } catch {
+      // Storage can be blocked; switching must still work
+    }
+    if (lang !== language) {
+      navigate(localizePath(location.pathname, lang) + location.search + location.hash);
+    }
+  };
+
+  const localize = (path: string) => localizePath(path, language);
 
   const translations: Record<Language, Record<string, string>> = {
+    es: {
+      nav_hello: "Hola",
+      nav_projects: "Proyectos",
+      nav_about: "Sobre mí",
+      nav_resources: "Recursos",
+      nav_soul: "Soul",
+      nav_work: "Hola",
+      nav_articles: "Artículos",
+      nav_resume: "CV",
+      hero_title: "Hola, soy Álex ⚡",
+      hero_subtitle: "Senior Product Designer — Product Strategy & Design Systems",
+      hero_statement: "Diseñador de producto con más de 15 años de experiencia, combinando diseño de producto, sistemas de diseño y flujos de trabajo potenciados por IA para ayudar a equipos a construir mejores productos digitales, trabajar de forma más eficiente y escalar con consistencia.",
+      waykout_title: "Waykout",
+      waykout_desc: "Rediseñando la forma en que los viajeros descubren destinos auténticos en España.",
+      helix_title: "85 UI Kit",
+      helix_desc: "Un UI kit completo y robusto creado para unificar la experiencia de marca, acelerar los flujos de diseño y desarrollo, y garantizar la consistencia en múltiples productos digitales.",
+      skills_intro: "Metodologías, herramientas y áreas de especialización",
+      footer_intro: "¿Tienes un proyecto en mente, una oportunidad que comentar o simplemente quieres saludar?",
+      footer_about_work: "Para más detalles sobre mi trabajo,",
+      footer_reach: "Conecta conmigo en",
+      footer_explore: "o explora más en",
+      footer_question: "¿Tienes una pregunta, una idea o te falta un pixel? Escríbeme a",
+      soul_placeholder: "Pregunta cualquier cosa sobre Álex",
+      soul_greeting: "Hola. Soy Soul. ¿Qué quieres saber sobre Álex?",
+      soul_suggestion_about: "Sobre Álex",
+      soul_suggestion_current: "Rol actual",
+      soul_suggestion_skills: "Habilidades",
+      soul_suggestion_located: "Ubicación",
+      soul_suggestion_bronx: "¿Quién es Bronx?",
+      soul_suggestion_social: "Redes",
+      soul_send: "ENVIAR",
+      footer_contact: "Hablemos de tu próximo proyecto",
+      footer_email: "Enviar Email",
+      theme_dark: "Modo Oscuro",
+      theme_light: "Modo Claro",
+      footer_rights: "© 2025 Álex Salmerón. Todos los derechos reservados.",
+      // SEO ES
+      seo_home_title: "Álex Salmerón - Diseñador de Producto Senior",
+      seo_home_desc: "Portfolio de Álex Salmerón, diseñador de producto senior en Murcia, especializado en sistemas de diseño y DesignOps. Descubre mis proyectos de diseño y herramientas para Figma.",
+      seo_about_title: "Sobre Álex Salmerón — Senior Product Designer & DesignOps",
+      seo_about_desc: "Conoce la trayectoria de +15 años de Álex Salmerón en diseño de producto. Especialista en Design Systems, Figma y UI escalable. Apasionado de la vida activa.",
+      seo_soul_title: "Soul AI | Álex Salmerón - Asistente Personal de Diseño",
+      seo_soul_desc: "Interactúa con Soul, mi IA personalizada. Resuelve dudas sobre mi experiencia en Design Systems, metodología de trabajo y proyectos de diseño de producto.",
+      seo_project_suffix: " | Proyecto de Diseño de Producto por Álex Salmerón",
+      seo_articles_title: "Artículos | Álex Salmerón - Product Designer",
+      seo_articles_desc: "Lee mis últimos artículos sobre sistemas de diseño, flujos de trabajo en Figma y el futuro del diseño de producto.",
+      // Lab Section ES
+      lab_title: "Un pequeño espacio para experimentar sin restricciones y compartir recursos con la comunidad. Utilizado por más de 1000 diseñadores en todo el mundo.",
+      lab_badge_plugin: "Figma Plugin",
+      lab_badge_resource: "Resources",
+      lab_try_figma: "Pruébalo en Figma",
+      lab_item1_title: "Log de cambios en tiempo real para variables de Figma.",
+      lab_item1_desc: "Rastrea cada actualización, autor y valor, directamente dentro de tu archivo.",
+      lab_item2_title: "Crea y gestiona modos de variables ilimitados en Figma.",
+      lab_item2_desc: "Construye sistemas de diseño escalables, flexibles y consistentes, sin límites de plan.",
+      lab_item3_title: "Encuentra y gestiona todos tus componentes en un solo lugar.",
+      lab_item3_desc: "Localiza instancias al instante y mira dónde se están usando en todo tu archivo.",
+      lab_item4_title: "Controla toda tu librería de iconos con variables.",
+      lab_item4_desc: "Asegura la consistencia y actualizaciones flexibles en todos tus proyectos.",
+      lab_item5_title: "Documentación de flujos de usuario en Figma.",
+      lab_item5_desc: "Anotaciones sobre flujos y comportamiento de componentes para reducir la brecha entre diseño y desarrollo.",
+      lab_item6_title: "Estructura para documentar componentes.",
+      lab_item6_desc: "Flujo de trabajo en Figma para crear librerías de componentes comprensibles y mantenibles.",
+      articles_title: "Artículos",
+      articles_subtitle: "Compartiendo pensamientos sobre diseño, tecnología y flujos de trabajo.",
+      articles_min_read: "min de lectura",
+      articles_read_more: "Leer más"
+    },
     en: {
       nav_hello: "Hello",
       nav_projects: "Projects",
@@ -87,7 +175,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   };
 
   const t = (key: string): string => {
-    return translations[language][key] || key;
+    return translations[language]?.[key] || translations['en']?.[key] || key;
   };
 
   useEffect(() => {
@@ -95,7 +183,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   }, [language]);
 
   return (
-    <LanguageContext.Provider value={{ language, localize, t }}>
+    <LanguageContext.Provider value={{ language, setLanguage, localize, t }}>
       {children}
     </LanguageContext.Provider>
   );

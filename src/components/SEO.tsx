@@ -12,8 +12,9 @@ interface SEOProps {
 export const SEO: React.FC<SEOProps> = ({ title, description }) => {
   const location = useLocation();
   const { language } = useLanguage();
-  const canonicalUrl = urlFor(location.pathname);
-  const englishUrl = urlFor(location.pathname);
+  const canonicalUrl = urlFor(location.pathname, language);
+  const englishUrl = urlFor(location.pathname, 'en');
+  const spanishUrl = urlFor(location.pathname, 'es');
 
   // Effects do not run when prerendering, so hand the values over during render
   const collected = useContext(SeoCollector);
@@ -58,7 +59,9 @@ export const SEO: React.FC<SEOProps> = ({ title, description }) => {
     updateMeta('meta[property="og:description"]', 'content', description);
     updateMeta('meta[property="og:type"]', 'content', 'website');
     updateMeta('meta[property="og:url"]', 'content', canonicalUrl);
-    updateMeta('meta[property="og:locale"]', 'content', 'en_US');
+    updateMeta('meta[property="og:locale"]', 'content', language === 'es' ? 'es_ES' : 'en_US');
+
+    updateMeta('meta[property="og:locale:alternate"]', 'content', language === 'es' ? 'en_US' : 'es_ES');
 
     // Twitter Card
     updateMeta('meta[property="twitter:title"]', 'content', title);
@@ -69,7 +72,7 @@ export const SEO: React.FC<SEOProps> = ({ title, description }) => {
     updateLink('canonical', canonicalUrl);
 
     // Alternate language versions
-    [['en', englishUrl], ['x-default', englishUrl]].forEach(([hreflang, href]) => {
+    [['en', englishUrl], ['es', spanishUrl], ['x-default', englishUrl]].forEach(([hreflang, href]) => {
       let element = document.querySelector(`link[rel="alternate"][hreflang="${hreflang}"]`);
       if (!element) {
         element = document.createElement('link');
@@ -79,7 +82,7 @@ export const SEO: React.FC<SEOProps> = ({ title, description }) => {
       }
       element.setAttribute('href', href);
     });
-  }, [title, description, canonicalUrl, englishUrl, language]);
+  }, [title, description, canonicalUrl, englishUrl, spanishUrl, language]);
 
   useEffect(() => {
     // Schema.org Person JSON-LD

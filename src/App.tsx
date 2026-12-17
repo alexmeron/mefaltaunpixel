@@ -8,6 +8,7 @@ import { About, Magma, MagmaCheckbox, MagmaComponent, MagmaSelect, MagmaSlider, 
 import { FloatingSoulBar } from './components/FloatingSoulBar';
 import { SoulOverlay } from './components/SoulOverlay';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
+import { LanguageSuggestion } from './components/LanguageSuggestion';
 import { stripLanguage } from './i18n';
 import { SoulOverlayProvider, useSoulOverlay } from './context/SoulOverlayContext';
 
@@ -27,7 +28,8 @@ const AppContent = () => {
   const { isOpen, closeOverlay, initialQuery, overlayId } = useSoulOverlay();
   const location = useLocation();
   const { localize } = useLanguage();
-  const pagePath = location.pathname;
+  // Routes are declared once; /es/... renders the same tree, so switching language does not remount it
+  const pagePath = stripLanguage(location.pathname);
 
   // Close drawer if navigating to another page (e.g. project detail)
   useEffect(() => {
@@ -36,16 +38,12 @@ const AppContent = () => {
     }
   }, [pagePath]);
 
-  // The Spanish site is gone: old /es/... URLs go to their English page
-  if (stripLanguage(location.pathname) !== location.pathname) {
-    return <Navigate to={stripLanguage(location.pathname) + location.search + location.hash} replace />;
-  }
-
   return (
     <>
+      <LanguageSuggestion />
       <Header />
       <Suspense fallback={null}>
-        <Routes>
+        <Routes location={{ ...location, pathname: pagePath }}>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/soul" element={<Navigate to={localize('/')} replace />} />

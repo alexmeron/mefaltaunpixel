@@ -3,6 +3,7 @@ import { InspectorPanel, InspectorSection } from '../inspector'
 import { Slider, scope } from '../ui'
 import type { GummyLive } from './GummyScene'
 import styles from './GummyLab.module.css'
+import { useLanguage } from '../../context/LanguageContext'
 
 // Three.js only ever loads from here, and only once the section is near the viewport.
 const GummyScene = lazy(() => import('./GummyScene'))
@@ -10,6 +11,8 @@ const GummyScene = lazy(() => import('./GummyScene'))
 const copy = {
   en: { title: 'Gummy Lab', desc: 'A little experiment in shape, material and motion.', panel: 'Properties', viewer: 'Interactive 3D gummy bear. Drag to rotate.', noGl: '3D preview is not available on this device.', loading: 'Loading…',
     scale: 'Scale', rotation: 'Rotation', squish: 'Squish', transparency: 'Transparency', roughness: 'Roughness', hue: 'Hue' },
+  es: { title: 'Gummy Lab', desc: 'Un pequeño experimento de forma, material y movimiento.', panel: 'Propiedades', viewer: 'Osito de gominola 3D interactivo. Arrastra para girarlo.', noGl: 'La vista 3D no está disponible en este dispositivo.', loading: 'Cargando…',
+    scale: 'Escala', rotation: 'Rotación', squish: 'Aplastar', transparency: 'Transparencia', roughness: 'Rugosidad', hue: 'Tono' },
 }
 
 const DEFAULTS = { scale: 100, rotation: 15, squish: 0, transparency: 65, roughness: 22, hue: 15 }
@@ -41,7 +44,8 @@ const DAMPING = 11
 
 export function GummyLab() {
   
-  const t = copy['en']
+  const { language } = useLanguage()
+  const t = copy[language]
   const theme = useSyncExternalStore(subscribeTheme, readTheme, () => 'light')
 
   const [values, setValues] = useState<Values>(DEFAULTS)

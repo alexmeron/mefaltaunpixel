@@ -9,7 +9,7 @@ import homeHeroStyles from '../styles/homeHero.module.css';
 import soulPromptStyles from '../styles/soulPrompt.module.css';
 
 export const Hero = () => {
-  const { t, localize } = useLanguage();
+  const { t, language, localize } = useLanguage();
   const { openOverlay } = useSoulOverlay();
   const [query, setQuery] = useState('');
   const placeholder = useSoulPlaceholder(query);
@@ -59,7 +59,7 @@ export const Hero = () => {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={placeholder}
-            aria-label="Ask Soul about Álex"
+            aria-label={language === 'es' ? 'Pregunta a Soul sobre Álex' : 'Ask Soul about Álex'}
           />
           <div className={soulPromptStyles['hero-prompt-actions']}>
             <button
@@ -74,7 +74,7 @@ export const Hero = () => {
           </div>
         </form>
         <Link to={localize('/projects/magma')} className={styles['hero-magma-pill']}>
-          <span className={styles['hero-magma-pill-badge']}>New</span>
+          <span className={styles['hero-magma-pill-badge']}>{language === 'es' ? 'Nuevo' : 'New'}</span>
           Magma Motion Design System
           <ArrowRight size={14} />
         </Link>

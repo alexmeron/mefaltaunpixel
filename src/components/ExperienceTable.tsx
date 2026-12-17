@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { useLanguage } from '../context/LanguageContext';
 import styles from './ExperienceTable.module.css';
 
 const EXPERIENCE = [
@@ -14,7 +15,10 @@ const EXPERIENCE = [
   { company: 'Pangea e-Solutions', role: 'Graphic & Web Designer', period: '2007 – 2010' }
 ];
 
-export const ExperienceTable = () => (
+export const ExperienceTable = () => {
+  const { language } = useLanguage();
+  const es = language === 'es';
+  return (
   <motion.section
     className={styles['experience-section']}
     initial={{ opacity: 0, y: 30 }}
@@ -22,7 +26,7 @@ export const ExperienceTable = () => (
     viewport={{ once: true }}
     transition={{ duration: 0.8 }}
   >
-    <h2 className={styles['experience-title']}>Product Design Experience</h2>
+    <h2 className={styles['experience-title']}>{es ? 'Experiencia en Product Design' : 'Product Design Experience'}</h2>
     <table className={styles['experience-table']}>
       <tbody>
         {EXPERIENCE.map((item) => (
@@ -31,10 +35,11 @@ export const ExperienceTable = () => (
               <h3 className={styles['experience-company-name']}>{item.company}</h3>
             </td>
             <td className={styles['experience-role']}>{item.role}</td>
-            <td className={styles['experience-period']}><span>{item.period}</span></td>
+            <td className={styles['experience-period']}><span>{es ? item.period.replace('Present', 'Actualidad') : item.period}</span></td>
           </tr>
         ))}
       </tbody>
     </table>
   </motion.section>
-);
+  );
+};

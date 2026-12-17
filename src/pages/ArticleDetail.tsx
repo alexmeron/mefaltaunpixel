@@ -10,7 +10,7 @@ import styles from './ArticleDetail.module.css';
 import pageLayoutStyles from '../styles/pageLayout.module.css';
 
 export const ArticleDetail = () => {
-  const { id } = useParams<{ id: string }>();
+  const { id, lang } = useParams<{ id: string, lang: string }>();
   const { language, t } = useLanguage();
   const [readingTime, setReadingTime] = useState(0);
 
@@ -25,6 +25,7 @@ export const ArticleDetail = () => {
   const articlesData: any = {
     'design-systems-scale': {
       title: {
+        es: 'Sistemas de Diseño a escala: El caso Xnorb',
         en: 'Design Systems at Scale: The Xnorb Case'
       },
       category: 'Design Systems',
@@ -32,6 +33,15 @@ export const ArticleDetail = () => {
       readTime: '8',
       image: '/original-ds.webp',
       content: {
+        es: `
+          <p>Los sistemas de diseño no son solo bibliotecas de componentes; son el lenguaje vivo de un producto. En Xnorb, nos enfrentamos al reto de escalar nuestra visión de diseño a través de múltiples equipos y geografías.</p>
+          <h2>El Problema del Crecimiento</h2>
+          <p>Cuando el equipo creció más allá de los 50 diseñadores, la consistencia empezó a fragmentarse. Cada equipo interpretaba las guías de estilo de manera diferente, creando silos de diseño que afectaban directamente a la experiencia del usuario final.</p>
+          <blockquote>"Un sistema de diseño exitoso es aquel que se vuelve invisible."</blockquote>
+          <h2>La Solución: Figma Variables</h2>
+          <p>Implementamos un sistema basado íntegramente en variables de Figma, permitiendo el cambio instantáneo entre temas (Light/Dark) y densidades. Esto redujo el tiempo de traspaso a desarrollo en un 40%.</p>
+          <p>En este artículo exploraremos cómo la automatización y la documentación integrada fueron las claves para que el sistema de diseño Xnorb fuera adoptado por toda la organización.</p>
+        `,
         en: `
           <p>Design systems are not just component libraries; they are the living language of a product. At Xnorb, we faced the challenge of scaling our design vision across multiple teams and geographies.</p>
           <h2>The Growth Problem</h2>
@@ -45,6 +55,7 @@ export const ArticleDetail = () => {
     },
     'figma-variables-workflow': {
       title: {
+        es: 'Figma Variables: Un cambio de paradigma',
         en: 'Figma Variables: A Paradigm Shift'
       },
       category: 'DesignOps',
@@ -52,6 +63,7 @@ export const ArticleDetail = () => {
       readTime: '12',
       image: iconsVar,
       content: {
+        es: `<p>Las variables han cambiado para siempre cómo estructuramos nuestros archivos. Ya no se trata de estilos, sino de lógica de diseño.</p>`,
         en: `<p>Variables have forever changed how we structure our files. It's no longer about styles, but about design logic.</p>`
       }
     }

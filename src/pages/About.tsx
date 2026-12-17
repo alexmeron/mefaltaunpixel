@@ -5,6 +5,32 @@ import { SEO } from '../components/SEO';
 import styles from './About.module.css';
 
 const CONTENT = {
+  es: {
+    title: "Un poco sobre mí",
+    professional: [
+      "Soy Álex Salmerón, Product Designer afincado en Murcia. Desde 2007, ayudo a las empresas a diseñar y construir productos digitales útiles, accesibles y escalables. Combino estrategia, investigación y diseño centrado en las personas con la creación de Design Systems y la exploración de nuevas formas de trabajar mediante IA. Mi objetivo es conectar diseño, tecnología y metodología para mejorar tanto los productos que construimos como los procesos que nos llevan a crearlos.",
+      "Mi trayectoria como diseñador comenzó de forma autodidacta, impulsado por la curiosidad y la práctica constante. Además, también he realizado diferentes workshops en <strong>Neoland</strong>, <strong>Instituto Tramontana</strong>, <strong>Figma Camp</strong> y <strong>DesignOps Latam</strong> (Workshop: DesignOps en acción), especializándome en la creación, mantenimiento y organización de sistemas de diseño."
+    ],
+    personal: [
+      "Además me encanta la naturaleza, viajar, descubrir sitios nuevos, practicar CrossFit, disfrutar de un buen concierto de indie o rock, perderme en un maratón de cine... y, por encima de todo, compartir momentos con ese pequeño ser que aparece en la foto.",
+      "Él es <strong>Bronx</strong>, mi compañero de vida y una de mis mayores fuentes de inspiración desde hace más de 16 años. En todo este tiempo, hemos vivido aventuras recorriendo miles de kilómetros y explorando rincones increíbles. Esta es la parte más personal de la historia... y a poder disfrutar de todo esto, le llamo suerte."
+    ],
+    booksTitle: "Biblioteca de diseño",
+    playlistTitle: "Mi Banda Sonora",
+    books: [
+      { title: "La psicología de los objetos cotidianos", author: "Don Norman", tag: "UX / Psicología" },
+      { title: "Experiencia de usuario: Principios y métodos", author: "Yusef Hassan Montero", tag: "UX" },
+      { title: "UX. Una metodología de diseño eficiente", author: "M. Ferrer, E. Aguirre y R. Méndez", tag: "UX" },
+      { title: "Más que diseño de experiencia", author: "Esther Rizo", tag: "UX / Estrategia" },
+      { title: "Diseño desde Marte", author: "Cris Busquets", tag: "Diseño / UX" },
+      { title: "UX Writing", author: "Marisol Parnofiello", tag: "Contenido" },
+      { title: "Manual de DesignOps", author: "Irene Beitia", tag: "DesignOps" },
+      { title: "Idea, producto y negocio", author: "Justo Hidalgo", tag: "Producto" },
+      { title: "El método Lean Startup", author: "Eric Ries", tag: "Estrategia" },
+      { title: "Designpedia", author: "Juan Gasca y Rafa Zaragoza", tag: "Metodología" },
+      { title: "Psicología del color", author: "Eva Heller", tag: "Teoría" }
+    ]
+  },
   en: {
     title: "A bit about me",
     professional: [
@@ -71,13 +97,13 @@ export const About = () => {
             <div className={styles['about-image-wrapper']}>
               <img 
                 src="/alex-bronx.png" 
-                alt={'Álex and Bronx'} 
+                alt={language === 'es' ? 'Álex y Bronx' : 'Álex and Bronx'} 
                 className={styles['about-main-img']} 
                 style={{ borderRadius: 0 }}
               />
               <img
                 src="/soul-mascot-purple.png?v=about"
-                alt={'Punky Soul companion'}
+                alt={language === 'es' ? 'Mascota punki de Soul' : 'Punky Soul companion'}
                 className={styles['about-mascot-punky']}
               />
             </div>

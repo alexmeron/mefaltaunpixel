@@ -22,6 +22,27 @@ const copy = {
       username: 'Username', usernamePh: 'Choose a username', usernameHelp: 'This will appear on your public profile.',
     },
   },
+  es: {
+    lede: 'Un campo de texto con label, descripción, iconos, botón de borrar y contador opcionales. Sereno: solo transiciones de 150ms.',
+    seoTitle: 'Magma Input — configurador de campo de texto · Álex Salmerón',
+    seoDesc: 'Configurador interactivo del Text Input de Magma: tamaños, estados, iconos, botón de borrar y contador de caracteres.',
+    label: 'Correo electrónico', placeholder: 'tu@ejemplo.com', hint: 'Escribe tu correo electrónico preferido.', invalid: 'Escribe un correo electrónico válido.', verified: 'Correo electrónico verificado.',
+    clear: 'Borrar texto', copyConfig: 'Copiar configuración', copied: 'Copiado', canvas: 'Lienzo interactivo',
+    sections: { appearance: 'Apariencia' },
+    fields: { size: 'Tamaño', state: 'Estado', label: 'Label', description: 'Descripción', leading: 'Icono inicial', trailing: 'Icono final', clearable: 'Botón de borrar', counter: 'Contador de caracteres', disabled: 'Deshabilitado', readOnly: 'Solo lectura', accent: 'Acento Magma' },
+    stateNames: { default: 'Por defecto', error: 'Error', success: 'Éxito' },
+    states: {
+      title: 'Estados', desc: 'Todos los estados, en vivo: escribe, pasa el cursor, navega con el tabulador.',
+      items: {
+        default: ['Por defecto', 'Escribe algo...'], filled: ['Relleno', 'Alex Salmerón'], error: ['Error', 'Correo electrónico no válido.'], success: ['Éxito', 'Correo verificado.'],
+        disabled: ['Deshabilitado', 'No disponible'], readOnly: ['Solo lectura', 'Alex Salmerón'],
+      },
+    },
+    form: {
+      title: 'Información personal', name: 'Nombre completo', namePh: 'Escribe tu nombre', email: 'Correo electrónico', emailPh: 'tu@ejemplo.com',
+      username: 'Nombre de usuario', usernamePh: 'Elige un nombre de usuario', usernameHelp: 'Aparecerá en tu perfil público.',
+    },
+  },
 } as const
 
 export const inputText = (language: Language) => copy[language]

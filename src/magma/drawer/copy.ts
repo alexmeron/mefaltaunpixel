@@ -15,6 +15,20 @@ const copy = {
     fields: { variant: 'Variant', liquid: 'Liquid edge', drag: 'Drag to dismiss', resist: 'Elastic resistance', backdrop: 'Backdrop motion', stagger: 'Content stagger', push: 'Push content', amplitude: 'Amplitude', viscosity: 'Viscosity', stiffness: 'Stiffness', damping: 'Damping' },
     variantNames: { magma: 'Magma', soft: 'Soft', flat: 'Flat' },
   },
+  es: {
+    lede: 'Un drawer flotante cuyo borde se curva como un líquido al abrirse, cerrarse y arrastrarlo. Tres variantes, seis efectos opcionales.',
+    seoTitle: 'Magma Drawer — panel lateral líquido · Álex Salmerón',
+    seoDesc: 'Configurador interactivo del Drawer de Magma: Magma, Soft y Flat, con borde líquido, arrastrar para cerrar, resistencia elástica, fondo animado, contenido escalonado y empuje del contenido.',
+    open: 'Mostrar drawer', title: 'Apariencia', description: 'Personaliza tu espacio de trabajo para hacerlo tuyo.',
+    theme: 'Tema de la interfaz', themes: { light: 'Claro', dark: 'Oscuro', system: 'Sistema' },
+    accent: 'Color de acento', accents: ['Plata', 'Naranja', 'Verde', 'Azul', 'Violeta'],
+    scale: 'Escala de la interfaz', compact: 'Diseño compacto', animations: 'Mostrar animaciones',
+    cancel: 'Cancelar', save: 'Guardar cambios', saved: 'Preferencias guardadas', closeLabel: 'Cerrar drawer',
+    copyConfig: 'Copiar configuración', copied: 'Copiado', canvas: 'Lienzo interactivo', hint: 'Activa y desactiva los efectos y prueba el Drawer.',
+    sections: { appearance: 'Apariencia', effects: 'Efectos', physics: 'Borde líquido' },
+    fields: { variant: 'Variante', liquid: 'Borde líquido', drag: 'Arrastrar para cerrar', resist: 'Resistencia elástica', backdrop: 'Fondo animado', stagger: 'Contenido escalonado', push: 'Empujar contenido', amplitude: 'Amplitud', viscosity: 'Viscosidad', stiffness: 'Rigidez', damping: 'Amortiguación' },
+    variantNames: { magma: 'Magma', soft: 'Soft', flat: 'Flat' },
+  },
 } as const
 
 export const drawerText = (language: Language) => copy[language]

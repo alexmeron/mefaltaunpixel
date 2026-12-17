@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { useLanguage } from '../../context/LanguageContext'
+import { getCopy } from '../slider/copy'
 import { Inspector, InspectorSection, ToggleControl } from '../inspector'
 import { Slider, SLIDER_DEFAULTS, scope } from '../ui'
 
@@ -16,13 +18,14 @@ const INITIAL: SliderConfig = { ...SLIDER_DEFAULTS }
 
 export function SliderDemo() {
   const [config, setConfig] = useState(INITIAL)
+  const t = getCopy(useLanguage().language)
   const set = <K extends keyof SliderConfig>(key: K) => (value: SliderConfig[K]) =>
     setConfig((c) => ({ ...c, [key]: value }))
 
   return (
     <>
       <div className={scope.scope} style={{ width: 'min(340px, 100%)' }}>
-        <Slider label="Opacity" defaultValue={64} unit="%" {...config} />
+        <Slider label={t.demo.default} defaultValue={64} unit="%" {...config} />
       </div>
 
       <Inspector title="Slider" onReset={() => setConfig(INITIAL)}>

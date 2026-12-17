@@ -186,6 +186,50 @@
   opacity: 0.6;
 }
 
+.header-lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.08);
+  border: 1px solid rgba(128, 128, 128, 0.18);
+  margin-right: 4px;
+}
+
+.lang-btn {
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  opacity: 0.45;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.lang-btn:hover {
+  opacity: 0.85;
+}
+
+.lang-btn.is-active {
+  opacity: 1;
+  font-weight: 700;
+}
+
+.lang-sep {
+  opacity: 0.25;
+  font-size: 11px;
+  user-select: none;
+}
+
 .header-divider {
   display: inline-block;
   width: 1px;

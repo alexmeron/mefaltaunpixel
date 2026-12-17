@@ -11,6 +11,16 @@ const copy = {
     sections: { appearance: 'Appearance', hold: 'Hold to count', drag: 'Drag to count', limit: 'Limits' },
     fields: { size: 'Size', delay: 'Hold delay', interval: 'Repeat interval', drag: 'Drag to count', sensitivity: 'Sensitivity', inertia: 'Inertia', feedback: 'Limit feedback' },
   },
+  es: {
+    lede: 'Un contador cuyos dígitos ruedan uno a uno. Botones elásticos, mantener para contar, arrastrar el número con inercia y un toque al llegar a los límites.',
+    seoTitle: 'Magma Stepper — configurador de contador · Álex Salmerón',
+    seoDesc: 'Configurador interactivo del Stepper de Magma: dígitos que ruedan, pulsación elástica, mantener para contar, arrastrar con inercia y feedback en los límites.',
+    name: 'Huéspedes', remove: 'Quitar huésped', add: 'Añadir huésped',
+    hintDrag: 'Mantén para contar · Arrastra el número', hintHold: 'Mantén para seguir contando',
+    copyConfig: 'Copiar configuración', copied: 'Copiado', canvas: 'Lienzo interactivo',
+    sections: { appearance: 'Apariencia', hold: 'Mantener para contar', drag: 'Arrastrar para contar', limit: 'Límites' },
+    fields: { size: 'Tamaño', delay: 'Retardo inicial', interval: 'Intervalo de repetición', drag: 'Arrastrar para contar', sensitivity: 'Sensibilidad', inertia: 'Inercia', feedback: 'Feedback en los límites' },
+  },
 } as const
 
 export const stepperText = (language: Language) => copy[language]
