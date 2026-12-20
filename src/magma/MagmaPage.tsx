@@ -37,7 +37,7 @@ export const MagmaPage = () => {
             </div>
 
             <p className={styles.lead}>{x('A motion design system of components with liquid physics, designed to be felt', 'Un sistema de diseño de motion con componentes de física líquida, pensados para sentirse')}</p>
-            <p className={styles.body}>{x('A collection of 18 carefully crafted components, exploring interaction, motion and visual precision.', 'Una colección de 18 componentes hechos con mimo, que exploran la interacción, el movimiento y la precisión visual.')}</p>
+            <p className={styles.body}>{x('A collection of 21 carefully crafted components, exploring interaction, motion and visual precision.', 'Una colección de 21 componentes hechos con mimo, que exploran la interacción, el movimiento y la precisión visual.')}</p>
 
             <div className={styles.metaStrip}>
               <div className={styles.metaGroup}>
@@ -54,7 +54,7 @@ export const MagmaPage = () => {
         <section className={styles.closing}>
           <h2 className={styles.closingTitle}>{x('Motion with purpose. Details that make a difference.', 'Movimiento con propósito. Detalles que marcan la diferencia.')}</h2>
           <p className={styles.closingText}>
-            {x('Magma is a study in restraint. Eighteen components, each one tuned until the details stop being noticeable and start being felt.', 'Magma es un ejercicio de contención. Dieciocho componentes, cada uno afinado hasta que los detalles dejan de verse y empiezan a sentirse.')}
+            {x('Magma is a study in restraint. Twenty-one components, each one tuned until the details stop being noticeable and start being felt.', 'Magma es un ejercicio de contención. Veintiún componentes, cada uno afinado hasta que los detalles dejan de verse y empiezan a sentirse.')}
           </p>
         </section>
       </main>

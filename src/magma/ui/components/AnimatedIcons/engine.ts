@@ -14,7 +14,7 @@ export const ICONS: readonly IconConfig[] = [
 ]
 export interface Physics { elasticity: number; viscosity: number; amplitude: number }
 interface Spring { p: number; v: number }
-interface Drop { x: number; y: number; angle: number; size: number; distance: number; delay: number; duration: number; rotation: number; spin: number; kind: number }
+export interface Drop { x: number; y: number; angle: number; size: number; distance: number; delay: number; duration: number; rotation: number; spin: number; kind: number }
 export interface IconState extends Spring {
   id: IconId; toggle: boolean; initial: number; target: number; t: number; hit: boolean; running: boolean
   svg: SVGSVGElement; drops: Drop[]; physics: Physics; uid: number
@@ -132,11 +132,11 @@ export function draw(s: IconState){
  }
  h+=group(path('M3 10L21 3L14 21L10 14L3 10ZM10 14L21 3'),`transform="translate(${f(x)} ${f(y)}) translate(12 12) scale(${f(sx)} ${f(sy)}) translate(-12 -12)" opacity="${f(opacity)}"`);break;}
  case 'copy':{
- const q=s.hit?Math.sin(Math.PI*clamp(t/.64))*a:0;
- const rear=q*1.65,front=q*1.2;
- h=rect(8+rear,3-rear*.22,12,13,2)+rect(4-front*.4,8+front*.3,12,13,2,'fill="var(--icon-surface)"');
- const check=ease(t/.18)*(1-ease((t-.48)/.25));
- if(s.hit&&check>.001)h+=path('M7.1 14.1L9.5 16.5L13.2 12.8',`pathLength="1" stroke-dasharray="1" stroke-dashoffset="${f(1-ease(t/.18))}" opacity="${f(check)}" transform="translate(${f(-front*.4)} ${f(front*.3)})"`);break;}
+ const out=s.hit?ease(t/.18):0, back=s.hit?ease((t-.85)/.22):1;
+ const squares=1-out+back*out, check=out*(1-back);
+ const dx=s.hit?(-5*out*(1-back)+5*back*(1-back)):0;
+ h=group(path('M8 8V5Q8 3 10 3H18Q20 3 20 5V14Q20 16 18 16H16')+rect(4,8,12,13,2),`opacity="${f(squares)}" transform="translate(${f(dx)} 0)"`);
+ if(check>.001)h+=group(path('M5 12L10 17L19 7'),`opacity="${f(check)}" transform="translate(${f(5*(1-out)-5*back)} 0)"`);break;}
  case 'refresh':{const u=clamp(t/.78),turn=s.hit?360*(1-Math.pow(1-u,3))+Math.sin(u*Math.PI*3)*6*(1-u)*a:0;
  h=group(path('M20.5 10A8.5 8.5 0 0 0 5 6.5L3 10M3 5V10H8M3.5 14A8.5 8.5 0 0 0 19 17.5L21 14M21 19V14H16'),`transform="rotate(${f(turn)} 12 12)"`);break;}
  case 'theme':{
@@ -221,13 +221,17 @@ export function update(s: IconState,dt: number){
  if((s.t>1.1&&Math.abs(s.p-s.target)<.001&&Math.abs(s.v)<.01&&!secondary)||s.t>3)settle(s);
  draw(s);return s.running;
 }
+/** The 18 particles of the Heart burst, in the icon's 24-unit space. Shared with other components that confirm with the same effect. */
+export function heartDrops(): Drop[]{
+ const origins=[[4.6,7.5],[7.3,4.7],[10,5.5],[14,5.5],[17.3,4.7],[20,8],[20,12],[4,12]];
+ return Array.from({length:18},(_,i)=>{const o=origins[i%origins.length],angle=Math.atan2(o[1]-12,o[0]-12)+(Math.random()-.5)*.8;
+ return{x:o[0],y:o[1],angle,size:.35+Math.random()*.65,distance:4+Math.random()*6,delay:.025+Math.random()*.08,duration:.38+Math.random()*.23,rotation:Math.random()*360,spin:(Math.random()-.5)*300,kind:i%3};});
+}
 export function activate(s: IconState, reduced: boolean){
  if(s.toggle){s.target=s.target===1?0:1;if((s.target-s.p)*s.v<0)s.v=0;}
  s.t=0;s.hit=true;
  if(s.id==='heart'&&s.target){
- const origins=[[4.6,7.5],[7.3,4.7],[10,5.5],[14,5.5],[17.3,4.7],[20,8],[20,12],[4,12]];
- s.drops=Array.from({length:18},(_,i)=>{const o=origins[i%origins.length],angle=Math.atan2(o[1]-12,o[0]-12)+(Math.random()-.5)*.8;
- return{x:o[0],y:o[1],angle,size:.35+Math.random()*.65,distance:4+Math.random()*6,delay:.025+Math.random()*.08,duration:.38+Math.random()*.23,rotation:Math.random()*360,spin:(Math.random()-.5)*300,kind:i%3};});
+ s.drops=heartDrops();
  }else if(s.id==='heart')s.drops=[];
  if(s.level&&(s.target-s.level!.p)*s.level!.v<0)s.level!.v*=.2;
  if(reduced){settle(s);draw(s);return;}

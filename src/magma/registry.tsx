@@ -8,6 +8,9 @@ import { DrawerDemo } from './demos/DrawerDemo'
 import { StepperDemo } from './demos/StepperDemo'
 import { AnimatedIconsDemo } from './demos/AnimatedIconsDemo'
 import { FileUploadDemo } from './demos/FileUploadDemo'
+import { RatingDemo } from './demos/RatingDemo'
+import { CommandPaletteDemo } from './demos/CommandPaletteDemo'
+import { PaginationDemo } from './demos/PaginationDemo'
 import { TableDemo } from './demos/TableDemo'
 import { InputDemo } from './demos/InputDemo'
 import { CheckboxDemo } from './demos/CheckboxDemo';
@@ -43,4 +46,7 @@ export const DEMOS: Record<string, DemoEntry> = {
   stepper: { Demo: StepperDemo },
   'animated-icons': { Demo: AnimatedIconsDemo },
   'file-upload': { Demo: FileUploadDemo },
+  rating: { Demo: RatingDemo },
+  'command-palette': { Demo: CommandPaletteDemo },
+  pagination: { Demo: PaginationDemo },
 }

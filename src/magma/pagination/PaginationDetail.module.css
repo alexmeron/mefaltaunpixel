@@ -1,0 +1,1 @@
+.box { display: grid; justify-items: center; align-content: center; width: min(460px, 100%); min-height: 220px; }

@@ -6,13 +6,14 @@ import { ComponentCode, ComponentDetailLayout, ComponentExamples, ComponentInspe
 import { ComponentSection } from '../detail/ComponentSection'
 import { SegmentedControl, ToggleControl } from '../inspector'
 import { MagmaInput, scope } from '../ui'
-import type { MagmaInputSize, MagmaInputState } from '../ui'
+import type { MagmaInputLabelMode, MagmaInputSize, MagmaInputState } from '../ui'
 import { IconTip } from '../slider/IconTip'
 import { inputText } from './copy'
 import { PLAYGROUND_DEFAULTS, buildJson, buildSnippet, type PlaygroundProps } from './snippet'
 import styles from './InputDetail.module.css'
 
 const SIZES: MagmaInputSize[] = ['sm', 'md', 'lg', 'xl']
+const LABEL_MODES: MagmaInputLabelMode[] = ['static', 'floating']
 const STATES: MagmaInputState[] = ['default', 'error', 'success']
 
 function InputDetail() {
@@ -46,6 +47,7 @@ function InputDetail() {
                 <SegmentedControl label={t.fields.size} options={SIZES.map((s) => ({ value: s, label: s.toUpperCase() }))} value={props.size} onChange={(size) => patch({ size })} />
                 <SegmentedControl label={t.fields.state} options={STATES.map((s) => ({ value: s, label: t.stateNames[s] }))} value={props.state} onChange={(state) => patch({ state })} />
                 <ToggleControl label={t.fields.label} checked={props.label} onChange={(label) => patch({ label })} />
+                <SegmentedControl label={t.fields.labelMode} options={LABEL_MODES.map((m) => ({ value: m, label: t.labelModeNames[m] }))} value={props.labelMode} onChange={(labelMode) => patch({ labelMode })} />
                 <ToggleControl label={t.fields.description} checked={props.description} onChange={(description) => patch({ description })} />
                 <ToggleControl label={t.fields.leading} checked={props.leading} onChange={(leading) => patch({ leading })} />
                 <ToggleControl label={t.fields.trailing} checked={props.trailing} onChange={(trailing) => patch({ trailing })} />
@@ -61,7 +63,7 @@ function InputDetail() {
           <div className={styles.box}>
             <MagmaInput
               key={resetKey}
-              size={props.size} state={props.state} label={props.label ? t.label : undefined} aria-label={t.label} description={message}
+              size={props.size} state={props.state} label={props.label ? t.label : undefined} labelMode={props.labelMode} aria-label={t.label} description={message}
               placeholder={t.placeholder} leading={props.leading ? <Mail /> : undefined} trailing={props.trailing ? <Info /> : undefined}
               clearable={props.clearable} clearLabel={t.clear} counter={props.counter} disabled={props.disabled} readOnly={props.readOnly}
               accent={props.accent} value={value} onValueChange={setValue}

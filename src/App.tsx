@@ -3,7 +3,7 @@ import { Routes, Route, Navigate, useParams, useLocation } from 'react-router-do
 import { AnimatePresence } from 'framer-motion';
 import { Header } from './components/Header';
 import { Home } from './pages/Home';
-import { About, Magma, MagmaCheckbox, MagmaComponent, MagmaSelect, MagmaSlider, MagmaSwitch, MagmaInput, MagmaToast, MagmaButton, MagmaCalendar, MagmaSpinner, MagmaProgress, MagmaDialog, MagmaDrawer, MagmaStepper, MagmaTable, MagmaTabs, MagmaTooltip, MagmaAnimatedIcons, MagmaFileUpload, ProjectDetail, Projects, Resources } from './lazyPages';
+import { About, Magma, MagmaCheckbox, MagmaComponent, MagmaSelect, MagmaSlider, MagmaSwitch, MagmaInput, MagmaToast, MagmaButton, MagmaCalendar, MagmaSpinner, MagmaProgress, MagmaDialog, MagmaDrawer, MagmaStepper, MagmaTable, MagmaTabs, MagmaTooltip, MagmaAnimatedIcons, MagmaFileUpload, MagmaRating, MagmaCommandPalette, MagmaPagination, Showcase, ProjectDetail, Projects, Resources } from './lazyPages';
 
 import { FloatingSoulBar } from './components/FloatingSoulBar';
 import { SoulOverlay } from './components/SoulOverlay';
@@ -30,6 +30,8 @@ const AppContent = () => {
   const { localize } = useLanguage();
   // Routes are declared once; /es/... renders the same tree, so switching language does not remount it
   const pagePath = stripLanguage(location.pathname);
+  // The recording showcase is a bare stage: no header, no soul bar.
+  const isShowcase = pagePath === '/showcase' || pagePath.startsWith('/showcase/');
 
   // Close drawer if navigating to another page (e.g. project detail)
   useEffect(() => {
@@ -40,8 +42,8 @@ const AppContent = () => {
 
   return (
     <>
-      <LanguageSuggestion />
-      <Header />
+      {!isShowcase && <LanguageSuggestion />}
+      {!isShowcase && <Header />}
       <Suspense fallback={null}>
         <Routes location={{ ...location, pathname: pagePath }}>
           <Route path="/" element={<Home />} />
@@ -65,9 +67,13 @@ const AppContent = () => {
           <Route path="/projects/magma/drawer" element={<MagmaDrawer />} />
           <Route path="/projects/magma/toast" element={<MagmaToast />} />
           <Route path="/projects/magma/input" element={<MagmaInput />} />
+          <Route path="/showcase" element={<Showcase />} />
           <Route path="/projects/magma/tooltip" element={<MagmaTooltip />} />
           <Route path="/projects/magma/animated-icons" element={<MagmaAnimatedIcons />} />
           <Route path="/projects/magma/file-upload" element={<MagmaFileUpload />} />
+          <Route path="/projects/magma/rating" element={<MagmaRating />} />
+          <Route path="/projects/magma/command-palette" element={<MagmaCommandPalette />} />
+          <Route path="/projects/magma/pagination" element={<MagmaPagination />} />
           <Route path="/projects/magma/:id" element={<MagmaComponent />} />
           {/* Articles temporarily hidden - redirecting to home */}
           <Route path="/articles" element={<Navigate to={localize('/')} replace />} />
@@ -88,7 +94,7 @@ const AppContent = () => {
           <Route path="*" element={<Navigate to={localize('/')} replace />} />
         </Routes>
       </Suspense>
-      <FloatingSoulBar />
+      {!isShowcase && <FloatingSoulBar />}
 
       {/* Soul Right Drawer when queried from any page */}
       <AnimatePresence>

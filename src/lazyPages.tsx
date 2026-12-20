@@ -31,12 +31,16 @@ export const MagmaDialog = lazyPage(() => import('./magma/dialog/DialogDetailPag
 export const MagmaCalendar = lazyPage(() => import('./magma/calendar/CalendarDetailPage').then((m) => m.CalendarDetailPage));
 export const MagmaSpinner = lazyPage(() => import('./magma/spinner/SpinnerDetailPage').then((m) => m.SpinnerDetailPage));
 export const MagmaProgress = lazyPage(() => import('./magma/progress/ProgressDetailPage').then((m) => m.ProgressDetailPage));
+export const Showcase = lazyPage(() => import('./magma/showcase/ShowcasePage').then((m) => m.ShowcasePage));
 export const MagmaTable = lazyPage(() => import('./magma/datatable/DataTableDetailPage').then((m) => m.DataTableDetailPage));
 export const MagmaStepper = lazyPage(() => import('./magma/stepper/StepperDetailPage').then((m) => m.StepperDetailPage));
 export const MagmaButton = lazyPage(() => import('./magma/button/ButtonDetailPage').then((m) => m.ButtonDetailPage));
 export const MagmaDrawer = lazyPage(() => import('./magma/drawer/DrawerDetailPage').then((m) => m.DrawerDetailPage));
 export const MagmaTabs = lazyPage(() => import('./magma/tabs/TabsDetailPage').then((m) => m.TabsDetailPage));
 
+export const MagmaPagination = lazyPage(() => import('./magma/pagination/PaginationDetailPage').then((m) => m.PaginationDetailPage));
+export const MagmaCommandPalette = lazyPage(() => import('./magma/command-palette/CommandPaletteDetailPage').then((m) => m.CommandPaletteDetailPage));
+export const MagmaRating = lazyPage(() => import('./magma/rating/RatingDetailPage').then((m) => m.RatingDetailPage));
 export const MagmaFileUpload = lazyPage(() => import('./magma/file-upload/FileUploadDetailPage').then((m) => m.FileUploadDetailPage));
 export const MagmaAnimatedIcons = lazyPage(() => import('./magma/animated-icons/AnimatedIconsDetailPage').then((m) => m.AnimatedIconsDetailPage));
 export const MagmaComponent = lazyPage(() => import('./magma/detail/ComponentDetailPage').then((m) => m.ComponentDetailPage));
@@ -61,6 +65,9 @@ export const preloadPage = (pathname: string) => {
   if (bare === '/projects/magma/input') return MagmaInput.preload();
   if (bare === '/projects/magma/tooltip') return MagmaTooltip.preload();
   if (bare === '/projects/magma/file-upload') return MagmaFileUpload.preload();
+  if (bare === '/projects/magma/rating') return MagmaRating.preload();
+  if (bare === '/projects/magma/command-palette') return MagmaCommandPalette.preload();
+  if (bare === '/projects/magma/pagination') return MagmaPagination.preload();
   if (bare === '/projects/magma/animated-icons') return MagmaAnimatedIcons.preload();
   if (bare.startsWith('/projects/magma/')) return MagmaComponent.preload();
   const section = bare.split('/')[1];

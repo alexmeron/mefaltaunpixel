@@ -2,13 +2,14 @@ import type { Language } from '../../context/LanguageContext'
 
 const copy = {
   en: {
-    lede: 'A text field with optional label, description, icons, clear button and counter. Calm: only 150ms transitions.',
+    lede: 'A text field with optional label, description, icons, clear button and counter. Calm: 150ms transitions and a 240ms floating label.',
     seoTitle: 'Magma Input — text field configurator · Álex Salmerón',
     seoDesc: 'Interactive configurator for the Magma Text Input: sizes, states, icons, clear button and character counter.',
     label: 'Email address', placeholder: 'you@example.com', hint: 'Enter your preferred email address.', invalid: 'Enter a valid email address.', verified: 'Email address verified.',
     clear: 'Clear text', copyConfig: 'Copy configuration', copied: 'Copied', canvas: 'Interactive canvas',
     sections: { appearance: 'Appearance' },
-    fields: { size: 'Size', state: 'State', label: 'Label', description: 'Description', leading: 'Leading icon', trailing: 'Trailing icon', clearable: 'Clear button', counter: 'Character counter', disabled: 'Disabled', readOnly: 'Read only', accent: 'Magma accent' },
+    fields: { size: 'Size', state: 'State', label: 'Label', labelMode: 'Label position', description: 'Description', leading: 'Leading icon', trailing: 'Trailing icon', clearable: 'Clear button', counter: 'Character counter', disabled: 'Disabled', readOnly: 'Read only', accent: 'Magma accent' },
+    labelModeNames: { static: 'Static', floating: 'Floating' },
     stateNames: { default: 'Default', error: 'Error', success: 'Success' },
     states: {
       title: 'States', desc: 'Every state, live: type in them, hover them, tab through them.',
@@ -23,13 +24,14 @@ const copy = {
     },
   },
   es: {
-    lede: 'Un campo de texto con label, descripción, iconos, botón de borrar y contador opcionales. Sereno: solo transiciones de 150ms.',
+    lede: 'Un campo de texto con label, descripción, iconos, botón de borrar y contador opcionales. Sereno: transiciones de 150ms y label flotante de 240ms.',
     seoTitle: 'Magma Input — configurador de campo de texto · Álex Salmerón',
     seoDesc: 'Configurador interactivo del Text Input de Magma: tamaños, estados, iconos, botón de borrar y contador de caracteres.',
     label: 'Correo electrónico', placeholder: 'tu@ejemplo.com', hint: 'Escribe tu correo electrónico preferido.', invalid: 'Escribe un correo electrónico válido.', verified: 'Correo electrónico verificado.',
     clear: 'Borrar texto', copyConfig: 'Copiar configuración', copied: 'Copiado', canvas: 'Lienzo interactivo',
     sections: { appearance: 'Apariencia' },
-    fields: { size: 'Tamaño', state: 'Estado', label: 'Label', description: 'Descripción', leading: 'Icono inicial', trailing: 'Icono final', clearable: 'Botón de borrar', counter: 'Contador de caracteres', disabled: 'Deshabilitado', readOnly: 'Solo lectura', accent: 'Acento Magma' },
+    fields: { size: 'Tamaño', state: 'Estado', label: 'Label', labelMode: 'Posición del label', description: 'Descripción', leading: 'Icono inicial', trailing: 'Icono final', clearable: 'Botón de borrar', counter: 'Contador de caracteres', disabled: 'Deshabilitado', readOnly: 'Solo lectura', accent: 'Acento Magma' },
+    labelModeNames: { static: 'Fijo', floating: 'Flotante' },
     stateNames: { default: 'Por defecto', error: 'Error', success: 'Éxito' },
     states: {
       title: 'Estados', desc: 'Todos los estados, en vivo: escribe, pasa el cursor, navega con el tabulador.',

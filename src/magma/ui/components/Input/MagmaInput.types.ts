@@ -1,11 +1,13 @@
 import type { ReactNode } from 'react'
-import type { MagmaInputSize, MagmaInputState } from './Input.defaults'
+import type { MagmaInputLabelMode, MagmaInputSize, MagmaInputState } from './Input.defaults'
 
 export interface MagmaInputProps {
   size?: MagmaInputSize
   state?: MagmaInputState
   /** Caption above the field, also its accessible name. */
   label?: string
+  /** Where the label lives. Floating (default) hides the placeholder, as the label takes its place. */
+  labelMode?: MagmaInputLabelMode
   /** Help text under the field. In the error and success states it carries the message. */
   description?: string
   placeholder?: string

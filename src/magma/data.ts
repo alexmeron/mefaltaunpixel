@@ -1,4 +1,4 @@
-export type MagmaSize = 'sm' | 'wide' | 'tall' | 'large';
+export type MagmaSize = 'sm' | 'wide' | 'tall' | 'large' | 'quad';
 
 export interface MagmaComponent {
   id: string;
@@ -20,14 +20,17 @@ const items: [string, MagmaSize][] = [
   ['Table', 'large'],
   ['Tooltip', 'sm'],
   ['Calendar', 'tall'],
-  ['Spinner', 'sm'],
+  ['Dialog', 'sm'],
   ['Progress', 'sm'],
   ['Toast', 'sm'],
-  ['Dialog', 'sm'],
   ['Input', 'sm'],
+  ['Spinner', 'sm'],
   ['Stepper', 'sm'],
-  ['Animated Icons', 'sm'],
+  ['Rating', 'sm'],
   ['File Upload', 'sm'],
+  ['Animated Icons', 'sm'],
+  ['Command Palette', 'quad'],
+  ['Pagination', 'sm'],
 ];
 
 export const MAGMA_COMPONENTS: MagmaComponent[] = items.map(([name, size], i) => ({

@@ -35,7 +35,7 @@ const Card = ({ item }: { item: MagmaComponent }) => {
             <Code2 size={15} />
           </button>
           <Link className={styles.iconBtn} to={localize(item.detail)} aria-label={`${item.name} detail`} {...tip('open', es ? 'Abre el componente: configúralo, pruébalo y juega con él' : 'Open it to configure, test and play with it')}>
-            <ArrowUpRight size={15} />
+            <ArrowUpRight size={20} />
           </Link>
         </div>
       </header>

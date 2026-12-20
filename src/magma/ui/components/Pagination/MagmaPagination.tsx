@@ -1,0 +1,121 @@
+import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useControllable } from '../_internal/useControllable'
+import { Button } from '../Button'
+import { createSelection, rollDigits } from './engine'
+import { PAGINATION_DEFAULTS as D } from './Pagination.defaults'
+import type { MagmaPaginationProps } from './MagmaPagination.types'
+import styles from './MagmaPagination.module.css'
+
+const clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, n))
+
+/** The window of pages around the current one. `start` is where the middle run begins; it only moves when the page leaves it. */
+function windowStart(page: number, total: number, start: number) {
+  if (total <= 7 || page <= 1 || page >= total) return start
+  let s = start
+  if (page < s) s = Math.max(2, page - 2)
+  if (page > (s === 2 ? 5 : s + 2)) s = Math.min(total - 3, page)
+  return s
+}
+function pagesFor(total: number, start: number): (number | 'l' | 'r')[] {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1)
+  if (start <= 2) return [1, 2, 3, 4, 5, 'r', total]
+  if (start >= total - 4) return [1, 'l', total - 4, total - 3, total - 2, total - 1, total]
+  return [1, 'l', start, start + 1, start + 2, 'r', total]
+}
+
+/**
+ * Magma Pagination, two variants. Liquid: one shared SVG selection that stretches between pages. Compact: a counter
+ * whose digits roll independently. The motion is the reference's and lives in engine.ts, not in CSS transitions.
+ */
+export function MagmaPagination({
+  labels, variant = D.variant, total: totalProp = D.total, page, defaultPage = D.page, onPageChange,
+  duration, stretch = D.stretch, viscosity = D.viscosity, elasticity = D.elasticity, summary, className,
+}: MagmaPaginationProps) {
+  const total = Math.max(1, Math.floor(totalProp))
+  const [value, setValue] = useControllable<number>(page, defaultPage, onPageChange)
+  const current = clamp(value, 1, total)
+  const ms = duration ?? D.duration[variant]
+
+  const [start, setStart] = useState(2)
+  const nextStart = windowStart(current, total, start)
+  if (nextStart !== start) setStart(nextStart)
+  const values = pagesFor(total, nextStart)
+  const key = values.join(',')
+
+  const track = useRef<HTMLDivElement>(null), path = useRef<SVGPathElement>(null), number = useRef<HTMLDivElement>(null)
+  const selection = useRef<ReturnType<typeof createSelection> | null>(null)
+  const params = useRef({ duration: ms, stretch, viscosity, elasticity })
+  const first = useRef(true), previous = useRef(values), shown = useRef(current)
+
+  useLayoutEffect(() => { params.current = { duration: ms, stretch, viscosity, elasticity } })
+
+  const place = (instant: boolean) => {
+    const active = track.current?.querySelector<HTMLElement>('[aria-current]')
+    if (active) selection.current?.move(active.offsetLeft, active.offsetWidth, instant)
+  }
+
+  // Liquid: the selection, and the pages that appear when the window moves.
+  useLayoutEffect(() => {
+    if (variant !== 'liquid' || !path.current) return
+    selection.current = createSelection(path.current, () => params.current)
+    first.current = true
+    return () => { selection.current?.cancel(); selection.current = null }
+  }, [variant])
+  useLayoutEffect(() => {
+    if (variant !== 'liquid' || !track.current) return
+    if (!first.current && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const slots = [...track.current.children].slice(1) as HTMLElement[]
+      slots.forEach((el, i) => {
+        if (el.tagName === 'BUTTON' && previous.current[i] !== values[i]) el.animate([{ opacity: 0.25, transform: 'translateY(3px)' }, { opacity: 1, transform: 'none' }], { duration: 180 })
+      })
+    }
+    previous.current = values
+    place(first.current)
+    first.current = false
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [variant, current, key])
+  useLayoutEffect(() => {
+    const el = track.current
+    if (variant !== 'liquid' || !el) return
+    const ro = new ResizeObserver(() => place(true))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [variant])
+
+  // Compact: only the digits that change roll.
+  useLayoutEffect(() => {
+    if (variant !== 'compact' || !number.current) return
+    const old = shown.current
+    shown.current = current
+    rollDigits(number.current, String(current).padStart(Math.max(2, String(total).length), '0'), current >= old ? 1 : -1, styles.digit!, ms / D.duration.compact)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [variant, current, total])
+
+  const set = (n: number) => { const next = clamp(n, 1, total); if (next !== current) setValue(next) }
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return
+    e.preventDefault()
+    set(e.key === 'Home' ? 1 : e.key === 'End' ? total : current + (e.key === 'ArrowRight' ? 1 : -1))
+  }
+
+  return (
+    <div className={[styles.root, className].filter(Boolean).join(' ')}>
+      <div className={styles.stage} role="group" aria-label={labels.group} onKeyDown={onKeyDown}>
+        <Button variant="ghost" iconOnly aria-label={labels.previous} disabled={current === 1} onClick={() => set(current - 1)}><ChevronLeft aria-hidden /></Button>
+        {variant === 'liquid' ? (
+          <div ref={track} className={styles.track}>
+            <svg className={styles.liquid} aria-hidden><path ref={path} /></svg>
+            {values.map((v, i) => typeof v === 'number'
+              ? <button key={i} type="button" className={styles.page} aria-label={labels.page(v)} aria-current={v === current ? 'page' : undefined} onClick={() => set(v)}>{v}</button>
+              : <span key={i} className={styles.ellipsis}>…</span>)}
+          </div>
+        ) : (
+          <div className={styles.counter}><div ref={number} className={styles.number} /><span> / {total}</span></div>
+        )}
+        <Button variant="ghost" iconOnly aria-label={labels.next} disabled={current === total} onClick={() => set(current + 1)}><ChevronRight aria-hidden /></Button>
+      </div>
+      {summary && <div className={styles.meta} aria-live="polite">{summary(current, total)}</div>}
+    </div>
+  )
+}

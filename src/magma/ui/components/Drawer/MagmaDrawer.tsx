@@ -137,7 +137,7 @@ export function MagmaDrawer(props: MagmaDrawerProps) {
   const close = useCallback(() => {
     const st = s.current
     // Only a dismissal already under way blocks: opening and springing back are interruptible.
-    if (!popup.current || st.closing) return
+    if (!popup.current || (st.closing && st.busy)) return
     st.closing = true
     st.gesture = null
     slideTo(width() + 2, () => { st.closing = false; setOpenRef.current(false) })
@@ -178,13 +178,13 @@ export function MagmaDrawer(props: MagmaDrawerProps) {
     const st = s.current
     const target = e.target as Element
     // Events from portalled children (menus) bubble here through React: only the drawer's own surface drags it.
-    if (st.closing || st.gesture || e.button !== 0 || !flags().drag || !popup.current?.contains(target) || target.closest(CONTROLS)) return
+    if ((st.closing && st.busy) || (st.gesture && !e.isPrimary) || e.button !== 0 || !flags().drag || !popup.current?.contains(target) || target.closest(CONTROLS)) return
     if (e.pointerType === 'mouse') e.preventDefault() // no text selection while pulling
     // Grabbing it mid-animation takes over from wherever it is.
     if (st.busy) { st.anim?.stop(); st.busy = false }
     st.gesture = { id: e.pointerId, base: Math.max(0, st.x), start: e.clientX, last: e.clientX, time: performance.now(), v: 0, dx: 0 }
     st.center = clamp((e.clientY - popup.current.getBoundingClientRect().top) / popup.current.offsetHeight, 0.15, 0.85)
-    e.currentTarget.setPointerCapture(e.pointerId)
+    try { e.currentTarget.setPointerCapture(e.pointerId) } catch { /* the pointer is already gone: the gesture still ends on the next up */ }
   }
   const move = (e: PointerEvent<HTMLElement>) => {
     const st = s.current
@@ -211,7 +211,7 @@ export function MagmaDrawer(props: MagmaDrawerProps) {
     if (e.type !== 'pointercancel' && (st.x > width() * 0.32 || (st.x > 20 && v > 0.65) || g.dx < -PULL_DISMISS)) close()
     else slideTo(0)
   }
-  const drag = { onPointerDown: down, onPointerMove: move, onPointerUp: up, onPointerCancel: up }
+  const drag = { onPointerDown: down, onPointerMove: move, onPointerUp: up, onPointerCancel: up, onLostPointerCapture: up }
 
   const render = (n: MagmaDrawerProps['children']) => (typeof n === 'function' ? n(api) : n)
 

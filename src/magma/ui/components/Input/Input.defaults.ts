@@ -1,16 +1,20 @@
 /**
  * Global defaults of every MagmaInput that does not pass its own props. Single source of truth:
  * the gallery card, the detail page and its States all read from here. No motion presets: the
- * input only has 150ms transitions.
+ * input has 150ms transitions, plus 240ms for the floating label.
  */
 export type MagmaInputSize = 'sm' | 'md' | 'lg' | 'xl'
 export type MagmaInputState = 'default' | 'error' | 'success'
+
+export type MagmaInputLabelMode = 'static' | 'floating'
 
 export const INPUT_DEFAULTS = {
   size: 'md' as MagmaInputSize,
   state: 'default' as MagmaInputState,
   /** Label and description are shown by the gallery card and the playground; the component takes them as text. */
   label: true,
+  /** 'floating' rests the label inside the field and lifts it onto the border on focus or with content. */
+  labelMode: 'floating' as MagmaInputLabelMode,
   description: true,
   leading: false,
   trailing: false,

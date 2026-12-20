@@ -8,10 +8,10 @@ import styles from './MagmaInput.module.css'
 
 /**
  * Magma Input: a text field with optional label, description, icons, clear button and counter.
- * Props left out come from INPUT_DEFAULTS. Only 150ms transitions; no liquid motion.
+ * Props left out come from INPUT_DEFAULTS. 150ms transitions (240ms for the floating label); no liquid motion.
  */
 export function MagmaInput({
-  size = INPUT_DEFAULTS.size, state = INPUT_DEFAULTS.state, label, description, placeholder, type = 'text', name,
+  size = INPUT_DEFAULTS.size, state = INPUT_DEFAULTS.state, label, labelMode = INPUT_DEFAULTS.labelMode, description, placeholder, type = 'text', name,
   leading, trailing, value, defaultValue = '', onValueChange, clearable = INPUT_DEFAULTS.clearable, clearLabel = 'Clear text',
   counter = INPUT_DEFAULTS.counter, maxLength, disabled = INPUT_DEFAULTS.disabled, readOnly = INPUT_DEFAULTS.readOnly,
   accent = INPUT_DEFAULTS.accent, 'aria-label': ariaLabel, className,
@@ -25,13 +25,18 @@ export function MagmaInput({
   const showClear = clearable && !disabled && !readOnly
   const hasHelp = Boolean(description) || counter
 
+  const floating = Boolean(label) && labelMode === 'floating'
+  // Date and time inputs always draw their own mask, so their label cannot rest on top of it.
+  const filled = text.length > 0 || /^(date|time|datetime-local|month|week)$/.test(type)
+
   return (
-    <div className={[styles.field, styles[size], accent && styles.accent, className].filter(Boolean).join(' ')} data-state={state} data-disabled={disabled || undefined}>
-      {label && <label className={styles.caption} htmlFor={id}>{label}</label>}
-      <div className={styles.box}>
+    <div className={[styles.field, styles[size], accent && styles.accent, floating && styles.floating, className].filter(Boolean).join(' ')} data-state={state} data-disabled={disabled || undefined}>
+      {label && !floating && <label className={styles.caption} htmlFor={id}>{label}</label>}
+      <div className={styles.box} data-leading={leading ? true : undefined} data-filled={floating ? filled : undefined}>
         {leading && <span className={styles.icon} aria-hidden>{leading}</span>}
+        {floating && <label className={styles.float} htmlFor={id}>{label}</label>}
         <Input
-          ref={input} id={id} className={styles.input} name={name} type={type} placeholder={placeholder}
+          ref={input} id={id} className={styles.input} name={name} type={type} placeholder={floating ? undefined : placeholder}
           value={text} onChange={(e) => setText(e.target.value)} maxLength={max} disabled={disabled} readOnly={readOnly}
           aria-label={label ? undefined : ariaLabel ?? placeholder} aria-invalid={state === 'error' || undefined}
           aria-describedby={hasHelp ? helpId : undefined}

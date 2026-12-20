@@ -125,7 +125,7 @@ export function MagmaDataTable<T extends { id: number }>(props: MagmaDataTablePr
     if (e.button !== 0 || m.drag || !live.current.cfg.reorder || !row || !body.current) return
     e.preventDefault()
     m.drag = { pointer: e.pointerId, startY: e.clientY, grab: e.clientY - row.getBoundingClientRect().top, id, active: false, y: e.clientY }
-    body.current.setPointerCapture(e.pointerId)
+    try { body.current.setPointerCapture(e.pointerId) } catch { /* no live pointer (scripted gesture) */ }
   }
   const dragMove = (e: PointerEvent<HTMLDivElement>) => {
     const d = motion.current.drag

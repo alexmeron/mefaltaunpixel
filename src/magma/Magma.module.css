@@ -30,7 +30,7 @@
   -webkit-font-smoothing: antialiased;
 }
 .root[data-mg-theme='dark'] {
-  --mg-bg: #0d0d0e;
+  --mg-bg: var(--bg);
   --mg-surface: #151516;
   --mg-surface-2: #1f1f1d;
   --mg-fg: #f1efea;
@@ -51,7 +51,7 @@
 
 /* Hero */
 .hero { max-width: var(--mg-max); margin: 0 auto; padding: 72px var(--mg-pad) 80px; }
-.heroInner { display: flex; flex-direction: column; gap: 24px; max-width: 900px; margin: 0 auto; }
+.heroInner { display: flex; flex-direction: column; gap: 24px; max-width: 1200px; margin: 0 auto; }
 .backLink { display: inline-flex; align-items: center; gap: 8px; width: fit-content; margin-bottom: 4px; font-size: 14px; font-weight: 500; color: var(--mg-fg); opacity: 0.6; text-decoration: none; transition: opacity 0.2s ease, transform 0.2s ease; }
 .backLink:hover { opacity: 1; transform: translateX(-3px); }
 .titleRow { display: flex; align-items: center; gap: 20px; }
