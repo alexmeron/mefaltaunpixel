@@ -48,8 +48,12 @@ export function MagmaDataTable<T extends { id: number }>(props: MagmaDataTablePr
   const list = useMemo(() => {
     if (!dragOrder) return rows
     const byId = new Map(rows.map((r) => [r.id, r]))
-    return dragOrder.map((id) => byId.get(id)).filter((r): r is T => !!r)
+    const ordered = dragOrder.map((id) => byId.get(id)).filter((r): r is T => !!r)
+    const placed = new Set(dragOrder)
+    return [...ordered, ...rows.filter((r) => !placed.has(r.id))]
   }, [rows, dragOrder])
+  // A dropped order stays until the owner sends new rows, so a table whose owner ignores onReorder still keeps the drop.
+  useEffect(() => { if (!motion.current.drag) setDragOrder(null) }, [rows])
 
   const body = useRef<HTMLDivElement>(null)
   const svg = useRef<SVGSVGElement>(null)
@@ -171,7 +175,7 @@ export function MagmaDataTable<T extends { id: number }>(props: MagmaDataTablePr
       el.removeAttribute('data-dragging')
     }
     const order = live.current.list.map((r) => r.id)
-    setDragOrder(null)
+    setDragOrder(d.active && !cancel ? order : null)
     rerender()
     if (d.active && !cancel) { live.current.onReorder?.(order); setAnnounce(L.reordered) }
   }, [L.reordered])

@@ -11,6 +11,8 @@ import { FileUploadDemo } from './demos/FileUploadDemo'
 import { RatingDemo } from './demos/RatingDemo'
 import { CommandPaletteDemo } from './demos/CommandPaletteDemo'
 import { PaginationDemo } from './demos/PaginationDemo'
+import { AvatarDemo } from './demos/AvatarDemo'
+import { ActivityDemo } from './demos/ActivityDemo'
 import { TableDemo } from './demos/TableDemo'
 import { InputDemo } from './demos/InputDemo'
 import { CheckboxDemo } from './demos/CheckboxDemo';
@@ -49,4 +51,6 @@ export const DEMOS: Record<string, DemoEntry> = {
   rating: { Demo: RatingDemo },
   'command-palette': { Demo: CommandPaletteDemo },
   pagination: { Demo: PaginationDemo },
+  avatar: { Demo: AvatarDemo },
+  activity: { Demo: ActivityDemo },
 }

@@ -73,6 +73,19 @@
 }
 
 /* Closing */
+.process { display: grid; gap: 20px; max-width: var(--mg-max); margin: 0 auto; padding: 0 var(--mg-pad) 100px; }
+.processKicker { margin: 0; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mg-muted); }
+.processTitle { margin: 0; max-width: 20ch; font-family: var(--font-serif, var(--mg-serif)); font-weight: 400; font-size: clamp(28px, 4vw, 48px); line-height: 1.2; letter-spacing: -0.02em; color: var(--mg-fg); text-wrap: balance; }
+.processSteps { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.processSteps li { display: grid; align-content: start; gap: 12px; padding-top: 20px; border-top: 1px solid color-mix(in srgb, var(--mg-fg) 16%, transparent); }
+.processSteps h3 { margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -0.01em; color: var(--mg-fg); }
+.processSteps p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--mg-muted); text-wrap: pretty; }
+.stepNum { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--mg-muted); }
+@media (max-width: 800px) {
+  .processSteps { grid-template-columns: 1fr; gap: 28px; }
+  .process { padding-bottom: 90px; }
+}
+
 .closing { display: grid; justify-items: center; gap: 20px; max-width: 900px; margin: 0 auto; padding: 0 var(--mg-pad) 160px; text-align: center; }
 .closingTitle { margin: 0; font-family: var(--font-serif, var(--mg-serif)); font-weight: 400; font-size: clamp(28px, 4vw, 48px); line-height: 1.2; letter-spacing: -0.02em; color: var(--mg-fg); text-wrap: balance; }
 .closingText { margin: 0; max-width: 56ch; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.5; color: var(--mg-muted); text-wrap: pretty; }

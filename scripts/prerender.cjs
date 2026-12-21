@@ -38,6 +38,8 @@ const ROUTES = [
   { path: 'projects/magma/rating', module: 'src/magma/rating/RatingDetailPage.tsx' },
   { path: 'projects/magma/command-palette', module: 'src/magma/command-palette/CommandPaletteDetailPage.tsx' },
   { path: 'projects/magma/pagination', module: 'src/magma/pagination/PaginationDetailPage.tsx' },
+  { path: 'projects/magma/avatar', module: 'src/magma/avatar/AvatarDetailPage.tsx' },
+  { path: 'projects/magma/activity', module: 'src/magma/activity/ActivityDetailPage.tsx' },
   ...MAGMA_COMPONENTS.map(id => ({ path: `projects/magma/${id}`, module: 'src/magma/detail/ComponentDetailPage.tsx' })),
   ...PROJECTS.map(id => ({ path: `project/${id}`, module: 'src/pages/ProjectDetail.tsx' })),
 ];
@@ -177,6 +179,8 @@ function generateSitemap(urlFor) {
     { path: 'projects/magma/rating', priority: '0.6', changefreq: 'monthly' },
     { path: 'projects/magma/command-palette', priority: '0.6', changefreq: 'monthly' },
     { path: 'projects/magma/pagination', priority: '0.6', changefreq: 'monthly' },
+    { path: 'projects/magma/avatar', priority: '0.6', changefreq: 'monthly' },
+    { path: 'projects/magma/activity', priority: '0.6', changefreq: 'monthly' },
     ...MAGMA_COMPONENTS.map(id => ({ path: `projects/magma/${id}`, priority: '0.6', changefreq: 'monthly' })),
     { path: 'about', priority: '0.8', changefreq: 'weekly' },
     { path: 'resources', priority: '0.8', changefreq: 'weekly' },

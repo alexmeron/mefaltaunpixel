@@ -12,7 +12,7 @@
 .divider { width: 1px; height: 21px; margin: 0 4px; flex-shrink: 0; background: var(--border-strong); }
 .tool { display: grid; place-items: center; flex-shrink: 0; width: 43px; height: 43px; border-radius: 10px; color: var(--text-secondary); touch-action: manipulation; transition: background-color 0.16s, color 0.16s, transform 0.15s; }
 .tool svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.tool:hover, .tool.active { background: var(--surface-hover); color: var(--text-primary); }
+.tool:hover, .tool.active { background: var(--surface-range); color: var(--text-primary); }
 .tool:active { transform: scale(0.92); }
 .tool.selected { background: var(--text-primary); color: var(--surface-default); }
 .root .tool:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 3px; }

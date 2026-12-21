@@ -40,6 +40,8 @@ export const MagmaTabs = lazyPage(() => import('./magma/tabs/TabsDetailPage').th
 
 export const MagmaPagination = lazyPage(() => import('./magma/pagination/PaginationDetailPage').then((m) => m.PaginationDetailPage));
 export const MagmaCommandPalette = lazyPage(() => import('./magma/command-palette/CommandPaletteDetailPage').then((m) => m.CommandPaletteDetailPage));
+export const MagmaActivity = lazyPage(() => import('./magma/activity/ActivityDetailPage').then((m) => m.ActivityDetailPage));
+export const MagmaAvatar = lazyPage(() => import('./magma/avatar/AvatarDetailPage').then((m) => m.AvatarDetailPage));
 export const MagmaRating = lazyPage(() => import('./magma/rating/RatingDetailPage').then((m) => m.RatingDetailPage));
 export const MagmaFileUpload = lazyPage(() => import('./magma/file-upload/FileUploadDetailPage').then((m) => m.FileUploadDetailPage));
 export const MagmaAnimatedIcons = lazyPage(() => import('./magma/animated-icons/AnimatedIconsDetailPage').then((m) => m.AnimatedIconsDetailPage));
@@ -65,6 +67,8 @@ export const preloadPage = (pathname: string) => {
   if (bare === '/projects/magma/input') return MagmaInput.preload();
   if (bare === '/projects/magma/tooltip') return MagmaTooltip.preload();
   if (bare === '/projects/magma/file-upload') return MagmaFileUpload.preload();
+  if (bare === '/projects/magma/activity') return MagmaActivity.preload();
+  if (bare === '/projects/magma/avatar') return MagmaAvatar.preload();
   if (bare === '/projects/magma/rating') return MagmaRating.preload();
   if (bare === '/projects/magma/command-palette') return MagmaCommandPalette.preload();
   if (bare === '/projects/magma/pagination') return MagmaPagination.preload();

@@ -20,6 +20,7 @@ const items: [string, MagmaSize][] = [
   ['Table', 'large'],
   ['Tooltip', 'sm'],
   ['Calendar', 'tall'],
+  ['Activity', 'wide'],
   ['Dialog', 'sm'],
   ['Progress', 'sm'],
   ['Toast', 'sm'],
@@ -31,6 +32,7 @@ const items: [string, MagmaSize][] = [
   ['Animated Icons', 'sm'],
   ['Command Palette', 'quad'],
   ['Pagination', 'sm'],
+  ['Avatar', 'sm'],
 ];
 
 export const MAGMA_COMPONENTS: MagmaComponent[] = items.map(([name, size], i) => ({

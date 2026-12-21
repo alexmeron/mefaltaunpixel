@@ -1,0 +1,6 @@
+.box { display: grid; justify-items: center; align-content: center; gap: 10px; width: min(460px, 100%); min-height: 330px; }
+.who { display: grid; justify-items: center; gap: 4px; margin-top: 6px; text-align: center; }
+.name { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.045em; color: var(--text-primary); }
+.state { font-size: var(--text-sm); color: var(--text-secondary); }
+.group { margin-top: 48px; }
+.hint { min-height: 16px; margin: 20px 0 0; font-size: var(--text-sm); color: var(--text-secondary); text-align: center; }

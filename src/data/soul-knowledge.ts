@@ -1729,8 +1729,8 @@ const INTENTS: { match: RegExp; es: string; en: string }[] = [
   },
   {
     match: /(sabe|sabes|puede) (programar|codear|desarrollar)|\bprograma\b|\bpica codigo|(can|does) he (code|program)/,
-    es: "Sí. Es diseñador, pero tiene conocimientos de HTML, CSS y JavaScript y se apoya mucho en la IA para construir. Así ha desarrollado esta web, [Magma](/es/projects/magma/) (21 componentes en React) y sus side projects.",
-    en: "Yes. He's a designer, but he knows HTML, CSS and JavaScript and leans heavily on AI to build. That's how he made this website, [Magma](/projects/magma/) (21 React components) and his side projects.",
+    es: "Sí. Es diseñador, pero tiene conocimientos de HTML, CSS y JavaScript y se apoya mucho en la IA para construir. Así ha desarrollado esta web, [Magma](/es/projects/magma/) (23 componentes en React) y sus side projects.",
+    en: "Yes. He's a designer, but he knows HTML, CSS and JavaScript and leans heavily on AI to build. That's how he made this website, [Magma](/projects/magma/) (23 React components) and his side projects.",
   },
   {
     match: /\bia\b|inteligencia artificial|\bai\b|artificial intelligence|claude/,

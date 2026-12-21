@@ -37,7 +37,7 @@ export const MagmaPage = () => {
             </div>
 
             <p className={styles.lead}>{x('A motion design system of components with liquid physics, designed to be felt', 'Un sistema de diseño de motion con componentes de física líquida, pensados para sentirse')}</p>
-            <p className={styles.body}>{x('A collection of 21 carefully crafted components, exploring interaction, motion and visual precision.', 'Una colección de 21 componentes hechos con mimo, que exploran la interacción, el movimiento y la precisión visual.')}</p>
+            <p className={styles.body}>{x('A collection of 23 carefully crafted components, exploring interaction, motion and visual precision.', 'Una colección de 23 componentes hechos con mimo, que exploran la interacción, el movimiento y la precisión visual.')}</p>
 
             <div className={styles.metaStrip}>
               <div className={styles.metaGroup}>
@@ -49,12 +49,34 @@ export const MagmaPage = () => {
           </motion.div>
         </section>
 
+        <section className={styles.process} aria-labelledby="magma-process">
+          <p className={styles.processKicker}>{x('Process', 'Proceso')}</p>
+          <h2 id="magma-process" className={styles.processTitle}>{x('From Figma to code, with Claude and ChatGPT.', 'De Figma al código, con Claude y ChatGPT.')}</h2>
+          <ol className={styles.processSteps}>
+            <li>
+              <span className={styles.stepNum}>01</span>
+              <h3>{x('Designed in Figma', 'Diseñado en Figma')}</h3>
+              <p>{x('Every component starts in Figma: proportions, states, tokens and the motion I want it to have, defined before a line of code exists.', 'Cada componente nace en Figma: proporciones, estados, tokens y el movimiento que quiero que tenga, definidos antes de escribir una línea de código.')}</p>
+            </li>
+            <li>
+              <span className={styles.stepNum}>02</span>
+              <h3>{x('Built with Claude and ChatGPT', 'Construido con Claude y ChatGPT')}</h3>
+              <p>{x('I use both as pair programmers: they turn the design and my notes into React, CSS and physics-based motion, and I iterate with them until it behaves the way I pictured it.', 'Uso ambos como compañeros de programación: convierten el diseño y mis notas en React, CSS y movimiento basado en física, e itero con ellos hasta que se comporta como lo imaginé.')}</p>
+            </li>
+            <li>
+              <span className={styles.stepNum}>03</span>
+              <h3>{x('Tuned by hand', 'Afinado a mano')}</h3>
+              <p>{x('The last stretch is manual: I review the code, test every state in the browser and adjust values until the feel is right. The AI speeds up the work; the judgement stays with me.', 'El último tramo es manual: reviso el código, pruebo cada estado en el navegador y ajusto valores hasta que la sensación es la correcta. La IA acelera el trabajo; el criterio sigue siendo mío.')}</p>
+            </li>
+          </ol>
+        </section>
+
         <Gallery />
 
         <section className={styles.closing}>
           <h2 className={styles.closingTitle}>{x('Motion with purpose. Details that make a difference.', 'Movimiento con propósito. Detalles que marcan la diferencia.')}</h2>
           <p className={styles.closingText}>
-            {x('Magma is a study in restraint. Twenty-one components, each one tuned until the details stop being noticeable and start being felt.', 'Magma es un ejercicio de contención. Veintiún componentes, cada uno afinado hasta que los detalles dejan de verse y empiezan a sentirse.')}
+            {x('Magma is a study in restraint. Twenty-two components, each one tuned until the details stop being noticeable and start being felt.', 'Magma es un ejercicio de contención. Veintidós componentes, cada uno afinado hasta que los detalles dejan de verse y empiezan a sentirse.')}
           </p>
         </section>
       </main>

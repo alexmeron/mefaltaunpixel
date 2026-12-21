@@ -142,6 +142,36 @@ const LOOPS: Record<string, Loop> = {
       click(arrows()[1]); await wait(1400)
     },
   },
+  // Runs along the faces (each rises, the tooltip follows), opens the group, visits the two new ones and closes it again.
+  avatar: {
+    script: async (s, wait) => {
+      const faces = () => $$(s, 'button[aria-pressed]:not([disabled]), button[aria-label]:not([aria-expanded]):not([disabled])')
+      const more = () => $(s, 'button[aria-expanded]')
+      const over = async (i: number, ms: number) => { const b = faces()[i]; pointer(b, 'pointerover'); await wait(ms); pointer(b, 'pointerout') }
+      for (const i of [0, 1, 2, 3]) await over(i, 650)
+      await wait(300)
+      click(more()); await wait(1100)
+      for (const i of [4, 5]) await over(i, 800)
+      await wait(300)
+      click(more()); await wait(1400)
+    },
+    cleanup: (s) => {
+      $$(s, 'button[aria-label]').forEach((b) => pointer(b, 'pointerout'))
+      const m = $(s, 'button[aria-expanded="true"]'); if (m) click(m)
+    },
+  },
+  // Opens the surface, lets the caption settle, closes it again.
+  activity: {
+    // Open, hold two seconds, close, move to the next formation (the demo listens); after the last, back to the first.
+    script: async (s, wait) => {
+      const b = $(s, 'button[aria-expanded]')
+      click(b); await wait(2200)
+      click(b); await wait(900)
+      b?.dispatchEvent(new CustomEvent('activity-next', { bubbles: true }))
+      await wait(700)
+    },
+    cleanup: (s) => { const b = $(s, 'button[aria-expanded="true"]'); if (b) click(b) },
+  },
   tabs: {
     script: async (s, wait) => { for (const t of $$(s, '[role="tab"]')) { click(t); await wait(1300) } },
   },
