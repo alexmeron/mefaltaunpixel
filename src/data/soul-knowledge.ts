@@ -687,9 +687,9 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "cella medical solutions",
     ],
     responseEn:
-      "At Cella Medical Solutions (2025-Present), Álex focuses on UX Research for surgical planning tools and evolved their Design System using Figma, Storybook, and Claude AI. He also leads Waykout.com, a marketplace for tourist experiences aimed at boosting the rural economy by connecting travelers with traditions and alternative environments that go beyond traditional mass tourism.",
+      "At Cella Medical Solutions (2025-Present), Álex focuses on UX Research for surgical planning tools and built from scratch their multibrand Design System, shared by 3 different products, using Figma, Storybook, and Claude AI, evangelizing this way of working across the teams. He also leads Waykout.com, a marketplace for tourist experiences aimed at boosting the rural economy by connecting travelers with traditions and alternative environments that go beyond traditional mass tourism.",
     responseEs:
-      "En Cella Medical Solutions (2025-Actualidad), Álex se enfoca en UX Research para herramientas de planificación quirúrgica y en evolucionar su Design System con Figma, Storybook y Claude AI. Además, lidera Waykout.com, un marketplace de experiencias turísticas para impulsar la economía rural conectando a viajeros con tradiciones y entornos alternativos más allá del turismo de masas.",
+      "En Cella Medical Solutions (2025-Actualidad), Álex se enfoca en UX Research para herramientas de planificación quirúrgica y en construir desde cero su Design System multimarca, compartido por 3 productos diferentes, con Figma, Storybook y Claude AI, evangelizando esta forma de trabajar en todos los equipos. Además, lidera Waykout.com, un marketplace de experiencias turísticas para impulsar la economía rural conectando a viajeros con tradiciones y entornos alternativos más allá del turismo de masas.",
   },
   {
     keywords: [
@@ -747,16 +747,16 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
   {
     keywords: ["displaynote", "past", "experience", "experiencia", "anterior"],
     responseEn:
-      "At DisplayNote (2020-2025), Álex served as a Senior Product Designer where he built a comprehensive multibrand design system from scratch. He specialized in DesignOps, acting as a critical bridge between design and engineering to ensure visual consistency and technical feasibility across multiple collaborative software products. His work significantly improved the speed and quality of product handoffs.",
+      "At DisplayNote (2020-2025), Álex served as a Senior Product Designer where he built a comprehensive multibrand, white-label design system from scratch that served several brands. He specialized in DesignOps, acting as a critical bridge between design and engineering to ensure visual consistency and technical feasibility across multiple collaborative software products. His work significantly improved the speed and quality of product handoffs, and he evangelized this way of working across the teams.",
     responseEs:
-      "En DisplayNote (2020-2025), Álex trabajó como Senior Product Designer construyendo un sistema de diseño multimarca completo desde cero. Se especializó en DesignOps, actuando como puente entre diseño e ingeniería para asegurar la consistencia visual y la viabilidad técnica en múltiples productos de software colaborativo, mejorando drásticamente la velocidad y calidad del handoff.",
+      "En DisplayNote (2020-2025), Álex trabajó como Senior Product Designer construyendo desde cero un sistema de diseño multimarca white-label completo, que daba servicio a varias marcas. Se especializó en DesignOps, actuando como puente entre diseño e ingeniería para asegurar la consistencia visual y la viabilidad técnica en múltiples productos de software colaborativo, mejorando drásticamente la velocidad y calidad del handoff. Además se encargó de evangelizar esta forma de trabajar en todos los equipos.",
   },
   {
     keywords: ["magma", "magma design system", "storybook", "design system storybook"],
     responseEn:
-      "Magma Motion Design System is Álex's motion design system: a React component library with liquid physics, semantic tokens, Base UI accessibility and an interactive configurator for each component.",
+      "Magma Motion Design System is Álex's motion design system: 23 React components with liquid physics, semantic tokens, Base UI accessibility and an interactive configurator for each one. It's coming to GitHub; for now you can explore it live in [Magma](/projects/magma/).",
     responseEs:
-      "Magma Motion Design System es el sistema de diseño de motion de Álex: una librería de componentes en React con física líquida, tokens semánticos, accesibilidad con Base UI y un configurador interactivo para cada componente.",
+      "Magma Motion Design System es el sistema de diseño de motion de Álex: 23 componentes en React con física líquida, tokens semánticos, accesibilidad con Base UI y un configurador interactivo para cada uno. Va a estar en GitHub; de momento puedes explorarlo en vivo en [Magma](/es/projects/magma/).",
   },
   {
     keywords: ["artículos", "articulos", "articles", "posts", "blog", "lecturas"],
@@ -1702,15 +1702,151 @@ export const isSpanishQuery = (text: string, fallbackLanguage: string = "es"): b
   return defaultLang === "es";
 };
 
+const both = (topic: string, intent: string): RegExp => new RegExp(`(?=.*(?:${topic}))(?=.*(?:${intent}))`);
+const anyOf = (...patterns: RegExp[]): RegExp => new RegExp(patterns.map((r) => r.source).join("|"));
+
 /**
  * Common questions matched by intent, before keyword scoring. Patterns run on the query
  * lowercased and without accents; the first match wins, so keep specific ones first.
  */
 const INTENTS: { match: RegExp; es: string; en: string }[] = [
+  // ── Magma · Waykout · Planibú: specific questions (run before the generic ones below) ──
+  {
+    // Most strategic project
+    match: both('proyecto|project|trabajo|\\bwork\\b', 'estrateg|strategic'),
+    es: "El más estratégico es **Waykout**, hoy **Planibú**. Álex lo cofundó y cubrió el producto de punta a punta: validó la demanda antes de construir (unos 60 € de publicidad y ~100 registros), moldeó la búsqueda y la reserva a partir del comportamiento real de los usuarios, replanteó el papel de los anfitriones cuando la publicación autoservicio resultó ser una barrera, y luego lo reconstruyó de forma independiente como Planibú. Lee el caso en [Waykout](/es/project/waykout/) y visita [planibu.com](https://www.planibu.com).",
+    en: "The most strategic one is **Waykout**, now **Planibú**. Álex co-founded it and covered the product end to end: he validated demand before building (about €60 of ads and ~100 sign-ups), shaped search and booking from real user behavior, rethought the hosts' role when self-service publishing proved a barrier, and then rebuilt it independently as Planibú. Read the case in [Waykout](/project/waykout/) and visit [planibu.com](https://www.planibu.com).",
+  },
+  {
+    // Most impactful / proudest project
+    match: both('proyecto|project|trabajo|\\bwork\\b', 'impacto|impact|orgullos|proud|alcance|\\breach\\b|mas importante|most important'),
+    es: "Por alcance hasta ahora: **Waykout** generó más de 100 solicitudes de reserva en sus tres primeros meses con más de 40 anfitriones incorporados ([caso de estudio](/es/project/waykout/)), sus plugins y recursos de Figma los usan más de 1000 diseñadores ([Recursos](/es/resources/)), y durante los incendios de Madrid y Ávila ayudó a crear una plataforma que conectaba a quien necesitaba ayuda para sus animales con quien podía darla.",
+    en: "By reach so far: **Waykout** generated 100+ booking requests in its first three months with 40+ hosts onboarded ([case study](/project/waykout/)), his Figma plugins and resources are used by 1000+ designers ([Resources](/resources/)), and during the Madrid and Ávila wildfires he helped build a platform connecting people who needed help for their animals with people who could give it.",
+  },
+  {
+    // Magma: GitHub / reuse
+    match: anyOf(both('magma', 'github|\\bgit\\b|open ?source|codigo abierto|repositorio|\\brepo\\b|npm|descargar|download|licen|instal'), /(puedo|se puede|can i|could i).*(usar|use|utilizar).*magma|magma.*(mis proyectos|my (own )?projects)/),
+    es: "Magma va a estar en **GitHub**. Todavía no está publicado, así que de momento puedes explorar los 23 componentes en vivo, cada uno con su configurador interactivo, en [Magma](/es/projects/magma/).",
+    en: "Magma is going to be published on **GitHub**. It isn't there yet, so for now you can explore all 23 components live, each with its interactive configurator, in [Magma](/projects/magma/).",
+  },
+  {
+    // Magma: Activity
+    match: /\bactivity\b.*(magma|component|componente|swarm|particul)|(magma|componente|component).*\bactivity\b|\bswarm\b|enjambre/,
+    es: "**Activity** es uno de los componentes de Magma: un indicador de actividad orgánico que se transforma en una superficie contextual. Sus partículas se reorganizan sin parar para mostrar las etapas de un proceso sin interrumpir el movimiento, en tres formaciones (Swarm, Hollow, Core) y dos apariencias (Monochrome, Volcanic). Pruébalo en [Activity](/es/projects/magma/activity/).",
+    en: "**Activity** is one of Magma's components: an organic activity indicator that transforms into a contextual surface. Its particles keep reorganizing to show different stages of a process without interrupting motion, in three formations (Swarm, Hollow, Core) and two looks (Monochrome, Volcanic). Try it in [Activity](/projects/magma/activity/).",
+  },
+  {
+    // Magma: Avatar
+    match: /(magma|componente|component).*avatar|avatar.*(magma|componente|component)/,
+    es: "**Avatar** es el componente más reciente de Magma: una foto o las iniciales con un indicador de estado, y también grupos de avatares. Al pasar el cursor por el grupo, la cara bajo el puntero se eleva mientras las vecinas le hacen sitio, y un tooltip líquido la sigue. Míralo en [Avatar](/es/projects/magma/avatar/).",
+    en: "**Avatar** is the newest component in Magma: a photo or initials with a status dot, plus avatar groups. Hover a group and the face under the pointer rises while its neighbours step aside, and a liquid tooltip follows. See it in [Avatar](/projects/magma/avatar/).",
+  },
+  {
+    // Magma: component list
+    match: both('magma', 'cuantos|cuantas|lista|que componentes|cuales|how many|which components|\\blist\\b|componentes|components'),
+    es: "Magma tiene **23 componentes**: Button, Drawer, Checkbox, Switch, Slider, Select, Tabs, Table, Tooltip, Calendar, Activity, Dialog, Progress, Toast, Input, Spinner, Stepper, Rating, File Upload, Animated Icons, Command Palette, Pagination y Avatar. Cada uno tiene su página con vista previa en vivo. Empieza en [Magma](/es/projects/magma/).",
+    en: "Magma has **23 components**: Button, Drawer, Checkbox, Switch, Slider, Select, Tabs, Table, Tooltip, Calendar, Activity, Dialog, Progress, Toast, Input, Spinner, Stepper, Rating, File Upload, Animated Icons, Command Palette, Pagination and Avatar. Each one has its own page with a live preview. Start at [Magma](/projects/magma/).",
+  },
+  {
+    // Magma: how it was made
+    match: both('magma', 'como se (hizo|hace|ha hecho|creo|construyo)|como (lo )?(hizo|creo|construyo|hicieron)|how (was|did|is).*(made|built|created|make|build)|proceso|process|figma|chatgpt|claude|\\bia\\b|\\bai\\b|herramientas|tools'),
+    es: "Magma sigue tres pasos: **diseñado en Figma** (proporciones, estados, tokens y movimiento definidos antes de escribir código), **construido con Claude y ChatGPT** como compañeros de programación que convierten el diseño y las notas en React, CSS y movimiento basado en física, y **afinado a mano**: Álex revisa el código, prueba cada estado en el navegador y ajusta valores hasta que la sensación es la correcta. La IA acelera el trabajo; el criterio sigue siendo suyo. [Ver Magma](/es/projects/magma/).",
+    en: "Magma follows three steps: **designed in Figma** (proportions, states, tokens and motion defined before any code), **built with Claude and ChatGPT** as pair programmers that turn the design and notes into React, CSS and physics-based motion, and **tuned by hand**: Álex reviews the code, tests every state in the browser and adjusts values until the feel is right. The AI speeds up the work; the judgement stays with him. [See Magma](/projects/magma/).",
+  },
+  {
+    // Magma: tech
+    match: both('magma', 'tecnolog|\\bstack\\b|react|typescript|\\bcss\\b|accesib|accessib|base ui|token|tema|theme|dark|oscuro|fisica|physics|reduced'),
+    es: "Magma está hecho con **React y TypeScript** y estilado con **CSS Modules**. El comportamiento accesible viene de primitivas de **Base UI**, los colores salen de **tokens semánticos** con temas claro y oscuro, y los componentes respetan la preferencia de movimiento reducido. [Explorar Magma](/es/projects/magma/).",
+    en: "Magma is built with **React and TypeScript** and styled with **CSS Modules**. Accessible behaviour comes from **Base UI** primitives, colors come from **semantic tokens** with light and dark themes, and components respect reduced-motion preferences. [Explore Magma](/projects/magma/).",
+  },
+  {
+    // Magma: purpose
+    match: both('magma', 'por que|para que|why|purpose|objetivo|motivo|idea'),
+    es: "Magma es un estudio de contención: Álex quería explorar la interacción, el movimiento y la precisión visual, construyendo componentes cuyos detalles dejan de notarse y empiezan a *sentirse*. También es una forma de enseñar cómo trabaja: diseña en Figma, construye con IA y afina a mano. [Magma](/es/projects/magma/).",
+    en: "Magma is a study in restraint: Álex wanted to explore interaction, motion and visual precision, building components whose details stop being noticeable and start being *felt*. It's also a way to show how he works: design in Figma, build with AI, tune by hand. [Magma](/projects/magma/).",
+  },
+  {
+    // Magma: configurator
+    match: both('magma|componente|component', 'configurador|inspector|playground|snippet|\\bcodigo\\b|\\bcode\\b|copiar|copy|interactiv'),
+    es: "Cada componente de Magma tiene su página con un **configurador** interactivo: cambias variantes, estados, tamaños, velocidades o texto y ves el resultado en vivo, y puedes copiar el código de esa configuración. Las tarjetas de la galería también son interactivas. Explóralas en [Magma](/es/projects/magma/).",
+    en: "Every Magma component has its own page with an interactive **configurator**: you change variants, states, sizes, speeds or text and see the result live, and you can copy the code for that setup. The gallery cards are interactive too. Browse them in [Magma](/projects/magma/).",
+  },
+  {
+    // Waykout → Planibú relationship
+    match: /waykout.*planibu|planibu.*waykout|proyecto semilla|seed project/,
+    es: "**Waykout** es el proyecto semilla de **Planibú**. Waykout fue el primer marketplace que conectaba viajeros con anfitriones locales en la Región de Murcia: Álex y su equipo validaron la demanda, lo diseñaron y lo lanzaron, y aprendieron de usuarios y anfitriones reales. Con eso reconstruyó el producto de forma independiente como Planibú, replanteando su arquitectura y cómo llega a los anfitriones, ahora con investigación y contacto asistidos por IA. Lee el caso en [Waykout](/es/project/waykout/) y visita [planibu.com](https://www.planibu.com).",
+    en: "**Waykout** is the seed project of **Planibú**. Waykout was the first marketplace connecting travelers with local hosts in the Region of Murcia: Álex and his team validated the demand, designed and launched it, and learned from real users and hosts. With that, he rebuilt the product independently as Planibú, rethinking its architecture and how it reaches hosts, now with AI-assisted research and outreach. Read the case in [Waykout](/project/waykout/) and visit [planibu.com](https://www.planibu.com).",
+  },
+  {
+    // Waykout results
+    match: both('waykout|planibu', 'resultado|metrica|traccion|cifras|numeros|reservas|solicitudes|usuarios|results|traction|metrics|bookings|requests|numbers|users|impacto|impact|exito|success'),
+    es: "En los tres meses posteriores al lanzamiento, Waykout generó **más de 100 solicitudes de reserva**, operando solo en la Región de Murcia. También incorporó **más de 40 anfitriones** y publicó **más de 50 experiencias**. Esas cifras son de Waykout, el proyecto semilla de Planibú. Detalles en el [caso de estudio](/es/project/waykout/).",
+    en: "Within three months of launching, Waykout generated **100+ booking requests**, operating only in the Region of Murcia. It also onboarded **40+ hosts** and published **50+ experiences**. Those figures belong to Waykout, the seed project of Planibú. Details in the [case study](/project/waykout/).",
+  },
+  {
+    // Waykout validation
+    match: both('waykout|planibu', 'valida|demanda|demand|landing|publicidad|advertis|registros|sign-?ups?|mercado|market|investigacion|research|\\b60\\b'),
+    es: "Antes de construir nada, Álex y el equipo probaron la demanda con investigación de palabras clave, una landing y campañas de pago. Con unos **60 €** de publicidad lograron unos **100 registros por email** (unos 0,60 € cada uno), de una audiencia de más del 70 % mujeres de 30 a más de 60 años. En paralelo contactaron con proveedores locales para crear el catálogo inicial. [Caso de estudio](/es/project/waykout/).",
+    en: "Before building anything, Álex and the team tested demand with keyword research, a landing page and paid campaigns. About **€60** of advertising produced around **100 email sign-ups** (roughly €0.60 each), from an audience over 70% female aged 30 to 60+. In parallel they contacted local providers to build the initial catalog. [Case study](/project/waykout/).",
+  },
+  {
+    // Planibú + AI
+    match: both('planibu', '\\bia\\b|\\bai\\b|inteligencia|artificial|outreach|automat|borrador|draft'),
+    es: "Planibú usa la IA donde ahorra esfuerzo a los anfitriones: **investigación asistida por IA** para descubrir experiencias, **borradores de fichas** generados a partir de ella y **contacto personalizado** para presentar la plataforma a los proveedores locales. El enfoque incluye validación humana antes de publicar nada, y nace de lo que enseñó Waykout: los anfitriones no deberían mantener una plataforma más. [planibu.com](https://www.planibu.com).",
+    en: "Planibú uses AI where it saves hosts effort: **AI-assisted research** to discover experiences, **draft listings** generated from it, and **personalized outreach** to introduce the platform to local providers. The approach includes human validation before anything is published, and it comes from Waykout's lesson that hosts shouldn't have to maintain one more platform. [planibu.com](https://www.planibu.com).",
+  },
+  {
+    // Hosts
+    match: both('waykout|planibu', 'anfitrion|\\bhosts?\\b|proveedor|provider|publicar|publish|artesano|whatsapp|instagram|dashboard|\\bpanel\\b'),
+    es: "Los anfitriones ya vivían en Instagram, WhatsApp y el correo, así que la publicación autoservicio de Waykout se volvió una barrera: mantener una plataforma más era difícil de justificar antes de recibir reservas. El panel de gestión se diseñó pero no se construyó. Para Planibú, Álex exploró un enfoque conversacional: comunicación por WhatsApp y correo, actualizaciones de contenido con IA, validación humana antes de publicar y un servicio gestionado opcional. [Caso de estudio](/es/project/waykout/).",
+    en: "Hosts already lived on Instagram, WhatsApp and email, so Waykout's self-service publishing became a barrier: maintaining one more platform was hard to justify before receiving bookings. The management dashboard was designed but not built. For Planibú, Álex explored a conversational approach instead: communication through WhatsApp and email, AI-assisted content updates, human validation before publishing and an optional managed service. [Case study](/project/waykout/).",
+  },
+  {
+    // Search
+    match: both('waykout|planibu', 'busca|search|descubr|discover|filtro|filter|categor'),
+    es: "El buscador de Waykout se diseñó primero en torno a **destinos**. Los registros de búsqueda mostraron que la gente también buscaba **actividades** concretas, así que Álex lo amplió para admitir destinos y experiencias. En Planibú puedes buscar por lugar o categoría: artesanía, vida en el campo, gastronomía, naturaleza, cultura, aventura, mascotas y familia. Pruébalo en [planibu.com](https://www.planibu.com/buscar).",
+    en: "Waykout's search was first designed around **destinations**. Search logs showed people also looked for specific **activities**, so Álex expanded it to support both destinations and experiences. On Planibú you can search by place or category: crafts, countryside life, food, nature, culture, adventure, pets and family. Try it at [planibu.com](https://www.planibu.com/buscar).",
+  },
+  {
+    // Booking
+    match: both('waykout|planibu', 'pago|payment|pagar|reserva|booking|reservar|\\bbook\\b|login|contrasena|passwordless|magic link|cuenta|account'),
+    es: "La reserva se mantuvo deliberadamente ligera. Waykout priorizó precio, duración, ubicación y valoraciones para poder comparar, usó **solicitudes de reserva directas sin integrar pagos** en el MVP y **autenticación sin contraseña** para simplificar el acceso. [Caso de estudio](/es/project/waykout/).",
+    en: "Booking was kept deliberately lightweight. Waykout prioritized price, duration, location and ratings so travelers can compare, used **direct booking requests without integrating payments** in the MVP, and **passwordless authentication** to simplify access. [Case study](/project/waykout/).",
+  },
+  {
+    // Design system of Waykout/Planibú
+    match: both('waykout|planibu', 'design system|sistema de diseno|shadcn|tailwind|\\bnext\\b|figma|zeroheight|tokens|fundamentos|foundations|componentes|components|\\bstack\\b|tecnolog|tipografia|typeface|font|color'),
+    es: "Para Waykout, Álex construyó un sistema de diseño propio basado en **shadcn/ui**, en paralelo al desarrollo: fundamentos (color, tipografía, espaciado y radios), componentes responsive con variantes y estados, y documentación de traspaso con Figma Dev Mode y Zeroheight. Se implementó con **Next.js y Tailwind CSS**. La identidad de Planibú usa `#F6085A` y Hanken Grotesk. Su otro sistema de diseño es [Magma](/es/projects/magma/).",
+    en: "For Waykout, Álex built a custom design system based on **shadcn/ui**, in parallel with development: foundations (color, typography, spacing, radii), responsive components with variants and states, and handoff documentation with Figma Dev Mode and Zeroheight. It was implemented with **Next.js and Tailwind CSS**. Planibú's identity uses `#F6085A` and Hanken Grotesk. His other design system is [Magma](/projects/magma/).",
+  },
+  {
+    // Role and team
+    match: both('waykout|planibu', '\\brol\\b|\\brole\\b|equipo|\\bteam\\b|socio|co-?founder|cofundador|fundador|founder|quien|\\bwho\\b|developer|duracion|meses|months|timeline|cuando|\\bwhen\\b'),
+    es: "En Waykout, Álex fue **Co-founder y Product Designer** en un equipo de un diseñador y un desarrollador, y pasó de la validación al lanzamiento en unos seis meses (2025–2026). En Planibú es **Co-founder y Lead**.",
+    en: "At Waykout, Álex was **Co-founder & Product Designer** in a team of one designer and one developer, going from validation to launch in about six months (2025–2026). At Planibú he is **Co-founder & Lead**.",
+  },
+  {
+    // Links
+    match: both('waykout|planibu', 'enlace|\\blink\\b|\\burl\\b|\\bweb\\b|sitio|website|\\bver\\b|\\bsee\\b|visit|donde puedo|where can i|caso de estudio|case study'),
+    es: "Puedes visitar **Planibú** en [planibu.com](https://www.planibu.com) y leer el caso de estudio de Waykout aquí: [Waykout](/es/project/waykout/).",
+    en: "You can visit **Planibú** at [planibu.com](https://www.planibu.com) and read the Waykout case study here: [Waykout](/project/waykout/).",
+  },
+  {
+    // Where
+    match: both('waykout|planibu', 'donde|\\bwhere\\b|murcia|ciudad|\\bcity\\b|cities|region|espana|spain|pais'),
+    es: "Waykout empezó en la **Región de Murcia** y operó solo allí. Planibú sigue centrado en Murcia, con experiencias de anfitriones locales. Álex también vive en Murcia. [planibu.com](https://www.planibu.com).",
+    en: "Waykout started in the **Region of Murcia**, Spain, and operated only there. Planibú is currently focused on Murcia too, with experiences from local hosts. Álex lives in Murcia as well. [planibu.com](https://www.planibu.com).",
+  },
+  {
+    // Waykout overview
+    match: /(que es|what is|what was|cuentame|tell me about|hablame|explica|explain|resumen|summary).*waykout|waykout.*(que es|what is)/,
+    es: "**Waykout** fue un marketplace de turismo de dos lados que conectaba viajeros con anfitriones de experiencias locales, empezando en la Región de Murcia. Álex fue Co-founder y Product Designer en un equipo de un diseñador y un desarrollador, de la validación al lanzamiento en unos seis meses (2025–2026). Es el proyecto semilla de [Planibú](https://www.planibu.com). Caso completo: [Waykout](/es/project/waykout/).",
+    en: "**Waykout** was a two-sided tourism marketplace connecting travelers with local experience hosts, starting in the Region of Murcia. Álex was Co-founder & Product Designer in a team of one designer and one developer, from validation to launch in about six months (2025–2026). It's the seed project of [Planibú](https://www.planibu.com). Full case study: [Waykout](/project/waykout/).",
+  },
   {
     match: /\bplanibu\b/,
-    es: "**Planibu** es el proyecto de Álex, donde es Co-founder & Lead: una web para descubrir experiencias auténticas con anfitriones locales (artesanos, pequeños productores, rutas, gastronomía...). Es la evolución de Waykout. Puedes verla en [planibu.com](https://www.planibu.com).",
-    en: "**Planibu** is Álex's project, where he's Co-founder & Lead: a website to discover authentic experiences with local hosts (artisans, small producers, trails, food...). It's the evolution of Waykout. Take a look at [planibu.com](https://www.planibu.com).",
+    es: "**Planibu** es el proyecto de Álex, donde es Co-founder & Lead: una web para descubrir experiencias auténticas con anfitriones locales (artesanos, pequeños productores, rutas, gastronomía...). Nació de Waykout, su proyecto semilla, y hoy se apoya en investigación y contacto asistidos por IA. Puedes verla en [planibu.com](https://www.planibu.com) y leer el origen en el [caso de Waykout](/es/project/waykout/).",
+    en: "**Planibu** is Álex's project, where he's Co-founder & Lead: a website to discover authentic experiences with local hosts (artisans, small producers, trails, food...). It grew out of Waykout, its seed project, and today relies on AI-assisted research and outreach. Take a look at [planibu.com](https://www.planibu.com) and read the origin in the [Waykout case](/project/waykout/).",
   },
   {
     match: /incendios|wildfire|animal (aid|rescue)/,
@@ -1746,6 +1882,31 @@ const INTENTS: { match: RegExp; es: string; en: string }[] = [
     match: /(que es|para el|opina).*(design system|sistema de diseno)|what.*design system/,
     es: "Para Álex un design system es un producto, no una librería: decisiones compartidas, tokens, componentes y documentación que permiten a un equipo ir más rápido sin perder coherencia. Lo ha hecho en DisplayNote, lo hace en Cella y lo explora en [Magma](/es/projects/magma/).",
     en: "To Álex a design system is a product, not a library: shared decisions, tokens, components and documentation that let a team move faster without losing consistency. He did it at DisplayNote, does it at Cella and explores it in [Magma](/projects/magma/).",
+  },
+  // ── Design systems (after the "what is a design system" opinion above) ──
+  {
+    // DesignOps / multibrand
+    match: /designops|design ops|multi-?brand|multimarca|white[- ]?label|marca blanca/,
+    es: "Álex ha construido dos design systems **multimarca**. En **DisplayNote** (2020-2025) fue un sistema **white-label**, hecho desde cero, que daba servicio a varias marcas; allí también se especializó en **DesignOps**, haciendo de puente entre diseño e ingeniería y mejorando la velocidad y calidad del handoff. En **Cella Medical Solutions** (2025-actualidad) construyó otro sistema multimarca, compartido por **3 productos diferentes**. Ambos los hizo desde cero y, en las dos empresas, se encargó además de **evangelizar esta forma de trabajar** en todos los equipos.",
+    en: "Álex has built two **multibrand** design systems. At **DisplayNote** (2020-2025) it was a **white-label** system, built from scratch, that served several brands; there he also specialized in **DesignOps**, bridging design and engineering and improving the speed and quality of handoffs. At **Cella Medical Solutions** (2025-now) he built another multibrand system, shared by **3 different products**. Both were built from scratch, and at both companies he also **evangelized this way of working** across the teams.",
+  },
+  {
+    // Tokens and variables
+    match: /\btokens?\b|variables de figma|figma variables|variables.*(figma|diseno)/,
+    es: "Los tokens están en el centro de cómo Álex construye sistemas. [Magma](/es/projects/magma/) funciona con **tokens semánticos** con temas claro y oscuro, y los fundamentos de Waykout (color, tipografía, espaciado y radios) se definieron igual. En Figma ha creado plugins para Variables, como Variables Timeline e Infinite Variable Modes, en [Recursos](/es/resources/), y prepara artículos sobre Design Systems, Variables de Figma e IA.",
+    en: "Tokens are at the center of how Álex builds systems. [Magma](/projects/magma/) runs on **semantic tokens** with light and dark themes, and Waykout's foundations (color, typography, spacing, radii) were defined the same way. On the Figma side he's made plugins for Variables, like Variables Timeline and Infinite Variable Modes, in [Resources](/resources/), and he's preparing articles on Design Systems, Figma Variables and AI.",
+  },
+  {
+    // How he builds / structures a design system
+    match: /storybook|(como|how).*(estructura|structure|construye|builds?|aborda|approach|monta|organiza).*(design system|sistema de diseno)|(design system|sistema de diseno).*(proceso|process|metodolog|methodology|workflow|flujo)|(proceso|process|metodolog|methodology|workflow|flujo).*(design system|sistema de diseno)/,
+    es: "Para Álex un design system es un producto: decisiones compartidas, **tokens**, **componentes** y **documentación**. Lo diseña en Figma, lo construye y documenta en código (en Cella con Figma, Storybook y Claude), involucra a desarrollo desde el principio para valorar juntos limitaciones y esfuerzo, y deja el handoff documentado. En DisplayNote y Cella se encargó además de evangelizar esta metodología en todos los equipos para que todos trabajaran sobre el mismo sistema. Usa la IA para acelerar el trabajo sin perder el criterio.",
+    en: "For Álex a design system is a product: shared decisions, **tokens**, **components** and **documentation**. He designs it in Figma, builds and documents it in code (at Cella with Figma, Storybook and Claude), involves developers from the start to weigh constraints and effort together, and keeps handoff documented. At DisplayNote and Cella he also evangelized this methodology across the teams so everyone worked from the same system. He uses AI to speed up the work while keeping the judgement.",
+  },
+  {
+    // Design systems: experience overview (catch-all)
+    match: /^(?!.*(magma|displaynote|cella)).*(design systems?|sistemas? de diseno)/,
+    es: "Los design systems son la especialidad principal de Álex. Hasta ahora ha construido **4**, todos desde cero, y en DisplayNote y Cella se encargó además de evangelizar esta forma de trabajar en todos los equipos:\n\n- **DisplayNote (2020-2025):** un sistema multimarca **white-label** con varias marcas, hecho desde cero, además de DesignOps.\n- **Cella Medical Solutions (2025-actualidad):** otro sistema multimarca, hecho desde cero y compartido por **3 productos diferentes**.\n- **Waykout / Planibú:** un sistema propio basado en shadcn/ui, construido junto al producto ([caso de estudio](/es/project/waykout/)).\n- **Magma:** su propio sistema de diseño de motion, 23 componentes en React con física líquida ([Magma](/es/projects/magma/)).\n\nAdemás ha creado plugins y recursos de Figma que usan más de 1000 diseñadores, en [Recursos](/es/resources/).",
+    en: "Design systems are Álex's core specialty. So far he's built **4**, all from scratch, and at DisplayNote and Cella he also evangelized this way of working across the teams:\n\n- **DisplayNote (2020-2025):** a multibrand, **white-label** system with several brands, built from scratch, plus DesignOps.\n- **Cella Medical Solutions (2025-now):** another multibrand system, built from scratch and shared by **3 different products**.\n- **Waykout / Planibú:** a custom system based on shadcn/ui, built alongside the product ([case study](/project/waykout/)).\n- **Magma:** his own motion design system, 23 React components with liquid physics ([Magma](/projects/magma/)).\n\nHe also made Figma plugins and resources used by 1000+ designers, in [Resources](/resources/).",
   },
   {
     match: /cuantos anos.*(experiencia|lleva|trabaj)|anos de experiencia|years of experience|how long has/,
