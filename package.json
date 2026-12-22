@@ -40,5 +40,8 @@
     "typescript-eslint": "^8.56.1",
     "vite": "^8.0.0",
     "vite-imagetools": "^10.0.0"
-  }
+  },
+  "workspaces": [
+    "packages/*"
+  ]
 }

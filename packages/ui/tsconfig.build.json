@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.app.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "emitDeclarationOnly": true,
+    "declaration": true,
+    "allowImportingTsExtensions": false,
+    "tsBuildInfoFile": "./node_modules/.tmp/types.tsbuildinfo",
+    "outDir": "dist",
+    "rootDir": "../../src/magma/ui",
+    "types": [],
+    "composite": false
+  },
+  "include": ["../../src/magma/ui/**/*", "./assets.d.ts"],
+  "exclude": ["../../src/magma/ui/**/*.module.css"]
+}

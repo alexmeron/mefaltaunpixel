@@ -1,7 +1,7 @@
 import { Dialog } from '@base-ui/react/dialog'
 import { X } from 'lucide-react'
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { MagmaRootContext } from '../../../inspector'
+import { MagmaRootContext } from '../../foundations/rootContext'
 import { useControllable } from '../_internal/useControllable'
 import scope from '../../scope.module.css'
 import { DIALOG_DEFAULTS, DIALOG_SUPPORT } from './Dialog.defaults'

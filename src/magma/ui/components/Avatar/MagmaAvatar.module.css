@@ -1,5 +1,5 @@
 /* The ring that separates avatars and the status dot from what is behind them is the surface they sit on. */
-.avatar, .groupRoot { --avatar-ring: var(--avatar-surface, var(--mg-surface, var(--color-surface-neutral))); --avatar-more: var(--color-surface-strong); }
+.avatar, .groupRoot { --avatar-ring: var(--avatar-surface, var(--color-surface-subtle)); --avatar-more: var(--color-surface-strong); }
 :global([data-mg-theme='light']) .avatar, :global([data-mg-theme='light']) .groupRoot { --avatar-more: var(--color-white); }
 
 .face {

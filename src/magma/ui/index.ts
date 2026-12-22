@@ -1,5 +1,3 @@
-import '@fontsource-variable/inter/wght.css'
-
 export * from './components/Button'
 export * from './components/Switch'
 export * from './components/Slider'
@@ -26,3 +24,4 @@ export * from './components/Avatar'
 export * from './components/Activity'
 export { MotionProvider, useMotionMode, STANDARD_MOTION } from './foundations/motionMode'
 export type { MotionMode } from './foundations/motionMode'
+export { MagmaRootContext } from './foundations/rootContext'

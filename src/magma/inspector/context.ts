@@ -12,5 +12,4 @@ export const useInspectorContext = () => useContext(InspectorContext)
 /** On detail views, inspectors render as a regular panel inside this element instead of floating. */
 export const PanelSlotContext = createContext<HTMLElement | null>(null)
 
-/** The Magma root element: popups render inside it so they inherit its tokens and theme. */
-export const MagmaRootContext = createContext<HTMLElement | null>(null)
+export { MagmaRootContext } from '../ui/foundations/rootContext'

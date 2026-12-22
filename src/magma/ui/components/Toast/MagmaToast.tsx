@@ -1,7 +1,7 @@
 import { Toast } from '@base-ui/react/toast'
 import { Undo2 } from 'lucide-react'
 import { useContext, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
-import { MagmaRootContext } from '../../../inspector'
+import { MagmaRootContext } from '../../foundations/rootContext'
 import { TOAST_DEFAULTS, TOAST_LIMIT } from './Toast.defaults'
 import type { MagmaToastProviderProps } from './MagmaToast.types'
 import { ConfigContext, type ToastConfig, type ToastData } from './toastContext'
