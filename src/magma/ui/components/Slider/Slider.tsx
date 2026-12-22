@@ -2,7 +2,7 @@ import { Tooltip } from '@base-ui/react/tooltip'
 import { Lock, LockOpen } from 'lucide-react'
 import { animate, motion, type MotionValue, type Transition, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
 import { useEffect, useImperativeHandle, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
-import { motionTokens } from '../../foundations/motion'
+import { motionTokens as magmaTokens, standardMotionTokens } from '../../foundations/motion'
 import { useControllable } from '../_internal/useControllable'
 import { AnimatedNumber, formatNumber } from './AnimatedNumber'
 import { SLIDER_DEFAULTS, SLIDER_INTERACTION_DEFAULTS } from './Slider.defaults'
@@ -10,7 +10,7 @@ import { MAX_STRETCH, useLiquidEdge } from './liquid'
 import type { SliderProps } from './Slider.types'
 import scope from '../../scope.module.css'
 import styles from './Slider.module.css'
-import { useMotionProps } from '../../foundations/motionMode'
+import { useMotionMode, useMotionProps } from '../../foundations/motionMode'
 
 /** Pointer travel (px) before a press becomes a drag. */
 const CLICK_THRESHOLD = 3
@@ -79,6 +79,7 @@ function buildPath(left: [number, Edge], right: [number, Edge], h: number) {
 
 export function Slider(rawProps: SliderProps) {
   const props = useMotionProps('slider', rawProps)
+  const mt = useMotionMode(rawProps.motion) === 'standard' ? standardMotionTokens : magmaTokens
   const {
     label,
     min = 0,
@@ -249,18 +250,18 @@ export function Slider(rawProps: SliderProps) {
   const releaseStretch = () => {
     if (stretch.get() === 0) return
     if (reduced) stretch.jump(0)
-    else animate(stretch, 0, motionTokens.sliderRelease)
+    else animate(stretch, 0, mt.sliderRelease)
   }
 
   // Keyboard, typed, reset and controlled changes: follow the value unless a gesture owns the fill.
   useEffect(() => {
     if (gesture.current || clickTarget.current.a === percentA) return
-    if (fillA.get() !== percentA) moveFill(fillA, percentA, motionTokens.sliderSettle)
+    if (fillA.get() !== percentA) moveFill(fillA, percentA, mt.sliderSettle)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [percentA])
   useEffect(() => {
     if (!range || gesture.current || clickTarget.current.b === percentB) return
-    if (fillB.get() !== percentB) moveFill(fillB, percentB, motionTokens.sliderSettle)
+    if (fillB.get() !== percentB) moveFill(fillB, percentB, mt.sliderSettle)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [percentB, range])
 
@@ -427,8 +428,8 @@ export function Slider(rawProps: SliderProps) {
 
     if (cancelled) {
       setPoints(g.startA, g.startB)
-      moveFill(fillA, percentOf(g.startA), motionTokens.sliderSettle)
-      if (range) moveFill(fillB, percentOf(g.startB), motionTokens.sliderSettle)
+      moveFill(fillA, percentOf(g.startA), mt.sliderSettle)
+      if (range) moveFill(fillB, percentOf(g.startB), mt.sliderSettle)
       releaseStretch()
       return
     }
@@ -440,15 +441,15 @@ export function Slider(rawProps: SliderProps) {
       const bounded = edge === 'a' ? clamp(value, min, range ? g.startB : max) : clamp(value, g.startA, max)
       const to = percentOf(bounded)
       clickTarget.current = { a: edge === 'a' ? to : null, b: edge === 'b' ? to : null }
-      moveFill(edge === 'a' ? fillA : fillB, to, motionTokens.sliderClick)
+      moveFill(edge === 'a' ? fillA : fillB, to, mt.sliderClick)
       if (edge === 'a') setPoints(bounded, g.startB)
       else setPoints(g.startA, bounded)
       releaseStretch()
       return
     }
     // The fills have been following the raw pointer; settle them onto the stepped values.
-    moveFill(fillA, percentA, motionTokens.sliderSettle)
-    if (range) moveFill(fillB, percentB, motionTokens.sliderSettle)
+    moveFill(fillA, percentA, mt.sliderSettle)
+    if (range) moveFill(fillB, percentB, mt.sliderSettle)
     releaseStretch()
   }
 
@@ -710,7 +711,7 @@ export function Slider(rawProps: SliderProps) {
             scaleX: active ? 1 : 0.3,
             scaleY: dodge ? 0.7 : 1,
           }}
-          transition={reduced ? { duration: 0 } : motionTokens.sliderHandle}
+          transition={reduced ? { duration: 0 } : mt.sliderHandle}
         />
         {range && (
           <motion.div
@@ -718,7 +719,7 @@ export function Slider(rawProps: SliderProps) {
             style={{ left: handleB }}
             initial={false}
             animate={{ opacity: !active ? 0 : dragging ? 0.9 : 0.55, scaleX: active ? 1 : 0.3 }}
-            transition={reduced ? { duration: 0 } : motionTokens.sliderHandle}
+            transition={reduced ? { duration: 0 } : mt.sliderHandle}
           />
         )}
         {range && (

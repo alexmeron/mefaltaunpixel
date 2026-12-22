@@ -15,6 +15,8 @@ export interface ProgressTuning {
   viscosity: number
   surfaceTension: number
   colorTransition: number
+  /** Standard motion: the completion wipe has a straight front instead of a wave. */
+  straight?: boolean
 }
 
 type Point = [number, number]
@@ -141,13 +143,13 @@ export class ProgressEngine {
   }
 
   /** The three paths of the frame: the body, its clip for the green wave, and the green wave. */
-  paths(colorTransition: number, reduced: boolean) {
+  paths(colorTransition: number, reduced: boolean, straight = false) {
     const { W, H } = this
     const d = this.done ? 'M0 0H' + W + 'V' + H + 'H0Z' : this.liquid()
     let green = ''
     if (this.ft > 0) {
       const z = reduced ? 1 : clamp(this.ft / (colorTransition / 1000))
-      const x = -H + smooth(z) * (W + H * 2), w = H * 0.31 * Math.sin(Math.PI * z)
+      const x = -H + smooth(z) * (W + H * 2), w = straight ? 0 : H * 0.31 * Math.sin(Math.PI * z)
       green = 'M-30 -2 L' + (x - w) + ' -2 C' + (x + w * 1.6) + ' ' + H * 0.19 + ' ' + (x - w * 1.4) + ' ' + H * 0.48 + ' ' + (x + w) + ' ' + H * 0.71 +
         ' Q' + (x + w * 1.6) + ' ' + H * 0.94 + ' ' + (x + w * 0.6) + ' ' + (H + 2) + ' L-30 ' + (H + 2) + 'Z'
     }
