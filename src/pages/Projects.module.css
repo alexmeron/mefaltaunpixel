@@ -39,7 +39,7 @@
 
 .project-cards-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 40px;
   row-gap: 48px;
   list-style: none;
@@ -67,7 +67,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
-  border-radius: 24px !important;
+  border-radius: 0 !important;
   overflow: hidden;
   padding: 16px;
   display: flex;
@@ -100,7 +100,7 @@
   height: 100%;
   display: block;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: 0;
 }
 
 .project-card-img {
@@ -109,7 +109,7 @@
   display: block;
   object-fit: cover;
   object-position: top center;
-  border-radius: 12px;
+  border-radius: 0;
   border: none !important;
   image-rendering: -webkit-optimize-contrast;
 }
@@ -121,7 +121,7 @@
   aspect-ratio: 16 / 10;
   margin: auto 0;
   object-fit: cover;
-  border-radius: 12px;
+  border-radius: 0;
   box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 8px 24px -8px rgb(0 0 0 / .18);
 }
 
@@ -138,7 +138,7 @@
   justify-content: center;
   background: #FAFAFC;
   border: 1.5px dashed rgba(0, 0, 0, 0.12) !important;
-  border-radius: 24px !important;
+  border-radius: 0 !important;
   box-shadow: none !important;
   cursor: default !important;
 }
@@ -146,7 +146,7 @@
 [data-theme='dark'] .project-card-media.project-placeholder-card {
   background: #18191B;
   border: 1.5px dashed rgba(255, 255, 255, 0.12) !important;
-  border-radius: 24px !important;
+  border-radius: 0 !important;
 }
 
 .project-placeholder-wireframe {

@@ -49,7 +49,7 @@
   display: block;
   width: 100%;
   aspect-ratio: 1 / 1;
-  border-radius: 28px;
+  border-radius: 0;
   overflow: hidden;
 }
 
@@ -58,7 +58,7 @@
   aspect-ratio: 1 / 1;
   width: 100%;
   max-width: 448px;
-  border-radius: 40px;
+  border-radius: 0;
   overflow: hidden;
   background: #050505;
   box-shadow: none;
@@ -83,7 +83,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: 40px;
+  border-radius: 0;
 }
 
 .orbit-canvas-wrapper {
@@ -197,7 +197,7 @@
   }
 
   .federal-orbit-box {
-    border-radius: 28px;
+    border-radius: 0;
     max-width: 380px;
   }
 
