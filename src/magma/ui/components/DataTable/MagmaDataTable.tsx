@@ -8,7 +8,7 @@ import { DATA_TABLE_DEFAULTS } from './DataTable.defaults'
 import { LiquidSurface } from './liquidSurface'
 import type { DataTableLabels, MagmaDataTableProps } from './MagmaDataTable.types'
 import styles from './MagmaDataTable.module.css'
-import { useMotionProps } from '../../foundations/motionMode'
+import { useMotionMode, useMotionProps } from '../../foundations/motionMode'
 
 const LABELS: DataTableLabels = {
   selectRow: 'Select row', reorderRow: 'Reorder row', selected: '{n} selected', clearSelection: 'Clear selection',
@@ -29,6 +29,7 @@ interface Drag { pointer: number; startY: number; grab: number; id: number; acti
  */
 export function MagmaDataTable<T extends { id: number }>(rawProps: MagmaDataTableProps<T>) {
   const props = useMotionProps('dataTable', rawProps)
+  const standard = useMotionMode(rawProps.motion) === 'standard'
   const { label, rows, columns, bulkActions = [], defaultSelected, onReorder, bulkPlacement = 'below', className } = props
   const L = { ...LABELS, ...props.labels }
   const cfg = {
@@ -253,7 +254,7 @@ export function MagmaDataTable<T extends { id: number }>(rawProps: MagmaDataTabl
       <div className={styles.bulkzone} data-placement={bulkPlacement}>
         <div className={styles.bulk} data-visible={count ? '' : undefined} data-motion={animated ? '' : undefined} inert={count ? undefined : true}>
           <MagmaTooltip
-            className={styles.bulkTip} aria-label={L.bulkActions} size="sm" group={group} variant="liquid" preset="soft"
+            className={styles.bulkTip} aria-label={L.bulkActions} size="sm" group={group} variant="liquid" preset={standard ? 'flat' : 'soft'}
             tools={tools} dividers={[tools.length - 1]} leading={L.selected.replace('{n}', String(shown))}
             onToolSelect={(i) => { if (i < bulkActions.length) bulkActions[i].onSelect(picked); clear() }}
           />

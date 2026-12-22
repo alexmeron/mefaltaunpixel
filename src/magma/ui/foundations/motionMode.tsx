@@ -39,7 +39,7 @@ export const STANDARD_MOTION = {
   pagination: { stretch: 0, viscosity: 0, elasticity: 0 },
   commandPalette: { stretch: 0, viscosity: 0, elasticity: 0 },
   rating: { elasticity: 0, damping: 34 },
-  calendar: { organicConnections: false, weekTransfer: false, liquidIndicator: false },
+  calendar: { organicConnections: false, weekTransfer: false, liquidIndicator: false, viscosity: 100 },
 } as const satisfies Record<string, Record<string, string | number | boolean>>
 
 export type StandardMotionKey = keyof typeof STANDARD_MOTION
