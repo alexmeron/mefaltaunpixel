@@ -1,4 +1,4 @@
-import { createContext, useContext, type ReactNode } from 'react'
+import { createContext, useContext } from 'react'
 
 /**
  * How a component moves.
@@ -8,12 +8,7 @@ import { createContext, useContext, type ReactNode } from 'react'
  */
 export type MotionMode = 'magma' | 'standard'
 
-const MotionContext = createContext<MotionMode>('magma')
-
-/** Sets the motion mode of every Magma component below it. */
-export function MotionProvider({ mode, children }: { mode: MotionMode; children: ReactNode }) {
-  return <MotionContext.Provider value={mode}>{children}</MotionContext.Provider>
-}
+export const MotionContext = createContext<MotionMode>('magma')
 
 /** The effective mode for a component: its own prop, else the provider's. */
 export function useMotionMode(override?: MotionMode): MotionMode {

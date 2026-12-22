@@ -100,7 +100,7 @@ export function MagmaCommandPalette(rawProps: MagmaCommandPaletteProps) {
     all.set('search', st)
     draw(st)
     return () => { all.delete('search') }
-  }, [isOpen])
+  }, [isOpen, iconPhysics])
 
   useEffect(() => () => { const s = sim.current; s.cancel?.(); cancelAnimationFrame(s.frame); s.frame = 0 }, [])
 

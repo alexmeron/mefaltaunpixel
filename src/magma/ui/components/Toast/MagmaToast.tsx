@@ -7,7 +7,8 @@ import type { MagmaToastProviderProps } from './MagmaToast.types'
 import { ConfigContext, type ToastConfig, type ToastData } from './toastContext'
 import scope from '../../scope.module.css'
 import styles from './MagmaToast.module.css'
-import { MotionProvider, useMotionMode } from '../../foundations/motionMode'
+import { MotionProvider } from '../../foundations/MotionProvider'
+import { useMotionMode } from '../../foundations/motionMode'
 
 /** Symbol (24 x 24 paths) of each tone. */
 const SYMBOLS: Record<string, string> = {

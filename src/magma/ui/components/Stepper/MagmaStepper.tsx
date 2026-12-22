@@ -124,7 +124,11 @@ export function MagmaStepper(props: MagmaStepperProps) {
   const stop = () => {
     const st = s.current
     clearTimeout(st.timeout); clearInterval(st.interval)
-    if (st.active) { (cfg.current.standard ? press(st.active, [0.88, 1], 160) : press(st.active, [0.88, 1.05, 1], 260, [0, 0.65, 1])); st.active = null }
+    if (st.active) {
+      if (cfg.current.standard) press(st.active, [0.88, 1], 160)
+      else press(st.active, [0.88, 1.05, 1], 260, [0, 0.65, 1])
+      st.active = null
+    }
   }
   const stopInertia = () => { const st = s.current; cancelAnimationFrame(st.raf); st.raf = 0; st.velocity = 0; st.carry = 0 }
   const start = (b: HTMLButtonElement, dir: number) => {
