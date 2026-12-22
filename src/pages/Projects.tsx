@@ -132,11 +132,11 @@ export const Projects = () => {
             </div>
 
             {!item.href && <div className={styles['project-placeholder-center']}>
-              <span className={styles['project-placeholder-pill']}>
+              <span className={`${styles['project-placeholder-pill']} ${item.isLocked ? styles['project-placeholder-pill-action'] : ''}`}>
                 {item.isLocked && (
-                  <Lock size={12} strokeWidth={2.2} className="shrink-0" style={{ marginRight: '8px' }} aria-hidden="true" />
+                  <Lock size={16} strokeWidth={2} className="shrink-0" style={{ marginRight: '10px' }} aria-hidden="true" />
                 )}
-                <span>{item.isLocked ? (language === 'es' ? 'Acceso privado' : 'Private access') : (language === 'es' ? 'Próximamente' : 'Coming soon')}</span>
+                <span>{item.isLocked ? (language === 'es' ? 'Solicitar acceso' : 'Request access') : (language === 'es' ? 'Próximamente' : 'Coming soon')}</span>
               </span>
             </div>}
           </Wrapper>
