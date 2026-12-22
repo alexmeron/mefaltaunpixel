@@ -61,7 +61,7 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-8);
-  padding: 0 var(--spacing-12) 0 10px;
+  padding: 0 var(--spacing-12) 0 var(--spacing-12);
   pointer-events: none;
   color: var(--color-text-primary);
 }
@@ -90,7 +90,7 @@
 .val { display: inline-flex; justify-content: flex-end; height: 1.3em; align-items: center; border-radius: var(--radius-sm); }
 .val[data-editable] { pointer-events: auto; cursor: text; }
 .unit, .sep { color: inherit; opacity: 0.6; }
-.sep { margin: 0 3px; }
+.sep { margin: 0 var(--spacing-4); }
 .unit { margin-left: var(--spacing-2); }
 .input {
   font: inherit; font-size: calc(var(--mg-text-md) - 2px); color: inherit; text-align: right; font-variant-numeric: tabular-nums;
@@ -125,7 +125,7 @@
 .wrapper[data-accent] .origin { background: var(--slider-on-accent, var(--color-text-on-brand)); opacity: 0.55; }
 
 .precision {
-  margin-left: var(--spacing-4); padding: var(--spacing-2) 5px; font-size: 10px; line-height: 1; border-radius: var(--radius-full);
+  margin-left: var(--spacing-4); padding: var(--spacing-2) var(--spacing-6); font-size: var(--mg-text-xs); line-height: 1; border-radius: var(--radius-full);
   color: var(--color-text-secondary); box-shadow: inset 0 0 0 1px var(--color-border-default);
   opacity: 0; transition: opacity 140ms var(--ease-out);
 }
@@ -164,4 +164,4 @@ button.lockSlot:hover .lockIcon { opacity: 1; }
 .wrapper[data-locked] .track, .wrapper[data-locked] .track[data-hover-feedback] { cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) { .lockIcon { transition: none; } }
 .lockTipPositioner { z-index: var(--z-tooltip); }
-.lockTipPositioner .lockTip { padding: var(--spacing-6) 10px; font-size: var(--mg-text-sm); font-weight: var(--font-weight-medium); line-height: 1.2; letter-spacing: -0.01em; color: var(--color-text-inverse); background: var(--color-surface-inverse); border-radius: var(--radius-md); box-shadow: var(--mg-shadow-md); white-space: nowrap; }
+.lockTipPositioner .lockTip { padding: var(--spacing-6) var(--spacing-12); font-size: var(--mg-text-sm); font-weight: var(--font-weight-medium); line-height: 1.2; letter-spacing: -0.01em; color: var(--color-text-inverse); background: var(--color-surface-inverse); border-radius: var(--radius-md); box-shadow: var(--mg-shadow-md); white-space: nowrap; }

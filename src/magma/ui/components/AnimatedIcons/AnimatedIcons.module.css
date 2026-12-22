@@ -1,5 +1,5 @@
-.grid { --icon-surface: var(--color-surface-raised); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; width: 100%; container-type: inline-size; }
-.tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 15px; min-width: 0; height: 112px; border-radius: var(--radius-lg); background: var(--icon-surface); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-default); color: var(--color-text-primary); overflow: hidden; transition: background-color var(--duration-fast) var(--ease-out); }
+.grid { --icon-surface: var(--color-surface-raised); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--spacing-8); width: 100%; container-type: inline-size; }
+.tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-16); min-width: 0; height: 112px; border-radius: var(--radius-lg); background: var(--icon-surface); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-default); color: var(--color-text-primary); overflow: hidden; transition: background-color var(--duration-fast) var(--ease-out); }
 @media (hover: hover) { .tile:hover { --icon-surface: var(--color-surface-neutral-hover); } }
 .tile:focus-visible, .showcase:focus-visible { outline: var(--border-width-strong) solid var(--color-border-focus); outline-offset: -3px; }
 .tile svg { width: 36px; height: 36px; overflow: visible; pointer-events: none; }

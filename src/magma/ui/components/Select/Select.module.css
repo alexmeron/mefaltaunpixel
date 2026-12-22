@@ -2,7 +2,7 @@
 .trigger {
   display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-8);
   font: inherit; font-size: var(--mg-text-lg); height: 38px; min-width: 120px; padding: 0 var(--spacing-12);
-  border-radius: 10px; border: 0; background: var(--color-surface-raised); color: var(--color-text-primary);
+  border-radius: var(--radius-xl); border: 0; background: var(--color-surface-raised); color: var(--color-text-primary);
   cursor: pointer; transition: background-color 0.15s;
 }
 .trigger:hover { background: color-mix(in srgb, var(--color-text-primary) 5%, transparent); }
@@ -24,7 +24,7 @@
 .item {
   width: 100%; display: flex; justify-content: space-between; align-items: center; gap: var(--spacing-12);
   font: inherit; font-size: var(--mg-text-lg); color: var(--color-text-primary); text-align: left; white-space: nowrap;
-  background: none; border: 0; padding: var(--spacing-8) 10px; border-radius: var(--radius-lg); cursor: pointer;
+  background: none; border: 0; padding: var(--spacing-8) var(--spacing-12); border-radius: var(--radius-lg); cursor: pointer;
 }
 .item:hover, .item:focus-visible { background: color-mix(in srgb, var(--color-text-primary) 5%, transparent); outline: 0; }
 

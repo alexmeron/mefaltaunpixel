@@ -1,6 +1,6 @@
 .root {
   --pg-track: var(--color-surface-muted); --pg-body: var(--color-text-primary); --pg-done: var(--color-icon-success);
-  position: relative; width: 100%; overflow: hidden; border-radius: 999px; background: var(--pg-track);
+  position: relative; width: 100%; overflow: hidden; border-radius: var(--radius-full); background: var(--pg-track);
 }
 .svg { display: block; width: 100%; height: 100%; }
 .body { fill: var(--pg-body); }

@@ -36,6 +36,27 @@ describe('design tokens', () => {
     expect(offenders).toEqual([])
   })
 
+  it('spacing, radius and font size use tokens, not px literals', () => {
+    // A hairline (under 2px) and the two radii larger than the biggest token (22px, 24px) are the only literals allowed.
+    const SPACING = /^(?:(?:row-|column-)?gap|(?:padding|margin)(?:-(?:top|right|bottom|left|block|inline)(?:-(?:start|end))?)?)$/
+    const offenders: string[] = []
+    for (const f of walk(uiDir).filter((p) => p.endsWith('.css'))) {
+      for (const m of readFileSync(f, 'utf8').matchAll(/(?<![\w-])([a-z-]+):\s*([^;{}]*?)(?=;|\})/g)) {
+        const [, prop, raw] = m
+        const isRadius = prop === 'border-radius'
+        if (!SPACING.test(prop) && !isRadius && prop !== 'font-size') continue
+        // `calc(var(--token) - 2px)` is a value derived from a token, which is fine.
+        const value = raw.replace(/calc\(var\([^)]*\)\s*[-+]\s*\d+px\)/g, '').replace(/var\([^)]*\)/g, '')
+        for (const px of value.matchAll(/(?<![\w.-])(\d+)px\b/g)) {
+          const n = Number(px[1])
+          if (n < 2 || (isRadius && n >= 22)) continue
+          offenders.push(`${f.replace(uiDir, '')}: ${prop}: ${raw.trim()}`)
+        }
+      }
+    }
+    expect(offenders).toEqual([])
+  })
+
   it('every var(--token) used by the library is defined by the tokens or somewhere in the library', () => {
     const files = walk(uiDir).filter((p) => /\.(css|ts|tsx)$/.test(p))
     const defined = new Set([...tokensCss.matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]))

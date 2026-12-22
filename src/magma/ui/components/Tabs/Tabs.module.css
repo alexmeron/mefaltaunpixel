@@ -7,7 +7,7 @@
   display: flex;
   position: relative;
   isolation: isolate;
-  gap: 3px;
+  gap: var(--spacing-4);
   padding: var(--spacing-4);
   max-width: 100%;
   user-select: none;
@@ -15,10 +15,10 @@
 }
 .track[data-accent] { --tabs-ink: var(--tabs-accent, var(--color-brand-600)); --tabs-on-ink: var(--color-text-on-brand); }
 :global([data-mg-theme='light']) .track[data-accent] { --tabs-accent: var(--color-brand-700); --tabs-on-ink: var(--color-white); }
-.track[data-variant='segmented'] { background: var(--tabs-track); border-radius: 15px; }
+.track[data-variant='segmented'] { background: var(--tabs-track); border-radius: var(--radius-2xl); }
 
 .tab, .copy {
-  padding: var(--spacing-12) clamp(10px, 3vw, var(--spacing-20));
+  padding: var(--spacing-12) clamp(var(--spacing-12), 3vw, var(--spacing-20));
   line-height: 18px;
   white-space: nowrap;
   font: inherit;
@@ -36,16 +36,16 @@
 .svg { z-index: -1; overflow: visible; }
 .path { fill: var(--tabs-ink); stroke: none; }
 .track[data-variant='underline'] .path { fill: none; stroke: var(--tabs-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.overlay { display: flex; gap: 3px; padding: var(--spacing-4); z-index: 2; }
+.overlay { display: flex; gap: var(--spacing-4); padding: var(--spacing-4); z-index: 2; }
 .copy { color: var(--tabs-on-ink); }
 
 .track[data-variant='underline']::before { content: ''; position: absolute; bottom: 3px; left: 4px; right: 4px; height: 1px; background: var(--tabs-line); z-index: -2; }
 .track[data-variant='underline'] .overlay { display: none; }
-.track[data-variant='underline'] .tab { padding-bottom: 18px; }
+.track[data-variant='underline'] .tab { padding-bottom: var(--spacing-20); }
 .track[data-variant='underline'] .tab[aria-selected='true'] { color: var(--tabs-ink); }
 .track[data-variant='underline']:not([data-accent]) .tab[aria-selected='true'] { color: var(--color-text-primary); }
 
-@media (max-width: 440px) { .tab, .copy { padding: var(--spacing-12) 10px; font-size: var(--mg-text-sm); } }
+@media (max-width: 440px) { .tab, .copy { padding: var(--spacing-12) var(--spacing-12); font-size: var(--mg-text-sm); } }
 
 @media (prefers-reduced-motion: reduce) {
   .tab { transition: none; }
