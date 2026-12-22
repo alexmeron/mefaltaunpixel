@@ -1,7 +1,9 @@
 import type { MotionMode } from '../../foundations/motionMode'
 import type { MagmaStepperSize } from './Stepper.defaults'
+import type { WithNative } from '../_internal/props'
 
-export interface MagmaStepperProps {
+/** The props of the component itself. `MagmaStepperProps` adds every attribute of the native `<div>`. */
+export interface MagmaStepperOwnProps {
   /** `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. */
   motion?: MotionMode
   value?: number
@@ -24,3 +26,6 @@ export interface MagmaStepperProps {
   incrementLabel?: string
   className?: string
 }
+
+/** `id`, `role`, `style`, `title`, `data-*`, `aria-*`, events and `ref` go to the root element. */
+export type MagmaStepperProps = WithNative<MagmaStepperOwnProps, 'div'>

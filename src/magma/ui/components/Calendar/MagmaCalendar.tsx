@@ -6,6 +6,7 @@ import { CalendarEngine, selectionBounds } from './calendarEngine'
 import type { CalendarLabels, MagmaCalendarProps } from './MagmaCalendar.types'
 import styles from './MagmaCalendar.module.css'
 import { useMotionProps } from '../../foundations/motionMode'
+import { nativeProps } from '../_internal/props'
 
 const LABELS: CalendarLabels = {
   previousMonth: 'Previous month', nextMonth: 'Next month', calendar: 'Calendar', clear: 'Clear', noDate: 'No date selected',
@@ -24,6 +25,7 @@ interface Gesture { pointer: number; anchor: number; x: number; y: number; moved
  * transfer, the single-date drop) live in CalendarEngine, ported one to one from the reference and kept outside React.
  */
 export function MagmaCalendar(rawProps: MagmaCalendarProps) {
+  const { ref: forwardedRef, ...native } = rawProps
   const props = useMotionProps('calendar', rawProps)
   const {
     mode = D.mode, organicConnections = D.organicConnections, weekTransfer = D.weekTransfer, liquidIndicator = D.liquidIndicator,
@@ -198,8 +200,10 @@ export function MagmaCalendar(rawProps: MagmaCalendarProps) {
 
   return (
     <div
+      {...nativeProps(native, ['onKeyDown'])} ref={forwardedRef}
       className={className ? `${styles.root} ${className}` : styles.root} data-flat={flat ? '' : undefined}
       onKeyDown={(e) => {
+        native.onKeyDown?.(e)
         if (e.key !== 'Escape') return
         if (gesture.current) finishDrag(true)
         else if (sel.pending) setSel((s) => ({ ...s, end: s.start, pending: false, hover: null }))

@@ -1,11 +1,15 @@
 import { Input } from '@base-ui/react/input'
 import { Check, CircleAlert, X } from 'lucide-react'
 import { useId, useRef } from 'react'
+import { mergeRefs, nativeProps, pick } from '../_internal/props'
 import { useControllable } from '../_internal/useControllable'
 import { INPUT_DEFAULTS } from './Input.defaults'
 import type { MagmaInputProps } from './MagmaInput.types'
 import styles from './MagmaInput.module.css'
 import { useMotionMode } from '../../foundations/motionMode'
+
+/** Native input attributes the component forwards to its `<input>`. */
+const INPUT_ATTRS = ['required', 'autoComplete', 'autoFocus', 'pattern', 'min', 'max', 'step', 'inputMode', 'enterKeyHint', 'spellCheck', 'form', 'list', 'minLength', 'onInput', 'autoCapitalize'] as const
 
 /**
  * Magma Input: a text field with optional label, description, icons, clear button and counter.
@@ -15,11 +19,11 @@ export function MagmaInput({
   size = INPUT_DEFAULTS.size, state = INPUT_DEFAULTS.state, label, labelMode = INPUT_DEFAULTS.labelMode, description, placeholder, type = 'text', name,
   leading, trailing, value, defaultValue = '', onValueChange, clearable = INPUT_DEFAULTS.clearable, clearLabel = 'Clear text',
   counter = INPUT_DEFAULTS.counter, maxLength, disabled = INPUT_DEFAULTS.disabled, readOnly = INPUT_DEFAULTS.readOnly,
-  accent = INPUT_DEFAULTS.accent, 'aria-label': ariaLabel, className, motion,
+  accent = INPUT_DEFAULTS.accent, 'aria-label': ariaLabel, className, motion, ref, ...rest
 }: MagmaInputProps) {
   const mode = useMotionMode(motion)
   const uid = useId().replace(/:/g, '')
-  const id = `${uid}-input`
+  const id = rest.id ?? `${uid}-input`
   const helpId = `${uid}-help`
   const input = useRef<HTMLInputElement>(null)
   const [text, setText] = useControllable<string>(value, defaultValue, (next) => onValueChange?.(next))
@@ -38,8 +42,9 @@ export function MagmaInput({
         {leading && <span className={styles.icon} aria-hidden>{leading}</span>}
         {floating && <label className={styles.float} htmlFor={id}>{label}</label>}
         <Input
-          ref={input} id={id} className={styles.input} name={name} type={type} placeholder={floating ? undefined : placeholder}
-          value={text} onChange={(e) => setText(e.target.value)} maxLength={max} disabled={disabled} readOnly={readOnly}
+          {...nativeProps(rest)} {...pick(rest, INPUT_ATTRS)}
+          ref={mergeRefs(input, ref)} id={id} className={styles.input} name={name} type={type} placeholder={floating ? undefined : placeholder}
+          value={text} onChange={(e) => { setText(e.target.value); rest.onChange?.(e) }} maxLength={max} disabled={disabled} readOnly={readOnly}
           aria-label={label ? undefined : ariaLabel ?? placeholder} aria-invalid={state === 'error' || undefined}
           aria-describedby={hasHelp ? helpId : undefined}
         />

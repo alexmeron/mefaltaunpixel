@@ -1,7 +1,8 @@
 import { Switch as BaseSwitch } from '@base-ui/react/switch'
-import { useEffect, useImperativeHandle, useLayoutEffect, useRef } from 'react'
+import { useEffect, useImperativeHandle, useLayoutEffect, useRef, type Ref } from 'react'
 import { SWITCH_DEFAULTS } from './Switch.defaults'
 import { useControllable } from '../_internal/useControllable'
+import { mergeRefs, nativeProps, pick } from '../_internal/props'
 import { BOX_HEIGHT, REFERENCE_SPAN, clamp, dropPath, restState, step, type LiquidPhysicsParams } from './liquidPhysics'
 import type { SwitchProps, SwitchSize } from './Switch.types'
 import styles from './Switch.module.css'
@@ -38,9 +39,12 @@ export function Switch(rawProps: SwitchProps) {
   onLiquidUpdate,
   controlRef,
   name,
+  required,
   label,
   className,
   'aria-label': ariaLabel,
+  ref: forwardedRef,
+  ...native
 } = useMotionProps('switch', rawProps)
   const [checked, setChecked] = useControllable(checkedProp, defaultChecked, onCheckedChange)
 
@@ -209,21 +213,24 @@ export function Switch(rawProps: SwitchProps) {
 
   const control = (
     <BaseSwitch.Root
-      ref={rootRef}
+      {...nativeProps(native)}
+      {...pick(native, ['id', 'form', 'value'])}
+      ref={mergeRefs<HTMLElement>(rootRef, forwardedRef as Ref<HTMLElement>)}
       checked={checked}
       onCheckedChange={setChecked}
       disabled={disabled}
       name={name}
+      required={required}
       aria-label={label ? undefined : ariaLabel}
       className={label ? styles.root : `${styles.root} ${className ?? ''}`}
       data-size={size}
       data-accent={accent || undefined}
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onPointerUp={(e) => release(e, false)}
-      onPointerCancel={(e) => release(e, true)}
+      onPointerDown={(e) => { onPointerDown(e); native.onPointerDown?.(e as never) }}
+      onPointerMove={(e) => { onPointerMove(e); native.onPointerMove?.(e as never) }}
+      onPointerUp={(e) => { release(e, false); native.onPointerUp?.(e as never) }}
+      onPointerCancel={(e) => { release(e, true); native.onPointerCancel?.(e as never) }}
       onLostPointerCapture={(e) => release(e, true)}
-      onClickCapture={onClickCapture}
+      onClickCapture={(e) => { onClickCapture(e); native.onClickCapture?.(e as never) }}
     >
       <svg className={styles.drop} viewBox={`0 0 ${boxWidth} ${BOX_HEIGHT}`} preserveAspectRatio="none" aria-hidden>
         <path ref={pathRef} className={styles.blob} d={rest} />

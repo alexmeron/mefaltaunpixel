@@ -1,7 +1,9 @@
 import type { MotionMode } from '../../foundations/motionMode'
 import type { MagmaRatingColor, MagmaRatingSize, MagmaRatingVariant } from './Rating.defaults'
+import type { WithNative } from '../_internal/props'
 
-export interface MagmaRatingProps {
+/** The props of the component itself. `MagmaRatingProps` adds every attribute of the native `<div>`. */
+export interface MagmaRatingOwnProps {
   /** `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. */
   motion?: MotionMode
   /** Accessible name of the slider. */
@@ -29,3 +31,6 @@ export interface MagmaRatingProps {
   formatValue?: (value: number) => string
   className?: string
 }
+
+/** `id`, `role`, `style`, `title`, `data-*`, `aria-*`, events and `ref` go to the root element. */
+export type MagmaRatingProps = WithNative<MagmaRatingOwnProps, 'div'>

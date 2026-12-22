@@ -1,9 +1,11 @@
+import type { WithNative } from '../_internal/props'
 export interface SelectOption<T extends string = string> {
   value: T
   label: string
 }
 
-export interface SelectProps<T extends string = string> {
+/** The props of the select itself. `SelectProps` adds every attribute of the trigger `<button>`. */
+export interface SelectOwnProps<T extends string = string> {
   options: SelectOption<T>[]
   value: T
   onChange: (value: T) => void
@@ -17,3 +19,6 @@ export interface SelectProps<T extends string = string> {
   full?: boolean
   className?: string
 }
+
+/** `id`, `data-*`, `aria-*`, events and `ref` go to the trigger button. */
+export type SelectProps<T extends string = string> = WithNative<SelectOwnProps<T>, 'button'>

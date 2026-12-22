@@ -1,5 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, type PointerEvent } from 'react'
 import { useControllable } from '../_internal/useControllable'
+import { mergeRefs, nativeProps, pick } from '../_internal/props'
 import {
   CHECKBOX_DEFAULTS, CHECKBOX_PRESETS, CHECKBOX_RADII, CHECKBOX_SIZES,
 } from './Checkbox.defaults'
@@ -21,6 +22,7 @@ export function Checkbox(rawProps: CheckboxProps) {
   const {  label, 'aria-label': ariaLabel, checked, defaultChecked = false, onCheckedChange,
   size = CHECKBOX_DEFAULTS.size, shape = CHECKBOX_DEFAULTS.shape, disabled = CHECKBOX_DEFAULTS.disabled, accent = CHECKBOX_DEFAULTS.accent,
   preset = CHECKBOX_DEFAULTS.preset, liquid, animated, press, duration, viscosity, elasticity, amplitude, pressure, className,
+  ref: forwardedRef, ...native
 } = useMotionProps('checkbox', rawProps)
   const base = CHECKBOX_PRESETS[preset]
   const cfg = useRef(base)
@@ -134,12 +136,13 @@ export function Checkbox(rawProps: CheckboxProps) {
       onPointerDown={onPointerDown} onPointerUp={release} onPointerCancel={release} onPointerLeave={release}
     >
       <input
-        ref={input} type="checkbox" className={styles.input} checked={value === true} disabled={disabled} aria-label={ariaLabel ?? label}
+        {...nativeProps(native)} {...pick(native, ['id', 'name', 'value', 'required', 'form'])}
+        ref={mergeRefs(input, forwardedRef)} type="checkbox" className={styles.input} checked={value === true} disabled={disabled} aria-label={ariaLabel ?? label}
         aria-checked={value === 'mixed' ? 'mixed' : value}
-        onBlur={release}
-        onKeyDown={(e) => { if (e.key === ' ' && !e.repeat) { sim.current.x = sim.current.y = 12; press_() } }}
-        onKeyUp={release}
-        onChange={(e) => setValue(value === 'mixed' ? true : e.target.checked)}
+        onBlur={(e) => { release(); native.onBlur?.(e) }}
+        onKeyDown={(e) => { if (e.key === ' ' && !e.repeat) { sim.current.x = sim.current.y = 12; press_() } native.onKeyDown?.(e) }}
+        onKeyUp={(e) => { release(); native.onKeyUp?.(e) }}
+        onChange={(e) => { setValue(value === 'mixed' ? true : e.target.checked); native.onChange?.(e) }}
       />
       <span ref={box} className={styles.box} style={{ ['--size' as string]: `${px}px`, ['--radius' as string]: `${(rx * px) / 24}px` }}>
         <svg viewBox="0 0 24 24" aria-hidden>

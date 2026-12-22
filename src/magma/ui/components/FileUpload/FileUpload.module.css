@@ -41,3 +41,7 @@
 .row[data-placeholder='true'] { border-color: transparent; background: transparent; }
 .row[data-placeholder='true'] > *:not(.placeholder) { visibility: hidden; }
 @media (max-width: 420px) { .row { gap: 5px; padding: 10px 7px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fill { transition: none; }
+}

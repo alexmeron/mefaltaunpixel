@@ -6,8 +6,10 @@ import {
 import { MagmaAvatarFace } from './MagmaAvatarFace'
 import styles from './MagmaAvatar.module.css'
 import { useMotionMode } from '../../foundations/motionMode'
+import { nativeProps, type WithNative } from '../_internal/props'
 
-export interface MagmaAvatarProps {
+/** The props of the avatar itself. `MagmaAvatarProps` adds every attribute of the root `<span>`. */
+export interface MagmaAvatarOwnProps {
   /** `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. */
   motion?: MotionMode
   person: MagmaAvatarPerson
@@ -23,13 +25,15 @@ export interface MagmaAvatarProps {
   className?: string
 }
 
+export type MagmaAvatarProps = WithNative<MagmaAvatarOwnProps, 'span'>
+
 const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /**
  * Magma Avatar: a photo or the initials, with an optional status dot. A new person fades in over the previous one
  * (180 ms, from 0.965); a new status recolours the dot and gives it a small elastic pop (360 ms).
  */
-export function MagmaAvatar({ person, size = AVATAR_DEFAULTS.size, status, initials = false, onClick, 'aria-label': ariaLabel, className, motion }: MagmaAvatarProps) {
+export function MagmaAvatar({ person, size = AVATAR_DEFAULTS.size, status, initials = false, onClick, 'aria-label': ariaLabel, className, motion, ref: forwardedRef, ...native }: MagmaAvatarProps) {
   const mode = useMotionMode(motion)
   const standard = mode === 'standard'
   const front = useRef<HTMLSpanElement>(null)
@@ -77,6 +81,6 @@ export function MagmaAvatar({ person, size = AVATAR_DEFAULTS.size, status, initi
   const style = { '--avatar-size': `${AVATAR_SIZES[size]}px` } as CSSProperties
   const cls = [styles.avatar, onClick && styles.interactive, className].filter(Boolean).join(' ')
   return onClick
-    ? <button type="button" className={cls} style={style} data-motion={mode} data-size={size} aria-label={label} onClick={onClick}>{body}</button>
-    : <span className={cls} style={style} data-motion={mode} data-size={size} role="img" aria-label={label}>{body}</span>
+    ? <button {...nativeProps(native, ['onClick'])} ref={forwardedRef as never} type="button" className={cls} style={{ ...native.style, ...style }} data-motion={mode} data-size={size} aria-label={label} onClick={onClick}>{body}</button>
+    : <span {...nativeProps(native)} ref={forwardedRef} className={cls} style={{ ...native.style, ...style }} data-motion={mode} data-size={size} role="img" aria-label={label}>{body}</span>
 }

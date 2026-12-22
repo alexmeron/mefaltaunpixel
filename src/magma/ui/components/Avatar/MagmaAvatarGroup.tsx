@@ -8,8 +8,10 @@ import { AvatarFlow } from './flow'
 import { MagmaAvatarFace } from './MagmaAvatarFace'
 import styles from './MagmaAvatar.module.css'
 import { useMotionMode } from '../../foundations/motionMode'
+import { nativeProps, type WithNative } from '../_internal/props'
 
-export interface MagmaAvatarGroupProps {
+/** The props of the group itself. `MagmaAvatarGroupProps` adds every attribute of the root `<div>` (`onSelect` is the group's own). */
+export interface MagmaAvatarGroupOwnProps {
   /** `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. */
   motion?: MotionMode
   people?: MagmaAvatarPerson[]
@@ -29,6 +31,8 @@ export interface MagmaAvatarGroupProps {
   className?: string
 }
 
+export type MagmaAvatarGroupProps = WithNative<MagmaAvatarGroupOwnProps, 'div'>
+
 /**
  * Magma Avatar Group: overlapped faces. The one under the pointer rises while its neighbours step aside, a
  * critically damped response per avatar that keeps its velocity when the pointer changes direction. The tooltip is
@@ -36,7 +40,7 @@ export interface MagmaAvatarGroupProps {
  */
 export function MagmaAvatarGroup({
   people = AVATAR_PEOPLE, content = AVATAR_DEFAULTS.content, visible = AVATAR_DEFAULTS.visible, selected, onSelect, defaultExpanded = false,
-  'aria-label': ariaLabel = 'Choose a profile', labels = { showAll: 'Show all', showFewer: 'Show fewer' }, tooltipGroup, className, motion,
+  'aria-label': ariaLabel = 'Choose a profile', labels = { showAll: 'Show all', showFewer: 'Show fewer' }, tooltipGroup, className, motion, ref: forwardedRef, ...native
 }: MagmaAvatarGroupProps) {
   const mode = useMotionMode(motion)
   const own = useMemo(() => new TooltipGroup(), [])
@@ -78,7 +82,7 @@ export function MagmaAvatarGroup({
 
   const face = (p: MagmaAvatarPerson, i: number) => <MagmaAvatarFace person={p} initials={showsInitials(content, i)} />
   return (
-    <div className={[styles.groupRoot, className].filter(Boolean).join(' ')} data-motion={mode}>
+    <div {...nativeProps(native, ['onSelect'])} ref={forwardedRef} className={[styles.groupRoot, className].filter(Boolean).join(' ')} data-motion={mode}>
       <div
         className={styles.group} role="group" aria-label={ariaLabel}
         onPointerLeave={(e) => { if (e.pointerType !== 'touch') highlight(-1) }}

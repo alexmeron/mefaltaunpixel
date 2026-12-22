@@ -1,6 +1,8 @@
 import type { SpinnerSize, SpinnerVariant } from './Spinner.defaults'
+import type { WithNative } from '../_internal/props'
 
-export interface MagmaSpinnerProps {
+/** The props of the component itself. `MagmaSpinnerProps` adds every attribute of the native `<svg>`. */
+export interface MagmaSpinnerOwnProps {
   variant?: SpinnerVariant
   size?: SpinnerSize
   /** Multiplier of the reference's pace. */
@@ -12,3 +14,6 @@ export interface MagmaSpinnerProps {
   label?: string
   className?: string
 }
+
+/** `id`, `role`, `style`, `title`, `data-*`, `aria-*`, events and `ref` go to the root element. */
+export type MagmaSpinnerProps = WithNative<MagmaSpinnerOwnProps, 'svg'>

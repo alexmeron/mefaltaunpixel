@@ -4,12 +4,13 @@ import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 import scope from '../../scope.module.css'
 import type { SelectProps } from './Select.types'
 import styles from './Select.module.css'
+import { mergeRefs, nativeProps } from '../_internal/props'
 
 /**
  * Single-choice dropdown. Base UI's Positioner measures the room around the trigger and flips the menu above
  * or below to stay inside the viewport. The menu renders inside the themed Magma root, so it follows its tokens.
  */
-export function Select<T extends string>({ options, value, onChange, label, placeholder = 'Custom', compact, full, className }: SelectProps<T>) {
+export function Select<T extends string>({ options, value, onChange, label, placeholder = 'Custom', compact, full, className, ...native }: SelectProps<T>) {
   const [open, setOpen] = useState(false)
   const menu = useRef<HTMLUListElement>(null)
   const root = useRef<HTMLElement | null>(null)
@@ -28,7 +29,7 @@ export function Select<T extends string>({ options, value, onChange, label, plac
   const triggerClass = [styles.trigger, compact && styles.compact, full && styles.full, className].filter(Boolean).join(' ')
   return (
     <Popover.Root open={open} onOpenChange={setOpen}>
-      <Popover.Trigger ref={anchor} className={triggerClass} aria-label={label} aria-haspopup="listbox">
+      <Popover.Trigger {...nativeProps(native)} ref={mergeRefs(anchor, native.ref)} className={triggerClass} aria-label={label} aria-haspopup="listbox">
         <span>{current?.label ?? placeholder}</span>
         <ChevronDown size={14} className={`${styles.chevron} ${open ? styles.chevronOpen : ''}`} aria-hidden />
       </Popover.Trigger>

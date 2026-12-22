@@ -1,5 +1,6 @@
 import type { MotionMode } from '../../foundations/motionMode'
 import type { MagmaPaginationVariant } from './Pagination.defaults'
+import type { WithNative } from '../_internal/props'
 
 export interface MagmaPaginationLabels {
   /** Accessible name of the group. */
@@ -10,7 +11,8 @@ export interface MagmaPaginationLabels {
   page: (page: number) => string
 }
 
-export interface MagmaPaginationProps {
+/** The props of the component itself. `MagmaPaginationProps` adds every attribute of the native `<div>`. */
+export interface MagmaPaginationOwnProps {
   /** `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. */
   motion?: MotionMode
   labels: MagmaPaginationLabels
@@ -32,3 +34,6 @@ export interface MagmaPaginationProps {
   summary?: (page: number, total: number) => string
   className?: string
 }
+
+/** `id`, `role`, `style`, `title`, `data-*`, `aria-*`, events and `ref` go to the root element. */
+export type MagmaPaginationProps = WithNative<MagmaPaginationOwnProps, 'div'>

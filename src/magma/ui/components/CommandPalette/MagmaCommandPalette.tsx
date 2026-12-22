@@ -7,6 +7,7 @@ import { COMMAND_PALETTE_DEFAULTS as D, type MagmaCommand } from './CommandPalet
 import type { MagmaCommandPaletteProps } from './MagmaCommandPalette.types'
 import styles from './MagmaCommandPalette.module.css'
 import { useMotionMode, useMotionProps } from '../../foundations/motionMode'
+import { nativeProps } from '../_internal/props'
 
 const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const svgProps = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.65, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const
@@ -17,6 +18,7 @@ const iconConfig = (id: MagmaCommand['icon']) => ICONS.find((c) => c[0] === id)!
  * Select's liquid highlight engine, and every icon is a Magma Animated Icon.
  */
 export function MagmaCommandPalette(rawProps: MagmaCommandPaletteProps) {
+  const { ref: forwardedRef, ...native } = rawProps
   const {  commands, labels, duration = D.duration, stretch = D.stretch, viscosity = D.viscosity, elasticity = D.elasticity,
   open, defaultOpen = true, onOpenChange, shortcut = false, onExecute, compact = false, className,
 } = useMotionProps('commandPalette', rawProps)
@@ -144,7 +146,7 @@ export function MagmaCommandPalette(rawProps: MagmaCommandPaletteProps) {
   const cls = [styles.root, className].filter(Boolean).join(' ')
   if (!isOpen) {
     return (
-      <div className={cls}>
+      <div {...nativeProps(native)} ref={forwardedRef} className={cls}>
         <Button ref={openBtn} variant="outline" onClick={() => setOpen(true)}>{labels.open}{shortcut ? ' · ⌘ K' : ''}</Button>
       </div>
     )
@@ -152,7 +154,7 @@ export function MagmaCommandPalette(rawProps: MagmaCommandPaletteProps) {
 
   let group = ''
   return (
-    <div className={cls}>
+    <div {...nativeProps(native)} ref={forwardedRef} className={cls}>
       <div className={styles.palette} data-compact={compact || undefined} onKeyDown={onKeyDown}>
         <div className={styles.search}>
           <span className={styles.icon} onClick={() => { input.current?.focus(); play(states.current.get('search')) }}><svg ref={searchIcon} {...svgProps} /></span>

@@ -5,6 +5,7 @@ import { STEPPER_DEFAULTS } from './Stepper.defaults'
 import type { MagmaStepperProps } from './MagmaStepper.types'
 import styles from './MagmaStepper.module.css'
 import { useMotionMode } from '../../foundations/motionMode'
+import { mergeRefs, nativeProps } from '../_internal/props'
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -22,6 +23,7 @@ const play = (el: Element, frames: Keyframe[], duration: number, easing = 'cubic
  * change never re-renders, and the configuration is read live.
  */
 export function MagmaStepper(props: MagmaStepperProps) {
+  const { ref: forwardedRef, ...native } = props
   const {
     value: valueProp, defaultValue = STEPPER_DEFAULTS.value, onValueChange, size = STEPPER_DEFAULTS.size, disabled = false,
     label, decrementLabel = 'Decrease', incrementLabel = 'Increase', className,
@@ -222,7 +224,7 @@ export function MagmaStepper(props: MagmaStepperProps) {
   useEffect(() => { if (!live.dragToCount) { const st = s.current; st.drag = null; stopInertia() } })
 
   return (
-    <div ref={root} className={className ? `${styles.root} ${className}` : styles.root} data-size={size} style={{ ['--n' as string]: cols } as CSSProperties}>
+    <div {...nativeProps(native)} ref={mergeRefs(root, forwardedRef)} className={className ? `${styles.root} ${className}` : styles.root} data-size={size} style={{ ...native.style, ['--n' as string]: cols } as CSSProperties}>
       <button type="button" className={styles.step} aria-label={decrementLabel} aria-disabled={disabled || value <= min} {...button(-1)}>
         <svg className={styles.symbol} viewBox="0 0 18 18" aria-hidden><path d="M4 9h10" /></svg>
       </button>

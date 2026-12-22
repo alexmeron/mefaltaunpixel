@@ -9,6 +9,7 @@ import { LiquidSurface } from './liquidSurface'
 import type { DataTableLabels, MagmaDataTableProps } from './MagmaDataTable.types'
 import styles from './MagmaDataTable.module.css'
 import { useMotionMode, useMotionProps } from '../../foundations/motionMode'
+import { nativeProps } from '../_internal/props'
 
 const LABELS: DataTableLabels = {
   selectRow: 'Select row', reorderRow: 'Reorder row', selected: '{n} selected', clearSelection: 'Clear selection',
@@ -28,6 +29,7 @@ interface Drag { pointer: number; startY: number; grab: number; id: number; acti
  * never reset it.
  */
 export function MagmaDataTable<T extends { id: number }>(rawProps: MagmaDataTableProps<T>) {
+  const { ref: forwardedRef, ...native } = rawProps
   const props = useMotionProps('dataTable', rawProps)
   const standard = useMotionMode(rawProps.motion) === 'standard'
   const { label, rows, columns, bulkActions = [], defaultSelected, onReorder, bulkPlacement = 'below', className } = props
@@ -214,7 +216,7 @@ export function MagmaDataTable<T extends { id: number }>(rawProps: MagmaDataTabl
   const animated = cfg.bulk && !reduced()
 
   return (
-    <div className={className ? `${styles.root} ${className}` : styles.root} onKeyDown={(e) => { if (e.key === 'Escape' && !motion.current.drag && selected.size) clear() }}>
+    <div {...nativeProps(native, ['onKeyDown'])} ref={forwardedRef} className={className ? `${styles.root} ${className}` : styles.root} onKeyDown={(e) => { native.onKeyDown?.(e); if (e.key === 'Escape' && !motion.current.drag && selected.size) clear() }}>
       <div className={styles.panel}>
         <div className={styles.scroll}>
           <div className={styles.table} role="table" aria-label={label} style={{ ['--cols' as string]: `20px 24px ${columns.map((c) => c.track).join(' ')}` }}>

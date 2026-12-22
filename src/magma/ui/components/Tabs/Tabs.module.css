@@ -46,3 +46,7 @@
 .track[data-variant='underline']:not([data-accent]) .tab[aria-selected='true'] { color: var(--color-text-primary); }
 
 @media (max-width: 440px) { .tab, .copy { padding: var(--spacing-12) 10px; font-size: var(--mg-text-sm); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tab { transition: none; }
+}

@@ -5,6 +5,7 @@ import { TABS_PRESETS, dragShape, indicatorFrame, indicatorPath, runLength, type
 import type { TabsProps } from './Tabs.types'
 import styles from './Tabs.module.css'
 import { useMotionProps } from '../../foundations/motionMode'
+import { nativeProps } from '../_internal/props'
 
 /** Past this much travel (px) a press on the indicator becomes a drag. */
 const DRAG_THRESHOLD = 4
@@ -12,6 +13,7 @@ const DRAG_THRESHOLD = 4
 const SLOW = 3.5
 
 export function Tabs(rawProps: TabsProps) {
+  const { ref: forwardedRef, ...native } = rawProps
   const {  items,
   value: valueProp,
   defaultValue,
@@ -155,7 +157,7 @@ export function Tabs(rawProps: TabsProps) {
   }
 
   return (
-    <BaseTabs.Root value={value} onValueChange={(v) => select(String(v))}>
+    <BaseTabs.Root {...nativeProps(native)} ref={forwardedRef} value={value} onValueChange={(v) => select(String(v))}>
       <BaseTabs.List
         ref={rootRef}
         activateOnFocus

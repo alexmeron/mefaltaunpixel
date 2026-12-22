@@ -113,3 +113,9 @@
 .root[data-loading] .spinner { opacity: 1; transform: scale(1); }
 
 @keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .root, .content, .spinner { transition: none; }
+  /* A loading indicator still has to read as one: it keeps turning, slowly. */
+  .spinner svg { animation-duration: 2400ms; }
+}

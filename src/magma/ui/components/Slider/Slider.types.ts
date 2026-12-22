@@ -1,5 +1,6 @@
 import type { MotionMode } from '../../foundations/motionMode'
 import type { Ref } from 'react'
+import type { WithNative } from '../_internal/props'
 
 export type SliderVariant = 'default' | 'range' | 'bipolar'
 
@@ -88,7 +89,8 @@ export interface RangeSliderProps extends SliderBase {
   onLockedChange?: (locked: [boolean, boolean]) => void
 }
 
-export type SliderProps = (SingleSliderProps | RangeSliderProps) & { motion?: MotionMode }
+/** `id`, `role`, `style`, `title`, `data-*`, `aria-*`, events and `ref` go to the wrapper element. */
+export type SliderProps = WithNative<(SingleSliderProps | RangeSliderProps) & { motion?: MotionMode }, 'div'>
 
 export interface SliderHandle {
   /** Moves the fill to a percentage (0-100) as if dragged. `teleport` skips the velocity of the jump. Single-handle variants. */

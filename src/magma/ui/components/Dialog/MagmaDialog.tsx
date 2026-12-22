@@ -8,6 +8,7 @@ import { DIALOG_DEFAULTS, DIALOG_SUPPORT } from './Dialog.defaults'
 import type { MagmaDialogProps } from './MagmaDialog.types'
 import styles from './MagmaDialog.module.css'
 import { useMotionProps } from '../../foundations/motionMode'
+import { mergeRefs, nativeProps } from '../_internal/props'
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -21,6 +22,7 @@ const play = (el: Element, frames: Keyframe[], duration: number, easing = 'ease-
  * mounted while its dismiss animation runs.
  */
 export function MagmaDialog(rawProps: MagmaDialogProps) {
+  const { ref: forwardedRef, ...native } = rawProps
   const {  trigger, title, description, children, footer, closeLabel = 'Close dialog', variant = DIALOG_DEFAULTS.variant,
   stagger = DIALOG_DEFAULTS.stagger, elastic = DIALOG_DEFAULTS.elastic, backdropMotion = DIALOG_DEFAULTS.backdropMotion, morph = DIALOG_DEFAULTS.morph,
   open: openProp, defaultOpen = false, onOpenChange, initialFocus, className,
@@ -122,7 +124,7 @@ export function MagmaDialog(rawProps: MagmaDialogProps) {
       <Dialog.Portal container={root ?? undefined}>
         <div className={`${scope.scope} ${styles.overlay}`}>
           <Dialog.Backdrop ref={backdrop} className={styles.backdrop} />
-          <Dialog.Popup ref={attachPopup} className={[styles.dialog, className].filter(Boolean).join(' ')} initialFocus={initialFocus}>
+          <Dialog.Popup {...nativeProps(native, ['title'])} ref={mergeRefs(attachPopup, forwardedRef)} className={[styles.dialog, className].filter(Boolean).join(' ')} initialFocus={initialFocus}>
             <Dialog.Close className={styles.close} aria-label={closeLabel} data-enter><X aria-hidden /></Dialog.Close>
             <Dialog.Title className={styles.title} data-enter>{title}</Dialog.Title>
             {description && <Dialog.Description className={styles.description} data-enter>{description}</Dialog.Description>}

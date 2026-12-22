@@ -5,6 +5,7 @@ import type { ProgressTuning } from './progressEngine'
 import type { MagmaProgressProps } from './MagmaProgress.types'
 import styles from './MagmaProgress.module.css'
 import { useMotionMode, useMotionProps } from '../../foundations/motionMode'
+import { mergeRefs, nativeProps } from '../_internal/props'
 
 /**
  * Magma Progress. The edge of the bar is a liquid: it stretches while the value advances, bulges with inertia, and at 100%
@@ -12,6 +13,7 @@ import { useMotionMode, useMotionProps } from '../../foundations/motionMode'
  * frame loop runs only while something moves and is cancelled, with its ResizeObserver, on unmount.
  */
 export function MagmaProgress(rawProps: MagmaProgressProps) {
+  const { ref: forwardedRef, ...native } = rawProps
   const {  value = D.value, height = D.height, fluidity = D.fluidity, bodyMotion = D.bodyMotion, amplitude = D.amplitude,
   viscosity = D.viscosity, surfaceTension = D.surfaceTension, colorTransition = D.colorTransition, slowMotion = false, label, className,
 } = useMotionProps('progress', rawProps)
@@ -77,7 +79,7 @@ export function MagmaProgress(rawProps: MagmaProgressProps) {
   const now = Math.floor(Math.max(0, Math.min(100, value)) + 0.00001)
   return (
     <div
-      ref={track} className={`${styles.root} ${className ?? ''}`} style={{ height }}
+      {...nativeProps(native)} ref={mergeRefs(track, forwardedRef)} className={`${styles.root} ${className ?? ''}`} style={{ ...native.style, height }}
       role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={now} aria-label={label}
     >
       <svg ref={svg} className={styles.svg} viewBox="0 0 320 14" aria-hidden>

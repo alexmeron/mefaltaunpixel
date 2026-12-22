@@ -9,6 +9,7 @@ import { DRAWER_DEFAULTS, DRAWER_SUPPORT, type MagmaDrawerVariant } from './Draw
 import type { MagmaDrawerProps } from './MagmaDrawer.types'
 import styles from './MagmaDrawer.module.css'
 import { useMotionProps } from '../../foundations/motionMode'
+import { mergeRefs, nativeProps } from '../_internal/props'
 
 const RADIUS = 12
 const INSET = 12
@@ -35,6 +36,7 @@ const CONTROLS = 'button, a, input, textarea, select, label, [contenteditable], 
  * behind the content. The drawer stays mounted while its dismiss animation runs.
  */
 export function MagmaDrawer(rawProps: MagmaDrawerProps) {
+  const { ref: forwardedRef, ...native } = rawProps
   const props = useMotionProps('drawer', rawProps)
   const {
     trigger, title, description, children, footer, closeLabel = 'Close drawer', variant = DRAWER_DEFAULTS.variant,
@@ -223,7 +225,7 @@ export function MagmaDrawer(rawProps: MagmaDrawerProps) {
       <Dialog.Portal container={root ?? undefined}>
         <div className={`${scope.scope} ${styles.overlay}`}>
           <Dialog.Backdrop ref={backdrop} className={styles.backdrop} />
-          <Dialog.Popup ref={attachPopup} className={[styles.drawer, className].filter(Boolean).join(' ')} data-variant={variant} initialFocus={initialFocus} {...drag}>
+          <Dialog.Popup {...nativeProps(native, ['title', 'onPointerDown', 'onPointerMove', 'onPointerUp', 'onPointerCancel'])} ref={mergeRefs(attachPopup, forwardedRef)} className={[styles.drawer, className].filter(Boolean).join(' ')} data-variant={variant} initialFocus={initialFocus} {...drag}>
             <svg className={styles.surface} aria-hidden><path ref={shape} className={styles.shape} /></svg>
             <div className={styles.handle} hidden={!(props.dragToDismiss ?? DRAWER_DEFAULTS.dragToDismiss)} aria-hidden />
             <div className={styles.head}>

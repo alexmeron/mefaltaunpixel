@@ -27,3 +27,7 @@
   background: none; border: 0; padding: var(--spacing-8) 10px; border-radius: var(--radius-lg); cursor: pointer;
 }
 .item:hover, .item:focus-visible { background: color-mix(in srgb, var(--color-text-primary) 5%, transparent); outline: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron, .menu { transition: none; }
+}

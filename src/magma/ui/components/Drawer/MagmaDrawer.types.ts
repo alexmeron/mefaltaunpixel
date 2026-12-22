@@ -1,13 +1,15 @@
 import type { MotionMode } from '../../foundations/motionMode'
 import type { ReactNode, RefObject } from 'react'
 import type { MagmaDrawerVariant } from './Drawer.defaults'
+import type { WithNative } from '../_internal/props'
 
 export interface MagmaDrawerApi {
   /** Closes the drawer with its dismiss animation. */
   close: () => void
 }
 
-export interface MagmaDrawerProps {
+/** The props of the component itself. `MagmaDrawerProps` adds every attribute of the native `<div>`. */
+export interface MagmaDrawerOwnProps {
   /** `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. */
   motion?: MotionMode
   /** The element that opens the drawer. */
@@ -39,3 +41,6 @@ export interface MagmaDrawerProps {
   initialFocus?: RefObject<HTMLElement | null>
   className?: string
 }
+
+/** `id`, `role`, `style`, `title`, `data-*`, `aria-*`, events and `ref` go to the drawer surface (the popup). The drag-to-close pointer events are the drawer's own. */
+export type MagmaDrawerProps = WithNative<MagmaDrawerOwnProps, 'div'>

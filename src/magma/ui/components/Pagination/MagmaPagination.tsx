@@ -7,6 +7,7 @@ import { PAGINATION_DEFAULTS as D } from './Pagination.defaults'
 import type { MagmaPaginationProps } from './MagmaPagination.types'
 import styles from './MagmaPagination.module.css'
 import { useMotionProps } from '../../foundations/motionMode'
+import { nativeProps } from '../_internal/props'
 
 const clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, n))
 
@@ -30,6 +31,7 @@ function pagesFor(total: number, start: number): (number | 'l' | 'r')[] {
  * whose digits roll independently. The motion is the reference's and lives in engine.ts, not in CSS transitions.
  */
 export function MagmaPagination(rawProps: MagmaPaginationProps) {
+  const { ref: forwardedRef, ...native } = rawProps
   const {  labels, variant = D.variant, total: totalProp = D.total, page, defaultPage = D.page, onPageChange,
   duration, stretch = D.stretch, viscosity = D.viscosity, elasticity = D.elasticity, summary, className,
 } = useMotionProps('pagination', rawProps)
@@ -101,7 +103,7 @@ export function MagmaPagination(rawProps: MagmaPaginationProps) {
   }
 
   return (
-    <div className={[styles.root, className].filter(Boolean).join(' ')}>
+    <div {...nativeProps(native)} ref={forwardedRef} className={[styles.root, className].filter(Boolean).join(' ')}>
       <div className={styles.stage} role="group" aria-label={labels.group} onKeyDown={onKeyDown}>
         <Button variant="ghost" iconOnly aria-label={labels.previous} disabled={current === 1} onClick={() => set(current - 1)}><ChevronLeft aria-hidden /></Button>
         {variant === 'liquid' ? (

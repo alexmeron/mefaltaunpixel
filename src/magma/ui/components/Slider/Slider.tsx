@@ -11,6 +11,7 @@ import type { SliderProps } from './Slider.types'
 import scope from '../../scope.module.css'
 import styles from './Slider.module.css'
 import { useMotionMode, useMotionProps } from '../../foundations/motionMode'
+import { mergeRefs, nativeProps } from '../_internal/props'
 
 /** Pointer travel (px) before a press becomes a drag. */
 const CLICK_THRESHOLD = 3
@@ -78,6 +79,7 @@ function buildPath(left: [number, Edge], right: [number, Edge], h: number) {
 }
 
 export function Slider(rawProps: SliderProps) {
+  const { ref: forwardedRef, ...native } = rawProps
   const props = useMotionProps('slider', rawProps)
   const mt = useMotionMode(rawProps.motion) === 'standard' ? standardMotionTokens : magmaTokens
   const {
@@ -650,7 +652,8 @@ export function Slider(rawProps: SliderProps) {
 
   return (
     <div
-      ref={wrapperRef}
+      {...nativeProps(native)}
+      ref={mergeRefs(wrapperRef, forwardedRef)}
       className={className ? `${styles.wrapper} ${className}` : styles.wrapper}
       data-disabled={disabled || undefined}
       data-accent={accent || undefined}

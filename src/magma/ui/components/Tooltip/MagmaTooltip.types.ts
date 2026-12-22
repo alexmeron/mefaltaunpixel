@@ -2,8 +2,10 @@ import type { MotionMode } from '../../foundations/motionMode'
 import type { ReactNode } from 'react'
 import type { MagmaTooltipPreset, MagmaTooltipTool, MagmaTooltipVariant } from './Tooltip.defaults'
 import type { TooltipGroup } from './tooltipEngine'
+import type { WithNative } from '../_internal/props'
 
-export interface MagmaTooltipProps {
+/** The props of the component itself. `MagmaTooltipProps` adds every attribute of the native `<div>`. */
+export interface MagmaTooltipOwnProps {
   /** `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. */
   motion?: MotionMode
   variant?: MagmaTooltipVariant
@@ -40,3 +42,6 @@ export interface MagmaTooltipProps {
   leading?: ReactNode
   className?: string
 }
+
+/** `id`, `role`, `style`, `title`, `data-*`, `aria-*`, events and `ref` go to the root element. */
+export type MagmaTooltipProps = WithNative<MagmaTooltipOwnProps, 'div'>

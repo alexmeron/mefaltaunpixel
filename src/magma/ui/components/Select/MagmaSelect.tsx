@@ -7,6 +7,7 @@ import { bridgePath, geometry, highlightPath, mix, tween, MAX_DEFAULTS, type Phy
 import type { MagmaSelectProps } from './MagmaSelect.types'
 import styles from './MagmaSelect.module.css'
 import { useMotionProps } from '../../foundations/motionMode'
+import { mergeRefs, nativeProps } from '../_internal/props'
 
 const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const toList = (v: string | string[] | undefined) => (v === undefined ? undefined : Array.isArray(v) ? v : v ? [v] : [])
@@ -20,6 +21,7 @@ let openSelect: { close: () => void } | null = null
  * Props left out come from SELECT_DEFAULTS, so every instance shares one tuning.
  */
 export function MagmaSelect(rawProps: MagmaSelectProps) {
+  const { ref: forwardedRef, ...native } = rawProps
   const {  variant = SELECT_DEFAULTS.variant, size = SELECT_DEFAULTS.size, label = 'Color', placeholder = 'Select a color',
   options = COLOR_OPTIONS, value, defaultValue, onValueChange, searchPlaceholder = 'Search colors…', emptyLabel = 'No results found',
   clearLabel = 'Clear selection', disabled = SELECT_DEFAULTS.disabled, clearable = SELECT_DEFAULTS.clearable, accent = SELECT_DEFAULTS.accent,
@@ -269,7 +271,7 @@ export function MagmaSelect(rawProps: MagmaSelectProps) {
   const heading = (i: number) => grouped && filtered[i].group && filtered[i].group !== filtered[i - 1]?.group
 
   return (
-    <div ref={root} className={[styles.field, styles[size], accent && styles.accent, className].filter(Boolean).join(' ')} data-accent={accent || undefined}>
+    <div {...nativeProps(native)} ref={mergeRefs(root, forwardedRef)} className={[styles.field, styles[size], accent && styles.accent, className].filter(Boolean).join(' ')} data-accent={accent || undefined}>
       <div className={styles.caption}>{label}</div>
       <div
         ref={trigger}

@@ -1,5 +1,6 @@
 import type { MotionMode } from '../../foundations/motionMode'
 import type { CALENDAR_DEFAULTS, CalendarMode } from './Calendar.defaults'
+import type { WithNative } from '../_internal/props'
 
 /** A selection: UTC-midnight timestamps. In Single Date `end` equals `start`; `null` is no selection. */
 export interface CalendarValue { start: number | null; end: number | null }
@@ -18,7 +19,8 @@ export interface CalendarLabels {
   releaseToConfirm: string
 }
 
-export interface MagmaCalendarProps extends Partial<Omit<typeof CALENDAR_DEFAULTS, 'mode'>> {
+/** The props of the component itself. `MagmaCalendarProps` adds every attribute of the native `<div>`. */
+export interface MagmaCalendarOwnProps extends Partial<Omit<typeof CALENDAR_DEFAULTS, 'mode'>> {
   /** `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. */
   motion?: MotionMode
   mode?: CalendarMode
@@ -32,3 +34,6 @@ export interface MagmaCalendarProps extends Partial<Omit<typeof CALENDAR_DEFAULT
   flat?: boolean
   className?: string
 }
+
+/** `id`, `role`, `style`, `title`, `data-*`, `aria-*`, events and `ref` go to the root element. */
+export type MagmaCalendarProps = WithNative<MagmaCalendarOwnProps, 'div'>

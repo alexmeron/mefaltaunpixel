@@ -1,7 +1,9 @@
 import type { MotionMode } from '../../foundations/motionMode'
 import type { MagmaCommand, MagmaCommandPaletteLabels } from './CommandPalette.defaults'
+import type { WithNative } from '../_internal/props'
 
-export interface MagmaCommandPaletteProps {
+/** The props of the component itself. `MagmaCommandPaletteProps` adds every attribute of the native `<div>`. */
+export interface MagmaCommandPaletteOwnProps {
   /** `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. */
   motion?: MotionMode
   commands: MagmaCommand[]
@@ -22,3 +24,6 @@ export interface MagmaCommandPaletteProps {
   compact?: boolean
   className?: string
 }
+
+/** `id`, `role`, `style`, `title`, `data-*`, `aria-*`, events and `ref` go to the root element. */
+export type MagmaCommandPaletteProps = WithNative<MagmaCommandPaletteOwnProps, 'div'>

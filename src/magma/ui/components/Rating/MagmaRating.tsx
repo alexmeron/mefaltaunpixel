@@ -5,6 +5,7 @@ import { createRating, type RatingEngine, type RatingParams } from './engine'
 import type { MagmaRatingProps } from './MagmaRating.types'
 import styles from './MagmaRating.module.css'
 import { useMotionMode, useMotionProps } from '../../foundations/motionMode'
+import { nativeProps } from '../_internal/props'
 
 /**
  * Magma Rating: five stars on a canvas with spring physics. Hover previews, click or drag confirms, and a
@@ -18,6 +19,7 @@ export function MagmaRating(rawProps: MagmaRatingProps) {
   disabled = RATING_DEFAULTS.disabled, stiffness = RATING_DEFAULTS.stiffness, damping = RATING_DEFAULTS.damping,
   elasticity = RATING_DEFAULTS.elasticity, formatValue = String, className,
   } = useMotionProps('rating', rawProps)
+  const { ref: forwardedRef, ...native } = rawProps
   const calm = useMotionMode(rawProps.motion) === 'standard'
   const [score, setScore] = useControllable<number>(value, defaultValue, onValueChange)
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -45,7 +47,7 @@ export function MagmaRating(rawProps: MagmaRatingProps) {
 
   const locked = disabled || readOnly
   return (
-    <div className={[styles.root, className].filter(Boolean).join(' ')} data-size={size} data-color={color} data-disabled={disabled || undefined}>
+    <div {...nativeProps(native)} ref={forwardedRef} className={[styles.root, className].filter(Boolean).join(' ')} data-size={size} data-color={color} data-disabled={disabled || undefined}>
       <canvas
         ref={canvas} className={styles.canvas} width={680} height={188} role="slider" aria-label={label}
         aria-valuemin={0} aria-valuemax={RATING_DEFAULTS.max} aria-valuenow={score} aria-valuetext={`${formatValue(score)} / ${RATING_DEFAULTS.max}`}
