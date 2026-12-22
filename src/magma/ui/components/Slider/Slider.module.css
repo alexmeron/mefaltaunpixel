@@ -86,22 +86,22 @@
 .val { font-weight: var(--font-weight-semibold); }
 .unit, .sep { font-weight: var(--font-weight-regular); }
 .label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.values { display: flex; align-items: center; flex: none; margin-left: auto; gap: 2px; font-variant-numeric: tabular-nums; }
-.val { display: inline-flex; justify-content: flex-end; height: 1.3em; align-items: center; border-radius: 4px; }
+.values { display: flex; align-items: center; flex: none; margin-left: auto; gap: var(--spacing-2); font-variant-numeric: tabular-nums; }
+.val { display: inline-flex; justify-content: flex-end; height: 1.3em; align-items: center; border-radius: var(--radius-sm); }
 .val[data-editable] { pointer-events: auto; cursor: text; }
 .unit, .sep { color: inherit; opacity: 0.6; }
 .sep { margin: 0 3px; }
-.unit { margin-left: 2px; }
+.unit { margin-left: var(--spacing-2); }
 .input {
   font: inherit; font-size: calc(var(--mg-text-md) - 2px); color: inherit; text-align: right; font-variant-numeric: tabular-nums;
   background: transparent; border: 0; outline: 0; padding: 0; margin: 0; min-width: 0;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   caret-color: currentColor;
   -webkit-appearance: none; appearance: none;
 }
 .wrapper .track .val .input:focus, .wrapper .track .val .input:focus-visible { outline: 0; box-shadow: none; }
 /* Editing: a soft tonal chip instead of the global yellow selection and focus ring. */
-.val:has(.input) { background: color-mix(in srgb, currentColor 14%, transparent); padding: 0 4px; margin: 0 -2px; height: 1.6em; } /* no border; keeps 2px from the unit */
+.val:has(.input) { background: color-mix(in srgb, currentColor 14%, transparent); padding: 0 var(--spacing-4); margin: 0 -2px; height: 1.6em; } /* no border; keeps 2px from the unit */
 .wrapper .track .val .input::selection { background: color-mix(in srgb, currentColor 22%, transparent); color: inherit; }
 .wrapper .track ::selection { background: color-mix(in srgb, currentColor 22%, transparent); color: inherit; }
 .val:focus, .val:focus-visible { outline: 0; }
@@ -115,7 +115,7 @@
 .wrapper .thumb:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: -2px; border-radius: var(--radius-md); }
 
 /* Guides: faint ticks, only while the track is being dragged. */
-.guides { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 180ms var(--ease-out); }
+.guides { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity var(--duration-base) var(--ease-out); }
 .track[data-dragging] .guides { opacity: 1; }
 .tick { position: absolute; top: 40%; bottom: 40%; width: 1px; margin-left: -0.5px; border-radius: var(--radius-full); background: var(--color-text-secondary); opacity: 0.28; }
 .wrapper[data-accent] .tick { background: var(--slider-on-accent, var(--color-text-on-brand)); opacity: 0.22; }
@@ -125,7 +125,7 @@
 .wrapper[data-accent] .origin { background: var(--slider-on-accent, var(--color-text-on-brand)); opacity: 0.55; }
 
 .precision {
-  margin-left: 4px; padding: 2px 5px; font-size: 10px; line-height: 1; border-radius: var(--radius-full);
+  margin-left: var(--spacing-4); padding: var(--spacing-2) 5px; font-size: 10px; line-height: 1; border-radius: var(--radius-full);
   color: var(--color-text-secondary); box-shadow: inset 0 0 0 1px var(--color-border-default);
   opacity: 0; transition: opacity 140ms var(--ease-out);
 }
@@ -149,7 +149,7 @@
 
 /* Lock: a fixed slot next to each value, so toggling never moves anything. */
 .lockSlot {
-  position: relative; flex: none; width: 16px; height: 16px; margin-left: 4px; padding: 0;
+  position: relative; flex: none; width: 16px; height: 16px; margin-left: var(--spacing-4); padding: 0;
   display: inline-flex; align-items: center; justify-content: center;
   border: 0; background: transparent; color: inherit; border-radius: var(--radius-sm);
 }
@@ -163,5 +163,5 @@ button.lockSlot:hover .lockIcon { opacity: 1; }
 @media (hover: none) { .lockIcon { opacity: 0.55; } }
 .wrapper[data-locked] .track, .wrapper[data-locked] .track[data-hover-feedback] { cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) { .lockIcon { transition: none; } }
-.lockTipPositioner { z-index: 300; }
-.lockTipPositioner .lockTip { padding: 6px 10px; font-size: var(--mg-text-sm); font-weight: var(--font-weight-medium); line-height: 1.2; letter-spacing: -0.01em; color: var(--color-text-inverse); background: var(--color-surface-inverse); border-radius: var(--radius-md); box-shadow: var(--mg-shadow-md); white-space: nowrap; }
+.lockTipPositioner { z-index: var(--z-tooltip); }
+.lockTipPositioner .lockTip { padding: var(--spacing-6) 10px; font-size: var(--mg-text-sm); font-weight: var(--font-weight-medium); line-height: 1.2; letter-spacing: -0.01em; color: var(--color-text-inverse); background: var(--color-surface-inverse); border-radius: var(--radius-md); box-shadow: var(--mg-shadow-md); white-space: nowrap; }

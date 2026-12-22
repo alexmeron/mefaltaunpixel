@@ -1,7 +1,7 @@
 /* The Magma Select, as it first appeared in the gallery: 38px trigger, 14px text, soft hover. No borders. */
 .trigger {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  font: inherit; font-size: 14px; height: 38px; min-width: 120px; padding: 0 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-8);
+  font: inherit; font-size: var(--mg-text-lg); height: 38px; min-width: 120px; padding: 0 var(--spacing-12);
   border-radius: 10px; border: 0; background: var(--color-surface-raised); color: var(--color-text-primary);
   cursor: pointer; transition: background-color 0.15s;
 }
@@ -11,10 +11,10 @@
 .full { width: 100%; }
 .chevron { flex-shrink: 0; color: var(--color-text-tertiary); transition: transform 0.2s var(--ease-emphasized); }
 .chevronOpen { transform: rotate(180deg); }
-.positioner { z-index: 200; }
+.positioner { z-index: var(--z-dropdown); }
 .menu {
   min-width: var(--anchor-width); max-height: min(280px, var(--available-height)); overflow: auto;
-  padding: 4px; border-radius: 12px; background: var(--color-surface-raised); border: 0;
+  padding: var(--spacing-4); border-radius: var(--radius-xl); background: var(--color-surface-raised); border: 0;
   box-shadow: 0 16px 40px rgb(0 0 0 / 0.25);
   transition: opacity 0.14s, transform 0.14s; transform-origin: var(--transform-origin);
 }
@@ -22,8 +22,8 @@
 .menu:focus-visible { outline: 0; }
 .list { list-style: none; margin: 0; padding: 0; }
 .item {
-  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px;
-  font: inherit; font-size: 14px; color: var(--color-text-primary); text-align: left; white-space: nowrap;
-  background: none; border: 0; padding: 8px 10px; border-radius: 8px; cursor: pointer;
+  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: var(--spacing-12);
+  font: inherit; font-size: var(--mg-text-lg); color: var(--color-text-primary); text-align: left; white-space: nowrap;
+  background: none; border: 0; padding: var(--spacing-8) 10px; border-radius: var(--radius-lg); cursor: pointer;
 }
 .item:hover, .item:focus-visible { background: color-mix(in srgb, var(--color-text-primary) 5%, transparent); outline: 0; }

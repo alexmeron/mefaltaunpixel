@@ -5,11 +5,11 @@
 .root:not(.accent) { --tip-fill: var(--color-surface-strong); --tip-ink: var(--color-text-primary); }
 :global([data-mg-theme='light']) .root:not(.accent) { --tip-fill: var(--color-surface-raised); --tip-ink: var(--color-text-primary); }
 :global([data-mg-theme='light']) .root .surface { filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.1)) drop-shadow(0 2px 8px rgb(0 0 0 / 0.14)); }
-.leading { padding: 0 8px; font-size: 11px; font-weight: 550; white-space: nowrap; color: var(--color-text-primary); }
+.leading { padding: 0 var(--spacing-8); font-size: var(--mg-text-xs); font-weight: 550; white-space: nowrap; color: var(--color-text-primary); }
 
-.toolbar { display: flex; align-items: center; gap: 3px; max-width: 100%; padding: 6px; position: relative; isolation: isolate; background: var(--color-surface-raised); border-radius: 16px; box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-default); }
+.toolbar { display: flex; align-items: center; gap: 3px; max-width: 100%; padding: var(--spacing-6); position: relative; isolation: isolate; background: var(--color-surface-raised); border-radius: var(--radius-2xl); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-default); }
 .cell { display: contents; }
-.divider { width: 1px; height: 21px; margin: 0 4px; flex-shrink: 0; background: var(--color-border-control); }
+.divider { width: 1px; height: 21px; margin: 0 var(--spacing-4); flex-shrink: 0; background: var(--color-border-control); }
 .tool { display: grid; place-items: center; flex-shrink: 0; width: 43px; height: 43px; border-radius: 10px; color: var(--color-text-secondary); touch-action: manipulation; transition: background-color 0.16s, color 0.16s, transform 0.15s; }
 .tool svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .tool:hover, .tool.active { background: var(--color-surface-strong); color: var(--color-text-primary); }
@@ -20,24 +20,24 @@
 .tip { position: absolute; left: 0; top: 0; z-index: 10; visibility: hidden; pointer-events: none; will-change: transform, opacity; }
 .surface { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.14)); }
 .root .surface path { fill: var(--tip-fill); stroke: none; }
-.content { display: flex; align-items: center; justify-content: center; gap: 10px; width: max-content; padding: 9px 12px; font-size: 12px; font-weight: 500; line-height: 16px; letter-spacing: -0.12px; white-space: nowrap; color: var(--tip-ink); }
+.content { display: flex; align-items: center; justify-content: center; gap: 10px; width: max-content; padding: 9px var(--spacing-12); font-size: var(--mg-text-sm); font-weight: 500; line-height: 16px; letter-spacing: -0.12px; white-space: nowrap; color: var(--tip-ink); }
 .tip .content { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); will-change: transform, opacity; }
 .measure { position: fixed; left: -1000px; top: -1000px; visibility: hidden; pointer-events: none; }
-.content kbd { padding: 2px 5px; font: 500 11px/14px var(--font-sans); color: inherit; opacity: 0.75; background: color-mix(in srgb, currentColor 8%, transparent); border: 1px solid color-mix(in srgb, currentColor 14%, transparent); border-radius: 5px; }
+.content kbd { padding: var(--spacing-2) 5px; font: 500 11px/14px var(--font-sans); color: inherit; opacity: 0.75; background: color-mix(in srgb, currentColor 8%, transparent); border: 1px solid color-mix(in srgb, currentColor 14%, transparent); border-radius: 5px; }
 
 /* Compact: the gallery card. Smaller tools, tighter bar, less room above. */
-.sm { padding-block: 40px; } /* equal top and bottom, so the bar sits at the vertical centre of its card */
-.sm .toolbar { gap: 2px; padding: 4px; border-radius: 12px; }
-.sm .tool { width: 32px; height: 32px; border-radius: 8px; }
+.sm { padding-block: var(--spacing-40); } /* equal top and bottom, so the bar sits at the vertical centre of its card */
+.sm .toolbar { gap: var(--spacing-2); padding: var(--spacing-4); border-radius: var(--radius-xl); }
+.sm .tool { width: 32px; height: 32px; border-radius: var(--radius-lg); }
 .sm .tool svg { width: 16px; height: 16px; }
 .sm .divider { height: 16px; margin: 0 3px; }
-.sm .content { padding: 7px 10px; font-size: 11px; line-height: 14px; }
+.sm .content { padding: 7px 10px; font-size: var(--mg-text-xs); line-height: 14px; }
 
 @media (max-width: 500px) {
   .toolbar { gap: 1px; padding: 5px; }
   .tool { width: 34px; height: 37px; }
   .tool svg { width: 17px; height: 17px; }
-  .divider { margin: 0 2px; }
+  .divider { margin: 0 var(--spacing-2); }
 }
 @media (prefers-reduced-motion: reduce) { .tool { transition: none; } }
 

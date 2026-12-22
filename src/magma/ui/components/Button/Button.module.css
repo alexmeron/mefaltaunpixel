@@ -92,7 +92,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: var(--spacing-6);
   transition: opacity var(--duration-base) var(--ease-out);
 }
 .content svg { width: var(--button-icon); height: var(--button-icon); flex: none; }

@@ -3,7 +3,7 @@
 .input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
 .box { display: grid; place-items: center; flex-shrink: 0; width: var(--size, 21px); height: var(--size, 21px); }
 .box svg { width: 100%; height: 100%; overflow: visible; }
-.input:focus-visible + .box { outline: 2px solid var(--color-border-focus); outline-offset: 4px; border-radius: var(--radius, 6px); }
+.input:focus-visible + .box { outline: 2px solid var(--color-border-focus); outline-offset: 4px; border-radius: var(--radius, var(--radius-md)); }
 .base { fill: var(--color-surface-neutral); stroke: var(--color-border-control); stroke-width: 1.1; transition: fill 0.16s, stroke 0.16s; }
 :global([data-mg-theme='light']) .base { fill: var(--color-surface-raised); }
 .cb:hover .base { fill: var(--color-surface-neutral-hover); stroke: var(--color-text-secondary); }

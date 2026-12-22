@@ -1,10 +1,10 @@
 /* Neutral by default: focus, hover and highlight use the Magma tokens. Orange only exists with `accent`. */
 .field { position: relative; width: 100%; font-family: var(--font-sans); letter-spacing: -0.01em; --check: var(--color-text-primary); }
 .field:has(.open), .field:has(.menu:not([hidden])) { z-index: 20; }
-.caption { margin: 0 2px 8px; font-size: var(--mg-text-sm); color: var(--color-text-secondary); }
+.caption { margin: 0 var(--spacing-2) var(--spacing-8); font-size: var(--mg-text-sm); color: var(--color-text-secondary); }
 
 .trigger {
-  display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 6px 0 12px; cursor: pointer;
+  display: flex; align-items: center; gap: var(--spacing-8); min-height: 40px; padding: 0 var(--spacing-6) 0 var(--spacing-12); cursor: pointer;
   font-size: var(--mg-text-lg); color: var(--color-text-primary);
   background: var(--color-surface-neutral); border-radius: var(--radius-md);
   box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-subtle);
@@ -16,10 +16,10 @@
 .sm .trigger { min-height: 32px; font-size: var(--mg-text-md); }
 .lg .trigger { min-height: 48px; font-size: var(--mg-text-xl); }
 
-.value { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; padding: 4px 0; }
+.value { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: var(--spacing-6); min-width: 0; padding: var(--spacing-4) 0; }
 .value[data-empty] { color: var(--color-text-secondary); }
 .single, .chip, .opt { display: flex; align-items: center; gap: 9px; min-width: 0; }
-.chip { gap: 7px; padding: 3px 4px 3px 8px; font-size: var(--mg-text-md); background: var(--color-surface-neutral-pressed); border-radius: var(--radius-sm); }
+.chip { gap: 7px; padding: 3px var(--spacing-4) 3px var(--spacing-8); font-size: var(--mg-text-md); background: var(--color-surface-neutral-pressed); border-radius: var(--radius-sm); }
 .chip button, .clear { display: grid; place-items: center; width: 18px; height: 18px; border-radius: var(--radius-full); color: var(--color-text-secondary); font-size: 16px; line-height: 1; }
 .chip button:hover, .clear:hover { color: var(--color-text-primary); background: var(--color-surface-neutral-hover); }
 .clear { margin-right: -6px; } /* sits next to the chevron instead of a full flex gap away */
@@ -54,7 +54,7 @@
 .lg .opt { height: 42px; font-size: var(--mg-text-xl); }
 .opt svg { width: 17px; height: 17px; margin-left: auto; color: var(--check); stroke-dasharray: 22; stroke-dashoffset: 22; transition: stroke-dashoffset 0.24s var(--ease-out); }
 .opt[aria-selected='true'] svg { stroke-dashoffset: 0; }
-.group { position: relative; padding: 12px 11px 6px; font-size: var(--mg-text-xs); letter-spacing: var(--mg-tracking-caps); text-transform: uppercase; color: var(--color-text-secondary); pointer-events: none; }
+.group { position: relative; padding: var(--spacing-12) 11px var(--spacing-6); font-size: var(--mg-text-xs); letter-spacing: var(--mg-tracking-caps); text-transform: uppercase; color: var(--color-text-secondary); pointer-events: none; }
 .empty { padding: 14px; text-align: center; font-size: var(--mg-text-md); color: var(--color-text-secondary); }
 
 @media (prefers-reduced-motion: reduce) { .opt svg, .trigger { transition: none; } }

@@ -5,10 +5,10 @@
 .lg { --h: 48px; --size: var(--mg-text-xl); }
 .xl { --h: 56px; --r: var(--radius-lg); --size: 16px; }
 
-.caption { display: block; margin: 0 2px 8px; font-size: var(--mg-text-sm); font-weight: var(--font-weight-medium); color: var(--color-text-secondary); }
+.caption { display: block; margin: 0 var(--spacing-2) var(--spacing-8); font-size: var(--mg-text-sm); font-weight: var(--font-weight-medium); color: var(--color-text-secondary); }
 
 .box {
-  display: flex; align-items: center; gap: 9px; height: var(--h); padding: 0 12px; font-size: var(--size); color: var(--color-text-secondary);
+  display: flex; align-items: center; gap: 9px; height: var(--h); padding: 0 var(--spacing-12); font-size: var(--size); color: var(--color-text-secondary);
   background: var(--color-surface-neutral); border-radius: var(--r); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-subtle);
   transition: background-color 150ms, box-shadow 150ms, color 150ms;
 }
@@ -22,11 +22,11 @@
 .field[data-disabled] .input { cursor: not-allowed; }
 
 /* Floating label: same field geometry, no layout change on focus. The 8px above make room for the lifted label. */
-.floating { padding-top: 8px; }
+.floating { padding-top: var(--spacing-8); }
 .floating .box { position: relative; --label-left: 8px; }
 .floating .box[data-leading] { --label-left: 33px; }
 .float {
-  position: absolute; top: 50%; left: var(--label-left); max-width: calc(100% - var(--label-left) - 36px); padding: 0 4px; overflow: hidden;
+  position: absolute; top: 50%; left: var(--label-left); max-width: calc(100% - var(--label-left) - 36px); padding: 0 var(--spacing-4); overflow: hidden;
   font-size: inherit; font-weight: 400; line-height: 1.3; white-space: nowrap; text-overflow: ellipsis; color: var(--color-text-secondary); pointer-events: none;
   transform: translateY(-50%) scale(1); transform-origin: left center;
   transition: top 240ms cubic-bezier(0.19, 0.82, 0.22, 1.08), left 240ms cubic-bezier(0.19, 0.82, 0.22, 1.08), transform 240ms cubic-bezier(0.19, 0.82, 0.22, 1.08), color 150ms, background-color 150ms;
@@ -62,7 +62,7 @@
 .clear:hover { color: var(--color-text-primary); }
 .field .box .clear:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 1px; }
 
-.helper { display: flex; justify-content: space-between; gap: 10px; min-height: 17px; margin: 7px 2px 0; font-size: var(--mg-text-xs); line-height: 1.5; color: var(--color-text-secondary); }
+.helper { display: flex; justify-content: space-between; gap: 10px; min-height: 17px; margin: 7px var(--spacing-2) 0; font-size: var(--mg-text-xs); line-height: 1.5; color: var(--color-text-secondary); }
 .field[data-state='error'] .message { color: var(--color-text-danger); }
 .field[data-state='success'] .message { color: var(--ok); }
 .count { margin-left: auto; font-variant-numeric: tabular-nums; }

@@ -8,7 +8,7 @@
   position: relative;
   isolation: isolate;
   gap: 3px;
-  padding: 4px;
+  padding: var(--spacing-4);
   max-width: 100%;
   user-select: none;
   touch-action: pan-y;
@@ -18,7 +18,7 @@
 .track[data-variant='segmented'] { background: var(--tabs-track); border-radius: 15px; }
 
 .tab, .copy {
-  padding: 12px clamp(10px, 3vw, 20px);
+  padding: var(--spacing-12) clamp(10px, 3vw, var(--spacing-20));
   line-height: 18px;
   white-space: nowrap;
   font: inherit;
@@ -27,7 +27,7 @@
   letter-spacing: -0.2px;
   border-radius: var(--radius-full);
 }
-.tab { border: 0; background: none; color: var(--color-text-secondary); cursor: pointer; transition: color 180ms; -webkit-tap-highlight-color: transparent; }
+.tab { border: 0; background: none; color: var(--color-text-secondary); cursor: pointer; transition: color var(--duration-base); -webkit-tap-highlight-color: transparent; }
 @media (hover: hover) { .tab:hover:not([data-disabled]) { color: var(--color-text-primary); } }
 .tab:focus-visible { outline: var(--border-width-strong) solid var(--color-border-focus); outline-offset: 3px; }
 .tab[data-disabled] { cursor: not-allowed; opacity: 0.45; }
@@ -36,7 +36,7 @@
 .svg { z-index: -1; overflow: visible; }
 .path { fill: var(--tabs-ink); stroke: none; }
 .track[data-variant='underline'] .path { fill: none; stroke: var(--tabs-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.overlay { display: flex; gap: 3px; padding: 4px; z-index: 2; }
+.overlay { display: flex; gap: 3px; padding: var(--spacing-4); z-index: 2; }
 .copy { color: var(--tabs-on-ink); }
 
 .track[data-variant='underline']::before { content: ''; position: absolute; bottom: 3px; left: 4px; right: 4px; height: 1px; background: var(--tabs-line); z-index: -2; }
@@ -45,4 +45,4 @@
 .track[data-variant='underline'] .tab[aria-selected='true'] { color: var(--tabs-ink); }
 .track[data-variant='underline']:not([data-accent]) .tab[aria-selected='true'] { color: var(--color-text-primary); }
 
-@media (max-width: 440px) { .tab, .copy { padding: 12px 10px; font-size: var(--mg-text-sm); } }
+@media (max-width: 440px) { .tab, .copy { padding: var(--spacing-12) 10px; font-size: var(--mg-text-sm); } }

@@ -1,7 +1,7 @@
 /* Neutral: surfaces, text and focus are the Magma tokens. Everything scales from --size. */
 .root {
   --size: 48px;
-  display: inline-flex; align-items: center; gap: 4px; padding: calc(var(--size) * 0.125); color: var(--color-text-primary); font-family: var(--font-sans);
+  display: inline-flex; align-items: center; gap: var(--spacing-4); padding: calc(var(--size) * 0.125); color: var(--color-text-primary); font-family: var(--font-sans);
   background: var(--color-surface-neutral); border-radius: var(--radius-full); box-shadow: 0 0 0 var(--border-width-default) color-mix(in srgb, var(--color-text-primary) 5%, transparent);
   user-select: none; -webkit-tap-highlight-color: transparent;
 }

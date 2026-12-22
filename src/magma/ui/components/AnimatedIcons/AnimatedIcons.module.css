@@ -3,7 +3,7 @@
 @media (hover: hover) { .tile:hover { --icon-surface: var(--color-surface-neutral-hover); } }
 .tile:focus-visible, .showcase:focus-visible { outline: var(--border-width-strong) solid var(--color-border-focus); outline-offset: -3px; }
 .tile svg { width: 36px; height: 36px; overflow: visible; pointer-events: none; }
-.label { max-width: calc(100% - 8px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; line-height: 1.3; color: var(--color-text-secondary); pointer-events: none; }
+.label { max-width: calc(100% - 8px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--mg-text-xs); line-height: 1.3; color: var(--color-text-secondary); pointer-events: none; }
 .wrap { width: 100%; container-type: inline-size; }
 @container (max-width: 620px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @container (max-width: 420px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tile { height: 100px; } }

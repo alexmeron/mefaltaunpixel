@@ -54,6 +54,7 @@ const opacityLines = Object.entries(doc.opacity).map(([k, v]) => `--opacity-${k}
 const motionLines = Object.entries(doc.motion ?? {}).map(([k, v]) =>
   `${slashName(k)}: ${typeof v === 'number' ? `${v}ms` : v};`,
 )
+const zLines = Object.entries(doc.zIndex ?? {}).map(([k, v]) => `${slashName(k)}: ${v};`)
 const extLines = Object.entries(doc.extensions ?? {}).map(([k, v]) => `--${k}: ${v};`)
 const FONT_STACK = {
   sans: `'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif`,
@@ -82,6 +83,7 @@ const out = [
     '/* Measures: the same in light and dark */', ...measureLines, ...opacityLines, '',
     '/* 3. Typography */', ...typoLines, '',
     '/* 5. Motion */', ...motionLines, '',
+    '/* 6. Z-index */', ...zLines, '',
     '/* Magma extensions (not in Figma) */', ...extLines, '',
     '/* 4. Layout (xs) */', `--layout-container-max: ${px(L['container-max'])};`, ...bpLines, ...layoutVars(modeNames[0]),
   ]),
