@@ -32,7 +32,7 @@ export interface SwitchOwnProps extends Partial<LiquidPhysicsParams> {
   className?: string
 }
 
-/** `id`, `required`, `ref`, `data-*` and events go to the switch button; `className` goes to the label when there is one. */
+/** `data-*`, `aria-*`, `ref` and events go to the switch button. `id`, `name`, `required` and `value` go to its hidden form input, so `<label htmlFor>` works. `className` goes to the label when there is one. */
 export type SwitchProps = WithNative<SwitchOwnProps, 'button'>
 
 export interface SwitchHandle {

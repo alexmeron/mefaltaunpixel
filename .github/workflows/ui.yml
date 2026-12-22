@@ -17,6 +17,7 @@ jobs:
       - run: npm ci
       - run: npm run tokens:check
       - run: npx tsc -b
+      - run: npm test
       - run: npm run build --workspace @magmaui/ui
 
   publish:
