@@ -5,6 +5,7 @@ import { useEffect, useImperativeHandle, useLayoutEffect, useRef, useState, type
 import { motionTokens as magmaTokens, standardMotionTokens } from '../../foundations/motion'
 import { useControllable } from '../_internal/useControllable'
 import { AnimatedNumber, formatNumber } from './AnimatedNumber'
+import { CLICK_THRESHOLD, RUBBER_SCALE, HANDLE_BUFFER, EDGE_GRAB, PRECISION, clamp, decimalsOf, buildPath, type Points, type Which, type Target, type Edge, type Gesture, type Locks } from './sliderGeometry'
 import { SLIDER_DEFAULTS, SLIDER_INTERACTION_DEFAULTS } from './Slider.defaults'
 import { MAX_STRETCH, useLiquidEdge } from './liquid'
 import type { SliderProps } from './Slider.types'
@@ -12,71 +13,6 @@ import scope from '../../scope.module.css'
 import styles from './Slider.module.css'
 import { useMotionMode, useMotionProps } from '../../foundations/motionMode'
 import { mergeRefs, nativeProps } from '../_internal/props'
-
-/** Pointer travel (px) before a press becomes a drag. */
-const CLICK_THRESHOLD = 3
-/** Rubber band: resistance grows smoothly (tanh) with the distance dragged past an end. */
-const RUBBER_SCALE = 90
-/** Gap (px) kept between the handle and the label / value text. */
-const HANDLE_BUFFER = 10
-/** A press this close (px) to a range edge grabs that edge; farther inside the interval grabs the whole range. */
-const EDGE_GRAB = 14
-/** Speed of the pointer while Shift is held. */
-const PRECISION = 0.1
-
-const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n))
-
-function decimalsOf(n: number) {
-  const [, fraction = ''] = String(n).split('.')
-  return fraction.length
-}
-
-type Points = [number, number]
-type Which = 'a' | 'b'
-type Target = Which | 'both'
-type Edge = { b: number; t: number; s: number } | null
-
-interface Gesture {
-  pointerId: number
-  startX: number
-  startY: number
-  left: number
-  width: number
-  isDrag: boolean
-  target: Target
-  startA: number
-  startB: number
-  /** Relative mapping: value at the anchor pointer position, and the pointer position. */
-  anchorX: number
-  anchorRaw: number
-  factor: number
-  /** Current unclamped value under the (scaled) pointer. */
-  raw: number
-  /** Value under the pointer when the drag began (for dragging a whole range). */
-  raw0: number
-}
-
-/** Four anchors down the edge, joined by a smooth (Catmull-Rom) cubic spline. A null edge is a straight line. */
-function edgeAnchors(x: number, edge: Edge) {
-  return edge ? [x, x + edge.b * 1.1 + edge.s, x + edge.t * 1.2 - edge.s * 0.8, x] : [x, x, x, x]
-}
-function curves(xs: number[], ys: number[]) {
-  let d = ''
-  for (let i = 0; i < 3; i++) {
-    const prev = Math.max(i - 1, 0)
-    const next = Math.min(i + 2, 3)
-    d += `C${xs[i] + (xs[i + 1] - xs[prev]) / 6} ${ys[i] + (ys[i + 1] - ys[prev]) / 6} ${xs[i + 1] - (xs[next] - xs[i]) / 6} ${ys[i + 1] - (ys[next] - ys[i]) / 6} ${xs[i + 1]} ${ys[i + 1]}`
-  }
-  return d
-}
-type Locks = [boolean, boolean]
-
-function buildPath(left: [number, Edge], right: [number, Edge], h: number) {
-  const ys = [0, h / 3, (h * 2) / 3, h]
-  const r = edgeAnchors(right[0], right[1])
-  const l = edgeAnchors(left[0], left[1])
-  return `M${l[0]} 0H${r[0]}${curves(r, ys)}H${l[3]}${curves([...l].reverse(), [...ys].reverse())}Z`
-}
 
 export function Slider(rawProps: SliderProps) {
   const { ref: forwardedRef, ...native } = rawProps
