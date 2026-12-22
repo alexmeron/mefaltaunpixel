@@ -37,7 +37,7 @@ describe('design tokens', () => {
   })
 
   it('spacing, radius and font size use tokens, not px literals', () => {
-    // A hairline (under 2px) and the two radii larger than the biggest token (22px, 24px) are the only literals allowed.
+    // Only a hairline (under 2px) may stay a literal.
     const SPACING = /^(?:(?:row-|column-)?gap|(?:padding|margin)(?:-(?:top|right|bottom|left|block|inline)(?:-(?:start|end))?)?)$/
     const offenders: string[] = []
     for (const f of walk(uiDir).filter((p) => p.endsWith('.css'))) {
@@ -49,7 +49,7 @@ describe('design tokens', () => {
         const value = raw.replace(/calc\(var\([^)]*\)\s*[-+]\s*\d+px\)/g, '').replace(/var\([^)]*\)/g, '')
         for (const px of value.matchAll(/(?<![\w.-])(\d+)px\b/g)) {
           const n = Number(px[1])
-          if (n < 2 || (isRadius && n >= 22)) continue
+          if (n < 2) continue
           offenders.push(`${f.replace(uiDir, '')}: ${prop}: ${raw.trim()}`)
         }
       }
