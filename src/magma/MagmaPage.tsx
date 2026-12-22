@@ -51,7 +51,7 @@ export const MagmaPage = () => {
 
         <section className={styles.process} aria-labelledby="magma-process">
           <p className={styles.processKicker}>{x('Process', 'Proceso')}</p>
-          <h2 id="magma-process" className={styles.processTitle}>{x('From Figma to code, with Claude and ChatGPT.', 'De Figma al código, con Claude y ChatGPT.')}</h2>
+          <h2 id="magma-process" className={styles.processTitle}>{x('From Figma to code, with AI.', 'De Figma al código, con IA.')}</h2>
           <ol className={styles.processSteps}>
             <li>
               <span className={styles.stepNum}>01</span>
@@ -60,8 +60,8 @@ export const MagmaPage = () => {
             </li>
             <li>
               <span className={styles.stepNum}>02</span>
-              <h3>{x('Built with Claude and ChatGPT', 'Construido con Claude y ChatGPT')}</h3>
-              <p>{x('I use both as pair programmers: they turn the design and my notes into React, CSS and physics-based motion, and I iterate with them until it behaves the way I pictured it.', 'Uso ambos como compañeros de programación: convierten el diseño y mis notas en React, CSS y movimiento basado en física, e itero con ellos hasta que se comporta como lo imaginé.')}</p>
+              <h3>{x('Built with AI', 'Construido con IA')}</h3>
+              <p>{x('I use it as a pair programmer: it turns the design and my notes into React, CSS and physics-based motion, and I iterate with it until it behaves the way I pictured it.', 'La uso como compañera de programación: convierte el diseño y mis notas en React, CSS y movimiento basado en física, e itero con ella hasta que se comporta como lo imaginé.')}</p>
             </li>
             <li>
               <span className={styles.stepNum}>03</span>

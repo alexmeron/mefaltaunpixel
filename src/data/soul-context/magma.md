@@ -16,7 +16,7 @@ Magma is Álex Salmerón's motion design system: a collection of 23 React compon
 ### How it was made
 Álex describes a three-step process, shown on the Magma page:
 1. **Designed in Figma.** Every component starts in Figma: proportions, states, tokens and the motion it should have, defined before any code exists.
-2. **Built with Claude and ChatGPT.** Both are used as pair programmers: they turn the design and notes into React, CSS and physics-based motion, and he iterates until it behaves as pictured.
+2. **Built with AI.** It is used as a pair programmer: it turns the design and notes into React, CSS and physics-based motion, and he iterates until it behaves as pictured.
 3. **Tuned by hand.** The last stretch is manual: he reviews the code, tests every state in the browser and adjusts values until the feel is right. "The AI speeds up the work; the judgement stays with me."
 
 ### The 23 components (gallery order)
@@ -56,7 +56,7 @@ Magma es el sistema de diseño de motion de Álex Salmerón: una colección de 2
 ### Cómo se hizo
 Álex explica un proceso en tres pasos, visible en la página de Magma:
 1. **Diseñado en Figma.** Cada componente empieza en Figma: proporciones, estados, tokens y el movimiento que debe tener, definidos antes de escribir código.
-2. **Construido con Claude y ChatGPT.** Usa ambos como compañeros de programación: convierten el diseño y sus notas en React, CSS y movimiento basado en física, y él itera hasta que se comporta como lo imaginaba.
+2. **Construido con IA.** La usa como compañera de programación: convierte el diseño y sus notas en React, CSS y movimiento basado en física, y él itera hasta que se comporta como lo imaginaba.
 3. **Afinado a mano.** El último tramo es manual: revisa el código, prueba cada estado en el navegador y ajusta valores hasta que la sensación es la correcta. "La IA acelera el trabajo; el criterio sigue siendo mío."
 
 ### Los 23 componentes (orden de la galería)
