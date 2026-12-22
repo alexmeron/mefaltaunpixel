@@ -49,6 +49,17 @@ Explicit props always win over the mode, so `<Slider motion="standard" liquid />
 Dialog, Drawer and Toast mount into `document.body`. To mount them inside a themed element, provide it with
 `MagmaRootContext`.
 
+## Naming
+
+Every component is exported without a prefix (`Input`, `Dialog`, `Calendar`, `Tooltip`…). The older `Magma*` names are aliases of the same
+components. `Select` is the compact popover select and `LiquidSelect` the liquid one.
+
+## Native attributes and refs
+
+Components accept the attributes of the element they render (`id`, `data-*`, `aria-*`, events, `required`, `autoComplete`…) and a `ref`:
+`Input` and `Checkbox` forward them to the `<input>`, `Switch` to its button (its `id`, `name` and `required` go to the hidden form input),
+`Dialog` and `Drawer` to the surface, the rest to their root element.
+
 ## Components
 
 Button, LiquidButton, Switch, Slider, Tabs, Select, Checkbox, Tooltip, Input, Toast, Dialog, Drawer, Stepper, DataTable,
