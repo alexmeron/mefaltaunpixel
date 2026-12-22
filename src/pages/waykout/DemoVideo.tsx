@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pause, Play } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import { pickVideoSrc } from '../../components/CardVideo';
 import styles from './WaykoutCaseStudy.module.css';
 
 const base = import.meta.env.BASE_URL;
@@ -31,7 +32,7 @@ export const DemoVideo = ({ src = HERO.src, poster = HERO.poster, label }: DemoV
   const play = useCallback(() => {
     const v = ref.current;
     if (!v) return;
-    if (!v.getAttribute('src')) v.src = src;
+    if (!v.getAttribute('src')) v.src = pickVideoSrc(src);
     v.play().catch(() => setPlaying(false));
   }, [src]);
 

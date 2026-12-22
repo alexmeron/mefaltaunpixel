@@ -11,6 +11,15 @@ const manualOnly = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
   Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
 
+
+/** Phones and slow connections get the lighter `-sm` variant. */
+export const pickVideoSrc = (src: string) => {
+  if (typeof window === 'undefined') return src;
+  const c = (navigator as Navigator & { connection?: { effectiveType?: string } }).connection;
+  const slow = c?.effectiveType ? c.effectiveType !== '4g' : false;
+  return slow || window.matchMedia('(max-width: 768px)').matches ? src.replace(/\.(mp4|webm)$/, '-sm.$1') : src;
+};
+
 /** Decorative muted loop for a card. The poster shows first; the MP4 is requested only once the card is visible. */
 export const CardVideo = ({ src, poster, label, className }: CardVideoProps) => {
   const ref = useRef<HTMLVideoElement>(null);
@@ -20,7 +29,7 @@ export const CardVideo = ({ src, poster, label, className }: CardVideoProps) => 
     if (!v || manualOnly()) return;
     let visible = false;
     const start = () => {
-      if (!v.getAttribute('src')) v.src = src;
+      if (!v.getAttribute('src')) v.src = pickVideoSrc(src);
       v.play().catch(() => {});
     };
     const io = new IntersectionObserver(

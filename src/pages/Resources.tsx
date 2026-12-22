@@ -11,6 +11,7 @@ import iconsVar from '../assets/images/icons-var.png?format=webp&w=908';
 import editorialStyles from '../styles/editorial.module.css';
 import pageLayoutStyles from '../styles/pageLayout.module.css';
 import styles from './Resources.module.css';
+import { pickVideoSrc } from '../components/CardVideo';
 
 export const Resources = () => {
   const { language, t } = useLanguage();
@@ -171,7 +172,7 @@ export const Resources = () => {
                   {item.mediaType === 'video' ? (
                     <video 
                       ref={item.videoRef}
-                      src={item.videoSrc} 
+                      src={item.videoSrc && pickVideoSrc(item.videoSrc)} 
                       autoPlay 
                       muted 
                       loop 

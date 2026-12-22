@@ -8,6 +8,7 @@ import coverComponents from '../assets/images/cover-components.png?format=webp&w
 import iconsVar from '../assets/images/icons-var.png?format=webp&w=908';
 import styles from './Lab.module.css';
 import pageLayoutStyles from '../styles/pageLayout.module.css';
+import { pickVideoSrc } from './CardVideo';
 
 export const Lab = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -67,7 +68,7 @@ export const Lab = () => {
             {vid1Visible && (
               <video 
                 ref={videoRef}
-                src="/videos/variables.webm" 
+                src={pickVideoSrc("/videos/variables.webm")} 
                 autoPlay 
                 muted 
                 loop 
@@ -195,7 +196,7 @@ export const Lab = () => {
             {vid2Visible && (
               <video 
                 ref={componentsVideoRef}
-                src="/videos/components.webm" 
+                src={pickVideoSrc("/videos/components.webm")} 
                 autoPlay 
                 muted 
                 loop 
