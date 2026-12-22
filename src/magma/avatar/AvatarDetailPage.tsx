@@ -5,11 +5,12 @@ import { getDetailCopy } from '../detail/copy'
 import { ComponentCode, ComponentDetailLayout, ComponentInspector, ComponentPlayground, InspectorGroup } from '../detail'
 import { SegmentedControl } from '../inspector'
 import {
-  AVATAR_PEOPLE, AVATAR_PEOPLE_STATUS, AVATAR_SIZES, AVATAR_STATUSES, MagmaAvatar, MagmaAvatarGroup, TooltipGroup, scope, showsInitials,
+  AVATAR_PEOPLE_STATUS, AVATAR_SIZES, AVATAR_STATUSES, MagmaAvatar, MagmaAvatarGroup, TooltipGroup, scope, showsInitials,
 } from '../ui'
 import type { MagmaAvatarContent, MagmaAvatarSize, MagmaAvatarStatus } from '../ui'
 import { IconTip } from '../slider/IconTip'
 import { avatarText } from './copy'
+import { DEMO_AVATAR_PEOPLE } from './people'
 import { PLAYGROUND_DEFAULTS, buildJson, buildSnippet, type PlaygroundProps } from './snippet'
 import styles from './AvatarDetail.module.css'
 
@@ -33,7 +34,7 @@ function AvatarDetail() {
   const props: PlaygroundProps = { content, size, status }
   const copy = (text: string) => navigator.clipboard?.writeText(text).then(() => { setCopied(true); window.setTimeout(() => setCopied(false), 1600) })
   const reset = () => { setContent(PLAYGROUND_DEFAULTS.content); setSize(PLAYGROUND_DEFAULTS.size); setCurrent(0); setStates(AVATAR_PEOPLE_STATUS.map((s, i) => (i === 0 ? PLAYGROUND_DEFAULTS.status : s))) }
-  const person = AVATAR_PEOPLE[current]
+  const person = DEMO_AVATAR_PEOPLE[current]
 
   return (
     <ComponentDetailLayout
@@ -62,7 +63,7 @@ function AvatarDetail() {
               <span className={styles.state}>{t.statusNames[status]}</span>
             </div>
             <MagmaAvatarGroup
-              className={styles.group} content={content} selected={current} onSelect={setCurrent} tooltipGroup={tipGroup}
+              className={styles.group} people={DEMO_AVATAR_PEOPLE} content={content} selected={current} onSelect={setCurrent} tooltipGroup={tipGroup}
               aria-label={t.group} labels={{ showAll: t.showAll, showFewer: t.showFewer }}
             />
             <p className={styles.hint}>{t.hint}</p>
