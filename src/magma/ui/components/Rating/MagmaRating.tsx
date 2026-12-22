@@ -4,7 +4,7 @@ import { RATING_DEFAULTS } from './Rating.defaults'
 import { createRating, type RatingEngine, type RatingParams } from './engine'
 import type { MagmaRatingProps } from './MagmaRating.types'
 import styles from './MagmaRating.module.css'
-import { useMotionProps } from '../../foundations/motionMode'
+import { useMotionMode, useMotionProps } from '../../foundations/motionMode'
 
 /**
  * Magma Rating: five stars on a canvas with spring physics. Hover previews, click or drag confirms, and a
@@ -18,18 +18,19 @@ export function MagmaRating(rawProps: MagmaRatingProps) {
   disabled = RATING_DEFAULTS.disabled, stiffness = RATING_DEFAULTS.stiffness, damping = RATING_DEFAULTS.damping,
   elasticity = RATING_DEFAULTS.elasticity, formatValue = String, className,
   } = useMotionProps('rating', rawProps)
+  const calm = useMotionMode(rawProps.motion) === 'standard'
   const [score, setScore] = useControllable<number>(value, defaultValue, onValueChange)
   const canvas = useRef<HTMLCanvasElement>(null)
   const out = useRef<HTMLSpanElement>(null)
   const engine = useRef<RatingEngine | null>(null)
-  const params = useRef<RatingParams>({ variant, step, stiffness, damping, elasticity, locked: disabled || readOnly })
+  const params = useRef<RatingParams>({ variant, step, stiffness, damping, elasticity, locked: disabled || readOnly, calm })
   const live = useRef({ commit: setScore, format: formatValue, score })
 
   useEffect(() => { live.current = { commit: setScore, format: formatValue, score } })
   useEffect(() => {
-    params.current = { variant, step, stiffness, damping, elasticity, locked: disabled || readOnly }
+    params.current = { variant, step, stiffness, damping, elasticity, locked: disabled || readOnly, calm }
     engine.current?.update()
-  }, [variant, step, stiffness, damping, elasticity, disabled, readOnly])
+  }, [variant, step, stiffness, damping, elasticity, disabled, readOnly, calm])
   useEffect(() => {
     engine.current = createRating(canvas.current!, () => params.current, {
       onCommit: (v) => live.current.commit(v),

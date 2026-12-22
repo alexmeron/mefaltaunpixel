@@ -2,7 +2,7 @@ import { heartDrops, type Drop } from '../AnimatedIcons/engine'
 import type { MagmaRatingVariant } from './Rating.defaults'
 
 /** Physics and interaction of the Rating, ported one to one from the approved reference. Canvas 340 x 94 units, drawn at 2x. */
-export interface RatingParams { variant: MagmaRatingVariant; step: number; stiffness: number; damping: number; elasticity: number; locked: boolean }
+export interface RatingParams { variant: MagmaRatingVariant; step: number; stiffness: number; damping: number; elasticity: number; locked: boolean; /** Standard motion: no confetti and no kick on confirm. */ calm: boolean }
 export interface RatingHooks { onCommit: (value: number) => void; onDisplay: (value: number) => void }
 export interface RatingEngine { setValue: (value: number) => void; update: () => void; refresh: () => void; destroy: () => void }
 
@@ -58,7 +58,7 @@ export function createRating(canvas: HTMLCanvasElement, read: () => RatingParams
   }
   function commit(value: number) {
     r.value = value; r.pulse = value ? 1 : 0; r.at = Math.max(0, Math.ceil(value) - 1)
-    const { variant: v, elasticity } = read(), reduce = motion.matches
+    const { variant: v, elasticity, calm } = read(), reduce = motion.matches || calm
     // Same particles as the Heart of Animated Icons.
     if (value && !reduce) { r.drops = heartDrops(); r.t = 0 } else r.drops = []
     if (v === 'flow' && value % 1 && !reduce) fronts[r.at]!.w += 2.6

@@ -31,6 +31,7 @@ const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefe
  */
 export function MagmaAvatar({ person, size = AVATAR_DEFAULTS.size, status, initials = false, onClick, 'aria-label': ariaLabel, className, motion }: MagmaAvatarProps) {
   const mode = useMotionMode(motion)
+  const standard = mode === 'standard'
   const front = useRef<HTMLSpanElement>(null)
   const dot = useRef<SVGSVGElement>(null)
   const last = useRef({ person, initials })
@@ -54,8 +55,9 @@ export function MagmaAvatar({ person, size = AVATAR_DEFAULTS.size, status, initi
     if (lastStatus.current === status) return
     lastStatus.current = status
     if (reduced()) return
-    dot.current?.animate([{ transform: 'scale(1)' }, { transform: 'scale(.88)', offset: 0.23 }, { transform: 'scale(1.07)', offset: 0.58 }, { transform: 'scale(1)' }], { duration: 360, easing: 'cubic-bezier(.2,.8,.2,1)' })
-  }, [status])
+    if (standard) dot.current?.animate([{ transform: 'scale(.9)' }, { transform: 'scale(1)' }], { duration: 180, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' })
+    else dot.current?.animate([{ transform: 'scale(1)' }, { transform: 'scale(.88)', offset: 0.23 }, { transform: 'scale(1.07)', offset: 0.58 }, { transform: 'scale(1)' }], { duration: 360, easing: 'cubic-bezier(.2,.8,.2,1)' })
+  }, [status, standard])
 
   const label = ariaLabel ?? (status ? `${person.name}, ${AVATAR_STATUS_LABELS[status]}` : person.name)
   const body = (
