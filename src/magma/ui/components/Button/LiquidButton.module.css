@@ -2,26 +2,26 @@
    wherever the liquid covers it. Semantic colours are the only fixed hues, as in the reference. */
 .wrap { display: inline-flex; }
 .root {
-  --lq-ok: #b5e7c2; --lq-err: #f3b5b5; --lq-accent: #ff602c; --lq-ink: #171719;
-  --lq-height: var(--control-height-xl); --lq-width: 210px; --lq-font: var(--text-lg); --lq-radius: var(--radius-lg);
+  --lq-ok: var(--color-green-100); --lq-err: var(--color-red-100); --lq-accent: var(--color-brand-600); --lq-ink: var(--color-neutral-950);
+  --lq-height: var(--size-control-lg); --lq-width: 210px; --lq-font: var(--mg-text-lg); --lq-radius: var(--radius-lg);
   position: relative; overflow: hidden; flex: none; width: var(--lq-width); height: var(--lq-height); padding: 0;
   font-family: inherit; font-size: var(--lq-font); font-weight: 550; line-height: 1; color: var(--lq-text); background: var(--lq-base);
   border: 0; border-radius: var(--lq-radius); cursor: pointer; user-select: none; touch-action: none;
   -webkit-tap-highlight-color: transparent; transition: background-color var(--duration-fast) var(--ease-out), opacity var(--duration-base) var(--ease-out);
 }
-.root[data-size='sm'] { --lq-height: var(--control-height-sm); --lq-width: 120px; --lq-font: var(--text-sm); --lq-radius: var(--radius-sm); }
-.root[data-size='md'] { --lq-height: var(--control-height-md); --lq-width: 150px; --lq-font: var(--text-md); --lq-radius: var(--radius-md); }
-.root[data-size='lg'] { --lq-height: var(--control-height-lg); --lq-width: 180px; --lq-font: var(--text-md); --lq-radius: var(--radius-lg); }
+.root[data-size='sm'] { --lq-height: var(--size-control-sm); --lq-width: 120px; --lq-font: var(--mg-text-sm); --lq-radius: var(--radius-sm); }
+.root[data-size='md'] { --lq-height: var(--size-control-md); --lq-width: 150px; --lq-font: var(--mg-text-md); --lq-radius: var(--radius-md); }
+.root[data-size='lg'] { --lq-height: var(--size-control-lg); --lq-width: 180px; --lq-font: var(--mg-text-md); --lq-radius: var(--radius-lg); }
 
-.root[data-variant='flood'] { --lq-base: var(--surface-pressed); --lq-text: var(--text-primary); --lq-fluid: var(--text-primary); --lq-inv: var(--surface-pressed); }
-.root[data-variant='hold'] { --lq-base: color-mix(in srgb, #d4575b 22%, var(--surface-default)); --lq-text: var(--danger-text); --lq-fluid: var(--text-primary); --lq-inv: var(--surface-default); }
-.root[data-variant='feedback'] { --lq-base: var(--action-bg); --lq-text: var(--action-text); --lq-fluid: color-mix(in srgb, var(--action-bg) 70%, var(--action-text)); --lq-inv: var(--action-text); }
+.root[data-variant='flood'] { --lq-base: var(--color-surface-neutral-pressed); --lq-text: var(--color-text-primary); --lq-fluid: var(--color-text-primary); --lq-inv: var(--color-surface-neutral-pressed); }
+.root[data-variant='hold'] { --lq-base: color-mix(in srgb, var(--color-red-400) 22%, var(--color-surface-neutral)); --lq-text: var(--color-text-danger); --lq-fluid: var(--color-text-primary); --lq-inv: var(--color-surface-neutral); }
+.root[data-variant='feedback'] { --lq-base: var(--color-surface-inverse); --lq-text: var(--color-text-inverse); --lq-fluid: color-mix(in srgb, var(--color-surface-inverse) 70%, var(--color-text-inverse)); --lq-inv: var(--color-text-inverse); }
 
 @media (hover: hover) {
-  .root[data-variant='flood']:hover:not(:disabled) { --lq-base: var(--surface-hover); }
-  .root[data-variant='feedback']:hover:not(:disabled) { --lq-base: var(--action-bg-hover); }
+  .root[data-variant='flood']:hover:not(:disabled) { --lq-base: var(--color-surface-neutral-hover); }
+  .root[data-variant='feedback']:hover:not(:disabled) { --lq-base: color-mix(in srgb, var(--color-surface-inverse) 85%, var(--color-text-primary)); }
 }
-.root:focus-visible { outline: var(--border-width-focus) solid var(--border-focus); outline-offset: 4px; }
+.root:focus-visible { outline: var(--border-width-strong) solid var(--color-border-focus); outline-offset: 4px; }
 .root[aria-busy='true'] { cursor: progress; }
 .root:disabled { cursor: not-allowed; opacity: 0.5; }
 

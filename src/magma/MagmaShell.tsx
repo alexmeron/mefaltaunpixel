@@ -1,6 +1,5 @@
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { MagmaRootContext } from './inspector';
-import { tokens } from './ui';
 import styles from './Magma.module.css';
 
 type Theme = 'light' | 'dark';
@@ -25,7 +24,7 @@ export const MagmaShell = ({ children }: { children: ReactNode }) => {
 
   return (
     <MagmaRootContext.Provider value={rootEl}>
-      <div ref={setRootEl} className={`${tokens.tokens} ${styles.root}`} data-mg-theme={theme}>
+      <div ref={setRootEl} className={`${styles.root}`} data-mg-theme={theme}>
         {children}
       </div>
     </MagmaRootContext.Provider>

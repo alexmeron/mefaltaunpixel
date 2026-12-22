@@ -31,5 +31,5 @@
 }
 
 /* Card tooltips are the inverse of the page: dark on the light theme, light on the dark one. */
-.tipDark > * { --tip-fill: #414148 !important; --tip-ink: #eeeef1 !important; }
-.tipLight > * { --tip-fill: #fff !important; --tip-ink: #29292e !important; }
+.tipDark > * { --tip-fill: var(--color-neutral-700) !important; --tip-ink: var(--color-neutral-50) !important; }
+.tipLight > * { --tip-fill: var(--color-white) !important; --tip-ink: var(--color-neutral-900) !important; }

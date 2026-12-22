@@ -1,2 +1,2 @@
 .box { display: grid; justify-items: center; align-content: center; gap: 16px; width: 100%; min-height: 520px; }
-.status { min-height: 16px; margin: 0; font-size: var(--text-sm); color: var(--text-secondary); text-align: center; }
+.status { min-height: 16px; margin: 0; font-size: var(--mg-text-sm); color: var(--color-text-secondary); text-align: center; }

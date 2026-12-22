@@ -1,3 +1,5 @@
+@import '../tokens/tokens.css';
+
 *,
 *::before,
 *::after {
@@ -7,9 +9,10 @@
 }
 
 :root {
-  --bg: #FFFFFF;
-  --text: #121212;
-  --text-muted: #3D3D3D;
+  /* Colour roles come from tokens/tokens.json (Figma names); the theme follows data-theme. */
+  --bg: var(--color-surface-default);
+  --text: var(--color-text-primary);
+  --text-muted: var(--color-text-secondary);
   --accent-pink: #f6085a;
   --accent-blue: #0830f6;
   --accent-black: #121212;
@@ -20,18 +23,12 @@
   --header-height: 100px;
   --font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-serif: 'Newsreader', Georgia, serif;
-  --card-bg: rgba(0, 0, 0, 0.05);
+  --card-bg: color-mix(in srgb, var(--color-text-primary) 5%, transparent);
 }
 
 [data-theme='dark'] {
-  --bg: #0B0B0B;
-  --text: #FFFFFF;
-  --text-muted: #A0A0A0;
-  --accent-pink: #f6085a;
-  --accent-blue: #0830f6;
   --accent-black: #1A1A1A;
   --footer-muted: #636375;
-  --card-bg: rgba(255, 255, 255, 0.05);
 }
 
 ::selection {

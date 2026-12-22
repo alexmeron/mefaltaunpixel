@@ -1,21 +1,21 @@
 .sliderBox { width: min(520px, 100%); }
 .tipPositioner { z-index: 95; }
-.tip { padding: 6px 10px; font-size: var(--text-sm); font-weight: var(--weight-medium); line-height: 1.2; color: var(--action-text); background: var(--action-bg); border-radius: var(--radius-md); box-shadow: var(--shadow-md); }
-.metrics { display: flex; gap: 40px; margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--border-subtle); }
+.tip { padding: 6px 10px; font-size: var(--mg-text-sm); font-weight: var(--font-weight-medium); line-height: 1.2; color: var(--color-text-inverse); background: var(--color-surface-inverse); border-radius: var(--radius-md); box-shadow: var(--mg-shadow-md); }
+.metrics { display: flex; gap: 40px; margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--color-border-subtle); }
 .metrics div { display: flex; flex-direction: column; gap: 4px; }
-.metrics dt { font-size: var(--text-xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--text-secondary); }
-.metrics dd { margin: 0; font-size: var(--text-md); font-weight: var(--weight-regular); color: var(--text-secondary); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.metrics dt { font-size: var(--mg-text-xs); letter-spacing: var(--mg-tracking-caps); text-transform: uppercase; color: var(--color-text-secondary); }
+.metrics dd { margin: 0; font-size: var(--mg-text-md); font-weight: var(--font-weight-regular); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 .metrics dd span { display: inline-block; min-width: 3ch; text-align: right; }
-.metrics small { font-size: var(--text-xs); font-weight: var(--weight-regular); color: var(--text-secondary); opacity: 0.7; }
+.metrics small { font-size: var(--mg-text-xs); font-weight: var(--font-weight-regular); color: var(--color-text-secondary); opacity: 0.7; }
 
-.field { width: 120px; height: 38px; padding: 0 8px; font: inherit; font-size: var(--text-md); text-align: right; font-variant-numeric: tabular-nums; color: var(--text-primary); background: var(--surface-default); border: 0; border-radius: var(--radius-md); box-shadow: inset 0 0 0 var(--border-width) var(--border-subtle); transition: box-shadow 140ms var(--ease-out); }
-.field:hover { box-shadow: inset 0 0 0 var(--border-width) var(--border-default); }
-.field.field.field:focus-visible { outline: 0; box-shadow: inset 0 0 0 var(--border-width-focus) var(--border-focus); }
+.field { width: 120px; height: 38px; padding: 0 8px; font: inherit; font-size: var(--mg-text-md); text-align: right; font-variant-numeric: tabular-nums; color: var(--color-text-primary); background: var(--color-surface-neutral); border: 0; border-radius: var(--radius-md); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-subtle); transition: box-shadow 140ms var(--ease-out); }
+.field:hover { box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-default); }
+.field.field.field:focus-visible { outline: 0; box-shadow: inset 0 0 0 var(--border-width-strong) var(--color-border-focus); }
 .fieldNarrow { width: 72px; }
 .fieldWide { width: 160px; text-align: left; }
 .variantSlider { width: 100%; }
 
-.subhead { margin: 12px 4px 2px; font-size: var(--text-xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--text-secondary); }
+.subhead { margin: 12px 4px 2px; font-size: var(--mg-text-xs); letter-spacing: var(--mg-tracking-caps); text-transform: uppercase; color: var(--color-text-secondary); }
 .subhead:first-child { margin-top: 4px; }
 
 /* Switch playground: the component at 2.5x, so the drop can be read. */

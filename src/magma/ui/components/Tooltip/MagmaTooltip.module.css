@@ -1,21 +1,21 @@
 /* Neutral by default: the tooltip is the inverse of the surface. Orange only exists with `accent`. */
-.root { --tip-fill: var(--text-primary); --tip-ink: var(--surface-default); position: relative; display: flex; justify-content: center; width: 100%; padding-top: 52px; font-family: var(--font-sans); }
-.accent { --tip-fill: #ff602c; --tip-ink: #18181b; }
+.root { --tip-fill: var(--color-text-primary); --tip-ink: var(--color-surface-neutral); position: relative; display: flex; justify-content: center; width: 100%; padding-top: 52px; font-family: var(--font-sans); }
+.accent { --tip-fill: var(--color-brand-600); --tip-ink: var(--color-text-on-brand); }
 /* The tooltip follows the theme: dark on dark, light on light. */
-.root:not(.accent) { --tip-fill: #414148; --tip-ink: #eeeef1; }
-:global([data-mg-theme='light']) .root:not(.accent) { --tip-fill: #fff; --tip-ink: #29292e; }
+.root:not(.accent) { --tip-fill: var(--color-surface-strong); --tip-ink: var(--color-text-primary); }
+:global([data-mg-theme='light']) .root:not(.accent) { --tip-fill: var(--color-surface-raised); --tip-ink: var(--color-text-primary); }
 :global([data-mg-theme='light']) .root .surface { filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.1)) drop-shadow(0 2px 8px rgb(0 0 0 / 0.14)); }
-.leading { padding: 0 8px; font-size: 11px; font-weight: 550; white-space: nowrap; color: var(--text-primary); }
+.leading { padding: 0 8px; font-size: 11px; font-weight: 550; white-space: nowrap; color: var(--color-text-primary); }
 
-.toolbar { display: flex; align-items: center; gap: 3px; max-width: 100%; padding: 6px; position: relative; isolation: isolate; background: var(--surface-elevated); border-radius: 16px; box-shadow: inset 0 0 0 var(--border-width) var(--border-default); }
+.toolbar { display: flex; align-items: center; gap: 3px; max-width: 100%; padding: 6px; position: relative; isolation: isolate; background: var(--color-surface-raised); border-radius: 16px; box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-default); }
 .cell { display: contents; }
-.divider { width: 1px; height: 21px; margin: 0 4px; flex-shrink: 0; background: var(--border-strong); }
-.tool { display: grid; place-items: center; flex-shrink: 0; width: 43px; height: 43px; border-radius: 10px; color: var(--text-secondary); touch-action: manipulation; transition: background-color 0.16s, color 0.16s, transform 0.15s; }
+.divider { width: 1px; height: 21px; margin: 0 4px; flex-shrink: 0; background: var(--color-border-control); }
+.tool { display: grid; place-items: center; flex-shrink: 0; width: 43px; height: 43px; border-radius: 10px; color: var(--color-text-secondary); touch-action: manipulation; transition: background-color 0.16s, color 0.16s, transform 0.15s; }
 .tool svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.tool:hover, .tool.active { background: var(--surface-range); color: var(--text-primary); }
+.tool:hover, .tool.active { background: var(--color-surface-strong); color: var(--color-text-primary); }
 .tool:active { transform: scale(0.92); }
-.tool.selected { background: var(--text-primary); color: var(--surface-default); }
-.root .tool:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 3px; }
+.tool.selected { background: var(--color-text-primary); color: var(--color-surface-neutral); }
+.root .tool:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 3px; }
 
 .tip { position: absolute; left: 0; top: 0; z-index: 10; visibility: hidden; pointer-events: none; will-change: transform, opacity; }
 .surface { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.14)); }

@@ -1,11 +1,11 @@
 /* The ring that separates avatars and the status dot from what is behind them is the surface they sit on. */
-.avatar, .groupRoot { --avatar-ring: var(--avatar-surface, var(--mg-surface, var(--surface-default))); --avatar-more: #39393d; }
-:global([data-mg-theme='light']) .avatar, :global([data-mg-theme='light']) .groupRoot { --avatar-more: #fff; }
+.avatar, .groupRoot { --avatar-ring: var(--avatar-surface, var(--mg-surface, var(--color-surface-neutral))); --avatar-more: var(--color-surface-strong); }
+:global([data-mg-theme='light']) .avatar, :global([data-mg-theme='light']) .groupRoot { --avatar-more: var(--color-white); }
 
 .face {
   display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
   background: var(--tint) var(--photo) var(--x) var(--y) / var(--bs) no-repeat;
-  color: #242126; font-weight: 600; letter-spacing: -0.045em; box-shadow: inset 0 0 0 1px #80808022; user-select: none; -webkit-user-select: none;
+  color: var(--color-neutral-900); font-weight: 600; letter-spacing: -0.045em; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-neutral-400) 13%, transparent); user-select: none; -webkit-user-select: none;
 }
 .initials { --photo: none; }
 
@@ -17,7 +17,7 @@
 }
 .avatar .face { font-size: 35cqw; }
 .avatar.interactive { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.avatar:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 3px; }
+.avatar:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 3px; }
 .front { position: relative; z-index: 1; }
 .previous { position: absolute; inset: 0; pointer-events: none; }
 .dot { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; overflow: visible; pointer-events: none; transform-origin: 86% 86%; }
@@ -42,10 +42,10 @@
   will-change: translate, scale; backface-visibility: hidden;
   transition: transform 0.5s cubic-bezier(0.22, 0.85, 0.23, 1), opacity 0.28s;
 }
-.member:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 3px; }
+.member:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 3px; }
 .hiddenMember { width: 0; pointer-events: none; }
 .hiddenMember .face { opacity: 0; transform: scale(0.3); }
-.more .face { background: var(--avatar-more); color: var(--text-primary); font-weight: 500; outline: 1px solid var(--border-default); outline-offset: -1px; }
+.more .face { background: var(--avatar-more); color: var(--color-text-primary); font-weight: 500; outline: 1px solid var(--color-border-default); outline-offset: -1px; }
 
 @media (prefers-reduced-motion: reduce) {
   .avatar, .member, .member .face, .drop, .hole { transition: none; }

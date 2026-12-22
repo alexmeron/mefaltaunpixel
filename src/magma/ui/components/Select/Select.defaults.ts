@@ -67,7 +67,7 @@ export interface MagmaSelectOption {
 /** The colour options of the reference, with its three groups. */
 const COLORS: [string, string, string][] = [
   ['Graphite', '#96969f', 'Neutral'], ['Pearl', '#e4e1d9', 'Neutral'], ['Basalt', '#555661', 'Neutral'],
-  ['Magma', '#ff602c', 'Warm'], ['Ember', '#e64754', 'Warm'], ['Amber', '#edb349', 'Warm'],
+  ['Magma', '#ff5b1f', 'Warm'], ['Ember', '#e64754', 'Warm'], ['Amber', '#edb349', 'Warm'],
   ['Sage', '#82b69a', 'Cool'], ['Ocean', '#558eee', 'Cool'], ['Iris', '#a887ea', 'Cool'], ['Glacier', '#7ad7de', 'Cool'],
 ]
 export const COLOR_OPTIONS: MagmaSelectOption[] = COLORS.map(([label, color, group]) => ({ value: label.toLowerCase(), label, color, group }))

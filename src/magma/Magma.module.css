@@ -1,24 +1,25 @@
 /* Magma: every variable lives on .root so nothing leaks into the portfolio. */
 .root {
-  --mg-bg: #fbfbfb;
-  --mg-surface: #f5f5f6;
-  --mg-surface-2: #ffffff;
-  --mg-fg: #151412;
-  --mg-muted: #6f6c66;
-  --mg-faint: #a9a69f;
-  --mg-line: rgba(21, 20, 18, 0.1);
-  --mg-line-strong: rgba(21, 20, 18, 0.18);
-  --mg-hover: rgba(21, 20, 18, 0.05);
-  --mg-ring: rgba(21, 20, 18, 0.08);
-  --mg-accent: #ff5b1f;
-  --mg-scrim: rgba(250, 250, 248, 0.72);
+  /* Colour roles come from tokens/tokens.json (Figma names); the theme follows data-mg-theme. */
+  --mg-bg: var(--color-surface-default);
+  --mg-surface: var(--color-surface-subtle);
+  --mg-surface-2: var(--color-surface-raised);
+  --mg-fg: var(--color-text-primary);
+  --mg-muted: var(--color-text-tertiary);
+  --mg-faint: var(--color-text-disabled);
+  --mg-line: var(--color-border-default);
+  --mg-line-strong: color-mix(in srgb, var(--color-text-primary) 18%, transparent);
+  --mg-hover: color-mix(in srgb, var(--color-text-primary) 5%, transparent);
+  --mg-ring: color-mix(in srgb, var(--color-text-primary) 8%, transparent);
+  --mg-accent: var(--color-surface-brand);
+  --mg-scrim: color-mix(in srgb, var(--color-surface-default) 75%, transparent);
   --mg-shadow-card: 0 0 0 1px rgba(21, 20, 18, 0.04), 0 1px 2px rgba(21, 20, 18, 0.03);
   --mg-shadow-card-hover: 0 0 0 1px rgba(21, 20, 18, 0.06), 0 8px 24px rgba(21, 20, 18, 0.06);
   --mg-shadow-pop: 0 0 0 1px rgba(21, 20, 18, 0.06), 0 12px 32px rgba(21, 20, 18, 0.12);
   --mg-radius: 22px;
   --mg-pad: 40px;
   --mg-max: 1280px;
-  --mg-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --mg-ease: var(--ease-emphasized);
   --mg-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --mg-serif: 'Newsreader', Georgia, serif;
 
@@ -30,17 +31,6 @@
   -webkit-font-smoothing: antialiased;
 }
 .root[data-mg-theme='dark'] {
-  --mg-bg: var(--bg);
-  --mg-surface: #151516;
-  --mg-surface-2: #1f1f1d;
-  --mg-fg: #f1efea;
-  --mg-muted: #8f8c85;
-  --mg-faint: #5c5a55;
-  --mg-line: rgba(241, 239, 234, 0.1);
-  --mg-line-strong: rgba(241, 239, 234, 0.2);
-  --mg-hover: rgba(241, 239, 234, 0.06);
-  --mg-ring: rgba(241, 239, 234, 0.12);
-  --mg-scrim: rgba(12, 12, 11, 0.78);
   --mg-shadow-card: 0 0 0 1px rgba(241, 239, 234, 0.05);
   --mg-shadow-card-hover: 0 0 0 1px rgba(241, 239, 234, 0.1), 0 8px 24px rgba(0, 0, 0, 0.4);
   --mg-shadow-pop: 0 0 0 1px rgba(241, 239, 234, 0.1), 0 16px 40px rgba(0, 0, 0, 0.6);

@@ -50,9 +50,9 @@ export const FileUpload = forwardRef<FileUploadHandle, FileUploadProps>(function
       <button ref={zone} type="button" className={styles.zone} aria-label={labels.choose}>
         <svg ref={svg} aria-hidden viewBox="0 0 510 218">
           <defs><clipPath id={clipId}><path ref={clip} /></clipPath></defs>
-          <path ref={fluid} fill="var(--text-primary)" />
-          <g ref={content} fill="var(--text-primary)" />
-          <g clipPath={`url(#${clipId})`} fill="var(--surface-default)"><g ref={inverse} fill="var(--surface-default)" /></g>
+          <path ref={fluid} fill="var(--color-text-primary)" />
+          <g ref={content} fill="var(--color-text-primary)" />
+          <g clipPath={`url(#${clipId})`} fill="var(--color-surface-neutral)"><g ref={inverse} fill="var(--color-surface-neutral)" /></g>
         </svg>
       </button>
       <div ref={list} className={styles.list} aria-live="polite" />

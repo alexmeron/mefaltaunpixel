@@ -433,7 +433,7 @@ export function createUploader(el: UploaderElements, opts: UploaderOptions): Upl
       const d = zNodes.some((o) => o.h > 0.8) ? `${curve(points, true)} V${H + 10} H0Z` : ''
       zpath.setAttribute('d', d); zclip.setAttribute('d', d)
       const content = zoneContent(W, H)
-      if (content !== lastContent) { lastContent = content; zc.innerHTML = content; zi.innerHTML = content; zc.style.color = 'var(--text-primary)'; zi.style.color = 'var(--surface-default)' }
+      if (content !== lastContent) { lastContent = content; zc.innerHTML = content; zi.innerHTML = content; zc.style.color = 'var(--color-text-primary)'; zi.style.color = 'var(--color-surface-neutral)' }
     }
     const moving = Math.abs(zHeight.p - targetH) > 0.05 || Math.abs(zHeight.v) > 0.05 || zNodes.some((o) => Math.abs(o.h) > 0.02 || Math.abs(o.v) > 0.05) || Math.abs(membrane.p) > 0.01 || Math.abs(membrane.v) > 0.01 || Math.abs(cursor.p - cursorTarget) > 0.001 || Math.abs(cursor.v) > 0.001 || Math.abs(lift.p) > 0.05 || Math.abs(magnet.p) > 0.01
     return moving

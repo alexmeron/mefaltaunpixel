@@ -1,8 +1,7 @@
 .root {
-  --pg-track: #3a3a40; --pg-body: #eeeef0; --pg-done: #83ca9b;
+  --pg-track: var(--color-surface-muted); --pg-body: var(--color-text-primary); --pg-done: var(--color-icon-success);
   position: relative; width: 100%; overflow: hidden; border-radius: 999px; background: var(--pg-track);
 }
-:global([data-mg-theme='light']) .root { --pg-track: #ededf0; --pg-body: #303036; }
 .svg { display: block; width: 100%; height: 100%; }
 .body { fill: var(--pg-body); }
 .green { fill: var(--pg-done); }

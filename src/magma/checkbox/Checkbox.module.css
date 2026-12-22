@@ -4,18 +4,18 @@
 .card { max-width: 560px; padding: 24px; background: var(--mg-surface); border-radius: var(--mg-radius); box-shadow: var(--mg-shadow-card); }
 .between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .title { margin: 0; font-size: 17px; font-weight: 550; letter-spacing: -0.02em; }
-.counter { font-size: var(--text-md); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
-.progress { height: 5px; margin: 18px 0 22px; overflow: hidden; border-radius: 10px; background: var(--surface-pressed); }
-.bar { height: 100%; border-radius: 10px; background: var(--action-bg); transition: width 0.48s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.counter { font-size: var(--mg-text-md); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.progress { height: 5px; margin: 18px 0 22px; overflow: hidden; border-radius: 10px; background: var(--color-surface-neutral-pressed); }
+.bar { height: 100%; border-radius: 10px; background: var(--color-surface-inverse); transition: width 0.48s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .master { margin-bottom: 12px; }
 .tasks { list-style: none; margin: 0; padding: 0; }
-.task { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 0; border-top: 1px solid var(--border-subtle); }
+.task { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 0; border-top: 1px solid var(--color-border-subtle); }
 .task:last-child { padding-bottom: 0; }
 .taskBox { flex: 1; }
 .taskBox span:last-child { position: relative; transition: color 0.25s; }
-.taskBox span:last-child::after { content: ''; position: absolute; left: 0; right: 0; top: 52%; height: 1px; background: var(--text-secondary); transform: scaleX(0); transform-origin: left; transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.done .taskBox span:last-child { color: var(--text-secondary); }
+.taskBox span:last-child::after { content: ''; position: absolute; left: 0; right: 0; top: 52%; height: 1px; background: var(--color-text-secondary); transform: scaleX(0); transform-origin: left; transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.done .taskBox span:last-child { color: var(--color-text-secondary); }
 .done .taskBox span:last-child::after { transform: scaleX(1); }
-.tag { font-size: var(--text-xs); color: var(--text-secondary); }
+.tag { font-size: var(--mg-text-xs); color: var(--color-text-secondary); }
 @media (max-width: 480px) { .tag { display: none; } .card { padding: 18px; } }
 @media (prefers-reduced-motion: reduce) { .bar, .taskBox span:last-child::after { transition: none; } }

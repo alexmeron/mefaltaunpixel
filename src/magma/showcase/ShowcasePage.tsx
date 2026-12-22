@@ -1,7 +1,6 @@
 import { useRef } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useCardLoop } from '../cardLoop'
-import { tokens } from '../ui'
 import { Film } from './Film'
 import { SCENES, type Scene } from './scenes'
 import styles from './Showcase.module.css'
@@ -11,7 +10,7 @@ function Stage({ scene, theme, scale }: { scene: Scene; theme: 'light' | 'dark';
   const card = useRef<HTMLDivElement>(null)
   useCardLoop(scene.id, card, 0, true)
   return (
-    <div className={`${tokens.tokens} ${styles.stage}`} data-mg-theme={theme}>
+    <div className={`${styles.stage}`} data-mg-theme={theme}>
       {/* Pointer events off: a real cursor over the stage would pause the scripted one. */}
       <div ref={card} className={styles.card} style={{ width: scene.width, zoom: scale }}>
         <div data-stage className={styles.inner}>{scene.node}</div>
@@ -40,7 +39,7 @@ export function ShowcasePage() {
 
   if (!scene) {
     return (
-      <main className={`${tokens.tokens} ${styles.menu}`} data-mg-theme="dark">
+      <main className={`${styles.menu}`} data-mg-theme="dark">
         <h1>Magma showcase</h1>
         <p>Pick a scene, or play the whole presentation. Add <code>&amp;theme=light</code> or <code>&amp;scale=1.5</code> to the URL.</p>
         <ul>

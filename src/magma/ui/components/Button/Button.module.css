@@ -1,8 +1,8 @@
 .root {
-  --button-height: var(--control-height-md);
+  --button-height: var(--size-control-md);
   --button-padding: 12px;
-  --button-icon: var(--icon-md);
-  --button-font: var(--text-md);
+  --button-icon: var(--size-icon-md);
+  --button-font: var(--mg-text-md);
 
   position: relative;
   display: inline-flex;
@@ -11,13 +11,13 @@
   height: var(--button-height);
   padding: 0 var(--button-padding);
   font-size: var(--button-font);
-  font-weight: var(--weight-medium);
+  font-weight: var(--font-weight-medium);
   line-height: 1;
   white-space: nowrap;
   user-select: none;
   touch-action: manipulation;
   border-radius: var(--radius-md);
-  border: var(--border-width) solid transparent;
+  border: var(--border-width-default) solid transparent;
   background: var(--button-bg);
   color: var(--button-fg);
   transition:
@@ -27,9 +27,9 @@
     opacity var(--duration-base) var(--ease-out);
 }
 
-.root[data-size='sm'] { --button-height: var(--control-height-sm); --button-padding: 10px; --button-icon: var(--icon-sm); --button-font: var(--text-sm); }
-.root[data-size='lg'] { --button-height: var(--control-height-lg); --button-padding: 16px; --button-icon: var(--icon-lg); --button-font: var(--text-lg); border-radius: var(--radius-lg); }
-.root[data-size='xl'] { --button-height: var(--control-height-xl); --button-padding: 20px; --button-icon: var(--icon-lg); --button-font: var(--text-lg); border-radius: var(--radius-lg); }
+.root[data-size='sm'] { --button-height: var(--size-control-sm); --button-padding: 10px; --button-icon: var(--size-icon-sm); --button-font: var(--mg-text-sm); }
+.root[data-size='lg'] { --button-height: var(--size-control-lg); --button-padding: 16px; --button-icon: var(--size-icon-lg); --button-font: var(--mg-text-lg); border-radius: var(--radius-lg); }
+.root[data-size='xl'] { --button-height: var(--size-control-lg); --button-padding: 20px; --button-icon: var(--size-icon-lg); --button-font: var(--mg-text-lg); border-radius: var(--radius-lg); }
 .root[data-size='sm'] { border-radius: var(--radius-sm); }
 
 .root[data-full-width] { display: flex; width: 100%; }
@@ -37,54 +37,54 @@
 
 /* Variants: tone changes only, hover lightens, press deepens. */
 .root[data-variant='primary'] {
-  --button-bg: var(--action-bg);
-  --button-fg: var(--action-text);
-  box-shadow: var(--shadow-sm);
+  --button-bg: var(--color-surface-inverse);
+  --button-fg: var(--color-text-inverse);
+  box-shadow: var(--mg-shadow-sm);
 }
 .root[data-variant='secondary'] {
-  --button-bg: var(--surface-default);
-  --button-fg: var(--text-primary);
-  border-color: var(--border-default);
+  --button-bg: var(--color-surface-neutral);
+  --button-fg: var(--color-text-primary);
+  border-color: var(--color-border-default);
 }
 .root[data-variant='outline'] {
   --button-bg: transparent;
-  --button-fg: var(--text-primary);
-  border-color: var(--border-default);
+  --button-fg: var(--color-text-primary);
+  border-color: var(--color-border-default);
 }
 .root[data-variant='ghost'] {
   --button-bg: transparent;
-  --button-fg: var(--text-secondary);
+  --button-fg: var(--color-text-secondary);
 }
 .root[data-variant='destructive'] {
-  --button-bg: var(--danger-bg);
-  --button-fg: var(--danger-text);
+  --button-bg: color-mix(in srgb, var(--color-surface-danger) 14%, transparent);
+  --button-fg: var(--color-text-danger);
 }
 
 @media (hover: hover) {
-  .root[data-variant='primary']:hover:not([data-disabled]) { --button-bg: var(--action-bg-hover); }
-  .root[data-variant='secondary']:hover:not([data-disabled]) { --button-bg: var(--surface-hover); }
-  .root[data-variant='outline']:hover:not([data-disabled]) { --button-bg: var(--surface-hover); }
-  .root[data-variant='ghost']:hover:not([data-disabled]) { --button-bg: var(--surface-hover); --button-fg: var(--text-primary); }
-  .root[data-variant='destructive']:hover:not([data-disabled]) { --button-bg: var(--danger-bg-hover); }
+  .root[data-variant='primary']:hover:not([data-disabled]) { --button-bg: color-mix(in srgb, var(--color-surface-inverse) 85%, var(--color-text-primary)); }
+  .root[data-variant='secondary']:hover:not([data-disabled]) { --button-bg: var(--color-surface-neutral-hover); }
+  .root[data-variant='outline']:hover:not([data-disabled]) { --button-bg: var(--color-surface-neutral-hover); }
+  .root[data-variant='ghost']:hover:not([data-disabled]) { --button-bg: var(--color-surface-neutral-hover); --button-fg: var(--color-text-primary); }
+  .root[data-variant='destructive']:hover:not([data-disabled]) { --button-bg: color-mix(in srgb, var(--color-surface-danger) 22%, transparent); }
 }
-.root[data-variant='primary']:active:not([data-disabled]) { --button-bg: var(--action-bg-pressed); }
-.root[data-variant='secondary']:active:not([data-disabled]) { --button-bg: var(--surface-pressed); }
-.root[data-variant='outline']:active:not([data-disabled]) { --button-bg: var(--surface-pressed); }
-.root[data-variant='ghost']:active:not([data-disabled]) { --button-bg: var(--surface-pressed); --button-fg: var(--text-primary); }
-.root[data-variant='destructive']:active:not([data-disabled]) { --button-bg: var(--danger-bg-pressed); }
+.root[data-variant='primary']:active:not([data-disabled]) { --button-bg: color-mix(in srgb, var(--color-surface-inverse) 85%, var(--color-text-inverse)); }
+.root[data-variant='secondary']:active:not([data-disabled]) { --button-bg: var(--color-surface-neutral-pressed); }
+.root[data-variant='outline']:active:not([data-disabled]) { --button-bg: var(--color-surface-neutral-pressed); }
+.root[data-variant='ghost']:active:not([data-disabled]) { --button-bg: var(--color-surface-neutral-pressed); --button-fg: var(--color-text-primary); }
+.root[data-variant='destructive']:active:not([data-disabled]) { --button-bg: color-mix(in srgb, var(--color-surface-danger) 30%, transparent); }
 
 .root:focus-visible {
-  outline: var(--border-width-focus) solid var(--border-focus);
+  outline: var(--border-width-strong) solid var(--color-border-focus);
   outline-offset: 2px;
 }
 
 .root[data-disabled]:not([data-loading]) {
   cursor: not-allowed;
-  --button-fg: var(--text-disabled);
+  --button-fg: var(--color-text-disabled);
   box-shadow: none;
 }
 .root[data-disabled]:not([data-loading])[data-variant='primary'],
-.root[data-disabled]:not([data-loading])[data-variant='destructive'] { --button-bg: var(--surface-default); }
+.root[data-disabled]:not([data-loading])[data-variant='destructive'] { --button-bg: var(--color-surface-neutral); }
 
 .root[data-loading] { cursor: progress; }
 
