@@ -21,6 +21,8 @@ export interface IconState extends Spring {
   cells?: Spring[]; waves?: Spring[]; level?: Spring; slush?: Spring
 }
 export const defaults: Physics = {elasticity:60,viscosity:45,amplitude:65};
+/** Standard motion: springs at or past critical damping and no particles, so nothing overshoots. */
+export const standardPhysics: Physics = {elasticity:0,viscosity:100,amplitude:0};
 export const clamp=(v: number,a=0,b=1)=>Math.min(b,Math.max(a,v));
 export const lerp=(a: number,b: number,p: number)=>a+(b-a)*p;
 export const ease=(p: number)=>{p=clamp(p);return p*p*(3-2*p)};
@@ -230,7 +232,7 @@ export function heartDrops(): Drop[]{
 export function activate(s: IconState, reduced: boolean){
  if(s.toggle){s.target=s.target===1?0:1;if((s.target-s.p)*s.v<0)s.v=0;}
  s.t=0;s.hit=true;
- if(s.id==='heart'&&s.target){
+ if(s.id==='heart'&&s.target&&s.physics.amplitude>0){
  s.drops=heartDrops();
  }else if(s.id==='heart')s.drops=[];
  if(s.level&&(s.target-s.level!.p)*s.level!.v<0)s.level!.v*=.2;

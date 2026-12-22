@@ -118,7 +118,7 @@ export function createRating(canvas: HTMLCanvasElement, read: () => RatingParams
       }
       const h = dt / 6
       for (let j = 0; j < 6; j++) {
-        p.v += (K * .74 * (goal - p.level) - Math.sqrt(K) * 1.25 * p.v) * h; p.level += p.v * h
+        p.v += (K * .74 * (goal - p.level) - Math.sqrt(K) * (read().calm ? 1.8 : 1.25) * p.v) * h; p.level += p.v * h
         p.w += (-K * .88 * p.tilt - (3 + D * .27) * p.w) * h; p.tilt += p.w * h
         p.z += (-K * 2.35 * p.crest - (5 + D * .34) * p.z) * h; p.crest += p.z * h
       }
@@ -267,7 +267,7 @@ export function createRating(canvas: HTMLCanvasElement, read: () => RatingParams
       if (now - r.lastT > 38) r.stretch *= Math.exp(-dt * 13)
       for (let j = 0; j < 6; j++) {
         const h = dt / 6
-        r.v += (K * (target - r.x) - (variant === 'elastic' ? D * .87 : Math.max(D, Math.sqrt(K) * 1.6)) * r.v) * h; r.x += r.v * h
+        r.v += (K * (target - r.x) - (variant === 'elastic' ? D * .87 : Math.max(D, Math.sqrt(K) * (read().calm ? 2.1 : 1.6))) * r.v) * h; r.x += r.v * h
         r.lv += (K * (r.stretch - r.lag) - D * r.lv) * h; r.lag += r.lv * h
       }
       r.hover += (over - r.hover) * (1 - Math.exp(-dt * 19)); r.pulse = Math.max(0, r.pulse - dt * 1.7)

@@ -1,7 +1,7 @@
 import { Tabs as BaseTabs } from '@base-ui/react/tabs'
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useControllable } from '../_internal/useControllable'
-import { TABS_PRESETS, dragShape, indicatorFrame, indicatorPath, runLength, type TabsParams, type TabsShape } from './tabsPhysics'
+import { TABS_PRESETS, dragShape, indicatorFrame, indicatorPath, runLength, type TabsTuning, type TabsShape } from './tabsPhysics'
 import type { TabsProps } from './Tabs.types'
 import styles from './Tabs.module.css'
 import { useMotionProps } from '../../foundations/motionMode'
@@ -28,7 +28,7 @@ export function Tabs(rawProps: TabsProps) {
   const valueRef = useRef(value)
   const index = Math.max(0, items.findIndex((i) => i.value === value))
 
-  const cfgObj: TabsParams = { ...TABS_PRESETS[variant][preset], ...(overrides as Partial<TabsParams>) }
+  const cfgObj: TabsTuning = { ...TABS_PRESETS[variant][preset], ...(overrides as Partial<TabsTuning>) }
   const cfg = useRef({ cfg: cfgObj, variant, slow, items })
   useLayoutEffect(() => { cfg.current = { cfg: cfgObj, variant, slow, items } })
 

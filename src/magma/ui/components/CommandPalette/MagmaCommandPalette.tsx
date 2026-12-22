@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { useControllable } from '../_internal/useControllable'
-import { ICONS, activate, defaults as ICON_PHYSICS, draw, makeState, update, type IconState } from '../AnimatedIcons/engine'
+import { ICONS, activate, defaults as ICON_PHYSICS, draw, makeState, standardPhysics, update, type IconState } from '../AnimatedIcons/engine'
 import { Button } from '../Button'
 import { geometry, highlightPath, tween, type Physics } from '../Select/liquidSelect'
 import { COMMAND_PALETTE_DEFAULTS as D, type MagmaCommand } from './CommandPalette.defaults'
 import type { MagmaCommandPaletteProps } from './MagmaCommandPalette.types'
 import styles from './MagmaCommandPalette.module.css'
-import { useMotionProps } from '../../foundations/motionMode'
+import { useMotionMode, useMotionProps } from '../../foundations/motionMode'
 
 const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const svgProps = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.65, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const
@@ -20,6 +20,7 @@ export function MagmaCommandPalette(rawProps: MagmaCommandPaletteProps) {
   const {  commands, labels, duration = D.duration, stretch = D.stretch, viscosity = D.viscosity, elasticity = D.elasticity,
   open, defaultOpen = true, onOpenChange, shortcut = false, onExecute, compact = false, className,
 } = useMotionProps('commandPalette', rawProps)
+  const iconPhysics = useMotionMode(rawProps.motion) === 'standard' ? standardPhysics : ICON_PHYSICS
   const uid = useId().replace(/:/g, '')
   const [isOpen, setOpen] = useControllable<boolean>(open, defaultOpen, onOpenChange)
   const [query, setQuery] = useState('')
@@ -82,7 +83,7 @@ export function MagmaCommandPalette(rawProps: MagmaCommandPaletteProps) {
     filtered.forEach((c, i) => {
       const svg = icons.current[i]
       if (!svg) return
-      const st = makeState(iconConfig(c.icon), svg, ICON_PHYSICS)
+      const st = makeState(iconConfig(c.icon), svg, iconPhysics)
       states.current.set(c.id, st)
       draw(st)
     })
@@ -95,7 +96,7 @@ export function MagmaCommandPalette(rawProps: MagmaCommandPaletteProps) {
   useLayoutEffect(() => {
     if (!isOpen || !searchIcon.current) return
     const all = states.current
-    const st = makeState(iconConfig('search'), searchIcon.current, ICON_PHYSICS)
+    const st = makeState(iconConfig('search'), searchIcon.current, iconPhysics)
     all.set('search', st)
     draw(st)
     return () => { all.delete('search') }

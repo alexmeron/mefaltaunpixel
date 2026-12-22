@@ -8,6 +8,8 @@ export interface TabItem {
 }
 
 export interface TabsProps extends Partial<TabsParams> {
+  /** Both edges move together: no stretch. Standard motion sets it. */
+  rigid?: boolean
   /** `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. */
   motion?: MotionMode
   items: TabItem[]

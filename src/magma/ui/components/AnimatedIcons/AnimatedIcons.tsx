@@ -1,12 +1,14 @@
 import { useEffect, useRef } from 'react'
 import { useAnimationFrame, useInView, useReducedMotion } from 'motion/react'
-import { ICONS, activate, clamp, defaults, draw, ease, f, lerp, makeState, settle, update, type IconId, type IconState, type Physics } from './engine'
+import { ICONS, activate, clamp, defaults, draw, ease, f, lerp, makeState, settle, standardPhysics, update, type IconId, type IconState, type Physics } from './engine'
+import { useMotionMode } from '../../foundations/motionMode'
 import styles from './AnimatedIcons.module.css'
 
 const svgProps = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.65, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const
 
 /** The 18 interactive icons. Physics are read live; change `resetKey` to send every icon back to its initial state. */
-export function AnimatedIconGrid({ physics = defaults, labels, resetKey = 0 }: { physics?: Physics; labels: Record<IconId, string>; resetKey?: number }) {
+export function AnimatedIconGrid({ physics: physicsProp = defaults, labels, resetKey = 0 }: { physics?: Physics; labels: Record<IconId, string>; resetKey?: number }) {
+  const physics = useMotionMode() === 'standard' ? standardPhysics : physicsProp
   const root = useRef<HTMLDivElement>(null)
   const states = useRef<IconState[]>([])
   const params = useRef<Physics>({ ...physics })
