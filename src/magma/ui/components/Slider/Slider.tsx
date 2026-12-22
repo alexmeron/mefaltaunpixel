@@ -1,14 +1,15 @@
 import { Tooltip } from '@base-ui/react/tooltip'
 import { Lock, LockOpen } from 'lucide-react'
-import { animate, motion, type MotionValue, type Transition, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
+import { animate, motion, type MotionValue, type Transition, useReducedMotion } from 'motion/react'
 import { useEffect, useImperativeHandle, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { motionTokens as magmaTokens, standardMotionTokens } from '../../foundations/motion'
 import { useControllable } from '../_internal/useControllable'
 import { AnimatedNumber, formatNumber } from './AnimatedNumber'
-import { CLICK_THRESHOLD, HANDLE_BUFFER, PRECISION, clamp, buildPath, type Points, type Which, type Edge, type Gesture, type Locks } from './sliderGeometry'
+import { CLICK_THRESHOLD, HANDLE_BUFFER, PRECISION, clamp, type Points, type Which, type Gesture, type Locks } from './sliderGeometry'
 import { isValueKey, makeScale, nextByKey, pickTarget, resetPoints, resolveClick, resolveDrag, rubberStretch, tickPositions, valueAt } from './sliderLogic'
 import { SLIDER_DEFAULTS, SLIDER_INTERACTION_DEFAULTS } from './Slider.defaults'
-import { useLiquidEdge } from './liquid'
+import { useSliderFills } from './useSliderFills'
+import { useSliderLocks } from './useSliderLocks'
 import type { SliderProps } from './Slider.types'
 import scope from '../../scope.module.css'
 import styles from './Slider.module.css'
@@ -74,18 +75,10 @@ export function Slider(rawProps: SliderProps) {
   // What a double click goes back to: the initial interval or value, or zero for bipolar.
   const initial = useRef<number | Points>(bipolar ? origin : range ? [a, b] : a)
 
-  // Lock: one flag per value. Independent of `disabled`.
-  const asLocks = (v: boolean | Locks | undefined): Locks | undefined =>
-    v === undefined ? undefined : Array.isArray(v) ? v : [v, v]
-  const [lockState, setLockState] = useControllable<Locks>(
-    asLocks(props.locked),
-    asLocks(props.defaultLocked) ?? [false, false],
-    (next) => (props.onLockedChange as ((v: boolean | Locks) => void) | undefined)?.(range ? next : next[0]),
-  )
-  const isLocked = (which: Which) => (which === 'a' ? lockState[0] : range && lockState[1])
-  const lockUi = lockable || lockState[0] || (range && lockState[1])
-  const allLocked = lockState[0] && (!range || lockState[1])
-  const toggleLock = (which: Which) => setLockState(which === 'a' ? [!lockState[0], lockState[1]] : [lockState[0], !lockState[1]])
+  const { lockState, isLocked, lockUi, allLocked, toggleLock } = useSliderLocks({
+    locked: props.locked as boolean | Locks | undefined, defaultLocked: props.defaultLocked as boolean | Locks | undefined,
+    onLockedChange: props.onLockedChange as ((v: boolean | Locks) => void) | undefined, lockable, range,
+  })
 
   const setPoints = (na: number, nb: number) => {
     if (range) {
@@ -95,65 +88,10 @@ export function Slider(rawProps: SliderProps) {
     } else if (na !== a) setCurrent(na)
   }
 
-  // `fill*` is the on-screen progress (0-100) of each edge. During a drag it follows the pointer exactly.
-  const fillA = useMotionValue(percentA)
-  const fillB = useMotionValue(percentB)
-  const stretch = useMotionValue(0)
-  const shownA = useMotionValue(a)
-  const shownB = useMotionValue(b)
-  useEffect(() => { shownA.set(a) }, [a, shownA])
-  useEffect(() => { shownB.set(b) }, [b, shownB])
-
-  const useHandle = (mv: MotionValue<number>, inward: number) =>
-    useTransform(mv, (p) => `clamp(6px, calc(${p}% + ${inward}px), calc(100% - 9px))`)
-  const handleA = useHandle(fillA, range ? 5 : -8)
-  const handleB = useHandle(fillB, -8)
-  const trackWidth = useTransform(stretch, (s) => (s ? `calc(100% + ${Math.abs(s)}px)` : '100%'))
-  const trackX = useTransform(stretch, (s) => (s < 0 ? s : 0))
-
-  // Liquid: geometry only. Nothing here touches the value, and nothing re-renders per frame.
-  const trackRef = useRef<HTMLDivElement>(null)
-  const measuredWidth = useMotionValue(0)
-  const measuredHeight = useMotionValue(0)
-  const variantRef = useRef({ variant, originPct })
-  useEffect(() => { variantRef.current = { variant, originPct } })
-  const squashA = useTransform(stretch, (s) => (variantRef.current.variant === 'range' ? Math.min(s, 0) : s))
-  const squashB = useTransform(stretch, (s) => (variantRef.current.variant === 'range' ? Math.max(s, 0) : 0))
   const params = { on: liquid && !reduced, amplitude, viscosity, stiffness, damping, mass, velocityRef }
-  const edgeA = useLiquidEdge(fillA, measuredWidth, squashA, params, onLiquidUpdate)
-  const edgeB = useLiquidEdge(fillB, measuredWidth, squashB, params)
-
-  const fillPath = useTransform(
-    [fillA, fillB, measuredWidth, measuredHeight, edgeA.bulge, edgeA.trail, edgeA.wave, edgeB.bulge, edgeB.trail, edgeB.wave],
-    ([fa, fb, w, h, ab, at, aw, bb, bt, bw]: number[]) => {
-      const x = (p: number) => (clamp(p, 0, 100) / 100) * w
-      const A: Edge = { b: ab, t: at, s: aw }
-      const B: Edge = { b: bb, t: bt, s: bw }
-      const { variant: v, originPct: o } = variantRef.current
-      if (v === 'range') return buildPath([x(fa), A], [x(fb), B], h)
-      if (v === 'bipolar') {
-        const c = x(o)
-        const edge = x(fa)
-        return edge < c ? buildPath([edge, A], [c, null], h) : buildPath([c, null], [edge, A], h)
-      }
-      return buildPath([0, null], [x(fa), A], h)
-    },
-  )
-  // The same geometry clips the second text layer, so letters change colour exactly where the liquid is.
-  const fillClip = useTransform(fillPath, (d) => `path('${d}')`)
-
-  useLayoutEffect(() => {
-    const el = trackRef.current
-    if (!el) return
-    const measure = () => {
-      measuredWidth.set(el.offsetWidth)
-      measuredHeight.set(el.offsetHeight)
-    }
-    measure()
-    const observer = new ResizeObserver(measure)
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [measuredWidth, measuredHeight])
+  const { fillA, fillB, stretch, shownA, shownB, handleA, handleB, trackWidth, trackX, trackRef, edgeA, fillPath, fillClip } = useSliderFills({
+    a, b, percentA, percentB, range, variant, originPct, params, onLiquidUpdate,
+  })
 
   const wrapperRef = useRef<HTMLDivElement>(null)
   // Tooltips render inside the themed root, so they pick up its tokens.
