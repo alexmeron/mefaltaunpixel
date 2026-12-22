@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build --manifest && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.cjs",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "tokens": "node scripts/build-tokens.mjs",
+    "tokens:check": "node scripts/build-tokens.mjs --check"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
