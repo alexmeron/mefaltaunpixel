@@ -31,7 +31,7 @@ export const STANDARD_MOTION = {
   tooltip: { preset: 'flat' },
   dialog: { variant: 'flat' },
   drawer: { variant: 'flat' },
-  tabs: { preset: 'silk' },
+  tabs: { preset: 'silk', elasticity: 0, residue: 0, adhesion: 0, amplitude: 0 },
   slider: { liquid: false, rubberBanding: false, animatedNumbers: false },
   switch: { amplitude: 0, viscosity: 0, adhesion: 0, impact: 0 },
   progress: { fluidity: 0, amplitude: 0, bodyMotion: false },
