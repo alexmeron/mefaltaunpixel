@@ -50,3 +50,9 @@
 @media (prefers-reduced-motion: reduce) {
   .avatar, .member, .member .face, .drop, .hole { transition: none; }
 }
+/* Standard motion: sizes and positions settle without the overshoot. */
+.avatar[data-motion='standard'] { transition: width var(--duration-base) var(--ease-out), height var(--duration-base) var(--ease-out); }
+.avatar[data-motion='standard'] .hole { transition: r var(--duration-base) var(--ease-out); }
+.groupRoot[data-motion='standard'] .member { transition: width var(--duration-base) var(--ease-out); }
+.groupRoot[data-motion='standard'] .face { transition: transform var(--duration-base) var(--ease-out), opacity var(--duration-fast); }
+@media (prefers-reduced-motion: reduce) { .avatar[data-motion='standard'], .avatar[data-motion='standard'] .hole, .groupRoot[data-motion='standard'] .member, .groupRoot[data-motion='standard'] .face { transition: none; } }

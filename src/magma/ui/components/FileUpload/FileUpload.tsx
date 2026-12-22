@@ -1,7 +1,9 @@
+import type { MotionMode } from '../../foundations/motionMode'
 import { forwardRef, useEffect, useId, useImperativeHandle, useRef } from 'react'
 import { createUploader, UPLOAD_PHYSICS } from './engine'
 import type { Physics, SeedItem, UploadFile, UploadLabels, UploaderHandle } from './engine'
 import styles from './FileUpload.module.css'
+import { useMotionMode } from '../../foundations/motionMode'
 
 export interface FileUploadHandle {
   /** Queues files as if they had been dropped. `failFirst` makes the first one fail halfway. */
@@ -22,10 +24,13 @@ export interface FileUploadProps {
   /** Rows that exist from the start, without entering. */
   initial?: SeedItem[]
   className?: string
+  /** `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. */
+  motion?: MotionMode
 }
 
 /** Magma File Upload: adaptive drop zone and rows with liquid fill. Uploads are simulated, nothing is sent anywhere. */
-export const FileUpload = forwardRef<FileUploadHandle, FileUploadProps>(function FileUpload({ labels, physics, speed = 1, expanded = false, initial, className }, ref) {
+export const FileUpload = forwardRef<FileUploadHandle, FileUploadProps>(function FileUpload({ labels, physics: physicsProp, speed = 1, expanded = false, initial, className, motion }, ref) {
+  const physics = useMotionMode(motion) === 'standard' ? { amplitude: 0, viscosity: 0, ...physicsProp } : physicsProp
   const clipId = `${useId().replace(/:/g, '')}-clip`
   const zone = useRef<HTMLButtonElement>(null), input = useRef<HTMLInputElement>(null), list = useRef<HTMLDivElement>(null)
   const svg = useRef<SVGSVGElement>(null), fluid = useRef<SVGPathElement>(null), clip = useRef<SVGPathElement>(null), content = useRef<SVGGElement>(null), inverse = useRef<SVGGElement>(null)

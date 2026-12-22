@@ -4,6 +4,7 @@ import { useControllable } from '../_internal/useControllable'
 import { STEPPER_DEFAULTS } from './Stepper.defaults'
 import type { MagmaStepperProps } from './MagmaStepper.types'
 import styles from './MagmaStepper.module.css'
+import { useMotionMode } from '../../foundations/motionMode'
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -25,6 +26,7 @@ export function MagmaStepper(props: MagmaStepperProps) {
     value: valueProp, defaultValue = STEPPER_DEFAULTS.value, onValueChange, size = STEPPER_DEFAULTS.size, disabled = false,
     label, decrementLabel = 'Decrease', incrementLabel = 'Increase', className,
   } = props
+  const standard = useMotionMode(props.motion) === 'standard'
   const min = props.min ?? STEPPER_DEFAULTS.min
   const max = props.max ?? STEPPER_DEFAULTS.max
   const [value, setValue] = useControllable<number>(valueProp, defaultValue, onValueChange)
@@ -34,7 +36,7 @@ export function MagmaStepper(props: MagmaStepperProps) {
     min, max, step: props.step ?? STEPPER_DEFAULTS.step, holdDelay: props.holdDelay ?? STEPPER_DEFAULTS.holdDelay,
     repeatInterval: props.repeatInterval ?? STEPPER_DEFAULTS.repeatInterval, dragToCount: (props.dragToCount ?? STEPPER_DEFAULTS.dragToCount) && !disabled,
     sensitivity: props.sensitivity ?? STEPPER_DEFAULTS.sensitivity, inertia: props.inertia ?? STEPPER_DEFAULTS.inertia,
-    limitFeedback: props.limitFeedback ?? STEPPER_DEFAULTS.limitFeedback, disabled,
+    limitFeedback: props.limitFeedback ?? STEPPER_DEFAULTS.limitFeedback, disabled, standard,
   }
   const cfg = useRef(live)
   const current = useRef(value)
@@ -122,7 +124,7 @@ export function MagmaStepper(props: MagmaStepperProps) {
   const stop = () => {
     const st = s.current
     clearTimeout(st.timeout); clearInterval(st.interval)
-    if (st.active) { press(st.active, [0.88, 1.05, 1], 260, [0, 0.65, 1]); st.active = null }
+    if (st.active) { (cfg.current.standard ? press(st.active, [0.88, 1], 160) : press(st.active, [0.88, 1.05, 1], 260, [0, 0.65, 1])); st.active = null }
   }
   const stopInertia = () => { const st = s.current; cancelAnimationFrame(st.raf); st.raf = 0; st.velocity = 0; st.carry = 0 }
   const start = (b: HTMLButtonElement, dir: number) => {

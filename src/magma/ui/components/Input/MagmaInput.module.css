@@ -68,3 +68,6 @@
 .count { margin-left: auto; font-variant-numeric: tabular-nums; }
 
 @media (prefers-reduced-motion: reduce) { .box, .clear, .float { transition: none; } }
+/* Standard motion: the label settles without the overshoot. */
+.field[data-motion='standard'] .float { transition: top var(--duration-base) var(--ease-out), left var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out), color var(--duration-fast), background-color var(--duration-fast); }
+@media (prefers-reduced-motion: reduce) { .field[data-motion='standard'] .float { transition: none; } }

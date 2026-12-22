@@ -1,7 +1,10 @@
+import type { MotionMode } from '../../foundations/motionMode'
 import type { ReactNode } from 'react'
 import type { MagmaToastVariant } from './Toast.defaults'
 
 export interface MagmaToastProviderProps {
+  /** `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. */
+  motion?: MotionMode
   children?: ReactNode
   /** Background tinted with the semantic colour. */
   tinted?: boolean

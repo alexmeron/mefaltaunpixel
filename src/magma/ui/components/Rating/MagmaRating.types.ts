@@ -1,6 +1,9 @@
+import type { MotionMode } from '../../foundations/motionMode'
 import type { MagmaRatingColor, MagmaRatingSize, MagmaRatingVariant } from './Rating.defaults'
 
 export interface MagmaRatingProps {
+  /** `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. */
+  motion?: MotionMode
   /** Accessible name of the slider. */
   label: string
   variant?: MagmaRatingVariant

@@ -1,6 +1,9 @@
+import type { MotionMode } from '../../foundations/motionMode'
 import type { MagmaStepperSize } from './Stepper.defaults'
 
 export interface MagmaStepperProps {
+  /** `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. */
+  motion?: MotionMode
   value?: number
   defaultValue?: number
   onValueChange?: (value: number) => void

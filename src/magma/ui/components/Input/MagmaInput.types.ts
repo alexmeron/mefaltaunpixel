@@ -1,7 +1,10 @@
+import type { MotionMode } from '../../foundations/motionMode'
 import type { ReactNode } from 'react'
 import type { MagmaInputLabelMode, MagmaInputSize, MagmaInputState } from './Input.defaults'
 
 export interface MagmaInputProps {
+  /** `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. */
+  motion?: MotionMode
   size?: MagmaInputSize
   state?: MagmaInputState
   /** Caption above the field, also its accessible name. */

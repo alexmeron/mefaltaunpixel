@@ -5,6 +5,7 @@ import { useControllable } from '../_internal/useControllable'
 import { INPUT_DEFAULTS } from './Input.defaults'
 import type { MagmaInputProps } from './MagmaInput.types'
 import styles from './MagmaInput.module.css'
+import { useMotionMode } from '../../foundations/motionMode'
 
 /**
  * Magma Input: a text field with optional label, description, icons, clear button and counter.
@@ -14,8 +15,9 @@ export function MagmaInput({
   size = INPUT_DEFAULTS.size, state = INPUT_DEFAULTS.state, label, labelMode = INPUT_DEFAULTS.labelMode, description, placeholder, type = 'text', name,
   leading, trailing, value, defaultValue = '', onValueChange, clearable = INPUT_DEFAULTS.clearable, clearLabel = 'Clear text',
   counter = INPUT_DEFAULTS.counter, maxLength, disabled = INPUT_DEFAULTS.disabled, readOnly = INPUT_DEFAULTS.readOnly,
-  accent = INPUT_DEFAULTS.accent, 'aria-label': ariaLabel, className,
+  accent = INPUT_DEFAULTS.accent, 'aria-label': ariaLabel, className, motion,
 }: MagmaInputProps) {
+  const mode = useMotionMode(motion)
   const uid = useId().replace(/:/g, '')
   const id = `${uid}-input`
   const helpId = `${uid}-help`
@@ -30,7 +32,7 @@ export function MagmaInput({
   const filled = text.length > 0 || /^(date|time|datetime-local|month|week)$/.test(type)
 
   return (
-    <div className={[styles.field, styles[size], accent && styles.accent, floating && styles.floating, className].filter(Boolean).join(' ')} data-state={state} data-disabled={disabled || undefined}>
+    <div className={[styles.field, styles[size], accent && styles.accent, floating && styles.floating, className].filter(Boolean).join(' ')} data-motion={mode} data-state={state} data-disabled={disabled || undefined}>
       {label && !floating && <label className={styles.caption} htmlFor={id}>{label}</label>}
       <div className={styles.box} data-leading={leading ? true : undefined} data-filled={floating ? filled : undefined}>
         {leading && <span className={styles.icon} aria-hidden>{leading}</span>}

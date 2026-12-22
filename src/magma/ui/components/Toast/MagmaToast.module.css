@@ -60,3 +60,6 @@
 .cross::after { transform: rotate(-45deg); }
 
 @media (prefers-reduced-motion: reduce) { .toast, .undo::before, .close::before { transition: none; } }
+/* Standard motion: the stack moves without the overshoot. */
+.viewport[data-motion='standard'] .toast { transition: transform var(--duration-base) var(--ease-out), opacity var(--duration-base) var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .viewport[data-motion='standard'] .toast { transition: none; } }

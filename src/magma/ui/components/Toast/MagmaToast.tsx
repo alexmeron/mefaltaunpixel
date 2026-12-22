@@ -7,6 +7,7 @@ import type { MagmaToastProviderProps } from './MagmaToast.types'
 import { ConfigContext, type ToastConfig, type ToastData } from './toastContext'
 import scope from '../../scope.module.css'
 import styles from './MagmaToast.module.css'
+import { MotionProvider, useMotionMode } from '../../foundations/motionMode'
 
 /** Symbol (24 x 24 paths) of each tone. */
 const SYMBOLS: Record<string, string> = {
@@ -19,6 +20,7 @@ const SYMBOLS: Record<string, string> = {
 
 /** Timers, stack order and rendering of the toasts. Only the front toast consumes its time. */
 function MagmaToastViewport() {
+  const mode = useMotionMode()
   const config = useContext(ConfigContext)!
   const root = useContext(MagmaRootContext)
   const { toasts, close } = Toast.useToastManager<ToastData>()
@@ -65,7 +67,7 @@ function MagmaToastViewport() {
   return (
     <Toast.Portal container={root ?? undefined}>
       <Toast.Viewport
-        ref={view} className={`${scope.scope} ${styles.viewport}`} aria-label={config.viewportLabel}
+        ref={view} className={`${scope.scope} ${styles.viewport}`} data-motion={mode} aria-label={config.viewportLabel}
         onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
         onFocus={() => setPaused(true)} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPaused(false) }}
         style={{ ['--stack' as string]: String(Math.max(0, live.length - 1)) } as CSSProperties}
@@ -105,18 +107,21 @@ function MagmaToastViewport() {
 export function MagmaToastProvider({
   children, tinted = TOAST_DEFAULTS.tinted, undo = TOAST_DEFAULTS.undo, loader = TOAST_DEFAULTS.loader, duration = TOAST_DEFAULTS.duration,
   undoLabel = 'Undo', closeLabel = 'Dismiss notification', viewportLabel = 'Notifications',
-  undoneTitle = 'Changes undone', undoneDescription = 'Previous state restored.',
+  undoneTitle = 'Changes undone', undoneDescription = 'Previous state restored.', motion,
 }: MagmaToastProviderProps) {
+  const mode = useMotionMode(motion)
   const config = useMemo<ToastConfig>(
     () => ({ tinted, undo, loader, duration, undoLabel, closeLabel, viewportLabel, undoneTitle, undoneDescription }),
     [tinted, undo, loader, duration, undoLabel, closeLabel, viewportLabel, undoneTitle, undoneDescription],
   )
   return (
-    <ConfigContext.Provider value={config}>
-      <Toast.Provider timeout={0} limit={TOAST_LIMIT + 1}>
-        {children}
-        <MagmaToastViewport />
-      </Toast.Provider>
-    </ConfigContext.Provider>
+    <MotionProvider mode={mode}>
+      <ConfigContext.Provider value={config}>
+        <Toast.Provider timeout={0} limit={TOAST_LIMIT + 1}>
+          {children}
+          <MagmaToastViewport />
+        </Toast.Provider>
+      </ConfigContext.Provider>
+    </MotionProvider>
   )
 }

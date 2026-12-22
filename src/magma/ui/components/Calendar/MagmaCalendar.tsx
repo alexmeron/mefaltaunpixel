@@ -5,6 +5,7 @@ import { CALENDAR_DEFAULTS as D, DAY_MS, defaultSelection, todayUtc, utcDay } fr
 import { CalendarEngine, selectionBounds } from './calendarEngine'
 import type { CalendarLabels, MagmaCalendarProps } from './MagmaCalendar.types'
 import styles from './MagmaCalendar.module.css'
+import { useMotionProps } from '../../foundations/motionMode'
 
 const LABELS: CalendarLabels = {
   previousMonth: 'Previous month', nextMonth: 'Next month', calendar: 'Calendar', clear: 'Clear', noDate: 'No date selected',
@@ -22,7 +23,8 @@ interface Gesture { pointer: number; anchor: number; x: number; y: number; moved
  * Magma Calendar: Single Date and Date Range on a liquid surface. The physics (springs, organic connections, week
  * transfer, the single-date drop) live in CalendarEngine, ported one to one from the reference and kept outside React.
  */
-export function MagmaCalendar(props: MagmaCalendarProps) {
+export function MagmaCalendar(rawProps: MagmaCalendarProps) {
+  const props = useMotionProps('calendar', rawProps)
   const {
     mode = D.mode, organicConnections = D.organicConnections, weekTransfer = D.weekTransfer, liquidIndicator = D.liquidIndicator,
     dragToSelect = D.dragToSelect, monthTransition = D.monthTransition, variation = D.variation, tension = D.tension, viscosity = D.viscosity,

@@ -1,11 +1,15 @@
+import type { MotionMode } from '../../foundations/motionMode'
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import {
   AVATAR_DEFAULTS, AVATAR_SIZES, AVATAR_STATUS_COLORS, AVATAR_STATUS_LABELS, type MagmaAvatarPerson, type MagmaAvatarSize, type MagmaAvatarStatus,
 } from './Avatar.defaults'
 import { MagmaAvatarFace } from './MagmaAvatarFace'
 import styles from './MagmaAvatar.module.css'
+import { useMotionMode } from '../../foundations/motionMode'
 
 export interface MagmaAvatarProps {
+  /** `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. */
+  motion?: MotionMode
   person: MagmaAvatarPerson
   size?: MagmaAvatarSize
   /** Optional status dot at the bottom right. */
@@ -25,7 +29,8 @@ const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefe
  * Magma Avatar: a photo or the initials, with an optional status dot. A new person fades in over the previous one
  * (180 ms, from 0.965); a new status recolours the dot and gives it a small elastic pop (360 ms).
  */
-export function MagmaAvatar({ person, size = AVATAR_DEFAULTS.size, status, initials = false, onClick, 'aria-label': ariaLabel, className }: MagmaAvatarProps) {
+export function MagmaAvatar({ person, size = AVATAR_DEFAULTS.size, status, initials = false, onClick, 'aria-label': ariaLabel, className, motion }: MagmaAvatarProps) {
+  const mode = useMotionMode(motion)
   const front = useRef<HTMLSpanElement>(null)
   const dot = useRef<SVGSVGElement>(null)
   const last = useRef({ person, initials })
@@ -70,6 +75,6 @@ export function MagmaAvatar({ person, size = AVATAR_DEFAULTS.size, status, initi
   const style = { '--avatar-size': `${AVATAR_SIZES[size]}px` } as CSSProperties
   const cls = [styles.avatar, onClick && styles.interactive, className].filter(Boolean).join(' ')
   return onClick
-    ? <button type="button" className={cls} style={style} data-size={size} aria-label={label} onClick={onClick}>{body}</button>
-    : <span className={cls} style={style} data-size={size} role="img" aria-label={label}>{body}</span>
+    ? <button type="button" className={cls} style={style} data-motion={mode} data-size={size} aria-label={label} onClick={onClick}>{body}</button>
+    : <span className={cls} style={style} data-motion={mode} data-size={size} role="img" aria-label={label}>{body}</span>
 }

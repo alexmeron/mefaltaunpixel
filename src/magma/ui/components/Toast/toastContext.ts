@@ -4,7 +4,7 @@ import { TOAST_DEFAULTS } from './Toast.defaults'
 import type { MagmaToastOptions, MagmaToastProviderProps } from './MagmaToast.types'
 
 export interface ToastData { n: number; duration: number; neutral?: boolean }
-export type ToastConfig = Required<Omit<MagmaToastProviderProps, 'children'>>
+export type ToastConfig = Required<Omit<MagmaToastProviderProps, 'children' | 'motion'>>
 
 export const ConfigContext = createContext<ToastConfig | null>(null)
 let counter = 0

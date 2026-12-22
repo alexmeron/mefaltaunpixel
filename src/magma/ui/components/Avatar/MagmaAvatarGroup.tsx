@@ -1,3 +1,4 @@
+import type { MotionMode } from '../../foundations/motionMode'
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { TooltipGroup, useTooltipLayer } from '../Tooltip'
 import {
@@ -6,8 +7,11 @@ import {
 import { AvatarFlow } from './flow'
 import { MagmaAvatarFace } from './MagmaAvatarFace'
 import styles from './MagmaAvatar.module.css'
+import { useMotionMode } from '../../foundations/motionMode'
 
 export interface MagmaAvatarGroupProps {
+  /** `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. */
+  motion?: MotionMode
   people?: MagmaAvatarPerson[]
   content?: MagmaAvatarContent
   /** Avatars visible before the group is expanded. */
@@ -32,8 +36,9 @@ export interface MagmaAvatarGroupProps {
  */
 export function MagmaAvatarGroup({
   people = AVATAR_PEOPLE, content = AVATAR_DEFAULTS.content, visible = AVATAR_DEFAULTS.visible, selected, onSelect, defaultExpanded = false,
-  'aria-label': ariaLabel = 'Choose a profile', labels = { showAll: 'Show all', showFewer: 'Show fewer' }, tooltipGroup, className,
+  'aria-label': ariaLabel = 'Choose a profile', labels = { showAll: 'Show all', showFewer: 'Show fewer' }, tooltipGroup, className, motion,
 }: MagmaAvatarGroupProps) {
+  const mode = useMotionMode(motion)
   const own = useMemo(() => new TooltipGroup(), [])
   const tip = tooltipGroup ?? own
   const { layer, bind } = useTooltipLayer(tip)
@@ -73,7 +78,7 @@ export function MagmaAvatarGroup({
 
   const face = (p: MagmaAvatarPerson, i: number) => <MagmaAvatarFace person={p} initials={showsInitials(content, i)} />
   return (
-    <div className={[styles.groupRoot, className].filter(Boolean).join(' ')}>
+    <div className={[styles.groupRoot, className].filter(Boolean).join(' ')} data-motion={mode}>
       <div
         className={styles.group} role="group" aria-label={ariaLabel}
         onPointerLeave={(e) => { if (e.pointerType !== 'touch') highlight(-1) }}
