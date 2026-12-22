@@ -13,6 +13,7 @@ function lazyPage(load: () => Promise<ComponentType>) {
 
 export const About = lazyPage(() => import('./pages/About').then((m) => m.About));
 export const ProjectDetail = lazyPage(() => import('./pages/ProjectDetail').then((m) => m.ProjectDetail));
+export const CellaMedical = lazyPage(() => import('./pages/CellaMedical').then((m) => m.CellaMedical));
 export const Resources = lazyPage(() => import('./pages/Resources').then((m) => m.Resources));
 export const Projects = lazyPage(() => import('./pages/Projects').then((m) => m.Projects));
 

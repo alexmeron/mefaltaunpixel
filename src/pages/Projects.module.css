@@ -114,6 +114,17 @@
   image-rendering: -webkit-optimize-contrast;
 }
 
+.project-card-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  margin: auto 0;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 8px 24px -8px rgb(0 0 0 / .18);
+}
+
 .project-card-img.project-card-img-dribbble {
   object-fit: contain;
   object-position: center center;
@@ -207,3 +218,25 @@
 [data-theme='dark'] .project-card-badge-new {
   background: #3B82F6;
 }
+
+/* A locked card is a <button>: strip the browser's default grey background, border and padding from its caption */
+.project-locked-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* The private card now opens a request form, so it drops the dashed "coming soon" look */
+.project-card-media.project-locked-card {
+  border: none !important;
+  cursor: pointer !important;
+  font: inherit;
+  color: inherit;
+}
+[data-theme='dark'] .project-card-media.project-locked-card { border: none !important; }

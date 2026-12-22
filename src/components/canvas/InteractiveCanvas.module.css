@@ -1,0 +1,125 @@
+.root {
+  --canvas-bg: color-mix(in srgb, var(--text) 4%, var(--bg));
+  --canvas-dot: color-mix(in srgb, var(--text) 18%, transparent);
+  --canvas-line: color-mix(in srgb, var(--text) 14%, transparent);
+  --canvas-float: color-mix(in srgb, var(--bg) 90%, transparent);
+  position: relative;
+  width: 100%;
+  height: 560px;
+  overflow: hidden;
+  border: 1px solid var(--canvas-line);
+  border-radius: var(--radius, 16px);
+  background: var(--canvas-bg);
+}
+.root:fullscreen { height: 100%; border: 0; border-radius: 0; }
+.root[data-pseudo-fs='true'] { position: fixed; inset: 0; z-index: 1000; height: 100%; border: 0; border-radius: 0; }
+
+.viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none; /* we handle touch pan and pinch ourselves */
+  user-select: none;
+  -webkit-user-select: none;
+  background-image: radial-gradient(circle at center, var(--canvas-dot) 1.1px, transparent 1.6px);
+  background-size: var(--gs, 32px) var(--gs, 32px);
+  background-position: var(--gx, 0) var(--gy, 0);
+}
+.viewport[data-dragging='true'] { cursor: grabbing; }
+.viewport:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
+
+.world { position: absolute; left: 0; top: 0; transform-origin: 0 0; color: var(--text); }
+
+/* Floating chrome */
+.nav, .controls {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--canvas-line);
+  background: var(--canvas-float);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.nav {
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  max-width: calc(100% - 32px);
+  gap: 2px;
+  padding: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-radius: 999px;
+}
+.nav::-webkit-scrollbar { display: none; }
+.navItem {
+  flex: none;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font: 500 13px/1.2 var(--font-family, inherit);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.navItem:hover { color: var(--text); }
+.navItem[aria-pressed='true'] { background: var(--text); color: var(--bg); }
+.navItem:focus-visible, .control:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
+
+.controls { right: 16px; bottom: 16px; gap: 2px; padding: 4px; border-radius: 12px; }
+.control {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.control:hover { background: var(--canvas-line); }
+.zoomValue { min-width: 46px; text-align: center; color: var(--text-muted); font: 500 12px/1 var(--font-family, inherit); font-variant-numeric: tabular-nums; }
+.controlsDivider { width: 1px; height: 18px; margin: 0 4px; background: var(--canvas-line); }
+
+/* Tooltips */
+.control[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--bg);
+  font: 500 12px/1.2 var(--font-family, inherit);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 3px);
+  transition: opacity 0.15s, transform 0.15s;
+}
+.control[data-tip-align='end']::after { left: auto; right: 0; transform: translate(0, 3px); }
+.control[data-tip]:hover::after, .control[data-tip]:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+.control[data-tip-align='end']:hover::after, .control[data-tip-align='end']:focus-visible::after { transform: translate(0, 0); }
+
+@media (hover: none) {
+  .control[data-tip]::after { display: none; }
+}
+
+@media (max-width: 640px) {
+  .root { height: 460px; }
+  .nav { left: 12px; right: 12px; bottom: 12px; max-width: none; transform: none; }
+  .navItem { padding: 7px 12px; font-size: 12px; }
+  /* Zoom controls move to the top so the two bars never overlap */
+  .controls { top: 12px; right: 12px; bottom: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navItem, .control, .control[data-tip]::after { transition: none; }
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Fondo rosa -->
+  <rect width="32" height="32" rx="7" fill="#F6085A"/>
+  <!-- Fantasmita Planibu (paths originales del logo), centrado -->
+  <g transform="translate(1.2873, 27.9740) scale(0.0089044, -0.0089044)">
+    <!-- Cola/rabo -->
+    <path d="M2673 2463 c-24 -28 -125 -243 -138 -295 -9 -36 34 -83 68 -72 37 11 44 21 117 159 77 147 87 192 48 219 -33 24 -67 19 -95 -11z"
+      fill="#FFFFFF" stroke="#FFFFFF" stroke-width="24" stroke-linejoin="round"/>
+    <!-- Cuerpo principal -->
+    <path d="M1535 2360 c-154 -21 -318 -88 -432 -174 -174 -132 -304 -341 -351 -566 -18 -89 -25 -100 -63 -100 -53 0 -174 -31 -240 -61 -210 -97 -269 -328 -124 -488 42 -47 120 -94 183 -111 36 -9 41 -13 33 -29 -21 -39 -124 -101 -212 -127 -218 -65 -135 -314 132 -399 142 -45 276 -43 459 7 41 11 95 21 120 21 47 1 53 -2 156 -71 94 -63 209 -78 322 -44 32 11 102 47 156 82 111 72 152 81 239 56 172 -50 336 14 440 172 62 92 98 185 152 383 12 45 23 62 52 85 117 88 221 208 277 321 92 182 80 355 -30 452 -88 77 -196 81 -307 11 l-48 -30 -10 28 c-60 165 -113 254 -209 351 -114 114 -258 191 -411 219 -85 16 -217 22 -284 12z"
+      fill="#FFFFFF" stroke="#FFFFFF" stroke-width="24" stroke-linejoin="round"/>
+    <!-- Ojo derecho (relleno rosa = fondo del ojo) -->
+    <path d="M1914 1891 c-45 -27 -73 -72 -87 -137 -11 -54 -11 -57 12 -75 15 -13 31 -17 45 -13 28 9 26 6 37 56 13 55 34 78 74 78 32 0 66 -27 78 -62 9 -24 38 -37 65 -27 48 18 17 121 -51 170 -49 36 -124 40 -173 10z"
+      fill="#F6085A" stroke="#F6085A" stroke-width="16" stroke-linejoin="round"/>
+    <!-- Ojo izquierdo (relleno rosa) -->
+    <path d="M1340 1818 c-63 -32 -100 -90 -107 -164 -5 -51 -3 -61 16 -78 17 -16 27 -18 49 -10 21 8 28 18 34 54 4 25 16 56 26 69 40 54 116 41 151 -27 22 -42 44 -54 79 -41 44 16 25 105 -35 161 -62 59 -140 72 -213 36z"
+      fill="#F6085A" stroke="#F6085A" stroke-width="16" stroke-linejoin="round"/>
+    <!-- Brazo/tentáculo derecho -->
+    <path d="M2915 2182 c-145 -108 -164 -125 -170 -150 -8 -34 19 -72 52 -72 29 0 288 162 297 186 12 30 6 71 -12 87 -35 32 -72 21 -167 -51z"
+      fill="#FFFFFF" stroke="#FFFFFF" stroke-width="24" stroke-linejoin="round"/>
+    <path transform="translate(1755,1420) rotate(9)" d="M-185 40 Q0 75 185 40 C175 -110 90 -185 0 -185 C-90 -185 -175 -110 -185 40 Z" fill="#F6085A" stroke="#F6085A" stroke-width="30" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -9,7 +9,7 @@ Source of truth for questions about Waykout and Planibú. English first, Spanish
 ### One-line summary
 **Waykout is the seed project of Planibú.** It was a two-sided tourism marketplace connecting travelers with local experience hosts in the Region of Murcia, Spain. After launching it and learning from real users and hosts, Álex rebuilt the product independently as **Planibú** (planibu.com). Everything Planibú is today comes from what Waykout taught.
 
-### Waykout — the case study (`/project/waykout`)
+### Waykout — the case study (`/project/planibu`, formerly `/project/waykout`)
 - **Title:** "Building a tourism marketplace from idea to market".
 - **Role:** Co-founder & Product Designer. **Team:** 1 designer, 1 developer. **Timeline:** 6 months from validation to launch. **Years:** 2025–2026.
 - **Disciplines:** Product Strategy · Product Design · Design Systems.
@@ -50,7 +50,7 @@ Source of truth for questions about Waykout and Planibú. English first, Spanish
 ### Resumen en una línea
 **Waykout es el proyecto semilla de Planibú.** Fue un marketplace de turismo de dos lados que conectaba viajeros con anfitriones de experiencias locales en la Región de Murcia. Tras lanzarlo y aprender de usuarios y anfitriones reales, Álex reconstruyó el producto de forma independiente como **Planibú** (planibu.com). Todo lo que Planibú es hoy viene de lo que enseñó Waykout.
 
-### Waykout — el caso de estudio (`/project/waykout`)
+### Waykout — el caso de estudio (`/project/planibu`, formerly `/project/waykout`)
 - **Título:** "Building a tourism marketplace from idea to market" (de la idea al mercado).
 - **Rol:** Co-founder y Product Designer. **Equipo:** 1 diseñador y 1 desarrollador. **Duración:** 6 meses desde la validación hasta el lanzamiento. **Años:** 2025–2026.
 - **Disciplinas:** estrategia de producto, diseño de producto y sistemas de diseño.

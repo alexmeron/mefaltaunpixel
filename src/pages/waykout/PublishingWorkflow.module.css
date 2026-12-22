@@ -1,0 +1,14 @@
+.title {
+  position: absolute;
+  top: 0;
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-family, inherit);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.step { position: absolute; }
+.arrow { position: absolute; overflow: visible; stroke: var(--text); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; opacity: 0.75; }

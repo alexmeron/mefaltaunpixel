@@ -3,7 +3,7 @@ import { Routes, Route, Navigate, useParams, useLocation } from 'react-router-do
 import { AnimatePresence } from 'framer-motion';
 import { Header } from './components/Header';
 import { Home } from './pages/Home';
-import { About, Magma, MagmaCheckbox, MagmaComponent, MagmaSelect, MagmaSlider, MagmaSwitch, MagmaInput, MagmaToast, MagmaButton, MagmaCalendar, MagmaSpinner, MagmaProgress, MagmaDialog, MagmaDrawer, MagmaStepper, MagmaTable, MagmaTabs, MagmaTooltip, MagmaAnimatedIcons, MagmaFileUpload, MagmaRating, MagmaCommandPalette, MagmaPagination, MagmaAvatar, MagmaActivity, Showcase, ProjectDetail, Projects, Resources } from './lazyPages';
+import { About, Magma, MagmaCheckbox, MagmaComponent, MagmaSelect, MagmaSlider, MagmaSwitch, MagmaInput, MagmaToast, MagmaButton, MagmaCalendar, MagmaSpinner, MagmaProgress, MagmaDialog, MagmaDrawer, MagmaStepper, MagmaTable, MagmaTabs, MagmaTooltip, MagmaAnimatedIcons, MagmaFileUpload, MagmaRating, MagmaCommandPalette, MagmaPagination, MagmaAvatar, MagmaActivity, Showcase, ProjectDetail, Projects, Resources, CellaMedical } from './lazyPages';
 
 import { FloatingSoulBar } from './components/FloatingSoulBar';
 import { SoulOverlay } from './components/SoulOverlay';
@@ -80,9 +80,10 @@ const AppContent = () => {
           {/* Articles temporarily hidden - redirecting to home */}
           <Route path="/articles" element={<Navigate to={localize('/')} replace />} />
           <Route path="/articles/:id" element={<Navigate to={localize('/')} replace />} />
+          <Route path="/project/cella-medical" element={<CellaMedical />} />
           <Route path="/project/:id" element={<ProjectDetail />} />
 
-          {/* Legacy language redirects (e.g. /en/project/waykout -> /project/waykout) */}
+          {/* Legacy language redirects (e.g. /en/project/planibu -> /project/planibu) */}
           <Route path="/:lang/project/:id" element={<LegacyProjectRedirect />} />
           <Route path="/:lang/articles/:id" element={<Navigate to={localize('/')} replace />} />
           <Route path="/:lang/about" element={<Navigate to={localize('/about')} replace />} />

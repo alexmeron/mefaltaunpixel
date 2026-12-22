@@ -1,3 +1,11 @@
+# Waykout is now Planibú
+/project/waykout                              /project/planibu/                            301
+/project/waykout/                             /project/planibu/                            301
+/es/project/waykout                           /es/project/planibu/                         301
+/es/project/waykout/                          /es/project/planibu/                         301
+/en/project/waykout                           /project/planibu/                            301
+/en/project/waykout/                          /project/planibu/                            301
+
 # Legacy multi-language 301 redirects to canonical URLs
 /en/project/:id                               /project/:id                                 301
 /en/articles/:id                              /articles/:id                                301

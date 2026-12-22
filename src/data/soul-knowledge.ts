@@ -740,9 +740,9 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "star project",
     ],
     responseEn:
-      "Álex's flagship and most featured project is **Waykout**, a collaborative tourism platform designed to discover and book authentic local experiences in Spain. He led the complete product design from idea validation to MVP launch—designing passwordless magic-link onboarding, an AI-assisted publishing flow, and a modular design system in Figma.\n\nYou can view the full case study here:\nhttps://mefaltaunpixel.es/project/waykout/",
+      "Álex's flagship and most featured project is **Waykout**, a collaborative tourism platform designed to discover and book authentic local experiences in Spain. He led the complete product design from idea validation to MVP launch—designing passwordless magic-link onboarding, an AI-assisted publishing flow, and a modular design system in Figma.\n\nYou can view the full case study here:\nhttps://mefaltaunpixel.es/project/planibu/",
     responseEs:
-      "El proyecto más destacado de Álex es **Waykout**, una plataforma de turismo colaborativo para descubrir y reservar experiencias locales auténticas en España. Lideró el diseño de producto completo desde la validación de la idea hasta el lanzamiento del MVP, implementando onboarding sin contraseñas con magic links, publicación asistida por IA y un completo Design System modular en Figma.\n\nPuedes ver el caso de estudio en detalle aquí:\nhttps://mefaltaunpixel.es/es/project/waykout/",
+      "El proyecto más destacado de Álex es **Waykout**, una plataforma de turismo colaborativo para descubrir y reservar experiencias locales auténticas en España. Lideró el diseño de producto completo desde la validación de la idea hasta el lanzamiento del MVP, implementando onboarding sin contraseñas con magic links, publicación asistida por IA y un completo Design System modular en Figma.\n\nPuedes ver el caso de estudio en detalle aquí:\nhttps://mefaltaunpixel.es/es/project/planibu/",
   },
   {
     keywords: ["displaynote", "past", "experience", "experiencia", "anterior"],
@@ -1714,14 +1714,14 @@ const INTENTS: { match: RegExp; es: string; en: string }[] = [
   {
     // Most strategic project
     match: both('proyecto|project|trabajo|\\bwork\\b', 'estrateg|strategic'),
-    es: "El más estratégico es **Waykout**, hoy **Planibú**. Álex lo cofundó y cubrió el producto de punta a punta: validó la demanda antes de construir (unos 60 € de publicidad y ~100 registros), moldeó la búsqueda y la reserva a partir del comportamiento real de los usuarios, replanteó el papel de los anfitriones cuando la publicación autoservicio resultó ser una barrera, y luego lo reconstruyó de forma independiente como Planibú. Lee el caso en [Waykout](/es/project/waykout/) y visita [planibu.com](https://www.planibu.com).",
-    en: "The most strategic one is **Waykout**, now **Planibú**. Álex co-founded it and covered the product end to end: he validated demand before building (about €60 of ads and ~100 sign-ups), shaped search and booking from real user behavior, rethought the hosts' role when self-service publishing proved a barrier, and then rebuilt it independently as Planibú. Read the case in [Waykout](/project/waykout/) and visit [planibu.com](https://www.planibu.com).",
+    es: "El más estratégico es **Waykout**, hoy **Planibú**. Álex lo cofundó y cubrió el producto de punta a punta: validó la demanda antes de construir (unos 60 € de publicidad y ~100 registros), moldeó la búsqueda y la reserva a partir del comportamiento real de los usuarios, replanteó el papel de los anfitriones cuando la publicación autoservicio resultó ser una barrera, y luego lo reconstruyó de forma independiente como Planibú. Lee el caso en [Waykout](/es/project/planibu/) y visita [planibu.com](https://www.planibu.com).",
+    en: "The most strategic one is **Waykout**, now **Planibú**. Álex co-founded it and covered the product end to end: he validated demand before building (about €60 of ads and ~100 sign-ups), shaped search and booking from real user behavior, rethought the hosts' role when self-service publishing proved a barrier, and then rebuilt it independently as Planibú. Read the case in [Waykout](/project/planibu/) and visit [planibu.com](https://www.planibu.com).",
   },
   {
     // Most impactful / proudest project
     match: both('proyecto|project|trabajo|\\bwork\\b', 'impacto|impact|orgullos|proud|alcance|\\breach\\b|mas importante|most important'),
-    es: "Por alcance hasta ahora: **Waykout** generó más de 100 solicitudes de reserva en sus tres primeros meses con más de 40 anfitriones incorporados ([caso de estudio](/es/project/waykout/)), sus plugins y recursos de Figma los usan más de 1000 diseñadores ([Recursos](/es/resources/)), y durante los incendios de Madrid y Ávila ayudó a crear una plataforma que conectaba a quien necesitaba ayuda para sus animales con quien podía darla.",
-    en: "By reach so far: **Waykout** generated 100+ booking requests in its first three months with 40+ hosts onboarded ([case study](/project/waykout/)), his Figma plugins and resources are used by 1000+ designers ([Resources](/resources/)), and during the Madrid and Ávila wildfires he helped build a platform connecting people who needed help for their animals with people who could give it.",
+    es: "Por alcance hasta ahora: **Waykout** generó más de 100 solicitudes de reserva en sus tres primeros meses con más de 40 anfitriones incorporados ([caso de estudio](/es/project/planibu/)), sus plugins y recursos de Figma los usan más de 1000 diseñadores ([Recursos](/es/resources/)), y durante los incendios de Madrid y Ávila ayudó a crear una plataforma que conectaba a quien necesitaba ayuda para sus animales con quien podía darla.",
+    en: "By reach so far: **Waykout** generated 100+ booking requests in its first three months with 40+ hosts onboarded ([case study](/project/planibu/)), his Figma plugins and resources are used by 1000+ designers ([Resources](/resources/)), and during the Madrid and Ávila wildfires he helped build a platform connecting people who needed help for their animals with people who could give it.",
   },
   {
     // Magma: GitHub / reuse
@@ -1774,20 +1774,20 @@ const INTENTS: { match: RegExp; es: string; en: string }[] = [
   {
     // Waykout → Planibú relationship
     match: /waykout.*planibu|planibu.*waykout|proyecto semilla|seed project/,
-    es: "**Waykout** es el proyecto semilla de **Planibú**. Waykout fue el primer marketplace que conectaba viajeros con anfitriones locales en la Región de Murcia: Álex y su equipo validaron la demanda, lo diseñaron y lo lanzaron, y aprendieron de usuarios y anfitriones reales. Con eso reconstruyó el producto de forma independiente como Planibú, replanteando su arquitectura y cómo llega a los anfitriones, ahora con investigación y contacto asistidos por IA. Lee el caso en [Waykout](/es/project/waykout/) y visita [planibu.com](https://www.planibu.com).",
-    en: "**Waykout** is the seed project of **Planibú**. Waykout was the first marketplace connecting travelers with local hosts in the Region of Murcia: Álex and his team validated the demand, designed and launched it, and learned from real users and hosts. With that, he rebuilt the product independently as Planibú, rethinking its architecture and how it reaches hosts, now with AI-assisted research and outreach. Read the case in [Waykout](/project/waykout/) and visit [planibu.com](https://www.planibu.com).",
+    es: "**Waykout** es el proyecto semilla de **Planibú**. Waykout fue el primer marketplace que conectaba viajeros con anfitriones locales en la Región de Murcia: Álex y su equipo validaron la demanda, lo diseñaron y lo lanzaron, y aprendieron de usuarios y anfitriones reales. Con eso reconstruyó el producto de forma independiente como Planibú, replanteando su arquitectura y cómo llega a los anfitriones, ahora con investigación y contacto asistidos por IA. Lee el caso en [Waykout](/es/project/planibu/) y visita [planibu.com](https://www.planibu.com).",
+    en: "**Waykout** is the seed project of **Planibú**. Waykout was the first marketplace connecting travelers with local hosts in the Region of Murcia: Álex and his team validated the demand, designed and launched it, and learned from real users and hosts. With that, he rebuilt the product independently as Planibú, rethinking its architecture and how it reaches hosts, now with AI-assisted research and outreach. Read the case in [Waykout](/project/planibu/) and visit [planibu.com](https://www.planibu.com).",
   },
   {
     // Waykout results
     match: both('waykout|planibu', 'resultado|metrica|traccion|cifras|numeros|reservas|solicitudes|usuarios|results|traction|metrics|bookings|requests|numbers|users|impacto|impact|exito|success'),
-    es: "En los tres meses posteriores al lanzamiento, Waykout generó **más de 100 solicitudes de reserva**, operando solo en la Región de Murcia. También incorporó **más de 40 anfitriones** y publicó **más de 50 experiencias**. Esas cifras son de Waykout, el proyecto semilla de Planibú. Detalles en el [caso de estudio](/es/project/waykout/).",
-    en: "Within three months of launching, Waykout generated **100+ booking requests**, operating only in the Region of Murcia. It also onboarded **40+ hosts** and published **50+ experiences**. Those figures belong to Waykout, the seed project of Planibú. Details in the [case study](/project/waykout/).",
+    es: "En los tres meses posteriores al lanzamiento, Waykout generó **más de 100 solicitudes de reserva**, operando solo en la Región de Murcia. También incorporó **más de 40 anfitriones** y publicó **más de 50 experiencias**. Esas cifras son de Waykout, el proyecto semilla de Planibú. Detalles en el [caso de estudio](/es/project/planibu/).",
+    en: "Within three months of launching, Waykout generated **100+ booking requests**, operating only in the Region of Murcia. It also onboarded **40+ hosts** and published **50+ experiences**. Those figures belong to Waykout, the seed project of Planibú. Details in the [case study](/project/planibu/).",
   },
   {
     // Waykout validation
     match: both('waykout|planibu', 'valida|demanda|demand|landing|publicidad|advertis|registros|sign-?ups?|mercado|market|investigacion|research|\\b60\\b'),
-    es: "Antes de construir nada, Álex y el equipo probaron la demanda con investigación de palabras clave, una landing y campañas de pago. Con unos **60 €** de publicidad lograron unos **100 registros por email** (unos 0,60 € cada uno), de una audiencia de más del 70 % mujeres de 30 a más de 60 años. En paralelo contactaron con proveedores locales para crear el catálogo inicial. [Caso de estudio](/es/project/waykout/).",
-    en: "Before building anything, Álex and the team tested demand with keyword research, a landing page and paid campaigns. About **€60** of advertising produced around **100 email sign-ups** (roughly €0.60 each), from an audience over 70% female aged 30 to 60+. In parallel they contacted local providers to build the initial catalog. [Case study](/project/waykout/).",
+    es: "Antes de construir nada, Álex y el equipo probaron la demanda con investigación de palabras clave, una landing y campañas de pago. Con unos **60 €** de publicidad lograron unos **100 registros por email** (unos 0,60 € cada uno), de una audiencia de más del 70 % mujeres de 30 a más de 60 años. En paralelo contactaron con proveedores locales para crear el catálogo inicial. [Caso de estudio](/es/project/planibu/).",
+    en: "Before building anything, Álex and the team tested demand with keyword research, a landing page and paid campaigns. About **€60** of advertising produced around **100 email sign-ups** (roughly €0.60 each), from an audience over 70% female aged 30 to 60+. In parallel they contacted local providers to build the initial catalog. [Case study](/project/planibu/).",
   },
   {
     // Planibú + AI
@@ -1798,8 +1798,8 @@ const INTENTS: { match: RegExp; es: string; en: string }[] = [
   {
     // Hosts
     match: both('waykout|planibu', 'anfitrion|\\bhosts?\\b|proveedor|provider|publicar|publish|artesano|whatsapp|instagram|dashboard|\\bpanel\\b'),
-    es: "Los anfitriones ya vivían en Instagram, WhatsApp y el correo, así que la publicación autoservicio de Waykout se volvió una barrera: mantener una plataforma más era difícil de justificar antes de recibir reservas. El panel de gestión se diseñó pero no se construyó. Para Planibú, Álex exploró un enfoque conversacional: comunicación por WhatsApp y correo, actualizaciones de contenido con IA, validación humana antes de publicar y un servicio gestionado opcional. [Caso de estudio](/es/project/waykout/).",
-    en: "Hosts already lived on Instagram, WhatsApp and email, so Waykout's self-service publishing became a barrier: maintaining one more platform was hard to justify before receiving bookings. The management dashboard was designed but not built. For Planibú, Álex explored a conversational approach instead: communication through WhatsApp and email, AI-assisted content updates, human validation before publishing and an optional managed service. [Case study](/project/waykout/).",
+    es: "Los anfitriones ya vivían en Instagram, WhatsApp y el correo, así que la publicación autoservicio de Waykout se volvió una barrera: mantener una plataforma más era difícil de justificar antes de recibir reservas. El panel de gestión se diseñó pero no se construyó. Para Planibú, Álex exploró un enfoque conversacional: comunicación por WhatsApp y correo, actualizaciones de contenido con IA, validación humana antes de publicar y un servicio gestionado opcional. [Caso de estudio](/es/project/planibu/).",
+    en: "Hosts already lived on Instagram, WhatsApp and email, so Waykout's self-service publishing became a barrier: maintaining one more platform was hard to justify before receiving bookings. The management dashboard was designed but not built. For Planibú, Álex explored a conversational approach instead: communication through WhatsApp and email, AI-assisted content updates, human validation before publishing and an optional managed service. [Case study](/project/planibu/).",
   },
   {
     // Search
@@ -1810,8 +1810,8 @@ const INTENTS: { match: RegExp; es: string; en: string }[] = [
   {
     // Booking
     match: both('waykout|planibu', 'pago|payment|pagar|reserva|booking|reservar|\\bbook\\b|login|contrasena|passwordless|magic link|cuenta|account'),
-    es: "La reserva se mantuvo deliberadamente ligera. Waykout priorizó precio, duración, ubicación y valoraciones para poder comparar, usó **solicitudes de reserva directas sin integrar pagos** en el MVP y **autenticación sin contraseña** para simplificar el acceso. [Caso de estudio](/es/project/waykout/).",
-    en: "Booking was kept deliberately lightweight. Waykout prioritized price, duration, location and ratings so travelers can compare, used **direct booking requests without integrating payments** in the MVP, and **passwordless authentication** to simplify access. [Case study](/project/waykout/).",
+    es: "La reserva se mantuvo deliberadamente ligera. Waykout priorizó precio, duración, ubicación y valoraciones para poder comparar, usó **solicitudes de reserva directas sin integrar pagos** en el MVP y **autenticación sin contraseña** para simplificar el acceso. [Caso de estudio](/es/project/planibu/).",
+    en: "Booking was kept deliberately lightweight. Waykout prioritized price, duration, location and ratings so travelers can compare, used **direct booking requests without integrating payments** in the MVP, and **passwordless authentication** to simplify access. [Case study](/project/planibu/).",
   },
   {
     // Design system of Waykout/Planibú
@@ -1828,8 +1828,8 @@ const INTENTS: { match: RegExp; es: string; en: string }[] = [
   {
     // Links
     match: both('waykout|planibu', 'enlace|\\blink\\b|\\burl\\b|\\bweb\\b|sitio|website|\\bver\\b|\\bsee\\b|visit|donde puedo|where can i|caso de estudio|case study'),
-    es: "Puedes visitar **Planibú** en [planibu.com](https://www.planibu.com) y leer el caso de estudio de Waykout aquí: [Waykout](/es/project/waykout/).",
-    en: "You can visit **Planibú** at [planibu.com](https://www.planibu.com) and read the Waykout case study here: [Waykout](/project/waykout/).",
+    es: "Puedes visitar **Planibú** en [planibu.com](https://www.planibu.com) y leer el caso de estudio de Waykout aquí: [Waykout](/es/project/planibu/).",
+    en: "You can visit **Planibú** at [planibu.com](https://www.planibu.com) and read the Waykout case study here: [Waykout](/project/planibu/).",
   },
   {
     // Where
@@ -1840,13 +1840,13 @@ const INTENTS: { match: RegExp; es: string; en: string }[] = [
   {
     // Waykout overview
     match: /(que es|what is|what was|cuentame|tell me about|hablame|explica|explain|resumen|summary).*waykout|waykout.*(que es|what is)/,
-    es: "**Waykout** fue un marketplace de turismo de dos lados que conectaba viajeros con anfitriones de experiencias locales, empezando en la Región de Murcia. Álex fue Co-founder y Product Designer en un equipo de un diseñador y un desarrollador, de la validación al lanzamiento en unos seis meses (2025–2026). Es el proyecto semilla de [Planibú](https://www.planibu.com). Caso completo: [Waykout](/es/project/waykout/).",
-    en: "**Waykout** was a two-sided tourism marketplace connecting travelers with local experience hosts, starting in the Region of Murcia. Álex was Co-founder & Product Designer in a team of one designer and one developer, from validation to launch in about six months (2025–2026). It's the seed project of [Planibú](https://www.planibu.com). Full case study: [Waykout](/project/waykout/).",
+    es: "**Waykout** fue un marketplace de turismo de dos lados que conectaba viajeros con anfitriones de experiencias locales, empezando en la Región de Murcia. Álex fue Co-founder y Product Designer en un equipo de un diseñador y un desarrollador, de la validación al lanzamiento en unos seis meses (2025–2026). Es el proyecto semilla de [Planibú](https://www.planibu.com). Caso completo: [Waykout](/es/project/planibu/).",
+    en: "**Waykout** was a two-sided tourism marketplace connecting travelers with local experience hosts, starting in the Region of Murcia. Álex was Co-founder & Product Designer in a team of one designer and one developer, from validation to launch in about six months (2025–2026). It's the seed project of [Planibú](https://www.planibu.com). Full case study: [Waykout](/project/planibu/).",
   },
   {
     match: /\bplanibu\b/,
-    es: "**Planibu** es el proyecto de Álex, donde es Co-founder & Lead: una web para descubrir experiencias auténticas con anfitriones locales (artesanos, pequeños productores, rutas, gastronomía...). Nació de Waykout, su proyecto semilla, y hoy se apoya en investigación y contacto asistidos por IA. Puedes verla en [planibu.com](https://www.planibu.com) y leer el origen en el [caso de Waykout](/es/project/waykout/).",
-    en: "**Planibu** is Álex's project, where he's Co-founder & Lead: a website to discover authentic experiences with local hosts (artisans, small producers, trails, food...). It grew out of Waykout, its seed project, and today relies on AI-assisted research and outreach. Take a look at [planibu.com](https://www.planibu.com) and read the origin in the [Waykout case](/project/waykout/).",
+    es: "**Planibu** es el proyecto de Álex, donde es Co-founder & Lead: una web para descubrir experiencias auténticas con anfitriones locales (artesanos, pequeños productores, rutas, gastronomía...). Nació de Waykout, su proyecto semilla, y hoy se apoya en investigación y contacto asistidos por IA. Puedes verla en [planibu.com](https://www.planibu.com) y leer el origen en el [caso de Waykout](/es/project/planibu/).",
+    en: "**Planibu** is Álex's project, where he's Co-founder & Lead: a website to discover authentic experiences with local hosts (artisans, small producers, trails, food...). It grew out of Waykout, its seed project, and today relies on AI-assisted research and outreach. Take a look at [planibu.com](https://www.planibu.com) and read the origin in the [Waykout case](/project/planibu/).",
   },
   {
     match: /incendios|wildfire|animal (aid|rescue)/,
@@ -1905,8 +1905,8 @@ const INTENTS: { match: RegExp; es: string; en: string }[] = [
   {
     // Design systems: experience overview (catch-all)
     match: /^(?!.*(magma|displaynote|cella)).*(design systems?|sistemas? de diseno)/,
-    es: "Los design systems son la especialidad principal de Álex. Hasta ahora ha construido **4**, todos desde cero, y en DisplayNote y Cella se encargó además de evangelizar esta forma de trabajar en todos los equipos:\n\n- **DisplayNote (2020-2025):** un sistema multimarca **white-label** con varias marcas, hecho desde cero, además de DesignOps.\n- **Cella Medical Solutions (2025-actualidad):** otro sistema multimarca, hecho desde cero y compartido por **3 productos diferentes**.\n- **Waykout / Planibú:** un sistema propio basado en shadcn/ui, construido junto al producto ([caso de estudio](/es/project/waykout/)).\n- **Magma:** su propio sistema de diseño de motion, 23 componentes en React con física líquida ([Magma](/es/projects/magma/)).\n\nAdemás ha creado plugins y recursos de Figma que usan más de 1000 diseñadores, en [Recursos](/es/resources/).",
-    en: "Design systems are Álex's core specialty. So far he's built **4**, all from scratch, and at DisplayNote and Cella he also evangelized this way of working across the teams:\n\n- **DisplayNote (2020-2025):** a multibrand, **white-label** system with several brands, built from scratch, plus DesignOps.\n- **Cella Medical Solutions (2025-now):** another multibrand system, built from scratch and shared by **3 different products**.\n- **Waykout / Planibú:** a custom system based on shadcn/ui, built alongside the product ([case study](/project/waykout/)).\n- **Magma:** his own motion design system, 23 React components with liquid physics ([Magma](/projects/magma/)).\n\nHe also made Figma plugins and resources used by 1000+ designers, in [Resources](/resources/).",
+    es: "Los design systems son la especialidad principal de Álex. Hasta ahora ha construido **4**, todos desde cero, y en DisplayNote y Cella se encargó además de evangelizar esta forma de trabajar en todos los equipos:\n\n- **DisplayNote (2020-2025):** un sistema multimarca **white-label** con varias marcas, hecho desde cero, además de DesignOps.\n- **Cella Medical Solutions (2025-actualidad):** otro sistema multimarca, hecho desde cero y compartido por **3 productos diferentes**.\n- **Waykout / Planibú:** un sistema propio basado en shadcn/ui, construido junto al producto ([caso de estudio](/es/project/planibu/)).\n- **Magma:** su propio sistema de diseño de motion, 23 componentes en React con física líquida ([Magma](/es/projects/magma/)).\n\nAdemás ha creado plugins y recursos de Figma que usan más de 1000 diseñadores, en [Recursos](/es/resources/).",
+    en: "Design systems are Álex's core specialty. So far he's built **4**, all from scratch, and at DisplayNote and Cella he also evangelized this way of working across the teams:\n\n- **DisplayNote (2020-2025):** a multibrand, **white-label** system with several brands, built from scratch, plus DesignOps.\n- **Cella Medical Solutions (2025-now):** another multibrand system, built from scratch and shared by **3 different products**.\n- **Waykout / Planibú:** a custom system based on shadcn/ui, built alongside the product ([case study](/project/planibu/)).\n- **Magma:** his own motion design system, 23 React components with liquid physics ([Magma](/projects/magma/)).\n\nHe also made Figma plugins and resources used by 1000+ designers, in [Resources](/resources/).",
   },
   {
     match: /cuantos anos.*(experiencia|lleva|trabaj)|anos de experiencia|years of experience|how long has/,

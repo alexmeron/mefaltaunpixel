@@ -21,8 +21,8 @@ export const Projects = () => {
   return (
     <section className={`${styles['projects']} ${pageLayoutStyles['page-wrapper']}`}>
       <div className={styles['projects-list']}>
-        {/* Waykout — Large */}
-        <Link to={localize('/project/waykout')} className={styles['project-item']}>
+        {/* Planibú (formerly Waykout) — Large */}
+        <Link to={localize('/project/planibu')} className={styles['project-item']}>
           <div className={`${styles['project-image']} ${styles['large']} ${styles['project-waykout']}`}>
             <div className={styles['project-waykout-content']}>
               <div className={styles['project-waykout-text']}>
@@ -40,7 +40,7 @@ export const Projects = () => {
               <div className={styles['project-waykout-media']}>
                 <img 
                   src={waykoutImg} 
-                  alt="Waykout Preview" 
+                  alt="Planibú Preview" 
                   className={styles['waykout-preview-image']}
                 />
               </div>

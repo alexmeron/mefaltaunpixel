@@ -1,0 +1,34 @@
+.dialog {
+  margin: auto; /* the global reset removes the browser's centring */
+  width: min(440px, calc(100% - 32px));
+  padding: 0;
+  border: 1px solid var(--border, rgb(0 0 0 / .1));
+  border-radius: 20px;
+  background: var(--bg);
+  color: var(--text);
+}
+.dialog::backdrop { background: rgb(0 0 0 / .45); }
+.body { position: relative; padding: 32px 28px 28px; display: flex; flex-direction: column; gap: 12px; }
+.title { margin: 0; font-family: var(--font-serif); font-size: 28px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; }
+.text { margin: 0 0 8px; font-size: 16px; line-height: 1.5; color: var(--text-muted); }
+.close {
+  position: absolute; top: 12px; right: 14px; width: 32px; height: 32px;
+  border: 0; border-radius: 50%; background: transparent; color: var(--text-muted);
+  font-size: 22px; line-height: 1; cursor: pointer;
+}
+.close:hover { background: var(--card-bg); }
+.label { font-size: 13px; font-weight: 500; }
+.input {
+  width: 100%; padding: 12px 14px; font: inherit; font-size: 16px;
+  border: 1px solid rgb(128 128 128 / .35); border-radius: 12px;
+  background: transparent; color: inherit;
+}
+.input:focus-visible, .close:focus-visible, .submit:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.input[aria-invalid='true'] { border-color: #c0392b; }
+.error { margin: 0; font-size: 14px; color: #c0392b; }
+.submit {
+  width: 100%; margin-top: 8px; padding: 12px 20px; font: inherit; font-weight: 500;
+  border: 0; border-radius: 999px; background: var(--text); color: var(--bg); cursor: pointer;
+}
+.submit:disabled { opacity: .5; cursor: default; }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }

@@ -5,7 +5,7 @@ const { pathToFileURL } = require('url');
 const DIST_DIR = path.join(__dirname, '../dist');
 const SERVER_ENTRY = path.join(__dirname, '../dist-ssr/entry-server.js');
 
-const PROJECTS = ['waykout', 'animal-rescue', 'gaztelugatxe-tracker', 'dribbble'];
+const PROJECTS = ['planibu', 'animal-rescue', 'gaztelugatxe-tracker', 'dribbble'];
 
 // Magma components with the generic detail page (the Slider and the Switch have their own)
 const MAGMA_COMPONENTS = ['button', 'input', 'tabs', 'tooltip', 'toast', 'table'];
@@ -184,7 +184,7 @@ function generateSitemap(urlFor) {
     ...MAGMA_COMPONENTS.map(id => ({ path: `projects/magma/${id}`, priority: '0.6', changefreq: 'monthly' })),
     { path: 'about', priority: '0.8', changefreq: 'weekly' },
     { path: 'resources', priority: '0.8', changefreq: 'weekly' },
-    { path: 'project/waykout', priority: '0.8', changefreq: 'monthly' },
+    { path: 'project/planibu', priority: '0.8', changefreq: 'monthly' },
     { path: 'project/animal-rescue', priority: '0.8', changefreq: 'monthly' },
     { path: 'project/gaztelugatxe-tracker', priority: '0.8', changefreq: 'monthly' },
     { path: 'project/dribbble', priority: '0.8', changefreq: 'monthly' }

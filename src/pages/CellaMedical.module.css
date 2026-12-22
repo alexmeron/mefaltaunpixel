@@ -1,0 +1,17 @@
+.page { min-height: 70vh; display: grid; place-items: center; padding: 120px 0; }
+.gate, .content { width: min(420px, calc(100% - 48px)); display: flex; flex-direction: column; gap: 12px; }
+.content { width: min(1200px, calc(100% - 48px)); }
+.gate h1, .content h1 { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: clamp(30px, 3.6vw, 44px); letter-spacing: -0.02em; line-height: 1.15; }
+.gate p, .content p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--text-muted); }
+.gate label { font-size: 13px; font-weight: 500; margin-top: 8px; }
+.gate input {
+  padding: 12px 14px; font: inherit; font-size: 16px;
+  border: 1px solid rgb(128 128 128 / .35); border-radius: 12px; background: transparent; color: inherit;
+}
+.gate input:focus-visible, .gate button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.gate button {
+  margin-top: 8px; padding: 12px 20px; font: inherit; font-weight: 500;
+  border: 0; border-radius: 999px; background: var(--text); color: var(--bg); cursor: pointer;
+}
+.gate button:disabled { opacity: .5; cursor: default; }
+.error { color: #c0392b !important; font-size: 14px !important; }

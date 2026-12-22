@@ -32,8 +32,8 @@ export interface ProjectContent {
 
 export const PROJECTS_DATA: ProjectContent[] = [
   {
-    id: 'waykout',
-    title: 'Waykout',
+    id: 'planibu',
+    title: 'Planibú',
     category: 'Product Design / MVP',
     year: '2025',
     role: 'Product Designer',
@@ -42,8 +42,8 @@ export const PROJECTS_DATA: ProjectContent[] = [
       en: 'Redesigning the way travelers discover authentic destinations in Spain.'
     },
     description: {
-      es: 'Waykout es una plataforma de turismo colaborativo para descubrir y reservar experiencias locales auténticas en la Región de Murcia. Diseño de producto y MVP por Álex Salmerón.',
-      en: 'Waykout is a collaborative tourism platform to discover and book authentic local experiences in the Region of Murcia, Spain. Product design and MVP by Álex Salmerón.'
+      es: 'Planibú (antes Waykout) es una plataforma de turismo colaborativo para descubrir y reservar experiencias locales auténticas en la Región de Murcia. Diseño de producto y MVP por Álex Salmerón.',
+      en: 'Planibú (formerly Waykout) is a collaborative tourism platform to discover and book authentic local experiences in the Region of Murcia, Spain. Product design and MVP by Álex Salmerón.'
     },
     blocks: [
       {

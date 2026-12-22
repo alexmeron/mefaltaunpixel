@@ -1,0 +1,6 @@
+# Copy to .dev.vars for `wrangler dev`; in production use `wrangler secret put <NAME>`
+RESEND_API_KEY=re_xxx
+OWNER_EMAIL=you@example.com
+FROM_EMAIL=Álex Salmerón <access@mefaltaunpixel.es>
+ACCESS_SECRET=long-random-string
+CELLA_PASSWORD=the-shared-password

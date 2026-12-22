@@ -1,7 +1,9 @@
-import React, { Suspense, lazy, useEffect } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Dribbble, ArrowUpRight, Lock } from 'lucide-react';
 import { SEO } from '../components/SEO';
+import { CellaAccessModal } from '../components/CellaAccessModal';
+import { CardVideo } from '../components/CardVideo';
 import { useLanguage } from '../context/LanguageContext';
 import styles from './Projects.module.css';
 import editorialStyles from '../styles/editorial.module.css';
@@ -22,10 +24,13 @@ interface ProjectItem {
   isLocked?: boolean;
   /** A live cover instead of an image. */
   cover?: 'magma';
+  /** Muted looping video (poster + MP4 under /public) instead of a still image. */
+  video?: { src: string; poster: string };
 }
 
 export const Projects = () => {
   const { language, localize } = useLanguage();
+  const [cellaOpen, setCellaOpen] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -33,13 +38,14 @@ export const Projects = () => {
 
   const projects: ProjectItem[] = [
     {
-      id: 'waykout',
-      title: 'Waykout',
+      id: 'planibu',
+      title: 'Planibú',
       descEs: 'Plataforma de turismo colaborativo para descubrir y reservar experiencias locales auténticas en España. Diseño de producto completo desde la validación de la idea hasta el MVP.',
       descEn: 'Collaborative tourism platform to discover and book authentic local experiences in Spain. Full product design from idea validation to MVP launch.',
       imageSrc: '/resources-images/waykout-preview.png',
       imageWebp: '/resources-images/waykout-preview.webp',
-      href: '/project/waykout',
+      href: '/project/planibu',
+      video: { src: '/waykout/planibu.mp4', poster: '/waykout/planibu.webp' },
       isPlaceholder: false,
     },
     {
@@ -96,11 +102,16 @@ export const Projects = () => {
   const renderProjectCard = (item: ProjectItem) => {
     if (item.isPlaceholder) {
       // A placeholder that already has a destination keeps its look but becomes a link
-      const Wrapper = (item.href ? Link : 'div') as unknown as React.ComponentType<Record<string, unknown>>;
-      const wrapperProps = item.href ? { to: localize(item.href), 'aria-label': item.title } : {};
+      // A locked card opens the access-request modal instead of navigating
+      const Wrapper = (item.href ? Link : item.isLocked ? 'button' : 'div') as unknown as React.ComponentType<Record<string, unknown>>;
+      const wrapperProps = item.href
+        ? { to: localize(item.href), 'aria-label': item.title }
+        : item.isLocked
+          ? { type: 'button', onClick: () => setCellaOpen(true), 'aria-haspopup': 'dialog', style: { textAlign: 'left', font: 'inherit', cursor: 'pointer', color: 'inherit' } }
+          : {};
       return (
         <li key={item.id} className={styles['project-card-item']}>
-          <Wrapper {...wrapperProps} className={`${styles['project-card-media']} ${styles['project-placeholder-card']}`}>
+          <Wrapper {...wrapperProps} className={`${styles['project-card-media']} ${styles['project-placeholder-card']} ${!item.href && item.isLocked ? styles['project-locked-card'] : ''}`}>
             <div className={styles['project-placeholder-wireframe']} aria-hidden="true">
               <div className="w-full flex items-center justify-between pb-3 border-b border-black/[0.06] dark:border-white/[0.08]">
                 <div className="flex items-center gap-1.5">
@@ -125,7 +136,7 @@ export const Projects = () => {
                 {item.isLocked && (
                   <Lock size={12} strokeWidth={2.2} className="shrink-0" style={{ marginRight: '8px' }} aria-hidden="true" />
                 )}
-                <span>{(language === 'es' ? 'Próximamente' : 'Coming soon')}</span>
+                <span>{item.isLocked ? (language === 'es' ? 'Acceso privado' : 'Private access') : (language === 'es' ? 'Próximamente' : 'Coming soon')}</span>
               </span>
             </div>}
           </Wrapper>
@@ -133,7 +144,7 @@ export const Projects = () => {
           <Wrapper
             {...wrapperProps}
             aria-label={undefined}
-            className={`${editorialStyles['inset-site-media-copy']} ${pageLayoutStyles['type-site-body']} ${pageLayoutStyles['text-text-secondary']} ${item.href ? editorialStyles['resources-media-text-link'] : ''}`}
+            className={`${editorialStyles['inset-site-media-copy']} ${pageLayoutStyles['type-site-body']} ${pageLayoutStyles['text-text-secondary']} ${item.href ? editorialStyles['resources-media-text-link'] : ''} ${!item.href && item.isLocked ? styles['project-locked-button'] : ''}`}
           >
             <h3 className={`inline font-normal ${pageLayoutStyles['text-text-primary']}`}>
               <span>{item.title}.</span>
@@ -159,6 +170,13 @@ export const Projects = () => {
               <Suspense fallback={null}><MagmaCover /></Suspense>
               <span className={styles['project-card-badge-new']}>{language === 'es' ? 'Nuevo' : 'New'}</span>
             </>
+          ) : item.video ? (
+            <CardVideo
+              src={item.video.src}
+              poster={item.video.poster}
+              label={item.title}
+              className={styles['project-card-video']}
+            />
           ) : item.imageSrc ? (
             <picture>
               {item.imageWebp && <source srcSet={item.imageWebp} type="image/webp" />}
@@ -252,6 +270,7 @@ export const Projects = () => {
           {sideProjects.map(renderProjectCard)}
         </ul>
       </section>
+      <CellaAccessModal open={cellaOpen} onClose={() => setCellaOpen(false)} />
     </main>
   );
 };

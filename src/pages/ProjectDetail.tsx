@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { PROJECTS_DATA } from '../data/projects-data';
 import { useLanguage } from '../context/LanguageContext';
 import { SEO } from '../components/SEO';
 import { ProjectLightbox, type LightboxScreen } from '../components/ProjectLightbox';
+import { WaykoutCaseStudy } from './waykout/WaykoutCaseStudy';
 import styles from './ProjectDetail.module.css';
 import pageLayoutStyles from '../styles/pageLayout.module.css';
 import browserChromeStyles from '../styles/browserChrome.module.css';
@@ -57,21 +58,16 @@ interface CaseStudyData {
 }
 
 const CASE_STUDIES: Record<string, CaseStudyData> = {
-  waykout: {
-    id: 'waykout',
-    seoTitle: { en: 'Waykout | Product Design Project by Álex Salmerón', es: 'Waykout | Proyecto de diseño de producto por Álex Salmerón' },
+  planibu: {
+    id: 'planibu',
+    seoTitle: { en: 'Planibú | Product Design Project by Álex Salmerón', es: 'Planibú | Proyecto de diseño de producto por Álex Salmerón' },
     seoDesc: {
-      en: 'Waykout is a collaborative tourism platform to discover and book authentic local experiences in the Region of Murcia, Spain. Product design and MVP by Álex Salmerón.',
-      es: 'Waykout es una plataforma de turismo colaborativo para descubrir y reservar experiencias locales auténticas en la Región de Murcia. Diseño de producto y MVP por Álex Salmerón.',
+      en: 'Planibú (formerly Waykout) is a collaborative tourism platform to discover and book authentic local experiences in the Region of Murcia, Spain. Product design and MVP by Álex Salmerón.',
+      es: 'Planibú (antes Waykout) es una plataforma de turismo colaborativo para descubrir y reservar experiencias locales auténticas en la Región de Murcia. Diseño de producto y MVP por Álex Salmerón.',
     },
-    title: 'Waykout',
+    title: 'Planibú',
     logoNode: (
-      <svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" className={styles['waykout-logo']}>
-        <rect width="512" height="512" fill="#F6085A"/>
-        <path d="M219.959 354.244H288.509C310.302 354.244 327.97 371.912 327.97 393.704V400.562L327.957 401.58C327.417 422.903 309.962 440.02 288.509 440.02H219.959C198.166 440.02 180.498 422.355 180.498 400.562V393.704L180.511 392.69C181.042 371.704 197.955 354.79 218.939 354.257L219.959 354.244ZM219.167 378.348C211.043 378.761 204.583 385.478 204.583 393.704V400.562L204.602 401.353C205.015 409.48 211.732 415.938 219.959 415.938H288.509C297.001 415.938 303.887 409.056 303.889 400.562V393.704L303.869 392.913C303.456 384.788 296.736 378.329 288.509 378.329H219.959L219.167 378.348Z" fill="white"/>
-        <path d="M255.588 85.9156C325.174 85.9156 380.739 140.165 380.739 206.06C380.738 271.955 325.174 326.205 255.588 326.205C186.002 326.205 130.438 271.955 130.438 206.06C130.438 140.165 186.002 85.9156 255.588 85.9156Z" stroke="white" strokeWidth="26.6988"/>
-        <path d="M255.588 90.9218C270.063 90.922 284.934 101.612 296.667 122.789C308.241 143.678 315.661 173.103 315.661 206.06C315.661 239.017 308.241 268.441 296.667 289.331C284.934 310.508 270.063 321.198 255.588 321.198C241.113 321.198 226.242 310.508 214.509 289.331C202.935 268.441 195.516 239.017 195.516 206.06C195.516 173.103 202.935 143.678 214.509 122.789C226.242 101.612 241.113 90.9218 255.588 90.9218Z" stroke="white" strokeWidth="16.6867"/>
-      </svg>
+      <img src="/planibu-favicon.svg" alt="Planibú" className={styles['waykout-logo']} />
     ),
     lead: {
       es: 'Rediseñando la forma en que los viajeros descubren destinos auténticos en España',
@@ -86,8 +82,8 @@ const CASE_STUDIES: Record<string, CaseStudyData> = {
       year: '2025',
       role: 'Product Designer',
       externalLink: {
-        href: 'https://www.waykout.com',
-        label: { es: 'Visitar waykout.com', en: 'Visit waykout.com' },
+        href: 'https://www.planibu.com',
+        label: { es: 'Visitar planibu.com', en: 'Visit planibu.com' },
       },
     },
     twoCol: [
@@ -606,6 +602,11 @@ export const ProjectDetail = () => {
     window.scrollTo(0, 0);
   }, [id]);
 
+  // Waykout is now Planibú: client-side fallback for the 301 served by the Worker
+  if (id === 'waykout') return <Navigate to={localize('/project/planibu')} replace />;
+
+  if (id === 'planibu') return <WaykoutCaseStudy />;
+
   // If defined in detailed CASE_STUDIES, render the unified full case study format
   const caseStudy = id ? CASE_STUDIES[id] : null;
 
@@ -676,7 +677,7 @@ export const ProjectDetail = () => {
   }));
 
   return (
-    <main className={`${styles['project-detail-page']} ${pageLayoutStyles['page-wrapper']}`}>
+    <main className={`${styles['project-detail-page']} ${pageLayoutStyles['page-wrapper']} ${activeData.id === 'dribbble' ? styles['dribbble-page'] : ''}`}>
       <SEO title={activeData.seoTitle[language]} description={activeData.seoDesc[language]} />
 
       {/* ── Hero Section ────────────────────────────────────────────── */}

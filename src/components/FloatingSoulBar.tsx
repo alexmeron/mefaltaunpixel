@@ -34,8 +34,8 @@ export const FloatingSoulBar = () => {
     };
   }, [isHome]);
 
-  // Always pinned to the bottom, except while the drawer is open or on Magma (its own layout)
-  const isVisible = !isOpen && (!isHome || heroPromptGone) && !pagePath.startsWith('/projects/magma');
+  // Always pinned to the bottom, except while the drawer is open, on Magma (its own layout) or on project case studies
+  const isVisible = !isOpen && (!isHome || heroPromptGone) && !pagePath.startsWith('/projects/magma') && !pagePath.startsWith('/project/');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

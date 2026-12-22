@@ -1,8 +1,28 @@
 /// <reference types="@cloudflare/workers-types" />
+import { handleCellaApi } from './cella-access';
 
 export default {
   async fetch(request: Request, env: any): Promise<Response> {
     const url = new URL(request.url);
+
+    // Acceso al caso privado de Cella Medical
+    if (url.pathname.startsWith('/api/cella/')) return handleCellaApi(request, env, url);
+
+    // Caso privado: no está prerenderizado, así que se sirve la SPA y se excluye de los buscadores
+    if (/^\/(?:es\/)?project\/cella-medical\/?$/.test(url.pathname)) {
+      // @ts-ignore
+      const spa = await env.ASSETS.fetch(new Request(new URL('/', url.origin), request));
+      const page = new Response(spa.body, spa);
+      page.headers.set('X-Robots-Tag', 'noindex, nofollow');
+      return page;
+    }
+
+    // 301 permanente: Waykout pasó a llamarse Planibú (también para /en/ y /es/)
+    const waykout = url.pathname.match(/^\/(?:(en|es)\/)?project\/waykout\/?$/);
+    if (waykout) {
+      const prefix = waykout[1] === 'es' ? '/es' : '';
+      return Response.redirect(new URL(`${prefix}/project/planibu/${url.search}`, url.origin).toString(), 301);
+    }
 
     // Redirección 301 permanente para rutas heredadas con /en/
     if (url.pathname.startsWith('/en/') || url.pathname === '/en') {
