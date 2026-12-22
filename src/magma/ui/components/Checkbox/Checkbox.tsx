@@ -6,6 +6,7 @@ import {
 import type { CheckboxProps, CheckboxValue } from './Checkbox.types'
 import { clamp, liquidPath, markPath, mix, smooth, spring } from './checkboxPhysics'
 import styles from './Checkbox.module.css'
+import { useMotionProps } from '../../foundations/motionMode'
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 /** 0 unchecked, 1 checked, 2 mixed: the reference's numbering. */
@@ -16,11 +17,11 @@ const code = (v: CheckboxValue) => (v === 'mixed' ? 2 : v ? 1 : 0)
  * from where it was pressed, a check drawn by stroke-dashoffset and a morph between dash and check.
  * Props left out come from CHECKBOX_DEFAULTS.
  */
-export function Checkbox({
-  label, 'aria-label': ariaLabel, checked, defaultChecked = false, onCheckedChange,
+export function Checkbox(rawProps: CheckboxProps) {
+  const {  label, 'aria-label': ariaLabel, checked, defaultChecked = false, onCheckedChange,
   size = CHECKBOX_DEFAULTS.size, shape = CHECKBOX_DEFAULTS.shape, disabled = CHECKBOX_DEFAULTS.disabled, accent = CHECKBOX_DEFAULTS.accent,
   preset = CHECKBOX_DEFAULTS.preset, liquid, animated, press, duration, viscosity, elasticity, amplitude, pressure, className,
-}: CheckboxProps) {
+} = useMotionProps('checkbox', rawProps)
   const base = CHECKBOX_PRESETS[preset]
   const cfg = useRef(base)
   const resolved = {

@@ -4,16 +4,17 @@ import { ProgressEngine } from './progressEngine'
 import type { ProgressTuning } from './progressEngine'
 import type { MagmaProgressProps } from './MagmaProgress.types'
 import styles from './MagmaProgress.module.css'
+import { useMotionProps } from '../../foundations/motionMode'
 
 /**
  * Magma Progress. The edge of the bar is a liquid: it stretches while the value advances, bulges with inertia, and at 100%
  * a green wave washes over the bar. The physics live in a class outside React, so re-rendering never restarts them; the
  * frame loop runs only while something moves and is cancelled, with its ResizeObserver, on unmount.
  */
-export function MagmaProgress({
-  value = D.value, height = D.height, fluidity = D.fluidity, bodyMotion = D.bodyMotion, amplitude = D.amplitude,
+export function MagmaProgress(rawProps: MagmaProgressProps) {
+  const {  value = D.value, height = D.height, fluidity = D.fluidity, bodyMotion = D.bodyMotion, amplitude = D.amplitude,
   viscosity = D.viscosity, surfaceTension = D.surfaceTension, colorTransition = D.colorTransition, slowMotion = false, label, className,
-}: MagmaProgressProps) {
+} = useMotionProps('progress', rawProps)
   const clipId = `pg-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   const track = useRef<HTMLDivElement>(null)
   const svg = useRef<SVGSVGElement>(null)

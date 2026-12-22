@@ -1,3 +1,4 @@
+import type { MotionMode } from '../../foundations/motionMode'
 import type { ReactNode } from 'react'
 import type { TabsParams, TabsPresetId, TabsVariant } from './tabsPhysics'
 
@@ -7,6 +8,8 @@ export interface TabItem {
 }
 
 export interface TabsProps extends Partial<TabsParams> {
+  /** `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. */
+  motion?: MotionMode
   items: TabItem[]
   value?: string
   defaultValue?: string

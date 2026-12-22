@@ -1,6 +1,9 @@
+import type { MotionMode } from '../../foundations/motionMode'
 import type { MagmaCommand, MagmaCommandPaletteLabels } from './CommandPalette.defaults'
 
 export interface MagmaCommandPaletteProps {
+  /** `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. */
+  motion?: MotionMode
   commands: MagmaCommand[]
   labels: MagmaCommandPaletteLabels
   /** Liquid selection, in the Select's units. Default: its Soft preset. */

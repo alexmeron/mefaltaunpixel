@@ -1,3 +1,4 @@
+import type { MotionMode } from '../../foundations/motionMode'
 import type { ReactNode } from 'react'
 import type { MagmaDialogVariant } from './Dialog.defaults'
 
@@ -7,6 +8,8 @@ export interface MagmaDialogApi {
 }
 
 export interface MagmaDialogProps {
+  /** `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. */
+  motion?: MotionMode
   /** The element that opens the dialog. It is also where Morph grows from. */
   trigger: ReactNode
   title: string

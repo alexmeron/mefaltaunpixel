@@ -6,6 +6,7 @@ import { createSelection, rollDigits } from './engine'
 import { PAGINATION_DEFAULTS as D } from './Pagination.defaults'
 import type { MagmaPaginationProps } from './MagmaPagination.types'
 import styles from './MagmaPagination.module.css'
+import { useMotionProps } from '../../foundations/motionMode'
 
 const clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, n))
 
@@ -28,10 +29,10 @@ function pagesFor(total: number, start: number): (number | 'l' | 'r')[] {
  * Magma Pagination, two variants. Liquid: one shared SVG selection that stretches between pages. Compact: a counter
  * whose digits roll independently. The motion is the reference's and lives in engine.ts, not in CSS transitions.
  */
-export function MagmaPagination({
-  labels, variant = D.variant, total: totalProp = D.total, page, defaultPage = D.page, onPageChange,
+export function MagmaPagination(rawProps: MagmaPaginationProps) {
+  const {  labels, variant = D.variant, total: totalProp = D.total, page, defaultPage = D.page, onPageChange,
   duration, stretch = D.stretch, viscosity = D.viscosity, elasticity = D.elasticity, summary, className,
-}: MagmaPaginationProps) {
+} = useMotionProps('pagination', rawProps)
   const total = Math.max(1, Math.floor(totalProp))
   const [value, setValue] = useControllable<number>(page, defaultPage, onPageChange)
   const current = clamp(value, 1, total)

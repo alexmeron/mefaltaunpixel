@@ -1,3 +1,4 @@
+import type { MotionMode } from '../../foundations/motionMode'
 import type { ReactNode, RefObject } from 'react'
 import type { MagmaDrawerVariant } from './Drawer.defaults'
 
@@ -7,6 +8,8 @@ export interface MagmaDrawerApi {
 }
 
 export interface MagmaDrawerProps {
+  /** `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. */
+  motion?: MotionMode
   /** The element that opens the drawer. */
   trigger: ReactNode
   title: string

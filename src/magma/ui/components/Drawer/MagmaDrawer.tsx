@@ -8,6 +8,7 @@ import scope from '../../scope.module.css'
 import { DRAWER_DEFAULTS, DRAWER_SUPPORT, type MagmaDrawerVariant } from './Drawer.defaults'
 import type { MagmaDrawerProps } from './MagmaDrawer.types'
 import styles from './MagmaDrawer.module.css'
+import { useMotionProps } from '../../foundations/motionMode'
 
 const RADIUS = 12
 const INSET = 12
@@ -33,7 +34,8 @@ const CONTROLS = 'button, a, input, textarea, select, label, [contenteditable], 
  * driven by the drawer's velocity and the contact point, and it only ever deforms the SVG surface
  * behind the content. The drawer stays mounted while its dismiss animation runs.
  */
-export function MagmaDrawer(props: MagmaDrawerProps) {
+export function MagmaDrawer(rawProps: MagmaDrawerProps) {
+  const props = useMotionProps('drawer', rawProps)
   const {
     trigger, title, description, children, footer, closeLabel = 'Close drawer', variant = DRAWER_DEFAULTS.variant,
     open: openProp, defaultOpen = false, onOpenChange, initialFocus, className,

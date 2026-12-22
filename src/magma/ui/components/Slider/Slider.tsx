@@ -10,6 +10,7 @@ import { MAX_STRETCH, useLiquidEdge } from './liquid'
 import type { SliderProps } from './Slider.types'
 import scope from '../../scope.module.css'
 import styles from './Slider.module.css'
+import { useMotionProps } from '../../foundations/motionMode'
 
 /** Pointer travel (px) before a press becomes a drag. */
 const CLICK_THRESHOLD = 3
@@ -76,7 +77,8 @@ function buildPath(left: [number, Edge], right: [number, Edge], h: number) {
   return `M${l[0]} 0H${r[0]}${curves(r, ys)}H${l[3]}${curves([...l].reverse(), [...ys].reverse())}Z`
 }
 
-export function Slider(props: SliderProps) {
+export function Slider(rawProps: SliderProps) {
+  const props = useMotionProps('slider', rawProps)
   const {
     label,
     min = 0,

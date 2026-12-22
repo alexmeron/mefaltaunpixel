@@ -5,6 +5,7 @@ import { useControllable } from '../_internal/useControllable'
 import { BOX_HEIGHT, REFERENCE_SPAN, clamp, dropPath, restState, step, type LiquidPhysicsParams } from './liquidPhysics'
 import type { SwitchProps, SwitchSize } from './Switch.types'
 import styles from './Switch.module.css'
+import { useMotionProps } from '../../foundations/motionMode'
 
 /** Track dimensions in px. Must mirror the CSS sizes in Switch.module.css. */
 const DIMENSIONS: Record<SwitchSize, { width: number; height: number }> = {
@@ -16,8 +17,8 @@ const DIMENSIONS: Record<SwitchSize, { width: number; height: number }> = {
 /** Past this much travel (px) a press becomes a drag. */
 const DRAG_THRESHOLD = 5
 
-export function Switch({
-  size = 'md',
+export function Switch(rawProps: SwitchProps) {
+  const {  size = 'md',
   checked: checkedProp,
   defaultChecked = false,
   onCheckedChange,
@@ -40,7 +41,7 @@ export function Switch({
   label,
   className,
   'aria-label': ariaLabel,
-}: SwitchProps) {
+} = useMotionProps('switch', rawProps)
   const [checked, setChecked] = useControllable(checkedProp, defaultChecked, onCheckedChange)
 
   const { width, height } = DIMENSIONS[size]

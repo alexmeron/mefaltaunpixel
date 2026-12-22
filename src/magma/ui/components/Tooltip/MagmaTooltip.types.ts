@@ -1,8 +1,11 @@
+import type { MotionMode } from '../../foundations/motionMode'
 import type { ReactNode } from 'react'
 import type { MagmaTooltipPreset, MagmaTooltipTool, MagmaTooltipVariant } from './Tooltip.defaults'
 import type { TooltipGroup } from './tooltipEngine'
 
 export interface MagmaTooltipProps {
+  /** `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. */
+  motion?: MotionMode
   variant?: MagmaTooltipVariant
   /** Toolbar tools. Defaults to the eight of the reference. */
   tools?: MagmaTooltipTool[]

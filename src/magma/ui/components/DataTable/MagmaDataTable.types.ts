@@ -1,3 +1,4 @@
+import type { MotionMode } from '../../foundations/motionMode'
 import type { ReactNode } from 'react'
 import type { TooltipBinder } from '../Tooltip'
 import type { DATA_TABLE_DEFAULTS } from './DataTable.defaults'
@@ -34,6 +35,8 @@ export interface DataTableLabels {
 }
 
 export interface MagmaDataTableProps<T extends { id: number }> extends Partial<typeof DATA_TABLE_DEFAULTS> {
+  /** `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. */
+  motion?: MotionMode
   /** Accessible name of the table. */
   label: string
   /** The rows, in their manual order. The owner keeps that order. */

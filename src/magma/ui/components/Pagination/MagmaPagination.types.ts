@@ -1,3 +1,4 @@
+import type { MotionMode } from '../../foundations/motionMode'
 import type { MagmaPaginationVariant } from './Pagination.defaults'
 
 export interface MagmaPaginationLabels {
@@ -10,6 +11,8 @@ export interface MagmaPaginationLabels {
 }
 
 export interface MagmaPaginationProps {
+  /** `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. */
+  motion?: MotionMode
   labels: MagmaPaginationLabels
   variant?: MagmaPaginationVariant
   /** Number of pages. */

@@ -1,6 +1,9 @@
+import type { MotionMode } from '../../foundations/motionMode'
 import type { MagmaSelectOption, MagmaSelectPreset, MagmaSelectSize, MagmaSelectVariant } from './Select.defaults'
 
 export interface MagmaSelectProps {
+  /** `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. */
+  motion?: MotionMode
   variant?: MagmaSelectVariant
   size?: MagmaSelectSize
   /** Caption above the trigger, also its accessible name. */

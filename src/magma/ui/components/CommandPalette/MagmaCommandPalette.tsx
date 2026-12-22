@@ -6,6 +6,7 @@ import { geometry, highlightPath, tween, type Physics } from '../Select/liquidSe
 import { COMMAND_PALETTE_DEFAULTS as D, type MagmaCommand } from './CommandPalette.defaults'
 import type { MagmaCommandPaletteProps } from './MagmaCommandPalette.types'
 import styles from './MagmaCommandPalette.module.css'
+import { useMotionProps } from '../../foundations/motionMode'
 
 const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const svgProps = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.65, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const
@@ -15,10 +16,10 @@ const iconConfig = (id: MagmaCommand['icon']) => ICONS.find((c) => c[0] === id)!
  * Magma Command Palette: search, filter and run commands. The selection is ONE shared SVG shape driven by the
  * Select's liquid highlight engine, and every icon is a Magma Animated Icon.
  */
-export function MagmaCommandPalette({
-  commands, labels, duration = D.duration, stretch = D.stretch, viscosity = D.viscosity, elasticity = D.elasticity,
+export function MagmaCommandPalette(rawProps: MagmaCommandPaletteProps) {
+  const {  commands, labels, duration = D.duration, stretch = D.stretch, viscosity = D.viscosity, elasticity = D.elasticity,
   open, defaultOpen = true, onOpenChange, shortcut = false, onExecute, compact = false, className,
-}: MagmaCommandPaletteProps) {
+} = useMotionProps('commandPalette', rawProps)
   const uid = useId().replace(/:/g, '')
   const [isOpen, setOpen] = useControllable<boolean>(open, defaultOpen, onOpenChange)
   const [query, setQuery] = useState('')

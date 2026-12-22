@@ -8,6 +8,7 @@ import { DATA_TABLE_DEFAULTS } from './DataTable.defaults'
 import { LiquidSurface } from './liquidSurface'
 import type { DataTableLabels, MagmaDataTableProps } from './MagmaDataTable.types'
 import styles from './MagmaDataTable.module.css'
+import { useMotionProps } from '../../foundations/motionMode'
 
 const LABELS: DataTableLabels = {
   selectRow: 'Select row', reorderRow: 'Reorder row', selected: '{n} selected', clearSelection: 'Clear selection',
@@ -26,7 +27,8 @@ interface Drag { pointer: number; startY: number; grab: number; id: number; acti
  * bulk bar are the Magma Checkbox, Button and Tooltip. Physical state (springs, slides) lives outside React, so renders
  * never reset it.
  */
-export function MagmaDataTable<T extends { id: number }>(props: MagmaDataTableProps<T>) {
+export function MagmaDataTable<T extends { id: number }>(rawProps: MagmaDataTableProps<T>) {
+  const props = useMotionProps('dataTable', rawProps)
   const { label, rows, columns, bulkActions = [], defaultSelected, onReorder, bulkPlacement = 'below', className } = props
   const L = { ...LABELS, ...props.labels }
   const cfg = {

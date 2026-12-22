@@ -4,14 +4,15 @@ import { useControllable } from '../_internal/useControllable'
 import { TABS_PRESETS, dragShape, indicatorFrame, indicatorPath, runLength, type TabsParams, type TabsShape } from './tabsPhysics'
 import type { TabsProps } from './Tabs.types'
 import styles from './Tabs.module.css'
+import { useMotionProps } from '../../foundations/motionMode'
 
 /** Past this much travel (px) a press on the indicator becomes a drag. */
 const DRAG_THRESHOLD = 4
 /** Slow motion multiplier of the reference. */
 const SLOW = 3.5
 
-export function Tabs({
-  items,
+export function Tabs(rawProps: TabsProps) {
+  const {  items,
   value: valueProp,
   defaultValue,
   onValueChange,
@@ -22,7 +23,7 @@ export function Tabs({
   'aria-label': ariaLabel,
   className,
   ...overrides
-}: TabsProps) {
+} = useMotionProps('tabs', rawProps)
   const [value, setValue] = useControllable(valueProp, defaultValue ?? items[0]?.value, onValueChange ? (v) => onValueChange(v, valueRef.current) : undefined)
   const valueRef = useRef(value)
   const index = Math.max(0, items.findIndex((i) => i.value === value))

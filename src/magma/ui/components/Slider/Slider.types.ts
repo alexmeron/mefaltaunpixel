@@ -1,3 +1,4 @@
+import type { MotionMode } from '../../foundations/motionMode'
 import type { Ref } from 'react'
 
 export type SliderVariant = 'default' | 'range' | 'bipolar'
@@ -87,7 +88,7 @@ export interface RangeSliderProps extends SliderBase {
   onLockedChange?: (locked: [boolean, boolean]) => void
 }
 
-export type SliderProps = SingleSliderProps | RangeSliderProps
+export type SliderProps = (SingleSliderProps | RangeSliderProps) & { motion?: MotionMode }
 
 export interface SliderHandle {
   /** Moves the fill to a percentage (0-100) as if dragged. `teleport` skips the velocity of the jump. Single-handle variants. */

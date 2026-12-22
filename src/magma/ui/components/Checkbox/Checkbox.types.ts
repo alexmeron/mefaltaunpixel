@@ -1,8 +1,11 @@
+import type { MotionMode } from '../../foundations/motionMode'
 import type { CheckboxPreset, CheckboxShape, CheckboxSize } from './Checkbox.defaults'
 
 export type CheckboxValue = boolean | 'mixed'
 
 export interface CheckboxProps {
+  /** `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. */
+  motion?: MotionMode
   /** Visible label. Without it, pass `aria-label`. */
   label?: string
   'aria-label'?: string

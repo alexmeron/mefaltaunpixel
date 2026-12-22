@@ -6,6 +6,7 @@ import {
 import { bridgePath, geometry, highlightPath, mix, tween, MAX_DEFAULTS, type Physics } from './liquidSelect'
 import type { MagmaSelectProps } from './MagmaSelect.types'
 import styles from './MagmaSelect.module.css'
+import { useMotionProps } from '../../foundations/motionMode'
 
 const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const toList = (v: string | string[] | undefined) => (v === undefined ? undefined : Array.isArray(v) ? v : v ? [v] : [])
@@ -18,12 +19,12 @@ let openSelect: { close: () => void } | null = null
  * a physical simulation of an SVG shape, ported one to one from the reference.
  * Props left out come from SELECT_DEFAULTS, so every instance shares one tuning.
  */
-export function MagmaSelect({
-  variant = SELECT_DEFAULTS.variant, size = SELECT_DEFAULTS.size, label = 'Color', placeholder = 'Select a color',
+export function MagmaSelect(rawProps: MagmaSelectProps) {
+  const {  variant = SELECT_DEFAULTS.variant, size = SELECT_DEFAULTS.size, label = 'Color', placeholder = 'Select a color',
   options = COLOR_OPTIONS, value, defaultValue, onValueChange, searchPlaceholder = 'Search colors…', emptyLabel = 'No results found',
   clearLabel = 'Clear selection', disabled = SELECT_DEFAULTS.disabled, clearable = SELECT_DEFAULTS.clearable, accent = SELECT_DEFAULTS.accent,
   preset = SELECT_DEFAULTS.preset, menuMaxHeight = 238, liquid, bridge, stretch, viscosity, elasticity, duration, className,
-}: MagmaSelectProps) {
+} = useMotionProps('select', rawProps)
   const multi = variant === 'multiple'
   const base = SELECT_PRESETS[preset as MagmaSelectPreset] ?? SELECT_PRESETS.soft
   const physics: Physics & { bridge: boolean; duration: number } = {

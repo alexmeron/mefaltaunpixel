@@ -7,6 +7,7 @@ import scope from '../../scope.module.css'
 import { DIALOG_DEFAULTS, DIALOG_SUPPORT } from './Dialog.defaults'
 import type { MagmaDialogProps } from './MagmaDialog.types'
 import styles from './MagmaDialog.module.css'
+import { useMotionProps } from '../../foundations/motionMode'
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -19,11 +20,11 @@ const play = (el: Element, frames: Keyframe[], duration: number, easing = 'ease-
  * the opening and dismissing are Magma's, ported one to one from the reference. The dialog stays
  * mounted while its dismiss animation runs.
  */
-export function MagmaDialog({
-  trigger, title, description, children, footer, closeLabel = 'Close dialog', variant = DIALOG_DEFAULTS.variant,
+export function MagmaDialog(rawProps: MagmaDialogProps) {
+  const {  trigger, title, description, children, footer, closeLabel = 'Close dialog', variant = DIALOG_DEFAULTS.variant,
   stagger = DIALOG_DEFAULTS.stagger, elastic = DIALOG_DEFAULTS.elastic, backdropMotion = DIALOG_DEFAULTS.backdropMotion, morph = DIALOG_DEFAULTS.morph,
   open: openProp, defaultOpen = false, onOpenChange, initialFocus, className,
-}: MagmaDialogProps) {
+} = useMotionProps('dialog', rawProps)
   const root = useContext(MagmaRootContext)
   const [open, setOpen] = useControllable<boolean>(openProp, defaultOpen, (next) => onOpenChange?.(next))
   const triggerEl = useRef<HTMLButtonElement | null>(null)

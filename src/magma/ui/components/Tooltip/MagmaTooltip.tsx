@@ -4,6 +4,7 @@ import { TOOLTIP_DEFAULTS, TOOLTIP_DIVIDERS, TOOLTIP_ICONS, TOOLTIP_PRESETS, TOO
 import type { MagmaTooltipProps } from './MagmaTooltip.types'
 import { TooltipEngine, TooltipGroup, type TooltipConfig, type TooltipMember } from './tooltipEngine'
 import styles from './MagmaTooltip.module.css'
+import { useMotionProps } from '../../foundations/motionMode'
 
 const PRESET_INDEX: Record<MagmaTooltipPreset, 0 | 1 | 2> = { flat: 0, soft: 1, magma: 2 }
 
@@ -12,11 +13,11 @@ const PRESET_INDEX: Record<MagmaTooltipPreset, 0 | 1 | 2> = { flat: 0, soft: 1, 
  * simulation (tooltipEngine), ported one to one from the reference. Props left out come from
  * TOOLTIP_DEFAULTS and the preset, so every instance shares one tuning.
  */
-export function MagmaTooltip({
-  variant = TOOLTIP_DEFAULTS.variant, tools = TOOLTIP_TOOLS, 'aria-label': ariaLabel = 'Tools', preset = TOOLTIP_DEFAULTS.preset,
+export function MagmaTooltip(rawProps: MagmaTooltipProps) {
+  const {  variant = TOOLTIP_DEFAULTS.variant, tools = TOOLTIP_TOOLS, 'aria-label': ariaLabel = 'Tools', preset = TOOLTIP_DEFAULTS.preset,
   offset = TOOLTIP_DEFAULTS.offset, delay = TOOLTIP_DEFAULTS.delay, shared = TOOLTIP_DEFAULTS.shared, accent = TOOLTIP_DEFAULTS.accent,
   slow = false, size = 'md', group, onToolSelect, leading, dividers = TOOLTIP_DIVIDERS, className, ...physics
-}: MagmaTooltipProps) {
+} = useMotionProps('tooltip', rawProps)
   const base = TOOLTIP_PRESETS[preset] ?? TOOLTIP_PRESETS.soft
   const cfg: TooltipConfig = {
     preset: PRESET_INDEX[preset] ?? 1, offset, delay, shared, slow,
