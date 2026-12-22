@@ -58,13 +58,15 @@ export function MagmaDataTable<T extends { id: number }>(rawProps: MagmaDataTabl
     return [...ordered, ...rows.filter((r) => !placed.has(r.id))]
   }, [rows, dragOrder])
   // A dropped order stays until the owner sends new rows, so a table whose owner ignores onReorder still keeps the drop.
+  const motion = useRef({ drag: null as Drag | null, tops: new Map<number, number>(), drop: null as { id: number; from: number } | null, focus: null as number | null })
+  // New rows from the owner end a dropped order. Deriving this in render would need to read the drag ref there, so it stays an effect.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { if (!motion.current.drag) setDragOrder(null) }, [rows])
 
   const body = useRef<HTMLDivElement>(null)
   const svg = useRef<SVGSVGElement>(null)
   const surface = useRef<LiquidSurface | null>(null)
   const live = useRef({ cfg, selected, list, onReorder, dragging: false })
-  const motion = useRef({ drag: null as Drag | null, tops: new Map<number, number>(), drop: null as { id: number; from: number } | null, focus: null as number | null })
   const dataRows = () => Array.from(body.current?.querySelectorAll<HTMLElement>('[data-row]') ?? [])
 
   // The surface lives as long as the table; its springs are never recreated by a render.

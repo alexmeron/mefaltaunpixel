@@ -4,7 +4,7 @@
   position: relative; display: block; box-sizing: border-box; appearance: none; overflow: hidden;
   width: 204px; height: 44px; padding: 0; border: 0; border-radius: 22px;
   background: var(--color-surface-raised); color: var(--color-text-primary);
-  box-shadow: light-dark(0 2px 6px #00000006, 0 0 0 transparent), light-dark(0 13px 36px -13px #0000001c, 0 12px 32px -10px #0004);
+  box-shadow: light-dark(0 2px 6px color-mix(in srgb, var(--color-neutral-950) 2%, transparent), 0 0 0 transparent), light-dark(0 13px 36px -13px color-mix(in srgb, var(--color-neutral-950) 11%, transparent), 0 12px 32px -10px color-mix(in srgb, var(--color-neutral-950) 27%, transparent));
   text-align: left; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent;
   touch-action: manipulation; user-select: none; isolation: isolate;
 }
