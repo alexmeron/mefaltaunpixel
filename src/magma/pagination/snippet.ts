@@ -15,12 +15,12 @@ export const PLAYGROUND_DEFAULTS: PlaygroundProps = {
   variant: D.variant, motion: 'magma', total: D.total, page: D.page, duration: D.duration[D.variant], stretch: D.stretch, viscosity: D.viscosity, elasticity: D.elasticity,
 }
 
-/** The stretch settings only act on the complete list in liquid motion. */
+/** Motion only exists for the complete list, and the stretch settings only act on it in liquid motion. */
 const relevant = (p: PlaygroundProps): Partial<PlaygroundProps> => {
   if (p.variant === 'complete' && p.motion === 'magma') return p
-  const { stretch, viscosity, elasticity, ...rest } = p
+  const { stretch, viscosity, elasticity, motion, ...rest } = p
   void stretch; void viscosity; void elasticity
-  return rest
+  return p.variant === 'complete' ? { ...rest, motion } : rest
 }
 
 /** React code for the current playground. Only what differs from the defaults is written. */

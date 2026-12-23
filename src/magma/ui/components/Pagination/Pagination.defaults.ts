@@ -3,8 +3,9 @@
  * card and the detail page both read from here. The values are the reference's: with them the motion is exactly
  * its constants (320 ms, 3.6 / 2.5 curves, 0.085 lag, 20 px of stretch).
  *
- * Two independent choices: the kind of pagination (`variant`: the complete list of pages, or the compact counter)
- * and how it moves (`motion`: liquid, the default, or standard).
+ * Two choices: the kind of pagination (`variant`: the complete list of pages, or the compact counter) and, for the
+ * complete list only, how it moves (`motion`: liquid, the default, or standard). The compact counter has no liquid
+ * motion: it is always the standard one.
  */
 export type MagmaPaginationVariant = 'complete' | 'compact'
 

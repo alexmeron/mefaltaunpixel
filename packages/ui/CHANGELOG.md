@@ -16,8 +16,8 @@ First release.
 - The unprefixed names are the API (`Input`, `Dialog`, `LiquidSelect`, `ToastProvider`, `useToast`, `InputProps`…). The `Magma*` names
   remain as aliases marked `@deprecated`, to be removed in 1.0.
 - Pagination: `variant` is now the kind of pagination, `'complete'` (every page, the default) or `'compact'` (a counter), and nothing else.
-  It used to be `'liquid' | 'compact'`, which mixed the kind with the motion. How it moves is the `motion` prop, like every other component:
-  `magma` (liquid, the default) or `standard`. The four combinations all work.
+  It used to be `'liquid' | 'compact'`, which mixed the kind with the motion. How the complete list moves is the `motion` prop, like every
+  other component: `magma` (liquid, the default) or `standard`. The compact counter has no liquid motion and is the same in both.
 - `useControllable` returns a setter with a stable identity.
 
 ### Fixed

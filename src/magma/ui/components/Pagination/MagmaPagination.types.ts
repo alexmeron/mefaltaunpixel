@@ -13,7 +13,10 @@ export interface MagmaPaginationLabels {
 
 /** The props of the component itself. `MagmaPaginationProps` adds every attribute of the native `<div>`. */
 export interface MagmaPaginationOwnProps {
-  /** `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. */
+  /**
+   * `magma` (liquid physics, the default) or `standard` (the selection glides without stretching). Falls back to the nearest MotionProvider.
+   * It only matters for `variant="complete"`: the compact counter has no liquid motion and moves the same in both modes.
+   */
   motion?: MotionMode
   labels: MagmaPaginationLabels
   /** `complete`: every page as a button, with a selection that travels between them. `compact`: a counter whose digits roll. */

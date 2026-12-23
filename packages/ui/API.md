@@ -329,7 +329,7 @@ Props marked **required** have no default. `motion` is available on every compon
 | `defaultPage` | `number` |  |
 | `duration` | `number` | ms. Default: 320 for `complete`, 240 for `compact`. |
 | `elasticity` | `number` | `complete` with liquid motion: how long the stretch lingers when the page changes again. |
-| `motion` | `MotionMode` | `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. |
+| `motion` | `MotionMode` | `magma` (liquid physics, the default) or `standard` (the selection glides without stretching). Falls back to the nearest MotionProvider. It only matters for `variant="complete"`: the compact counter has no liquid motion and moves the same in both modes. |
 | `onPageChange` | `((page: number) => void)` |  |
 | `page` | `number` |  |
 | `stretch` | `number` | `complete` with liquid motion: how far the selection stretches while it travels. |

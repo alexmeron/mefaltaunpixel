@@ -3,9 +3,9 @@ import type { MagmaPaginationLabels } from '../ui'
 
 const copy = {
   en: {
-    lede: 'Page navigation, complete or compact, with liquid motion or a calmer standard one.',
+    lede: 'Page navigation: the complete list, with liquid or standard motion, or a compact counter.',
     seoTitle: 'Magma Pagination — liquid selection configurator · Álex Salmerón',
-    seoDesc: 'Interactive configurator for the Magma Pagination: Complete, with one shared selection that travels between pages, and Compact, with independent digit transitions. Each with liquid or standard motion.',
+    seoDesc: 'Interactive configurator for the Magma Pagination: Complete, with one shared selection that travels between pages, and Compact, with independent digit transitions. The complete list moves liquid or standard; the compact counter is always standard.',
     copyConfig: 'Copy configuration', copied: 'Copied', canvas: 'Interactive canvas',
     labels: { group: 'Pagination', previous: 'Previous page', next: 'Next page', page: (n: number) => `Page ${n}` },
     summary: (page: number, total: number) => `Page ${page} of ${total}`,
@@ -15,9 +15,9 @@ const copy = {
     motionNames: { magma: 'Liquid', standard: 'Standard' },
   },
   es: {
-    lede: 'Navegación de páginas, completa o compacta, con movimiento líquido o uno estándar más calmado.',
+    lede: 'Navegación de páginas: la lista completa, con movimiento líquido o estándar, o un contador compacto.',
     seoTitle: 'Magma Pagination — configurador de selección líquida · Álex Salmerón',
-    seoDesc: 'Configurador interactivo de la Pagination de Magma: Completa, con una selección compartida que viaja entre páginas, y Compacta, con transiciones independientes de cada cifra. Cada una con movimiento líquido o estándar.',
+    seoDesc: 'Configurador interactivo de la Pagination de Magma: Completa, con una selección compartida que viaja entre páginas, y Compacta, con transiciones independientes de cada cifra. La completa se mueve líquida o estándar; la compacta es siempre estándar.',
     copyConfig: 'Copiar configuración', copied: 'Copiado', canvas: 'Lienzo interactivo',
     labels: { group: 'Paginación', previous: 'Página anterior', next: 'Página siguiente', page: (n: number) => `Página ${n}` },
     summary: (page: number, total: number) => `Página ${page} de ${total}`,
