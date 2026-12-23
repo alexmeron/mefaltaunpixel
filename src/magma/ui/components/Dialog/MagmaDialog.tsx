@@ -90,6 +90,8 @@ export function MagmaDialog(rawProps: MagmaDialogProps) {
     popup.current = el
     if (el) void runOpen()
   }, [runOpen])
+  // Stable on purpose: a new ref callback every render would detach and re-attach the popup, replaying the opening each time.
+  const popupRef = useMemo(() => mergeRefs(attachPopup, forwardedRef), [attachPopup, forwardedRef])
 
   const close = useCallback(async () => {
     const el = popup.current
@@ -124,7 +126,7 @@ export function MagmaDialog(rawProps: MagmaDialogProps) {
       <Dialog.Portal container={root ?? undefined}>
         <div className={`${scope.scope} ${styles.overlay}`}>
           <Dialog.Backdrop ref={backdrop} className={styles.backdrop} />
-          <Dialog.Popup {...nativeProps(native, ['title'])} ref={mergeRefs(attachPopup, forwardedRef)} className={[styles.dialog, className].filter(Boolean).join(' ')} initialFocus={initialFocus}>
+          <Dialog.Popup {...nativeProps(native, ['title'])} ref={popupRef} className={[styles.dialog, className].filter(Boolean).join(' ')} initialFocus={initialFocus}>
             <Dialog.Close className={styles.close} aria-label={closeLabel} data-enter><X aria-hidden /></Dialog.Close>
             <Dialog.Title className={styles.title} data-enter>{title}</Dialog.Title>
             {description && <Dialog.Description className={styles.description} data-enter>{description}</Dialog.Description>}

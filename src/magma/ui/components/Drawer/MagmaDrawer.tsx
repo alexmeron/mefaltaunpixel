@@ -177,6 +177,8 @@ export function MagmaDrawer(rawProps: MagmaDrawerProps) {
     slideTo(0)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+  // Stable on purpose: a new ref callback every render would detach and re-attach the popup, restarting the slide-in each time.
+  const popupRef = useMemo(() => mergeRefs(attachPopup, forwardedRef), [attachPopup, forwardedRef])
 
   const down = (e: PointerEvent<HTMLElement>) => {
     const st = s.current
@@ -225,7 +227,7 @@ export function MagmaDrawer(rawProps: MagmaDrawerProps) {
       <Dialog.Portal container={root ?? undefined}>
         <div className={`${scope.scope} ${styles.overlay}`}>
           <Dialog.Backdrop ref={backdrop} className={styles.backdrop} />
-          <Dialog.Popup {...nativeProps(native, ['title', 'onPointerDown', 'onPointerMove', 'onPointerUp', 'onPointerCancel'])} ref={mergeRefs(attachPopup, forwardedRef)} className={[styles.drawer, className].filter(Boolean).join(' ')} data-variant={variant} initialFocus={initialFocus} {...drag}>
+          <Dialog.Popup {...nativeProps(native, ['title', 'onPointerDown', 'onPointerMove', 'onPointerUp', 'onPointerCancel'])} ref={popupRef} className={[styles.drawer, className].filter(Boolean).join(' ')} data-variant={variant} initialFocus={initialFocus} {...drag}>
             <svg className={styles.surface} aria-hidden><path ref={shape} className={styles.shape} /></svg>
             <div className={styles.handle} hidden={!(props.dragToDismiss ?? DRAWER_DEFAULTS.dragToDismiss)} aria-hidden />
             <div className={styles.head}>
