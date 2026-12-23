@@ -5,7 +5,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {
   AnimatedIconGrid, Button, Checkbox, Dialog, Drawer, FileUpload, MagmaActivity, MagmaAvatar, MagmaAvatarGroup, MagmaCalendar,
-  MagmaCommandPalette, MagmaDataTable, MagmaInput, MagmaPagination, MagmaProgress, MagmaRating, MagmaSelect, MagmaSpinner,
+  MagmaCommandPalette, MagmaDataTable, MagmaInput, MagmaPagination, MagmaProgress, MagmaRating, MagmaSpinner,
   MagmaStepper, MagmaTooltip, MagmaToastProvider, MotionProvider, Select, Slider, Switch, Tabs, AVATAR_PEOPLE, useMagmaToast,
 } from '..'
 

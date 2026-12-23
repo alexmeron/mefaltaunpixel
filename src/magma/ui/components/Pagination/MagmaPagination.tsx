@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useCallback, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { useControllable } from '../_internal/useControllable'
 import { Button } from '../Button'
 import { createSelection, rollDigits } from './engine'
@@ -8,6 +8,7 @@ import type { MagmaPaginationProps } from './MagmaPagination.types'
 import styles from './MagmaPagination.module.css'
 import { useMotionProps } from '../../foundations/motionMode'
 import { nativeProps } from '../_internal/props'
+import { useEvent } from '../_internal/useEvent'
 
 const clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, n))
 
@@ -53,10 +54,10 @@ export function MagmaPagination(rawProps: MagmaPaginationProps) {
 
   useLayoutEffect(() => { params.current = { duration: ms, stretch, viscosity, elasticity } })
 
-  const place = (instant: boolean) => {
+  const place = useCallback((instant: boolean) => {
     const active = track.current?.querySelector<HTMLElement>('[aria-current]')
     if (active) selection.current?.move(active.offsetLeft, active.offsetWidth, instant)
-  }
+  }, [])
 
   // Liquid: the selection, and the pages that appear when the window moves.
   useLayoutEffect(() => {
@@ -65,10 +66,10 @@ export function MagmaPagination(rawProps: MagmaPaginationProps) {
     first.current = true
     return () => { selection.current?.cancel(); selection.current = null }
   }, [variant])
-  useLayoutEffect(() => {
-    if (variant !== 'liquid' || !track.current) return
+  // Runs when the page or the window of pages changes, and reads the latest `values`.
+  const onWindowChange = useEvent((track: HTMLDivElement) => {
     if (!first.current && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const slots = [...track.current.children].slice(1) as HTMLElement[]
+      const slots = [...track.children].slice(1) as HTMLElement[]
       slots.forEach((el, i) => {
         if (el.tagName === 'BUTTON' && previous.current[i] !== values[i]) el.animate([{ opacity: 0.25, transform: 'translateY(3px)' }, { opacity: 1, transform: 'none' }], { duration: 180 })
       })
@@ -76,24 +77,29 @@ export function MagmaPagination(rawProps: MagmaPaginationProps) {
     previous.current = values
     place(first.current)
     first.current = false
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [variant, current, key])
+  })
+  useLayoutEffect(() => {
+    if (variant !== 'liquid' || !track.current) return
+    onWindowChange(track.current)
+  }, [variant, current, key, onWindowChange])
   useLayoutEffect(() => {
     const el = track.current
     if (variant !== 'liquid' || !el) return
     const ro = new ResizeObserver(() => place(true))
     ro.observe(el)
     return () => ro.disconnect()
-  }, [variant])
+  }, [variant, place])
 
-  // Compact: only the digits that change roll.
-  useLayoutEffect(() => {
-    if (variant !== 'compact' || !number.current) return
+  // Compact: only the digits that change roll. A new duration alone must not re-roll them.
+  const rollTo = useEvent((el: HTMLDivElement) => {
     const old = shown.current
     shown.current = current
-    rollDigits(number.current, String(current).padStart(Math.max(2, String(total).length), '0'), current >= old ? 1 : -1, styles.digit!, ms / D.duration.compact)
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [variant, current, total])
+    rollDigits(el, String(current).padStart(Math.max(2, String(total).length), '0'), current >= old ? 1 : -1, styles.digit!, ms / D.duration.compact)
+  })
+  useLayoutEffect(() => {
+    if (variant !== 'compact' || !number.current) return
+    rollTo(number.current)
+  }, [variant, current, total, rollTo])
 
   const set = (n: number) => { const next = clamp(n, 1, total); if (next !== current) setValue(next) }
   const onKeyDown = (e: KeyboardEvent) => {

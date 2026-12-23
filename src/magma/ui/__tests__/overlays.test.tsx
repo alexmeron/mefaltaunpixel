@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { act, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -138,12 +138,10 @@ describe.each<Mode>(['magma', 'standard'])('Drawer in %s mode', (mode) => {
 
 function Fire({ options }: { options: Parameters<ReturnType<typeof useMagmaToast>['show']>[0] }) {
   const toast = useMagmaToast()
-  const ref = useRef(toast)
-  ref.current = toast
   return (
     <>
-      <button onClick={() => ref.current.show(options)}>Fire</button>
-      <button onClick={() => ref.current.close()}>Clear</button>
+      <button onClick={() => toast.show(options)}>Fire</button>
+      <button onClick={() => toast.close()}>Clear</button>
     </>
   )
 }

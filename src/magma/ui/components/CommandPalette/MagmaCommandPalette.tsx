@@ -8,6 +8,7 @@ import type { MagmaCommandPaletteProps } from './MagmaCommandPalette.types'
 import styles from './MagmaCommandPalette.module.css'
 import { useMotionMode, useMotionProps } from '../../foundations/motionMode'
 import { nativeProps } from '../_internal/props'
+import { useEvent } from '../_internal/useEvent'
 
 const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const svgProps = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.65, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const
@@ -44,14 +45,16 @@ export function MagmaCommandPalette(rawProps: MagmaCommandPaletteProps) {
   }, [commands, query])
 
   // ---- Icons: the engine of Animated Icons, one frame loop that stops when everything rests ------------------
+  const nextFrame = useRef<FrameRequestCallback>(() => {})
   const tick = useCallback((now: number) => {
     const s = sim.current
     const dt = Math.min(0.032, (now - s.last) / 1000 || 0.016)
     s.last = now
     let moving = false
     states.current.forEach((st) => { if (update(st, dt)) moving = true })
-    s.frame = moving ? requestAnimationFrame(tick) : 0
+    s.frame = moving ? requestAnimationFrame(nextFrame.current) : 0
   }, [])
+  useLayoutEffect(() => { nextFrame.current = tick }, [tick])
   const kick = useCallback(() => { const s = sim.current; if (!s.frame) { s.last = performance.now(); s.frame = requestAnimationFrame(tick) } }, [tick])
   const play = useCallback((st: IconState | undefined) => { if (!st) return; activate(st, reducedMotion()); kick() }, [kick])
 
@@ -79,8 +82,7 @@ export function MagmaCommandPalette(rawProps: MagmaCommandPaletteProps) {
 
   // A new list of rows: fresh icons, selection back on the first row, rows rising in.
   const listKey = filtered.map((c) => c.id).join('|')
-  useLayoutEffect(() => {
-    if (!isOpen) return
+  const reseed = useEvent(() => {
     states.current.forEach((_, k) => { if (k !== 'search') states.current.delete(k) })
     filtered.forEach((c, i) => {
       const svg = icons.current[i]
@@ -92,8 +94,10 @@ export function MagmaCommandPalette(rawProps: MagmaCommandPaletteProps) {
     rows.current.length = filtered.length
     if (filtered.length) select(0, true)
     if (!reducedMotion()) rows.current.forEach((b, i) => b?.animate([{ opacity: 0, transform: 'translateY(3px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 160, delay: i * 9, fill: 'backwards' }))
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [listKey, isOpen, select])
+  })
+  useLayoutEffect(() => {
+    if (isOpen) reseed()
+  }, [listKey, isOpen, reseed])
 
   useLayoutEffect(() => {
     if (!isOpen || !searchIcon.current) return
@@ -152,7 +156,6 @@ export function MagmaCommandPalette(rawProps: MagmaCommandPaletteProps) {
     )
   }
 
-  let group = ''
   return (
     <div {...nativeProps(native)} ref={forwardedRef} className={cls}>
       <div className={styles.palette} data-compact={compact || undefined} onKeyDown={onKeyDown}>
@@ -172,7 +175,7 @@ export function MagmaCommandPalette(rawProps: MagmaCommandPaletteProps) {
             <svg ref={hlSvg} preserveAspectRatio="none"><path ref={hlPath} /></svg>
           </div>
           {filtered.map((c, i) => {
-            const heading = c.group !== group ? (group = c.group) : null
+            const heading = c.group !== (i > 0 ? filtered[i - 1]!.group : '') ? c.group : null
             return (
               <div key={c.id} className={styles.item} role="group" aria-label={c.group || undefined}>
                 {heading && <h3 className={styles.heading} aria-hidden="true">{heading}</h3>}

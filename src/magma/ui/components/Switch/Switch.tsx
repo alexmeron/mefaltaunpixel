@@ -3,6 +3,7 @@ import { useEffect, useImperativeHandle, useLayoutEffect, useRef, type Ref } fro
 import { SWITCH_DEFAULTS } from './Switch.defaults'
 import { useControllable } from '../_internal/useControllable'
 import { mergeRefs, nativeProps, pick } from '../_internal/props'
+import { useEvent } from '../_internal/useEvent'
 import { BOX_HEIGHT, REFERENCE_SPAN, clamp, dropPath, restState, step, type LiquidPhysicsParams } from './liquidPhysics'
 import type { SwitchProps, SwitchSize } from './Switch.types'
 import styles from './Switch.module.css'
@@ -120,13 +121,14 @@ export function Switch(rawProps: SwitchProps) {
     wake()
   }
 
+  // A change of `checked` that did not come from a press or drag: spring to it.
   const previous = useRef(checked)
+  const follow = useEvent(retarget)
   useLayoutEffect(() => {
     if (previous.current === checked) return
     previous.current = checked
-    retarget(checked)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [checked])
+    follow(checked)
+  }, [checked, follow])
 
   useEffect(() => () => cancelAnimationFrame(live.current.raf), [])
 
