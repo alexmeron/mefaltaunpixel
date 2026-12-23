@@ -11,6 +11,8 @@ First release.
 - `API.md`: a props table per component, generated from the exported types (`npm run api`; the package build fails when it is stale).
 - Tests for every component: mounting in both modes, forwarding of native attributes and refs, keyboard behaviour, and an axe-core
   pass (also with Dialog, Drawer, Toast and CommandPalette open).
+- Avatar and AvatarGroup honour `motion="standard"`: a plain hover that only grows the face under the pointer (no pushing of neighbours),
+  a tooltip that does not deform, an opacity-only fade between people and no pop on the status dot.
 
 ### Changed
 - The unprefixed names are the API (`Input`, `Dialog`, `LiquidSelect`, `ToastProvider`, `useToast`, `InputProps`…). The `Magma*` names

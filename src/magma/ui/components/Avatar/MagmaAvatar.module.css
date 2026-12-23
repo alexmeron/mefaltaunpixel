@@ -54,5 +54,9 @@
 .avatar[data-motion='standard'] { transition: width var(--duration-base) var(--ease-out), height var(--duration-base) var(--ease-out); }
 .avatar[data-motion='standard'] .hole { transition: r var(--duration-base) var(--ease-out); }
 .groupRoot[data-motion='standard'] .member { transition: width var(--duration-base) var(--ease-out); }
-.groupRoot[data-motion='standard'] .face { transition: transform var(--duration-base) var(--ease-out), opacity var(--duration-fast); }
-@media (prefers-reduced-motion: reduce) { .avatar[data-motion='standard'], .avatar[data-motion='standard'] .hole, .groupRoot[data-motion='standard'] .member, .groupRoot[data-motion='standard'] .face { transition: none; } }
+/* Standard motion: no pushing of neighbours. The face under the pointer or focus just grows a little, with a plain ease. */
+.groupRoot[data-motion='standard'] .face { transition: scale var(--duration-fast) var(--ease-out), opacity var(--duration-fast); }
+.groupRoot[data-motion='standard'] .member:not(:disabled):hover, .groupRoot[data-motion='standard'] .member:focus-visible { z-index: 3; }
+.groupRoot[data-motion='standard'] .member:not(:disabled):hover .face, .groupRoot[data-motion='standard'] .member:focus-visible .face { scale: 1.08; }
+.groupRoot[data-motion='standard'] .hiddenMember .face { transform: none; }
+@media (prefers-reduced-motion: reduce) { .avatar[data-motion='standard'], .avatar[data-motion='standard'] .hole, .groupRoot[data-motion='standard'] .member, .groupRoot[data-motion='standard'] .face { transition: none; } .groupRoot[data-motion='standard'] .member:hover .face, .groupRoot[data-motion='standard'] .member:focus-visible .face { scale: 1; } }

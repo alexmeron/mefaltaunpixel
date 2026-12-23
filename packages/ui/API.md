@@ -56,7 +56,7 @@ Props marked **required** have no default. `motion` is available on every compon
 | `aria-label` | `string` | Accessible name of the button. Defaults to the person and the status. |
 | `className` | `string` |  |
 | `initials` | `boolean` | Show the initials instead of the photo. A photo that is missing or fails falls back to them by itself. |
-| `motion` | `MotionMode` | `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. |
+| `motion` | `MotionMode` | `magma` (the default) or `standard`. In standard a new person cross-fades without scaling, and a new status only recolours the dot, with no elastic pop. Falls back to the nearest MotionProvider. |
 | `onClick` | `(() => void)` | Makes the avatar a button. |
 | `size` | `AvatarSize` |  |
 | `status` | `AvatarStatus` | Optional status dot at the bottom right. |
@@ -70,7 +70,7 @@ Props marked **required** have no default. `motion` is available on every compon
 | `content` | `AvatarContent` |  |
 | `defaultExpanded` | `boolean` |  |
 | `labels` | `{ showAll: string; showFewer: string; }` | Labels of the toggle: `Show all` and `Show fewer`. |
-| `motion` | `MotionMode` | `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. |
+| `motion` | `MotionMode` | `magma` (the default) or `standard`. In standard the faces do not move each other: the one under the pointer just grows a little, and the tooltip does not deform. Falls back to the nearest MotionProvider. |
 | `onSelect` | `((index: number) => void)` |  |
 | `people` | `AvatarPerson[]` |  |
 | `selected` | `number` | Index of the selected person. |

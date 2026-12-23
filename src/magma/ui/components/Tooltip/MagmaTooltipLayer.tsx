@@ -1,4 +1,5 @@
-import { useEffect, useId, useRef, type FocusEvent, type PointerEvent, type ReactNode, type Ref } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, type FocusEvent, type PointerEvent, type ReactNode, type Ref } from 'react'
+import { useMotionMode, type MotionMode } from '../../foundations/motionMode'
 import { TOOLTIP_DEFAULTS, TOOLTIP_PRESETS } from './Tooltip.defaults'
 import { TooltipEngine, TooltipGroup, type TooltipConfig, type TooltipMember } from './tooltipEngine'
 import styles from './MagmaTooltip.module.css'
@@ -19,13 +20,20 @@ const CONFIG: TooltipConfig = {
   preset: 1, offset: TOOLTIP_DEFAULTS.offset, delay: TOOLTIP_DEFAULTS.delay, shared: TOOLTIP_DEFAULTS.shared, slow: false,
   duration: SOFT.duration, stretch: SOFT.stretch, viscosity: SOFT.viscosity, elasticity: SOFT.elasticity, arrowStretch: SOFT.arrowStretch, magnetism: SOFT.magnetism,
 }
+/** Standard motion: the same tooltip with no deformation, as the Flat preset of the toolbar tooltip. */
+const FLAT = TOOLTIP_PRESETS.flat
+const STANDARD_CONFIG: TooltipConfig = { ...CONFIG, preset: 0, duration: FLAT.duration, stretch: 0, viscosity: 0, elasticity: 0, arrowStretch: 0, magnetism: 0 }
 
 /**
  * The Magma tooltip (Liquid arrow, Soft, on top) for any trigger, not only the toolbar. Render `layer` inside a
  * positioned ancestor and spread `bind(key, label)` on each trigger. It joins `group`, so it shares the one
- * simulation (tooltipEngine) with every other Magma tooltip of that group.
+ * simulation (tooltipEngine) with every other Magma tooltip of that group. In standard motion (`motion`, or the nearest
+ * MotionProvider) it does not deform: it appears and moves as a plain tooltip.
  */
-export function useTooltipLayer(group: TooltipGroup): { layer: ReactNode; bind: TooltipBinder } {
+export function useTooltipLayer(group: TooltipGroup, motion?: MotionMode): { layer: ReactNode; bind: TooltipBinder } {
+  const standard = useMotionMode(motion) === 'standard'
+  const config = useRef(standard ? STANDARD_CONFIG : CONFIG)
+  useLayoutEffect(() => { config.current = standard ? STANDARD_CONFIG : CONFIG }, [standard])
   const root = useRef<HTMLDivElement>(null)
   const tip = useRef<HTMLDivElement>(null)
   const content = useRef<HTMLDivElement>(null)
@@ -42,7 +50,7 @@ export function useTooltipLayer(group: TooltipGroup): { layer: ReactNode; bind: 
     const engine = new TooltipEngine(
       'liquid',
       { root: root.current!, tip: tip.current!, content: content.current!, path: path.current!, measure: measure.current! },
-      () => CONFIG, () => tools.current, (i) => els.current.get(i),
+      () => config.current, () => tools.current, (i) => els.current.get(i),
       (i) => {
         // An empty tooltip has no accessible name, so it stays hidden from assistive tech until one is showing.
         if (i >= 0) tip.current?.removeAttribute('aria-hidden'); else tip.current?.setAttribute('aria-hidden', 'true')
