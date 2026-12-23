@@ -148,7 +148,7 @@ Props marked **required** have no default. `motion` is available on every compon
 | `defaultOpen` | `boolean` |  |
 | `duration` | `number` | Liquid selection, in the Select's units. Default: its Soft preset. |
 | `elasticity` | `number` |  |
-| `motion` | `MotionMode` | `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. |
+| `motion` | `MotionMode` | `magma` (the default) or `standard`. In standard the hovered row gets a plain rounded bar that slides between rows, with no curvature, and the icons use their calm physics. Falls back to the nearest MotionProvider. |
 | `onExecute` | `((command: Command) => void)` | Called when a command is activated, with Enter or a click. |
 | `onOpenChange` | `((open: boolean) => void)` |  |
 | `open` | `boolean` |  |

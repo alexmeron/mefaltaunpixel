@@ -4,7 +4,10 @@ import type { WithNative } from '../_internal/props'
 
 /** The props of the component itself. `MagmaCommandPaletteProps` adds every attribute of the native `<div>`. */
 export interface MagmaCommandPaletteOwnProps {
-  /** `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. */
+  /**
+   * `magma` (the default) or `standard`. In standard the hovered row gets a plain rounded bar that slides between rows,
+   * with no curvature, and the icons use their calm physics. Falls back to the nearest MotionProvider.
+   */
   motion?: MotionMode
   commands: MagmaCommand[]
   labels: MagmaCommandPaletteLabels

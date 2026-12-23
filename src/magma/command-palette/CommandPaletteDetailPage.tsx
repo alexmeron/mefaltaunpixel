@@ -4,6 +4,7 @@ import { useLanguage } from '../../context/LanguageContext'
 import { getDetailCopy } from '../detail/copy'
 import { ComponentCode, ComponentDetailLayout, ComponentInspector, ComponentPlayground, InspectorGroup } from '../detail'
 import { MagmaCommandPalette, Slider, scope } from '../ui'
+import { SegmentedControl } from '../inspector'
 import type { MagmaCommand } from '../ui'
 import { IconTip } from '../slider/IconTip'
 import { commandPaletteText, paletteCommands, toggleSiteTheme } from './copy'
@@ -24,7 +25,7 @@ function CommandPaletteDetail() {
     if (c.icon === 'theme') toggleSiteTheme()
     setStatus(`${c.label} · ${c.icon === 'theme' ? t.applied : t.demo}`)
   }
-  const slider = (key: keyof PlaygroundProps, label: string, min: number, max: number, step: number, unit: string) => (
+  const slider = (key: 'duration' | 'stretch' | 'viscosity' | 'elasticity', label: string, min: number, max: number, step: number, unit: string) => (
     <Slider label={label} unit={unit} min={min} max={max} step={step} value={props[key]} onValueChange={(v) => patch({ [key]: v })} />
   )
 
@@ -40,12 +41,17 @@ function CommandPaletteDetail() {
           actions={<IconTip label={copied ? t.copied : t.copyConfig} onClick={() => copy(buildJson(props))}>{copied ? <Check /> : <Copy />}</IconTip>}
           inspector={
             <ComponentInspector title={getDetailCopy(language).inspector} onReset={() => { setProps(PLAYGROUND_DEFAULTS); setStatus(t.status) }}>
-              <InspectorGroup title={t.sections.liquid} defaultOpen>
-                {slider('duration', t.fields.duration, 80, 650, 10, 'ms')}
-                {slider('stretch', t.fields.stretch, 0, 60, 1, '%')}
-                {slider('viscosity', t.fields.viscosity, 0, 60, 1, '%')}
-                {slider('elasticity', t.fields.elasticity, 0, 40, 1, '%')}
+              <InspectorGroup title={t.sections.motion} defaultOpen>
+                <SegmentedControl label={t.fields.motion} options={(['magma', 'standard'] as const).map((m) => ({ value: m, label: t.motionNames[m] }))} value={props.motion} onChange={(motion) => patch({ motion })} />
               </InspectorGroup>
+              {props.motion === 'magma' && (
+                <InspectorGroup title={t.sections.liquid} defaultOpen>
+                  {slider('duration', t.fields.duration, 80, 650, 10, 'ms')}
+                  {slider('stretch', t.fields.stretch, 0, 60, 1, '%')}
+                  {slider('viscosity', t.fields.viscosity, 0, 60, 1, '%')}
+                  {slider('elasticity', t.fields.elasticity, 0, 40, 1, '%')}
+                </InspectorGroup>
+              )}
             </ComponentInspector>
           }
         >

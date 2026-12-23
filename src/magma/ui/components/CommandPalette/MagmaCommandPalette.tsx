@@ -16,21 +16,23 @@ const iconConfig = (id: MagmaCommand['icon']) => ICONS.find((c) => c[0] === id)!
 
 /**
  * Magma Command Palette: search, filter and run commands. The selection is ONE shared SVG shape driven by the
- * Select's liquid highlight engine, and every icon is a Magma Animated Icon.
+ * Select's liquid highlight engine, and every icon is a Magma Animated Icon. Standard motion swaps the liquid shape for a
+ * plain rounded bar that slides between rows, with no curvature.
  */
 export function MagmaCommandPalette(rawProps: MagmaCommandPaletteProps) {
   const { ref: forwardedRef, ...native } = rawProps
   const {  commands, labels, duration = D.duration, stretch = D.stretch, viscosity = D.viscosity, elasticity = D.elasticity,
   open, defaultOpen = true, onOpenChange, shortcut = false, onExecute, compact = false, className,
 } = useMotionProps('commandPalette', rawProps)
-  const iconPhysics = useMotionMode(rawProps.motion) === 'standard' ? standardPhysics : ICON_PHYSICS
+  const standard = useMotionMode(rawProps.motion) === 'standard'
+  const iconPhysics = standard ? standardPhysics : ICON_PHYSICS
   const uid = useId().replace(/:/g, '')
   const [isOpen, setOpen] = useControllable<boolean>(open, defaultOpen, onOpenChange)
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
 
   const input = useRef<HTMLInputElement>(null), openBtn = useRef<HTMLButtonElement>(null)
-  const results = useRef<HTMLDivElement>(null), hl = useRef<HTMLDivElement>(null), hlSvg = useRef<SVGSVGElement>(null), hlPath = useRef<SVGPathElement>(null)
+  const results = useRef<HTMLDivElement>(null), bar = useRef<HTMLDivElement>(null), hl = useRef<HTMLDivElement>(null), hlSvg = useRef<SVGSVGElement>(null), hlPath = useRef<SVGPathElement>(null)
   const rows = useRef<(HTMLButtonElement | null)[]>([]), icons = useRef<(SVGSVGElement | null)[]>([])
   const searchIcon = useRef<SVGSVGElement>(null)
   const states = useRef<Map<string, IconState>>(new Map())
@@ -59,10 +61,17 @@ export function MagmaCommandPalette(rawProps: MagmaCommandPaletteProps) {
   const play = useCallback((st: IconState | undefined) => { if (!st) return; activate(st, reducedMotion()); kick() }, [kick])
 
   // ---- Shared selection --------------------------------------------------------------------------------------
-  const paint = useCallback((y: number, h: number, p = 0, dir = 1) => {
+  const paint = useCallback((y: number, h: number, p = 0, dir = 1, still = false) => {
     sim.current.pos = [y, h, p]
+    const b = bar.current
+    if (standard && b) {
+      b.style.transition = still ? 'none' : ''
+      b.style.transform = `translateY(${y}px)`
+      b.style.height = `${h}px`
+      return
+    }
     if (hl.current && hlPath.current) hlPath.current.setAttribute('d', highlightPath(cfg.current.physics, hl.current.clientWidth, y, h, p, dir))
-  }, [])
+  }, [standard])
   const select = useCallback((index: number, instant = false) => {
     const list = rows.current.filter(Boolean) as HTMLButtonElement[]
     const box = results.current, shape = hl.current
@@ -75,10 +84,12 @@ export function MagmaCommandPalette(rawProps: MagmaCommandPaletteProps) {
     sim.current.cancel?.()
     shape.style.height = `${box.scrollHeight}px`
     hlSvg.current?.setAttribute('viewBox', `0 0 ${shape.clientWidth} ${box.scrollHeight}`)
-    if (instant || reducedMotion()) return paint(target, H)
+    if (instant || reducedMotion()) return paint(target, H, 0, 1, true)
+    // Standard: the bar glides by CSS transition; there is no shape to tween.
+    if (standard) return paint(target, H)
     const [y, h, p] = sim.current.pos
     sim.current.cancel = tween(cfg.current.duration, (t) => paint(...geometry(cfg.current.physics, t, y, h, target, H, p)))
-  }, [paint])
+  }, [paint, standard])
 
   // A new list of rows: fresh icons, selection back on the first row, rows rising in.
   const listKey = filtered.map((c) => c.id).join('|')
@@ -172,7 +183,9 @@ export function MagmaCommandPalette(rawProps: MagmaCommandPaletteProps) {
         </div>
         <div ref={results} className={styles.results} id={`${uid}-list`} role="listbox" aria-label={labels.placeholder}>
           <div ref={hl} className={styles.highlight} hidden={!filtered.length} aria-hidden="true">
-            <svg ref={hlSvg} preserveAspectRatio="none"><path ref={hlPath} /></svg>
+            {standard
+              ? <div ref={bar} className={styles.bar} />
+              : <svg ref={hlSvg} preserveAspectRatio="none"><path ref={hlPath} /></svg>}
           </div>
           {filtered.map((c, i) => {
             const heading = c.group !== (i > 0 ? filtered[i - 1]!.group : '') ? c.group : null

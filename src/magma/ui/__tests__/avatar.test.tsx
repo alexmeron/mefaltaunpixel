@@ -33,3 +33,18 @@ describe('Avatar: standard motion', () => {
     expect(screen.queryByRole('img') ?? document.body).toBeTruthy()
   })
 })
+
+describe('CommandPalette: standard motion', () => {
+  it('uses a plain bar instead of the liquid SVG shape', async () => {
+    const { CommandPalette } = await import('..')
+    const commands = [{ id: 'a', icon: 'search', label: 'Alpha', group: '' }, { id: 'b', icon: 'copy', label: 'Beta', group: '' }] as const
+    const labels = { placeholder: 'Search', empty: 'None', navigate: 'Nav', select: 'Sel', close: 'Close', open: 'Open' }
+    for (const motion of ['magma', 'standard'] as const) {
+      const { container, unmount } = render(<CommandPalette commands={[...commands]} labels={labels} motion={motion} />)
+      const hl = container.querySelector('[class*="highlight"]')!
+      expect(!!hl.querySelector('svg')).toBe(motion === 'magma')
+      expect(!!hl.querySelector('[class*="bar"]')).toBe(motion === 'standard')
+      unmount()
+    }
+  })
+})

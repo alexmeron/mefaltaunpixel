@@ -13,6 +13,7 @@ First release.
   pass (also with Dialog, Drawer, Toast and CommandPalette open).
 - Avatar and AvatarGroup honour `motion="standard"`: a plain hover that only grows the face under the pointer (no pushing of neighbours),
   a tooltip that does not deform, an opacity-only fade between people and no pop on the status dot.
+- CommandPalette honours `motion="standard"`: the hovered row gets a plain rounded bar that slides between rows, with no curvature.
 
 ### Changed
 - The unprefixed names are the API (`Input`, `Dialog`, `LiquidSelect`, `ToastProvider`, `useToast`, `InputProps`…). The `Magma*` names

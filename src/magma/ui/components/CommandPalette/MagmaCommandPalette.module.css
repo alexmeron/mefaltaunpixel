@@ -21,6 +21,9 @@
 .highlight[hidden] { display: none; }
 .highlight svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .highlight path { fill: var(--color-surface-strong); }
+/* Standard motion: a plain rounded bar instead of the liquid shape. */
+.bar { position: absolute; inset: 0 0 auto; height: 40px; background: var(--color-surface-strong); border-radius: var(--radius-lg); transition: transform var(--duration-fast) var(--ease-out), height var(--duration-fast) var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
 
 .heading { position: relative; z-index: 1; margin: var(--spacing-12) var(--spacing-12) var(--spacing-6); font-size: var(--mg-text-xs); font-weight: 500; color: var(--color-text-secondary); }
 .cmd {

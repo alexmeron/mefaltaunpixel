@@ -1,12 +1,14 @@
-import { COMMAND_PALETTE_DEFAULTS as D } from '../ui'
+import { COMMAND_PALETTE_DEFAULTS as D, type MotionMode } from '../ui'
 
-export interface PlaygroundProps { duration: number; stretch: number; viscosity: number; elasticity: number }
+export interface PlaygroundProps { motion: MotionMode; duration: number; stretch: number; viscosity: number; elasticity: number }
 
-export const PLAYGROUND_DEFAULTS: PlaygroundProps = { duration: D.duration, stretch: D.stretch, viscosity: D.viscosity, elasticity: D.elasticity }
+export const PLAYGROUND_DEFAULTS: PlaygroundProps = { motion: 'magma', duration: D.duration, stretch: D.stretch, viscosity: D.viscosity, elasticity: D.elasticity }
 
 /** React code for the current playground. Only what differs from the Soft preset is written. */
 export function buildSnippet(p: PlaygroundProps) {
-  const changed = (Object.keys(p) as (keyof PlaygroundProps)[]).filter((k) => p[k] !== PLAYGROUND_DEFAULTS[k]).map((k) => `  ${k}={${p[k]}}`)
+  // The liquid values mean nothing in standard motion, so they are not written there.
+  const relevant = (Object.keys(p) as (keyof PlaygroundProps)[]).filter((k) => k === 'motion' || p.motion === 'magma')
+  const changed = relevant.filter((k) => p[k] !== PLAYGROUND_DEFAULTS[k]).map((k) => k === 'motion' ? `  motion="${p.motion}"` : `  ${k}={${p[k]}}`)
   return [
     `import { MagmaCommandPalette } from './components/MagmaCommandPalette'`,
     ``,
