@@ -35,6 +35,7 @@ function CheckboxDetail() {
   const patch = (next: Partial<PlaygroundProps>) => setProps((p) => ({ ...p, ...next }))
   const setPhys = <K extends keyof CheckboxPhysics>(key: K) => (value: CheckboxPhysics[K]) => setPhysics((p) => ({ ...p, [key]: value }))
   const matched = matchCheckboxPreset(physics)
+  const standard = props.motion === 'standard'
   const reset = () => { setProps(PLAYGROUND_DEFAULTS); setPhysics(PHYSICS_DEFAULTS); setResetKey((k) => k + 1) }
   const copy = (text: string) => navigator.clipboard?.writeText(text).then(() => { setCopied(true); window.setTimeout(() => setCopied(false), 1600) })
 
@@ -54,8 +55,11 @@ function CheckboxDetail() {
                 <SegmentedControl label={t.fields.size} options={SIZES.map((s) => ({ value: s, label: s === 'sm' ? 'S' : s === 'md' ? 'M' : s === 'lg' ? 'L' : 'XL' }))} value={props.size} onChange={(size) => patch({ size })} />
                 <SelectControl label={t.fields.shape} options={SHAPES.map((s) => ({ value: s, label: t.shapes[s] }))} value={props.shape} onChange={(shape) => patch({ shape })} />
                 <ToggleControl label={t.fields.disabled} checked={props.disabled} onChange={(disabled) => patch({ disabled })} />
+                <ToggleControl label={t.accent} checked={props.accent} onChange={(accent) => patch({ accent })} />
+                <SegmentedControl label={t.fields.motion} options={(['magma', 'standard'] as const).map((m) => ({ value: m, label: t.motionNames[m] }))} value={props.motion} onChange={(motion) => patch({ motion })} />
               </InspectorGroup>
 
+              {!standard && <>
               <InspectorGroup title={t.sections.liquid} defaultOpen>
                 <SelectControl
                   customLabel={t.custom} label={t.preset}
@@ -73,13 +77,13 @@ function CheckboxDetail() {
                 <Slider label={t.liquidProps.elasticity} unit="%" min={0} max={100} step={1} value={physics.elasticity} onValueChange={setPhys('elasticity')} />
                 <Slider label={t.liquidProps.amplitude} unit="%" min={0} max={100} step={1} value={physics.amplitude} onValueChange={setPhys('amplitude')} />
                 <Slider label={t.liquidProps.pressure} unit="%" min={0} max={100} step={1} value={physics.pressure} onValueChange={setPhys('pressure')} />
-                <ToggleControl label={t.accent} checked={props.accent} onChange={(accent) => patch({ accent })} />
               </InspectorGroup>
+              </>}
             </ComponentInspector>
           }
         >
           <div className={styles.box} key={resetKey}>
-            {t.items.map((label, i) => <Checkbox key={label} label={label} defaultChecked={i === 0} {...physics} size={props.size} shape={props.shape} disabled={props.disabled} accent={props.accent} />)}
+            {t.items.map((label, i) => <Checkbox key={label} label={label} defaultChecked={i === 0} motion={props.motion} {...(standard ? {} : physics)} size={props.size} shape={props.shape} disabled={props.disabled} accent={props.accent} />)}
           </div>
         </ComponentPlayground>
       }

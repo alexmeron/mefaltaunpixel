@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useLanguage } from '../../context/LanguageContext'
 import { ComponentCode, ComponentDetailLayout, ComponentInspector, ComponentPlayground, ComponentVariants, InspectorGroup } from '../detail'
 import { getDetailCopy } from '../detail/copy'
-import { SelectControl, ToggleControl } from '../inspector'
+import { SegmentedControl, SelectControl, ToggleControl } from '../inspector'
 import { TextField } from '../slider/Fields'
 import { IconTip } from '../slider/IconTip'
 import styles from '../slider/SliderDetail.module.css'
@@ -12,7 +12,7 @@ import type { SwitchHandle, SwitchPresetId, SwitchSize } from '../ui'
 import { getCopy } from './copy'
 import { buildJson, buildSnippet, type SwitchMotionConfig, type SwitchPlayground } from './snippet'
 
-const INITIAL_PLAYGROUND: SwitchPlayground = { size: 'lg', label: '', checked: false, disabled: false, accent: true }
+const INITIAL_PLAYGROUND: SwitchPlayground = { size: 'lg', label: '', checked: false, disabled: false, accent: true, motion: 'magma' }
 const INITIAL_MOTION: SwitchMotionConfig = { ...SWITCH_PRESETS.magma }
 const SIZES: SwitchSize[] = ['sm', 'md', 'lg', 'xl']
 
@@ -38,6 +38,7 @@ const SwitchDetail = () => {
   const patch = (next: Partial<SwitchPlayground>) => setProps((p) => ({ ...p, ...next }))
   const setMotionKey = (k: keyof SwitchMotionConfig) => (v: number) => setMotion((m) => ({ ...m, [k]: v }))
   const matched = matchPreset(motion)
+  const standard = props.motion === 'standard'
 
   // Real simulation values, written straight to the DOM: the switch itself never re-renders per frame.
   const onLiquidUpdate = useCallback(({ velocity, curvature }: { velocity: number; curvature: number }) => {
@@ -111,7 +112,10 @@ const SwitchDetail = () => {
                 <ToggleControl label={t.fields.checked} checked={props.checked} onChange={(checked) => patch({ checked })} />
                 <ToggleControl label={t.fields.disabled} checked={props.disabled} onChange={(disabled) => patch({ disabled })} />
                 <ToggleControl label={t.fields.accent} checked={props.accent} onChange={(accent) => patch({ accent })} />
+                <SegmentedControl label={t.fields.motion} options={(['magma', 'standard'] as const).map((m) => ({ value: m, label: t.motionNames[m] }))} value={props.motion} onChange={(m) => { patch({ motion: m }); setPlaying(false); setPreview(0) }} />
               </InspectorGroup>
+
+              {!standard && <>
 
               <InspectorGroup title={t.sections.liquid} defaultOpen>
                 <SelectControl
@@ -140,6 +144,7 @@ const SwitchDetail = () => {
                 <Slider label={t.motion.tension} min={0} max={100} step={1} value={motion.tension} onValueChange={setMotionKey('tension')} />
                 <Slider label={t.motion.asymmetry} min={0} max={100} step={1} value={motion.asymmetry} onValueChange={setMotionKey('asymmetry')} />
               </InspectorGroup>
+              </>}
             </ComponentInspector>
           }
         >
@@ -154,10 +159,11 @@ const SwitchDetail = () => {
               onCheckedChange={(checked) => { patch({ checked }) }}
               disabled={props.disabled}
               accent={props.accent}
-              timeScale={slow ? 0.3 : 1}
+              motion={props.motion}
+              timeScale={slow && !standard ? 0.3 : 1}
               onLiquidUpdate={onLiquidUpdate}
               controlRef={handle}
-              {...motion}
+              {...(standard ? {} : motion)}
             />
           </div>
         </ComponentPlayground>
