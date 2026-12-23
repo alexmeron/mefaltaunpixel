@@ -24,6 +24,16 @@ window.requestAnimationFrame = (cb) => window.setTimeout(() => cb(performance.no
 window.cancelAnimationFrame = (id) => window.clearTimeout(id)
 Element.prototype.animate = vi.fn(() => ({ cancel() {}, finish() {}, onfinish: null, finished: Promise.resolve() })) as never
 Element.prototype.getAnimations = () => []
+// motion builds `new Animation(new KeyframeEffect(...))` for some transforms, and jsdom has neither class.
+class KeyframeEffectStub { target: unknown; keyframes: unknown; options: unknown; constructor(target: unknown, keyframes: unknown, options: unknown) { this.target = target; this.keyframes = keyframes; this.options = options } }
+class AnimationStub {
+  effect: unknown; startTime: number | null = null; currentTime: number | null = 0; playbackRate = 1; playState = 'idle'; onfinish: null | (() => void) = null
+  finished = Promise.resolve(this); ready = Promise.resolve(this)
+  constructor(effect?: unknown) { this.effect = effect }
+  play() {} pause() {} cancel() {} finish() {} commitStyles() {} updatePlaybackRate() {}
+  addEventListener() {} removeEventListener() {}
+}
+Object.assign(window, { KeyframeEffect: KeyframeEffectStub, Animation: AnimationStub })
 ;(SVGElement.prototype as unknown as { getTotalLength: () => number }).getTotalLength = () => 100
 ;(SVGElement.prototype as unknown as { getBBox: () => DOMRect }).getBBox = () => ({ x: 0, y: 0, width: 0, height: 0 }) as DOMRect
 
