@@ -1,4 +1,3 @@
-/* eslint-disable react-refresh/only-export-components */
 import { lazy, type ComponentType } from 'react';
 import { stripLanguage } from './i18n';
 

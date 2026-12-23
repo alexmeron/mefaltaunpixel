@@ -16,7 +16,6 @@ const CONTENT = {
       "Él es <strong>Bronx</strong>, mi compañero de vida y una de mis mayores fuentes de inspiración desde hace más de 16 años. En todo este tiempo, hemos vivido aventuras recorriendo miles de kilómetros y explorando rincones increíbles. Esta es la parte más personal de la historia... y a poder disfrutar de todo esto, le llamo suerte."
     ],
     booksTitle: "Biblioteca de diseño",
-    playlistTitle: "Mi Banda Sonora",
     books: [
       { title: "La psicología de los objetos cotidianos", author: "Don Norman", tag: "UX / Psicología" },
       { title: "Experiencia de usuario: Principios y métodos", author: "Yusef Hassan Montero", tag: "UX" },
@@ -42,7 +41,6 @@ const CONTENT = {
       "He is <strong>Bronx</strong>, my life companion and one of my greatest sources of inspiration for over 16 years. In all this time, we have lived adventures traveling thousands of kilometers and exploring incredible corners. This is the most personal part of the story... and being able to enjoy all this, I call luck."
     ],
     booksTitle: "Design Library",
-    playlistTitle: "My Soundtrack",
     books: [
       { title: "The design of everyday things", author: "Don Norman", tag: "UX / Psychology" },
       { title: "Experiencia de usuario: Principios y métodos", author: "Yusef Hassan Montero", tag: "UX" },
@@ -144,30 +142,6 @@ export const About = () => {
                   ))}
                 </tbody>
               </table>
-            </div>
-          </motion.div>
-
-          {/* Spotify Playlist */}
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className={styles['about-extra-section']}
-            style={{ marginTop: '80px' }}
-          >
-            <h3 className={styles['section-title-small']}>{content.playlistTitle}</h3>
-            <div className={styles['spotify-embed-wrapper']}>
-              <iframe 
-                style={{ borderRadius: '12px' }} 
-                src="https://open.spotify.com/embed/playlist/4devtnWp35zEtCzx25BByX?utm_source=generator&theme=0" 
-                width="100%" 
-                height="452" 
-                frameBorder="0" 
-                allowFullScreen={false} 
-                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-                loading="lazy"
-              ></iframe>
             </div>
           </motion.div>
         </div>

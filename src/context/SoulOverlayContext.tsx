@@ -33,6 +33,7 @@ export const SoulOverlayProvider: React.FC<{ children: React.ReactNode }> = ({ c
   );
 };
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useSoulOverlay = () => {
   const ctx = useContext(SoulOverlayContext);
   if (!ctx) throw new Error('useSoulOverlay must be used inside SoulOverlayProvider');

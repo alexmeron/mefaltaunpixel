@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState } from 'react';
 import { ArrowRight, ArrowUp, ArrowDown, ArrowLeft } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { fireConfetti } from '../utils/confetti';

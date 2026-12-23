@@ -68,7 +68,7 @@ a.arrow:hover { background: var(--mg-hover); }
 .pre[data-open] { max-height: 1200px; -webkit-mask-image: none; mask-image: none; }
 .pre code { font-family: inherit; }
 .tComment { color: var(--color-text-secondary); font-style: italic; }
-.tString, .tNumber { color: var(--mg-accent); }
+.tString, .tNumber { color: color-mix(in srgb, var(--mg-accent) 60%, var(--color-text-primary)); }
 .tKeyword { color: var(--color-text-secondary); }
 .tTag { font-weight: 600; }
 .tProp { color: var(--color-text-secondary); }

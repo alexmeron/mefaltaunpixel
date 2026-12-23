@@ -6,7 +6,7 @@
 .metrics dt { font-size: var(--mg-text-xs); letter-spacing: var(--mg-tracking-caps); text-transform: uppercase; color: var(--color-text-secondary); }
 .metrics dd { margin: 0; font-size: var(--mg-text-md); font-weight: var(--font-weight-regular); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 .metrics dd span { display: inline-block; min-width: 3ch; text-align: right; }
-.metrics small { font-size: var(--mg-text-xs); font-weight: var(--font-weight-regular); color: var(--color-text-secondary); opacity: 0.7; }
+.metrics small { font-size: var(--mg-text-xs); font-weight: var(--font-weight-regular); color: var(--color-text-secondary); }
 
 .field { width: 120px; height: 38px; padding: 0 8px; font: inherit; font-size: var(--mg-text-md); text-align: right; font-variant-numeric: tabular-nums; color: var(--color-text-primary); background: var(--color-surface-neutral); border: 0; border-radius: var(--radius-md); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-subtle); transition: box-shadow 140ms var(--ease-out); }
 .field:hover { box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-default); }

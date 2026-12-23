@@ -18,12 +18,6 @@ const LegacyProjectRedirect = () => {
   return <Navigate to={localize(`/project/${id || ''}`)} replace />;
 };
 
-const LegacyArticleRedirect = () => {
-  const { id } = useParams();
-  const { localize } = useLanguage();
-  return <Navigate to={localize(`/articles/${id || ''}`)} replace />;
-};
-
 const AppContent = () => {
   const { isOpen, closeOverlay, initialQuery, overlayId } = useSoulOverlay();
   const location = useLocation();
@@ -38,6 +32,8 @@ const AppContent = () => {
     if (isOpen) {
       closeOverlay();
     }
+    // Intentionally runs only on route change; isOpen/closeOverlay are read at that moment.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pagePath]);
 
   return (

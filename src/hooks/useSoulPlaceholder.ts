@@ -47,19 +47,21 @@ export const useSoulPlaceholder = (input: string = '') => {
 
   const EXAMPLES = language === 'es' ? EXAMPLES_ES : EXAMPLES_EN;
 
-  useEffect(() => {
-    // Reset on language change
+  // Reset the typing animation on language change / when the user types (adjust state during render)
+  const [prevLanguage, setPrevLanguage] = useState(language);
+  if (prevLanguage !== language) {
+    setPrevLanguage(language);
     setDisplayedPlaceholder("");
     setPlaceholderIndex(0);
     setCharIndex(0);
-  }, [language]);
+  }
+  if (input && (displayedPlaceholder !== "" || charIndex !== 0)) {
+    setDisplayedPlaceholder("");
+    setCharIndex(0);
+  }
 
   useEffect(() => {
-    if (input) {
-      setDisplayedPlaceholder("");
-      setCharIndex(0);
-      return;
-    }
+    if (input) return;
 
     const currentFullText = EXAMPLES[placeholderIndex];
 

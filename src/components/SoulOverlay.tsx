@@ -72,6 +72,9 @@ const buildResponse = (messageText: string, lang?: string): string => {
 };
 
 /* ─── Soul Right Drawer Component ─── */
+let messageSeq = 0;
+const nextMessageId = (role: string) => `${role}-${Date.now()}-${++messageSeq}`;
+
 export const SoulOverlay = ({
   initialQuery,
   onClose,
@@ -86,7 +89,7 @@ export const SoulOverlay = ({
     if (trimmedInitial) {
       return [
         {
-          id: `user-${Date.now()}`,
+          id: nextMessageId('user'),
           role: 'user',
           content: trimmedInitial,
         },
@@ -163,7 +166,7 @@ export const SoulOverlay = ({
       if (!isMounted) return;
       const response = buildResponse(trimmedInitial, language);
       const assistantMessage: Message = {
-        id: `assistant-${Date.now()}`,
+        id: nextMessageId('assistant'),
         role: 'assistant',
         content: response,
       };
@@ -195,7 +198,7 @@ export const SoulOverlay = ({
     if (!messageText.trim()) return;
 
     const userMessage: Message = {
-      id: `user-${Date.now()}`,
+      id: nextMessageId('user'),
       role: 'user',
       content: messageText.trim(),
     };
@@ -206,7 +209,7 @@ export const SoulOverlay = ({
     setTimeout(() => {
       const response = buildResponse(messageText.trim(), language);
       const assistantMessage: Message = {
-        id: `assistant-${Date.now()}`,
+        id: nextMessageId('assistant'),
         role: 'assistant',
         content: response,
       };

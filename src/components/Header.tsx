@@ -1,6 +1,6 @@
 import React from 'react';
-import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
-import { Sun, Moon, Menu, X, Linkedin, Figma, Dribbble, Mail } from 'lucide-react';
+import { Link, NavLink } from 'react-router-dom';
+import { Sun, Moon, X, Linkedin, Figma, Dribbble, Mail } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useSoulOverlay } from '../context/SoulOverlayContext';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -19,8 +19,6 @@ const LogoIcon = () => (
 );
 
 export const Header = () => {
-  const navigate = useNavigate();
-  const location = useLocation();
   const { language, setLanguage, localize, t } = useLanguage();
   const { isOpen: isOverlayOpen, closeOverlay } = useSoulOverlay();
 
@@ -93,7 +91,6 @@ export const Header = () => {
           {/* Desktop Nav */}
           <nav className={`${styles['nav-center']} ${styles['desktop-only']}`}>
             <ul className={styles['nav-links']}>
-              <li><NavLink to={localize('/')} end className={({isActive}) => isActive ? styles['nav-active'] : ''}>{t('nav_hello')}</NavLink></li>
               <li><NavLink to={localize('/projects')} className={({isActive}) => isActive ? styles['nav-active'] : ''}>{t('nav_projects')}</NavLink></li>
               <li><NavLink to={localize('/resources')} className={({isActive}) => isActive ? styles['nav-active'] : ''}>{t('nav_resources')}</NavLink></li>
               <li><NavLink to={localize('/about')} className={({isActive}) => isActive ? styles['nav-active'] : ''}>{t('nav_about')}</NavLink></li>
@@ -104,15 +101,6 @@ export const Header = () => {
           <div className="header-actions">
             <div className={`${styles['header-actions-group']} ${styles['desktop-only']}`}>
               <a 
-                href="https://dribbble.com/mefaltaunpixel" 
-                target="_blank" 
-                rel="noreferrer" 
-                className={styles['header-social-link']} 
-                aria-label="Dribbble"
-              >
-                <Dribbble size={20} />
-              </a>
-              <a 
                 href="https://www.linkedin.com/in/alexsalmeron/" 
                 target="_blank" 
                 rel="noreferrer" 
@@ -120,15 +108,6 @@ export const Header = () => {
                 aria-label="LinkedIn"
               >
                 <Linkedin size={20} />
-              </a>
-              <a 
-                href="https://www.figma.com/@mefaltaunpixel/" 
-                target="_blank" 
-                rel="noreferrer" 
-                className={styles['header-social-link']} 
-                aria-label="Figma"
-              >
-                <Figma size={20} />
               </a>
               <a 
                 href="#contact"
@@ -197,7 +176,6 @@ export const Header = () => {
           >
             <div className={styles['mobile-menu-content']}>
               <nav className={styles['mobile-nav']}>
-                <NavLink to={localize('/')} end onClick={() => setIsMenuOpen(false)}>{t('nav_hello')}</NavLink>
                 <NavLink to={localize('/projects')} onClick={() => setIsMenuOpen(false)}>{t('nav_projects')}</NavLink>
                 <NavLink to={localize('/resources')} onClick={() => setIsMenuOpen(false)}>{t('nav_resources')}</NavLink>
                 <NavLink to={localize('/about')} onClick={() => setIsMenuOpen(false)}>{t('nav_about')}</NavLink>

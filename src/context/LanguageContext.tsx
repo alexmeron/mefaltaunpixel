@@ -37,7 +37,6 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const translations: Record<Language, Record<string, string>> = {
     es: {
-      nav_hello: "Hola",
       nav_projects: "Proyectos",
       nav_about: "Sobre mí",
       nav_resources: "Recursos",
@@ -105,7 +104,6 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       articles_read_more: "Leer más"
     },
     en: {
-      nav_hello: "Hello",
       nav_projects: "Projects",
       nav_about: "About",
       nav_resources: "Resources",
@@ -189,6 +187,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   );
 };
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useLanguage = () => {
   const context = useContext(LanguageContext);
   if (!context) throw new Error('useLanguage must be used within LanguageProvider');

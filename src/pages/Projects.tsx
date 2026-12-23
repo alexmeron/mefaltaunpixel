@@ -1,6 +1,6 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Dribbble, ArrowUpRight, Lock } from 'lucide-react';
+import { Lock } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { CellaAccessModal } from '../components/CellaAccessModal';
 import { CardVideo } from '../components/CardVideo';
@@ -20,7 +20,6 @@ interface ProjectItem {
   imageWebp?: string;
   href?: string;
   isPlaceholder?: boolean;
-  isDribbble?: boolean;
   isLocked?: boolean;
   /** A live cover instead of an image. */
   cover?: 'magma';
@@ -55,24 +54,6 @@ export const Projects = () => {
       descEn: 'A React component library with liquid physics: Switch, Slider, Tabs and more. Semantic tokens, Base UI accessibility and an interactive configurator for each component.',
       href: '/projects/magma',
       cover: 'magma',
-    },
-    {
-      id: 'dribbble',
-      title: 'Dribbble',
-      descEs: 'Exploraciones visuales, prototipos interactivos y conceptos de diseño de producto.',
-      descEn: 'Visual explorations, interactive prototypes, and product design concepts.',
-      imageSrc: '/dribbble-shots/shot-7-table-order-list-light.webp',
-      imageWebp: '/dribbble-shots/shot-7-table-order-list-light.webp',
-      href: '/project/dribbble',
-      isPlaceholder: false,
-    },
-    {
-      id: 'cella-medical',
-      title: 'Cella Medical Solutions',
-      descEs: 'Investigación UX y evolución del sistema de diseño para herramientas de planificación quirúrgica 3D guiadas por IA. Actualmente en desarrollo.',
-      descEn: 'UX research and design system evolution for AI-guided 3D surgical planning tools. Currently in progress.',
-      isPlaceholder: true,
-      isLocked: true,
     }
   ];
 
