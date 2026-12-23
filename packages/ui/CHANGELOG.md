@@ -13,6 +13,7 @@ First release.
   pass (also with Dialog, Drawer, Toast and CommandPalette open).
 - Avatar and AvatarGroup honour `motion="standard"`: a plain hover that only grows the face under the pointer (no pushing of neighbours),
   a tooltip that does not deform, an opacity-only fade between people and no pop on the status dot.
+- Rating, Progress, Switch and Checkbox playgrounds on the site have a Liquid / Standard selector, like the components.
 - CommandPalette honours `motion="standard"`: the hovered row gets a plain rounded bar that slides between rows, with no curvature.
 
 ### Changed
@@ -22,8 +23,15 @@ First release.
   It used to be `'liquid' | 'compact'`, which mixed the kind with the motion. How the complete list moves is the `motion` prop, like every
   other component: `magma` (liquid, the default) or `standard`. The compact counter has no liquid motion and is the same in both.
 - `useControllable` returns a setter with a stable identity.
+- Tabs: the `segmented` variant is now called `standard` (`'pill' | 'standard' | 'underline'`).
+- Input: the focus border is neutral grey by default. It used the brand colour, which read as an error. The brand colour stays with `accent`.
+
+### Removed
+- Rating: the `elastic` variant. `variant` is `'liquid' | 'flow'`. The `elasticity` prop stays: both variants use it.
 
 ### Fixed
+- Pagination: reaching the first or last page from Previous or Next no longer drops the keyboard focus on the page; it moves to the
+  selected page (complete) or the button that is still enabled (compact).
 - Dialog and Drawer replayed their opening animation every time their parent re-rendered, and a `close()` from the footer was ignored
   while that happened. The Drawer slide-in restarted as well.
 - Tooltip, TooltipLayer (used by AvatarGroup), DataTable and CommandPalette had markup that failed axe: an unnamed `role="tooltip"`,

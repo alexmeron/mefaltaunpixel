@@ -85,8 +85,8 @@ The bundle is tree-shakeable: importing only `Button` adds about 29 kB minified 
 
 ## Compatibility
 
-React 19. Developed and tested against `@base-ui/react` 1.9, `motion` 15 and `lucide-react` 0.577; the wider peer ranges in
-`package.json` (`motion >=12`, `lucide-react >=0.400`) are not tested.
+React 19. Developed against `@base-ui/react` 1.9, `motion` 15 and `lucide-react` 0.577. The full test suite and the type check also
+pass at the lower ends of the peer ranges, `motion` 12.0.0 and `lucide-react` 0.400.0. Versions above those were not run.
 
 ## Versioning
 

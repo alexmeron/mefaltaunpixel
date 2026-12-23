@@ -516,7 +516,7 @@ Props marked **required** have no default. `motion` is available on every compon
 | `elasticity` | `number` | 0-100. Overshoot when it lands. |
 | `frequency` | `number` | 0.2-2.5. Wave frequency (underline). |
 | `motion` | `MotionMode` | `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. |
-| `neck` | `number` | 5-100. Thickness of the neck (pill and segmented). |
+| `neck` | `number` | 5-100. Thickness of the neck (pill and standard). |
 | `onValueChange` | `((value: string, previous: string) => void)` |  |
 | `preset` | `TabsPresetId` | Starting point of the motion; individual parameters override it. |
 | `release` | `number` | 0-100. How freely the rear lets go. |
