@@ -1,5 +1,5 @@
 /* Neutral by default: hover and focus use the Magma tokens. Orange only exists with `accent`. */
-.field { --h: 40px; --r: var(--radius-md); --size: var(--mg-text-lg); --focus: var(--color-border-focus); --ok: var(--color-icon-success); position: relative; width: 100%; font-family: var(--font-sans); letter-spacing: -0.01em; }
+.field { --h: 40px; --r: var(--radius-md); --size: var(--mg-text-lg); --focus: var(--color-border-control-hover); --ok: var(--color-icon-success); position: relative; width: 100%; font-family: var(--font-sans); letter-spacing: -0.01em; }
 .accent { --focus: var(--color-brand-600); }
 .sm { --h: 32px; --r: var(--radius-sm); --size: var(--mg-text-md); }
 .lg { --h: 48px; --size: var(--mg-text-xl); }
