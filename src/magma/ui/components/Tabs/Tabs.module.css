@@ -15,7 +15,7 @@
 }
 .track[data-accent] { --tabs-ink: var(--tabs-accent, var(--color-brand-600)); --tabs-on-ink: var(--color-text-on-brand); }
 :global([data-mg-theme='light']) .track[data-accent] { --tabs-accent: var(--color-brand-700); --tabs-on-ink: var(--color-white); }
-.track[data-variant='segmented'] { background: var(--tabs-track); border-radius: var(--radius-2xl); }
+.track[data-variant='standard'] { background: var(--tabs-track); border-radius: var(--radius-2xl); }
 
 .tab, .copy {
   padding: var(--spacing-12) clamp(var(--spacing-12), 3vw, var(--spacing-20));

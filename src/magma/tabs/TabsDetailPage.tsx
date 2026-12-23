@@ -12,7 +12,7 @@ import { MagmaSound } from './MagmaSound'
 import soundStyles from './TabsDetail.module.css'
 import { buildJson, buildSnippet, type TabsPlayground } from './snippet'
 
-const VARIANTS: TabsVariant[] = ['pill', 'segmented', 'underline']
+const VARIANTS: TabsVariant[] = ['pill', 'standard', 'underline']
 const INITIAL: TabsPlayground = { variant: 'pill', accent: false }
 /** Slider ranges of the reference's controls. */
 const RANGES: { key: keyof TabsParams; unit: string; min: number; max: number; step: number; only?: 'wave' | 'neck' }[] = [

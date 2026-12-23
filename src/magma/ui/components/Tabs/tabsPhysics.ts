@@ -3,7 +3,7 @@
  * same formulas, same constants, same curves. Nothing here touches the DOM.
  */
 
-export type TabsVariant = 'pill' | 'segmented' | 'underline'
+export type TabsVariant = 'pill' | 'standard' | 'underline'
 
 export interface TabsParams {
   /** Milliseconds. */
@@ -14,7 +14,7 @@ export interface TabsParams {
   residue: number
   /** 0-100. How freely the rear lets go. */
   release: number
-  /** 5-100. Thickness of the neck (pill and segmented). */
+  /** 5-100. Thickness of the neck (pill and standard). */
   neck: number
   /** 0-100. Overshoot when it lands. */
   elasticity: number
@@ -46,7 +46,7 @@ export type TabsPresetId = 'silk' | 'magma'
 /** Silk and Magma, per variant, as in the reference. */
 export const TABS_PRESETS: Record<TabsVariant, Record<TabsPresetId, TabsParams>> = {
   pill: { silk: row([330, 15, 12, 35, 34, 10, 3, 0.8, 0.85]), magma: row([480, 32, 32, 52, 17, 18, 3, 0.8, 0.85]) },
-  segmented: { silk: row([250, 10, 12, 30, 65, 8, 3, 0.8, 0.85]), magma: row([350, 28, 27, 42, 58, 20, 3, 0.8, 0.85]) },
+  standard: { silk: row([250, 10, 12, 30, 65, 8, 3, 0.8, 0.85]), magma: row([350, 28, 27, 42, 58, 20, 3, 0.8, 0.85]) },
   underline: { silk: row([290, 10, 10, 30, 35, 6, 1.5, 0.6, 0.95]), magma: row([380, 18, 20, 50, 24, 12, 3, 0.8, 0.85]) },
 }
 
@@ -81,7 +81,7 @@ export function indicatorPath(variant: TabsVariant, cfg: TabsParams, shape: Tabs
     }
     return d
   }
-  const seg = variant === 'segmented'
+  const seg = variant === 'standard'
   const power = clamp(p)
   const liquid = (power * cfg.release) / 100
   const a = seg ? h - power * 0.75 - liquid * 1.6 : h * (1 - power * (0.76 - (0.58 * cfg.residue) / 100))
@@ -118,7 +118,7 @@ export function indicatorFrame(variant: TabsVariant, cfg: TabsTuning, src: TabsS
   const t = clamp(raw)
   let l: number, r: number, p: number, phase = 0
   const spring = Math.sin(t * Math.PI * 2.7) * Math.sin(t * Math.PI) * cfg.elasticity * 0.105 * travel
-  if (variant === 'segmented') {
+  if (variant === 'standard') {
     const ease = 1 - (1 - t) ** 3.55
     const wave = Math.sin(Math.PI * t ** 0.73) * (1 - t) ** 0.48 * travel
     const extra = cfg.residue * wave

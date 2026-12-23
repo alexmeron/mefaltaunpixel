@@ -5,7 +5,7 @@ import type { TabsParams, TabsVariant } from '../ui'
 
 const VARIANTS = [
   { value: 'pill', label: 'Pill' },
-  { value: 'segmented', label: 'Segmented' },
+  { value: 'standard', label: 'Standard' },
   { value: 'underline', label: 'Underline' },
 ] as const
 const ITEMS = ['Overview', 'Activity', 'Settings', 'More'].map((label, i) => ({ value: String(i), label }))
