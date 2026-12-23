@@ -195,12 +195,17 @@ describe('Ways in to Soul', () => {
     expect(corner('/es/projects').className).not.toMatch(/hidden/);
   });
 
-  it('shows its tooltip by itself: on the home with the scroll, elsewhere after 12 seconds, and repeats until there is a conversation', () => {
-    vi.useFakeTimers();
-    try {
-      const page = () => render(<MemoryRouter initialEntries={['/es/projects']}><LanguageProvider><SoulOverlayProvider><SoulButton /></SoulOverlayProvider></LanguageProvider></MemoryRouter>);
-      const first = page();
-      const tip = () => screen.queryByRole('tooltip')?.textContent;
+  describe('shows its tooltip by itself', () => {
+    const page = (path = '/es/projects') => render(<MemoryRouter initialEntries={[path]}><LanguageProvider><SoulOverlayProvider><SoulButton /></SoulOverlayProvider></LanguageProvider></MemoryRouter>);
+    const tip = () => screen.queryByRole('tooltip')?.textContent;
+    beforeEach(() => { vi.useFakeTimers(); });
+    afterEach(() => {
+      vi.useRealTimers();
+      vi.unstubAllGlobals();
+    });
+
+    it('after 12 seconds, and again later', () => {
+      page();
       vi.advanceTimersByTime(11_000);
       expect(tip()).toBeUndefined();
       vi.advanceTimersByTime(1_700);
@@ -209,17 +214,19 @@ describe('Ways in to Soul', () => {
       expect(tip()).toBeUndefined();
       vi.advanceTimersByTime(43_500);
       expect(tip()).toBe('Pregunta a Soul');
-      first.unmount();
+    });
 
-      const home = render(<MemoryRouter initialEntries={['/es']}><LanguageProvider><SoulOverlayProvider><SoulButton /></SoulOverlayProvider></LanguageProvider></MemoryRouter>);
+    it('on the home, with the scroll', () => {
+      page('/es');
       vi.advanceTimersByTime(20_000);
       expect(tip()).toBeUndefined();
       vi.stubGlobal('scrollY', 400);
       fireEvent.scroll(window);
       vi.advanceTimersByTime(700);
       expect(tip()).toBe('Pregunta a Soul');
-      home.unmount();
+    });
 
+    it('only once when there is a conversation', () => {
       sessionStorage.setItem('soul-conversation', JSON.stringify([{ id: '1', role: 'user', content: 'Hola' }]));
       page();
       vi.advanceTimersByTime(12_700);
@@ -228,9 +235,7 @@ describe('Ways in to Soul', () => {
       expect(tip()).toBeUndefined();
       vi.advanceTimersByTime(60_000);
       expect(tip()).toBeUndefined();
-    } finally {
-      vi.useRealTimers();
-    }
+    });
   });
 
   it('has a written answer for every question it suggests', () => {
