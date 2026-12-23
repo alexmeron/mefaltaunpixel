@@ -102,7 +102,22 @@ export function MagmaPagination(rawProps: MagmaPaginationProps) {
     rollTo(number.current)
   }, [variant, current, total, rollTo])
 
-  const set = (n: number) => { const next = clamp(n, 1, total); if (next !== current) setValue(next) }
+  // Reaching either end disables Previous or Next while it holds the focus, and the browser drops the focus on the page.
+  // After a change made from inside the control, the focus goes to the selected page (complete) or the button still enabled (compact).
+  const stage = useRef<HTMLDivElement>(null), fromInside = useRef(false)
+  useLayoutEffect(() => {
+    const root = stage.current
+    if (!fromInside.current || !root) return
+    fromInside.current = false
+    // Only when the focus was dropped on the page: never take it from somewhere else.
+    // (A button that has just been disabled still reports as focused until the browser's next focus fix-up.)
+    const held = document.activeElement as HTMLButtonElement | null
+    if (held && held !== document.body && !held.disabled) return
+    const target = root.querySelector<HTMLElement>('[aria-current]') ?? root.querySelector<HTMLElement>('button:not(:disabled)')
+    target?.focus({ preventScroll: true })
+  }, [current])
+
+  const set = (n: number) => { const next = clamp(n, 1, total); if (next !== current) { fromInside.current = true; setValue(next) } }
   const onKeyDown = (e: KeyboardEvent) => {
     if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return
     e.preventDefault()
@@ -111,7 +126,7 @@ export function MagmaPagination(rawProps: MagmaPaginationProps) {
 
   return (
     <div {...nativeProps(native)} ref={forwardedRef} className={[styles.root, className].filter(Boolean).join(' ')}>
-      <div className={styles.stage} role="group" aria-label={labels.group} onKeyDown={onKeyDown}>
+      <div ref={stage} className={styles.stage} role="group" aria-label={labels.group} onKeyDown={onKeyDown}>
         <Button variant="ghost" iconOnly aria-label={labels.previous} disabled={current === 1} onClick={() => set(current - 1)}><ChevronLeft aria-hidden /></Button>
         {variant === 'complete' ? (
           <div ref={track} className={styles.track}>

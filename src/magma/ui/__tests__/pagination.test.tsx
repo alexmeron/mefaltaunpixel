@@ -61,3 +61,14 @@ describe('Pagination: the kind, and the motion of the complete list', () => {
     expect(pages).toEqual([5])
   })
 })
+
+describe('Pagination: keyboard focus at the ends', () => {
+  it.each(['complete', 'compact'] as const)('%s: focus stays inside the control when Next becomes disabled', async (variant) => {
+    render(<Pagination labels={labels} variant={variant} total={5} defaultPage={4} />)
+    const next = screen.getByRole('button', { name: 'Next' })
+    next.focus()
+    await userEvent.keyboard('{Enter}')
+    expect((next as HTMLButtonElement).disabled).toBe(true)
+    expect(screen.getByRole('group', { name: 'Pages' }).contains(document.activeElement)).toBe(true)
+  })
+})
