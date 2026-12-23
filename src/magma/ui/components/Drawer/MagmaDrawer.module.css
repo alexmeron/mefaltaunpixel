@@ -4,15 +4,16 @@
 .backdrop { position: absolute; inset: 0; background: var(--color-surface-overlay); pointer-events: auto; }
 .drawer {
   position: absolute; top: 12px; right: 12px; bottom: 12px; display: flex; flex-direction: column; width: min(350px, calc(100% - 48px));
-  isolation: isolate; pointer-events: auto; touch-action: pan-y; color: var(--color-text-primary); will-change: transform;
+  isolation: isolate; pointer-events: auto; color: var(--color-text-primary); will-change: transform;
 }
 .drawer:focus { outline: none; }
 .surface { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; overflow: visible; pointer-events: none; filter: drop-shadow(-12px 0 25px rgb(0 0 0 / 0.3)); }
 .shape { fill: var(--color-surface-raised); stroke: var(--color-border-default); stroke-width: 1; }
 
 .handle { position: absolute; top: calc(50% - 25px); left: 4px; width: 6px; height: 50px; border-radius: var(--radius-lg); background: var(--color-border-default); cursor: grab; touch-action: none; }
+.handle::before { content: ''; position: absolute; inset: -12px -10px -12px -8px; } /* easier to grab than its 6px, within the padding of the content */
 .handle:active { cursor: grabbing; }
-.head { position: relative; padding: var(--spacing-24) var(--spacing-24) var(--spacing-20); touch-action: none; }
+.head { position: relative; padding: var(--spacing-24) var(--spacing-24) var(--spacing-20); }
 .title { margin: 0 var(--spacing-32) var(--spacing-8) 0; font-family: var(--font-sans); font-size: var(--mg-text-title); font-style: normal; font-weight: 550; line-height: 1.3; letter-spacing: -0.5px; text-transform: none; color: var(--color-text-primary); }
 .description { margin: 0; font-family: var(--font-sans); font-size: var(--mg-text-sm); font-style: normal; line-height: 1.5; color: var(--color-text-secondary); }
 .body { flex: 1; min-height: 0; padding: 0 var(--spacing-24); overflow: auto; }

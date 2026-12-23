@@ -20,6 +20,7 @@ First release.
 - CommandPalette honours `motion="standard"`: the hovered row gets a plain rounded bar that slides between rows, with no curvature.
 
 ### Changed
+- Dark theme: softer text. Primary text and icons use `neutral-200` instead of `neutral-50`, secondary text the new `neutral-350` instead of `neutral-300`.
 - The unprefixed names are the API (`Input`, `Dialog`, `LiquidSelect`, `ToastProvider`, `useToast`, `InputProps`…). The `Magma*` names
   remain as aliases marked `@deprecated`, to be removed in 1.0.
 - Pagination: `variant` is now the kind of pagination, `'complete'` (every page, the default) or `'compact'` (a counter), and nothing else.
@@ -33,6 +34,8 @@ First release.
   `neutral/200`), and the Input has its own, stronger background (`surface/input`). This affects the hover of Slider, Select, Tooltip,
   Calendar range days, CommandPalette and Pagination, and every other component that used those tokens.
 - Dark theme: `text/danger` is `red/300` instead of `red/400`, so error text passes AA contrast on the Input background (3.5 to 4.8).
+
+- Drawer: only the handle on the left edge drags it. A press anywhere else used to drag it too, so its text could not be selected.
 
 ### Removed
 - Rating: the `elastic` variant. `variant` is `'liquid' | 'flow'`. The `elasticity` prop stays: both variants use it.

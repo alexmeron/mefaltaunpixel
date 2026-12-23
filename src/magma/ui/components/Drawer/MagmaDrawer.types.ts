@@ -42,5 +42,5 @@ export interface MagmaDrawerOwnProps {
   className?: string
 }
 
-/** `id`, `role`, `style`, `title`, `data-*`, `aria-*`, events and `ref` go to the drawer surface (the popup). The drag-to-close pointer events are the drawer's own. */
+/** `id`, `role`, `style`, `title`, `data-*`, `aria-*`, events and `ref` go to the drawer surface (the popup). */
 export type MagmaDrawerProps = WithNative<MagmaDrawerOwnProps, 'div'>

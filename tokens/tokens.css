@@ -9,6 +9,7 @@
   --color-neutral-150: #e6eaf0;
   --color-neutral-200: #dce1e8;
   --color-neutral-300: #c5ccd6;
+  --color-neutral-350: #a9b2bf;
   --color-neutral-400: #8993a2;
   --color-neutral-500: #687386;
   --color-neutral-600: #4d5665;
@@ -292,8 +293,8 @@
   --color-surface-neutral-hover: var(--color-neutral-700);
   --color-surface-neutral-pressed: var(--color-neutral-600);
   --color-surface-input: var(--color-neutral-800);
-  --color-text-primary: var(--color-neutral-50);
-  --color-text-secondary: var(--color-neutral-300);
+  --color-text-primary: var(--color-neutral-200);
+  --color-text-secondary: var(--color-neutral-350);
   --color-text-tertiary: var(--color-neutral-400);
   --color-text-placeholder: var(--color-neutral-400);
   --color-text-disabled: var(--color-neutral-600);
@@ -317,7 +318,7 @@
   --color-border-warning: var(--color-amber-500);
   --color-border-info: var(--color-blue-500);
   --color-border-disabled: var(--color-neutral-800);
-  --color-icon-primary: var(--color-neutral-50);
+  --color-icon-primary: var(--color-neutral-200);
   --color-icon-secondary: var(--color-neutral-400);
   --color-icon-disabled: var(--color-neutral-600);
   --color-icon-inverse: var(--color-neutral-950);

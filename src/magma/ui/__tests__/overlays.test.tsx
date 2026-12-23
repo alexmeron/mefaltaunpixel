@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
-import { act, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { Dialog, Drawer, MotionProvider, MagmaToastProvider, useMagmaToast } from '..'
 
@@ -113,6 +113,25 @@ describe.each<Mode>(['magma', 'standard'])('Drawer in %s mode', (mode) => {
     await user.keyboard('{Escape}')
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
     await waitFor(() => expect(document.activeElement).toBe(trigger))
+  })
+
+  it('is dragged away by its handle only', async () => {
+    setup({ defaultOpen: true })
+    const drawer = await screen.findByRole('dialog')
+    await new Promise((r) => setTimeout(r, 600)) // fully open
+    const pull = (el: Element, to: number) => {
+      fireEvent.pointerDown(el, { pointerId: 1, isPrimary: true, button: 0, clientX: 200 })
+      fireEvent.pointerMove(el, { pointerId: 1, isPrimary: true, clientX: to })
+      fireEvent.pointerUp(el, { pointerId: 1, isPrimary: true, clientX: to })
+    }
+    for (const to of [0, 400]) {
+      pull(drawer, to)
+      pull(screen.getByText('Narrow the list.'), to)
+    }
+    await new Promise((r) => setTimeout(r, 600))
+    expect(screen.queryByRole('dialog')).toBeTruthy()
+    pull(drawer.querySelector('[class*="handle"]')!, 0)
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   })
 
   it('closes with its close button and with a footer `close`', async () => {
