@@ -6,6 +6,7 @@
   --color-black: #000000;
   --color-neutral-50: #f8fafc;
   --color-neutral-100: #f1f5f9;
+  --color-neutral-150: #e6eaf0;
   --color-neutral-200: #dce1e8;
   --color-neutral-300: #c5ccd6;
   --color-neutral-400: #8993a2;
@@ -206,7 +207,7 @@
   --color-surface-subtle: var(--color-neutral-50);
   --color-surface-muted: var(--color-neutral-100);
   --color-surface-raised: var(--color-white);
-  --color-surface-strong: var(--color-neutral-200);
+  --color-surface-strong: var(--color-neutral-150);
   --color-surface-inverse: var(--color-neutral-900);
   --color-surface-overlay: var(--color-alpha-black-50);
   --color-surface-disabled: var(--color-neutral-100);
@@ -223,8 +224,9 @@
   --color-surface-warning-subtle: var(--color-amber-50);
   --color-surface-info-subtle: var(--color-blue-50);
   --color-surface-neutral: var(--color-neutral-100);
-  --color-surface-neutral-hover: var(--color-neutral-200);
+  --color-surface-neutral-hover: var(--color-neutral-150);
   --color-surface-neutral-pressed: var(--color-neutral-300);
+  --color-surface-input: var(--color-neutral-150);
   --color-text-primary: var(--color-neutral-900);
   --color-text-secondary: var(--color-neutral-600);
   --color-text-tertiary: var(--color-neutral-500);
@@ -289,6 +291,7 @@
   --color-surface-neutral: var(--color-neutral-800);
   --color-surface-neutral-hover: var(--color-neutral-700);
   --color-surface-neutral-pressed: var(--color-neutral-600);
+  --color-surface-input: var(--color-neutral-800);
   --color-text-primary: var(--color-neutral-50);
   --color-text-secondary: var(--color-neutral-300);
   --color-text-tertiary: var(--color-neutral-400);
@@ -299,7 +302,7 @@
   --color-text-brand: var(--color-brand-400);
   --color-text-link: var(--color-brand-400);
   --color-text-link-hover: var(--color-brand-300);
-  --color-text-danger: var(--color-red-400);
+  --color-text-danger: var(--color-red-300);
   --color-text-success: var(--color-green-400);
   --color-text-warning: var(--color-amber-300);
   --color-text-info: var(--color-blue-400);

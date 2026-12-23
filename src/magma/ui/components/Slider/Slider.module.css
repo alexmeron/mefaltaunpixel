@@ -133,7 +133,7 @@
 
 /* Hover feedback: luminosity only, no scale or shift. */
 .track[data-hover-feedback] { cursor: ew-resize; transition-duration: 140ms; }
-.track[data-hover-feedback][data-active] { background: color-mix(in srgb, var(--color-surface-neutral-hover) 70%, var(--color-text-primary) 5%); }
+.track[data-hover-feedback][data-active] { background: var(--color-surface-neutral-hover); }
 .track[data-hover-feedback][data-active] .fill { fill: color-mix(in srgb, var(--color-surface-neutral-pressed) 88%, var(--color-text-primary) 12%); }
 .wrapper[data-accent] .track[data-hover-feedback][data-active] .fill { fill: color-mix(in srgb, var(--slider-accent, var(--color-brand-600)) 90%, var(--color-white) 10%); }
 .track[data-dragging] { cursor: grabbing; }
