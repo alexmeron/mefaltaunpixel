@@ -13,7 +13,7 @@ First release.
   pass (also with Dialog, Drawer, Toast and CommandPalette open).
 - Avatar and AvatarGroup honour `motion="standard"`: a plain hover that only grows the face under the pointer (no pushing of neighbours),
   a tooltip that does not deform, an opacity-only fade between people and no pop on the status dot.
-- Rating, Progress, Switch and Checkbox playgrounds on the site have a Liquid / Standard selector, like the components.
+- Rating, Progress, Switch, Checkbox and Tabs playgrounds on the site have a Liquid / Standard selector, like the components.
 - CommandPalette honours `motion="standard"`: the hovered row gets a plain rounded bar that slides between rows, with no curvature.
 
 ### Changed
