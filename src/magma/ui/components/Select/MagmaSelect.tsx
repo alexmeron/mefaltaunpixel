@@ -6,6 +6,8 @@ import {
 import { bridgePath, geometry, highlightPath, mix, tween, MAX_DEFAULTS, type Physics } from './liquidSelect'
 import type { MagmaSelectProps } from './MagmaSelect.types'
 import styles from './MagmaSelect.module.css'
+import { useMotionProps } from '../../foundations/motionMode'
+import { mergeRefs, nativeProps } from '../_internal/props'
 
 const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const toList = (v: string | string[] | undefined) => (v === undefined ? undefined : Array.isArray(v) ? v : v ? [v] : [])
@@ -18,12 +20,13 @@ let openSelect: { close: () => void } | null = null
  * a physical simulation of an SVG shape, ported one to one from the reference.
  * Props left out come from SELECT_DEFAULTS, so every instance shares one tuning.
  */
-export function MagmaSelect({
-  variant = SELECT_DEFAULTS.variant, size = SELECT_DEFAULTS.size, label = 'Color', placeholder = 'Select a color',
+export function MagmaSelect(rawProps: MagmaSelectProps) {
+  const { ref: forwardedRef, ...native } = rawProps
+  const {  variant = SELECT_DEFAULTS.variant, size = SELECT_DEFAULTS.size, label = 'Color', placeholder = 'Select a color',
   options = COLOR_OPTIONS, value, defaultValue, onValueChange, searchPlaceholder = 'Search colors…', emptyLabel = 'No results found',
   clearLabel = 'Clear selection', disabled = SELECT_DEFAULTS.disabled, clearable = SELECT_DEFAULTS.clearable, accent = SELECT_DEFAULTS.accent,
   preset = SELECT_DEFAULTS.preset, menuMaxHeight = 238, liquid, bridge, stretch, viscosity, elasticity, duration, className,
-}: MagmaSelectProps) {
+} = useMotionProps('select', rawProps)
   const multi = variant === 'multiple'
   const base = SELECT_PRESETS[preset as MagmaSelectPreset] ?? SELECT_PRESETS.soft
   const physics: Physics & { bridge: boolean; duration: number } = {
@@ -32,7 +35,7 @@ export function MagmaSelect({
     duration: duration ?? base.duration, ...MAX_DEFAULTS,
   }
   const cfg = useRef(physics)
-  cfg.current = physics
+  useLayoutEffect(() => { cfg.current = physics })
 
   const uid = useId().replace(/:/g, '')
   const [selected, setSelected] = useControllable<string[]>(
@@ -66,7 +69,7 @@ export function MagmaSelect({
     [options, query, variant],
   )
   const byValue = (v: string) => options.find((o) => o.value === v)
-  const optId = (v: string) => `${uid}-${v}`
+  const optId = useCallback((v: string) => `${uid}-${v}`, [uid])
 
   // ---- Highlight ---------------------------------------------------------------------------
   const draw = useCallback((y: number, h: number, p = 0, dir = 1) => {
@@ -88,8 +91,7 @@ export function MagmaSelect({
     if (instant || reducedMotion()) return draw(target, H)
     const [y, h, p] = sim.current.pos
     sim.current.cancel = tween(cfg.current.duration, (t) => draw(...geometry(cfg.current, t, y, h, target, H, p)))
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [draw, uid])
+  }, [draw, optId])
 
   /** Re-seats the highlight on the active option with no animation. */
   const jump = useCallback(() => {
@@ -145,6 +147,7 @@ export function MagmaSelect({
     anim.onfinish = () => { if (!openRef.current) setVisible(false) }
   }, [])
 
+  const closeRef = useRef<() => void>(() => {})
   const close = useCallback((now = false) => {
     window.clearTimeout(sim.current.timer)
     if (!openRef.current) return
@@ -156,8 +159,7 @@ export function MagmaSelect({
     animateMenu(false, menu.current?.dataset.above === 'true')
     if (now) setVisible(false)
   }, [animateMenu])
-  const closeRef = useRef<() => void>(() => close())
-  closeRef.current = () => close(true)
+  useLayoutEffect(() => { closeRef.current = () => close(true) }, [close])
 
   const openMenu = useCallback(() => {
     if (disabled || openRef.current) return
@@ -180,7 +182,7 @@ export function MagmaSelect({
       const target = variant === 'searchable' ? search.current : combo.current
       target?.focus({ preventScroll: true })
     })
-  }, [animateMenu, disabled, menuMaxHeight, options, selected, variant])
+  }, [animateMenu, disabled, menuMaxHeight, options, selected, variant, setQuery])
 
   // The highlight follows the list whenever it is (re)built: opening, filtering, resizing.
   useLayoutEffect(() => {
@@ -206,6 +208,8 @@ export function MagmaSelect({
     s.cancel?.(); s.arrow?.(); s.link?.(); window.clearTimeout(s.timer)
     if (openSelect?.close === closeRef.current) openSelect = null
   }, [])
+  // Closing is how a select that becomes disabled leaves its open state; there is no event to hang it on.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { if (disabled) close(true) }, [disabled, close])
 
   // ---- Choosing ----------------------------------------------------------------------------
@@ -268,7 +272,7 @@ export function MagmaSelect({
   const heading = (i: number) => grouped && filtered[i].group && filtered[i].group !== filtered[i - 1]?.group
 
   return (
-    <div ref={root} className={[styles.field, styles[size], accent && styles.accent, className].filter(Boolean).join(' ')} data-accent={accent || undefined}>
+    <div {...nativeProps(native)} ref={mergeRefs(root, forwardedRef)} className={[styles.field, styles[size], accent && styles.accent, className].filter(Boolean).join(' ')} data-accent={accent || undefined}>
       <div className={styles.caption}>{label}</div>
       <div
         ref={trigger}

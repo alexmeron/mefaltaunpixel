@@ -1,16 +1,16 @@
 /* Colours follow the Magma tokens; the light values are the approved ones. */
 .root {
-  --row-hover: color-mix(in srgb, var(--text-primary) 5%, transparent); --row-selected: var(--surface-pressed); --row-drag: var(--surface-hover);
-  --row-shadow: 0 12px 30px rgb(0 0 0 / 0.45); --ring: var(--surface-elevated);
-  --badge-bg: color-mix(in srgb, var(--text-primary) 14%, var(--surface-elevated)); --badge-fg: var(--text-secondary);
-  position: relative; width: 100%; color: var(--text-primary); font-family: var(--font-sans); font-size: var(--text-sm); letter-spacing: var(--tracking-tight);
+  --row-hover: color-mix(in srgb, var(--color-text-primary) 5%, transparent); --row-selected: var(--color-surface-neutral-pressed); --row-drag: var(--color-surface-neutral-hover);
+  --row-shadow: 0 12px 30px rgb(0 0 0 / 0.45); --ring: var(--color-surface-raised);
+  --badge-bg: color-mix(in srgb, var(--color-text-primary) 14%, var(--color-surface-raised)); --badge-fg: var(--color-text-secondary);
+  position: relative; width: 100%; color: var(--color-text-primary); font-family: var(--font-sans); font-size: var(--mg-text-sm); letter-spacing: var(--mg-tracking-tight);
 }
 :global([data-mg-theme='light']) .root {
-  --row-hover: #f5f5f7; --row-selected: #f2f2f4; --row-drag: #f0f0f3; --row-shadow: 0 6px 18px rgb(37 37 53 / 0.08);
-  --badge-bg: #e8e8eb; --badge-fg: #52525b;
+  --row-hover: var(--color-surface-subtle); --row-selected: var(--color-surface-muted); --row-drag: var(--color-surface-muted); --row-shadow: 0 6px 18px rgb(37 37 53 / 0.08);
+  --badge-bg: var(--color-surface-neutral); --badge-fg: var(--color-text-secondary);
 }
-.panel { padding: 8px 0 0; background: var(--surface-elevated); border-radius: var(--radius-lg); box-shadow: inset 0 0 0 var(--border-width) var(--border-default); }
-.scroll { padding: 0 8px 8px; overflow-x: auto; }
+.panel { padding: var(--spacing-8) 0 0; background: var(--color-surface-raised); border-radius: var(--radius-lg); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-default); }
+.scroll { padding: 0 var(--spacing-8) var(--spacing-8); overflow-x: auto; }
 .table { position: relative; min-width: 540px; }
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -18,27 +18,28 @@
 .surface { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .surface path { fill: var(--row-selected); }
 
-.row { position: relative; display: grid; grid-template-columns: var(--cols); gap: 8px; align-items: center; height: 58px; padding: 0 12px; --ring: var(--surface-elevated); }
+.row { position: relative; display: grid; grid-template-columns: var(--cols); gap: var(--spacing-8); align-items: center; height: 58px; padding: 0 var(--spacing-12); --ring: var(--color-surface-raised); }
 /* One surface behind every state: same inset and radius for hover, selected and dragging. */
-.row::before { content: ''; position: absolute; inset: 2px 5px; z-index: -1; pointer-events: none; background: transparent; border-radius: 9px; transition: background-color 150ms, box-shadow 150ms; }
-.row::after { content: ''; position: absolute; right: 5px; bottom: 0; left: 5px; height: 1px; pointer-events: none; background: color-mix(in srgb, var(--text-primary) 8%, transparent); transition: opacity 150ms; }
+.row::before { content: ''; position: absolute; inset: 2px 5px; z-index: -1; pointer-events: none; background: transparent; border-radius: var(--radius-lg); transition: background-color 150ms, box-shadow 150ms; }
+.row::after { content: ''; position: absolute; right: 5px; bottom: 0; left: 5px; height: 1px; pointer-events: none; background: color-mix(in srgb, var(--color-text-primary) 8%, transparent); transition: opacity 150ms; }
 .row[data-no-divider]::after, .row:last-of-type::after { opacity: 0; }
 .row[data-selected] { --ring: var(--row-selected); }
 .row[data-selected][data-flat]:not([data-dragging])::before { background: var(--row-selected); }
 @media (hover: hover) {
   .row:not([data-selected]):not([data-dragging]):not(:has(.check:hover)):hover::before { background: var(--row-hover); }
-  .row:not([data-selected]):not([data-dragging]):not(:has(.check:hover)):hover { --ring: color-mix(in srgb, var(--text-primary) 5%, var(--surface-elevated)); }
-  :global([data-mg-theme='light']) .row:not([data-selected]):not([data-dragging]):not(:has(.check:hover)):hover { --ring: #f5f5f7; }
+  .row:not([data-selected]):not([data-dragging]):not(:has(.check:hover)):hover { --ring: color-mix(in srgb, var(--color-text-primary) 5%, var(--color-surface-raised)); }
+  :global([data-mg-theme='light']) .row:not([data-selected]):not([data-dragging]):not(:has(.check:hover)):hover { --ring: var(--color-surface-subtle); }
 }
-:global([data-mg-theme='light']) .row { --ring: #fff; }
+:global([data-mg-theme='light']) .row { --ring: var(--color-surface-raised); }
 :global([data-mg-theme='light']) .row[data-selected] { --ring: var(--row-selected); }
 /* The dragged row is a surface of its own, above its neighbours and fully opaque. */
 .row[data-dragging] { z-index: 10; isolation: isolate; }
 .row[data-dragging]::before { background: var(--row-drag); box-shadow: var(--row-shadow); }
 .row[data-dragging]::after { opacity: 0; }
 
-/* The grip is the Magma icon Button, shrunk to its 20px column. */
-.row .grip { width: 20px; min-width: 0; height: 28px; padding: 0; color: var(--text-secondary); cursor: grab; touch-action: none; }
+/* The grip is the Magma icon Button, shrunk to its 20px column, inside a cell so the row only owns cells. */
+.gripCell { display: flex; align-items: center; min-width: 0; }
+.row .grip { width: 20px; min-width: 0; height: 28px; padding: 0; color: var(--color-text-secondary); cursor: grab; touch-action: none; }
 .row .grip:active { cursor: grabbing; }
 .row .grip:disabled { opacity: 0.2; cursor: default; }
 .row .grip svg { width: 16px; height: 16px; }
@@ -46,7 +47,7 @@
 .cell[data-align='center'] { text-align: center; }
 .cell[data-align='end'] { display: flex; justify-content: flex-end; }
 .check { display: grid; place-items: center; }
-.empty { padding: 40px; text-align: center; color: var(--text-secondary); }
+.empty { padding: var(--spacing-40); text-align: center; color: var(--color-text-secondary); }
 
 /* The bulk bar is the Magma Tooltip toolbar; this only animates how it comes in. */
 .bulkzone { position: relative; display: grid; place-items: center; height: 80px; }

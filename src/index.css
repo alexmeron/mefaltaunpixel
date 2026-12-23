@@ -1,3 +1,6 @@
+@import '@fontsource-variable/inter/wght.css';
+@import '../tokens/tokens.css';
+
 *,
 *::before,
 *::after {
@@ -7,9 +10,10 @@
 }
 
 :root {
-  --bg: #FFFFFF;
-  --text: #121212;
-  --text-muted: #3D3D3D;
+  /* Colour roles come from tokens/tokens.json (Figma names); the theme follows data-theme. */
+  --bg: var(--color-surface-default);
+  --text: var(--color-text-primary);
+  --text-muted: var(--color-text-secondary);
   --accent-pink: #f6085a;
   --accent-blue: #0830f6;
   --accent-black: #121212;
@@ -17,21 +21,30 @@
   --gap: 16px;
   --project-gap: 80px;
   --project-inner-gap: 24px;
-  --header-height: 100px;
-  --font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --font-serif: 'Newsreader', Georgia, serif;
-  --card-bg: rgba(0, 0, 0, 0.05);
+  --header-height: 80px;
+  /* The content column of every page and of the header */
+  --page-gutter: 24px;
+  --page-width: min(1200px, 100% - 2 * var(--page-gutter));
+  --text-body: 18px; /* running text everywhere; labels, buttons and titles have their own sizes */
+  --font-family: var(--font-sans); /* Inter, the only typeface of the site */
+  --card-bg: color-mix(in srgb, var(--color-text-primary) 5%, transparent);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-height: 64px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --page-gutter: 16px;
+  }
 }
 
 [data-theme='dark'] {
-  --bg: #0B0B0B;
-  --text: #FFFFFF;
-  --text-muted: #A0A0A0;
-  --accent-pink: #f6085a;
-  --accent-blue: #0830f6;
   --accent-black: #1A1A1A;
   --footer-muted: #636375;
-  --card-bg: rgba(255, 255, 255, 0.05);
 }
 
 ::selection {
@@ -55,19 +68,17 @@ body {
   line-height: 1.5;
 }
 
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
 input,
 textarea,
 select {
   font-size: 16px;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-serif);
 }
 
 a {

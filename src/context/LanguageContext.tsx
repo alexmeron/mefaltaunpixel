@@ -37,31 +37,23 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const translations: Record<Language, Record<string, string>> = {
     es: {
-      nav_hello: "Hola",
+      nav_home: "Inicio",
       nav_projects: "Proyectos",
       nav_about: "Sobre mí",
-      nav_resources: "Recursos",
       nav_soul: "Soul",
-      nav_work: "Hola",
       nav_articles: "Artículos",
       nav_resume: "CV",
-      hero_title: "Hola, soy Álex ⚡",
-      hero_subtitle: "Senior Product Designer — Product Strategy & Design Systems",
       hero_statement: "Diseñador de producto con más de 15 años de experiencia, combinando diseño de producto, sistemas de diseño y flujos de trabajo potenciados por IA para ayudar a equipos a construir mejores productos digitales, trabajar de forma más eficiente y escalar con consistencia.",
       waykout_title: "Planibú",
       waykout_desc: "Rediseñando la forma en que los viajeros descubren destinos auténticos en España.",
       helix_title: "85 UI Kit",
       helix_desc: "Un UI kit completo y robusto creado para unificar la experiencia de marca, acelerar los flujos de diseño y desarrollo, y garantizar la consistencia en múltiples productos digitales.",
       skills_intro: "Metodologías, herramientas y áreas de especialización",
-      footer_intro: "¿Tienes un proyecto en mente, una oportunidad que comentar o simplemente quieres saludar?",
       footer_about_work: "Para más detalles sobre mi trabajo,",
-      footer_reach: "Conecta conmigo en",
-      footer_explore: "o explora más en",
-      footer_question: "¿Tienes una pregunta, una idea o te falta un pixel? Escríbeme a",
       soul_placeholder: "Pregunta cualquier cosa sobre Álex",
       soul_greeting: "Hola. Soy Soul. ¿Qué quieres saber sobre Álex?",
       soul_suggestion_about: "Sobre Álex",
-      soul_suggestion_current: "Rol actual",
+      soul_suggestion_current: "Último puesto",
       soul_suggestion_skills: "Habilidades",
       soul_suggestion_located: "Ubicación",
       soul_suggestion_bronx: "¿Quién es Bronx?",
@@ -69,8 +61,8 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       soul_send: "ENVIAR",
       footer_contact: "Hablemos de tu próximo proyecto",
       footer_email: "Enviar Email",
-      theme_dark: "Modo Oscuro",
-      theme_light: "Modo Claro",
+      theme_dark: "Modo oscuro",
+      theme_light: "Modo claro",
       footer_rights: "© 2025 Álex Salmerón. Todos los derechos reservados.",
       // SEO ES
       seo_home_title: "Álex Salmerón - Diseñador de Producto Senior",
@@ -105,31 +97,23 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       articles_read_more: "Leer más"
     },
     en: {
-      nav_hello: "Hello",
+      nav_home: "Home",
       nav_projects: "Projects",
       nav_about: "About",
-      nav_resources: "Resources",
       nav_soul: "Soul",
-      nav_work: "Hello",
       nav_articles: "Articles",
       nav_resume: "Resume",
-      hero_title: "Hello, I’m Álex ⚡",
-      hero_subtitle: "Senior Product Designer — Product Strategy & Design Systems",
       hero_statement: "Product designer with 15+ years of experience, combining product design, design systems, and AI-powered workflows to help teams build better digital products, work more efficiently, and scale with consistency.",
       waykout_title: "Planibú",
       waykout_desc: "Redesigning the way travelers discover authentic destinations in Spain.",
       helix_title: "85 UI Kit",
       helix_desc: "A complete and robust UI kit built to unify brand experience, accelerate design and development workflows, and guarantee consistency across multiple digital products.",
       skills_intro: "Methodologies, tools, and areas of expertise",
-      footer_intro: "Have a project in mind, an opportunity to discuss, or just want to say hi?",
       footer_about_work: "For details about my work,",
-      footer_reach: "Connect with me on",
-      footer_explore: "or explore more on",
-      footer_question: "Got a question, an idea, or missing a pixel? Drop a line to",
       soul_placeholder: "Ask anything about Álex",
       soul_greeting: "Hi. I'm Soul. What do you want to know about Álex?",
       soul_suggestion_about: "About Álex",
-      soul_suggestion_current: "Current role",
+      soul_suggestion_current: "Latest job",
       soul_suggestion_skills: "Skills",
       soul_suggestion_located: "Located",
       soul_suggestion_bronx: "Who is Bronx?",
@@ -137,8 +121,8 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       soul_send: "SEND",
       footer_contact: "Let's talk about your next project",
       footer_email: "Send Email",
-      theme_dark: "Dark Mode",
-      theme_light: "Light Mode",
+      theme_dark: "Dark mode",
+      theme_light: "Light mode",
       footer_rights: "© 2025 Álex Salmerón. All rights reserved.",
       // SEO EN
       seo_home_title: "Álex Salmerón - Senior Product Designer",
@@ -189,6 +173,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   );
 };
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useLanguage = () => {
   const context = useContext(LanguageContext);
   if (!context) throw new Error('useLanguage must be used within LanguageProvider');

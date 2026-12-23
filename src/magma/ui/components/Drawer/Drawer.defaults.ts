@@ -8,7 +8,7 @@ export const DRAWER_DEFAULTS = {
   variant: 'magma' as MagmaDrawerVariant,
   /** The left edge of the surface bends like a liquid while it opens, closes and is dragged. Only in Magma. */
   liquidEdge: true,
-  /** Drag the handle or the header to the right to dismiss. */
+  /** Drag the handle on the left edge to dismiss. Nothing else drags the drawer. */
   dragToDismiss: true,
   /** Dragging against the drawer meets elastic resistance. Only in Magma. */
   elasticResistance: true,

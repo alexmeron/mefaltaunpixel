@@ -40,6 +40,7 @@ export function SpinnerDetailPage() {
                 <SegmentedControl label={t.fields.size} options={SIZES.map((s) => ({ value: s, label: `${s === 'sm' ? 'S' : s === 'md' ? 'M' : s === 'lg' ? 'L' : 'XL'}` }))} value={props.size} onChange={(size) => patch({ size })} />
               </InspectorGroup>
               <InspectorGroup title={t.sections.motion} defaultOpen>
+                <SegmentedControl label={t.fields.motion} options={(['magma', 'standard'] as const).map((m) => ({ value: m, label: t.motionNames[m] }))} value={props.motion} onChange={(motion) => patch({ motion })} />
                 <Slider label={t.fields.speed} unit="×" min={SPINNER_SPEED.min} max={SPINNER_SPEED.max} step={SPINNER_SPEED.step} value={props.speed} onValueChange={(speed) => patch({ speed: Math.round(speed * 10) / 10 })} />
                 <ToggleControl label={t.fields.paused} checked={props.paused} onChange={(paused) => patch({ paused })} />
               </InspectorGroup>

@@ -1,11 +1,14 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useCallback, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { useControllable } from '../_internal/useControllable'
 import { Button } from '../Button'
 import { createSelection, rollDigits } from './engine'
 import { PAGINATION_DEFAULTS as D } from './Pagination.defaults'
 import type { MagmaPaginationProps } from './MagmaPagination.types'
 import styles from './MagmaPagination.module.css'
+import { useMotionProps } from '../../foundations/motionMode'
+import { nativeProps } from '../_internal/props'
+import { useEvent } from '../_internal/useEvent'
 
 const clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, n))
 
@@ -25,13 +28,15 @@ function pagesFor(total: number, start: number): (number | 'l' | 'r')[] {
 }
 
 /**
- * Magma Pagination, two variants. Liquid: one shared SVG selection that stretches between pages. Compact: a counter
+ * Magma Pagination, two variants. Complete: every page as a button and one shared SVG selection that travels between them
+ * (it stretches in liquid motion and only glides in standard motion). Compact: a counter
  * whose digits roll independently. The motion is the reference's and lives in engine.ts, not in CSS transitions.
  */
-export function MagmaPagination({
-  labels, variant = D.variant, total: totalProp = D.total, page, defaultPage = D.page, onPageChange,
+export function MagmaPagination(rawProps: MagmaPaginationProps) {
+  const { ref: forwardedRef, ...native } = rawProps
+  const {  labels, variant = D.variant, total: totalProp = D.total, page, defaultPage = D.page, onPageChange,
   duration, stretch = D.stretch, viscosity = D.viscosity, elasticity = D.elasticity, summary, className,
-}: MagmaPaginationProps) {
+} = useMotionProps('pagination', rawProps)
   const total = Math.max(1, Math.floor(totalProp))
   const [value, setValue] = useControllable<number>(page, defaultPage, onPageChange)
   const current = clamp(value, 1, total)
@@ -50,22 +55,22 @@ export function MagmaPagination({
 
   useLayoutEffect(() => { params.current = { duration: ms, stretch, viscosity, elasticity } })
 
-  const place = (instant: boolean) => {
+  const place = useCallback((instant: boolean) => {
     const active = track.current?.querySelector<HTMLElement>('[aria-current]')
     if (active) selection.current?.move(active.offsetLeft, active.offsetWidth, instant)
-  }
+  }, [])
 
   // Liquid: the selection, and the pages that appear when the window moves.
   useLayoutEffect(() => {
-    if (variant !== 'liquid' || !path.current) return
+    if (variant !== 'complete' || !path.current) return
     selection.current = createSelection(path.current, () => params.current)
     first.current = true
     return () => { selection.current?.cancel(); selection.current = null }
   }, [variant])
-  useLayoutEffect(() => {
-    if (variant !== 'liquid' || !track.current) return
+  // Runs when the page or the window of pages changes, and reads the latest `values`.
+  const onWindowChange = useEvent((track: HTMLDivElement) => {
     if (!first.current && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const slots = [...track.current.children].slice(1) as HTMLElement[]
+      const slots = [...track.children].slice(1) as HTMLElement[]
       slots.forEach((el, i) => {
         if (el.tagName === 'BUTTON' && previous.current[i] !== values[i]) el.animate([{ opacity: 0.25, transform: 'translateY(3px)' }, { opacity: 1, transform: 'none' }], { duration: 180 })
       })
@@ -73,26 +78,46 @@ export function MagmaPagination({
     previous.current = values
     place(first.current)
     first.current = false
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [variant, current, key])
+  })
+  useLayoutEffect(() => {
+    if (variant !== 'complete' || !track.current) return
+    onWindowChange(track.current)
+  }, [variant, current, key, onWindowChange])
   useLayoutEffect(() => {
     const el = track.current
-    if (variant !== 'liquid' || !el) return
+    if (variant !== 'complete' || !el) return
     const ro = new ResizeObserver(() => place(true))
     ro.observe(el)
     return () => ro.disconnect()
-  }, [variant])
+  }, [variant, place])
 
-  // Compact: only the digits that change roll.
-  useLayoutEffect(() => {
-    if (variant !== 'compact' || !number.current) return
+  // Compact: only the digits that change roll. A new duration alone must not re-roll them.
+  const rollTo = useEvent((el: HTMLDivElement) => {
     const old = shown.current
     shown.current = current
-    rollDigits(number.current, String(current).padStart(Math.max(2, String(total).length), '0'), current >= old ? 1 : -1, styles.digit!, ms / D.duration.compact)
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [variant, current, total])
+    rollDigits(el, String(current).padStart(Math.max(2, String(total).length), '0'), current >= old ? 1 : -1, styles.digit!, ms / D.duration.compact)
+  })
+  useLayoutEffect(() => {
+    if (variant !== 'compact' || !number.current) return
+    rollTo(number.current)
+  }, [variant, current, total, rollTo])
 
-  const set = (n: number) => { const next = clamp(n, 1, total); if (next !== current) setValue(next) }
+  // Reaching either end disables Previous or Next while it holds the focus, and the browser drops the focus on the page.
+  // After a change made from inside the control, the focus goes to the selected page (complete) or the button still enabled (compact).
+  const stage = useRef<HTMLDivElement>(null), fromInside = useRef(false)
+  useLayoutEffect(() => {
+    const root = stage.current
+    if (!fromInside.current || !root) return
+    fromInside.current = false
+    // Only when the focus was dropped on the page: never take it from somewhere else.
+    // (A button that has just been disabled still reports as focused until the browser's next focus fix-up.)
+    const held = document.activeElement as HTMLButtonElement | null
+    if (held && held !== document.body && !held.disabled) return
+    const target = root.querySelector<HTMLElement>('[aria-current]') ?? root.querySelector<HTMLElement>('button:not(:disabled)')
+    target?.focus({ preventScroll: true })
+  }, [current])
+
+  const set = (n: number) => { const next = clamp(n, 1, total); if (next !== current) { fromInside.current = true; setValue(next) } }
   const onKeyDown = (e: KeyboardEvent) => {
     if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return
     e.preventDefault()
@@ -100,10 +125,10 @@ export function MagmaPagination({
   }
 
   return (
-    <div className={[styles.root, className].filter(Boolean).join(' ')}>
-      <div className={styles.stage} role="group" aria-label={labels.group} onKeyDown={onKeyDown}>
+    <div {...nativeProps(native)} ref={forwardedRef} className={[styles.root, className].filter(Boolean).join(' ')}>
+      <div ref={stage} className={styles.stage} role="group" aria-label={labels.group} onKeyDown={onKeyDown}>
         <Button variant="ghost" iconOnly aria-label={labels.previous} disabled={current === 1} onClick={() => set(current - 1)}><ChevronLeft aria-hidden /></Button>
-        {variant === 'liquid' ? (
+        {variant === 'complete' ? (
           <div ref={track} className={styles.track}>
             <svg className={styles.liquid} aria-hidden><path ref={path} /></svg>
             {values.map((v, i) => typeof v === 'number'

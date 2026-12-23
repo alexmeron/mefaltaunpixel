@@ -1,0 +1,217 @@
+/* Projects uses one type size: hierarchy comes from colour, weight and space only. Headings sit beside the content on wide screens. */
+.page {
+  --index-gap: 128px;
+  width: var(--page-width);
+  margin: 0 auto;
+  padding: 80px 0 120px;
+  font-family: var(--font-family);
+  font-size: var(--text-body);
+  line-height: 28px;
+  color: var(--text);
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: inherit;
+  font-weight: 500;
+  line-height: inherit;
+  letter-spacing: normal;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.section {
+  margin-top: var(--index-gap);
+}
+
+.text {
+  max-width: 68ch;
+  margin-top: 24px;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+.text a,
+.underline {
+  text-decoration: underline;
+  text-decoration-color: var(--color-border-control);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 16px 0 -12px;
+  padding: 0;
+  list-style: none;
+}
+
+/* The entry bleeds 16px past the column, so its text stays aligned and the hover surface has room */
+.entry {
+  position: relative; /* contains the visually hidden "new tab" note */
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: calc(100% + 32px);
+  margin: 0 -16px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  column-gap: 8px;
+}
+
+.role,
+.year,
+.summary {
+  color: var(--text-muted);
+}
+
+.year {
+  margin-left: auto;
+  padding-left: 8px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.summary {
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+
+.entry:focus-visible,
+.text a:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .entry:hover {
+    background: var(--card-bg);
+  }
+
+  .text a:hover,
+  .entry:hover .underline {
+    text-decoration-color: currentColor;
+  }
+}
+
+@media (min-width: 900px) {
+  .page {
+    --index-gap: 96px;
+  }
+
+  .page > header,
+  .section {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    column-gap: 48px;
+  }
+
+  .centered {
+    align-items: center;
+  }
+
+  .text {
+    margin-top: 0;
+  }
+
+  /* The first entry's 12px padding is outside the grid row, so its title lines up with the heading */
+  .list {
+    margin-top: -12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    --index-gap: 64px;
+    padding: 40px 0 96px;
+  }
+
+  .list {
+    gap: 12px;
+  }
+
+  .entry {
+    padding-block: 6px;
+  }
+
+  /* Title and year share the first line; the role goes under them */
+  .head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .role {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+}
+
+/* Home: name and role lead the page, and the text under them is in full contrast */
+.page.large {
+  --index-gap: 216px;
+}
+
+.large > header {
+  display: block;
+  margin-top: 40px;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.large > header .heading {
+  letter-spacing: inherit;
+}
+
+.large .text {
+  color: var(--text);
+}
+
+.large .list {
+  gap: 16px;
+}
+
+.large .list .title {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 32px;
+  letter-spacing: -0.01em;
+}
+
+.large .summary {
+  margin-top: 4px;
+  color: var(--text);
+}
+
+@media (min-width: 900px) {
+  /* Lines the first title up with the smaller section heading */
+  .large .list {
+    margin-top: -16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .page.large {
+    --index-gap: 184px;
+  }
+}

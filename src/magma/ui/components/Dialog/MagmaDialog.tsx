@@ -1,12 +1,14 @@
 import { Dialog } from '@base-ui/react/dialog'
 import { X } from 'lucide-react'
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { MagmaRootContext } from '../../../inspector'
+import { MagmaRootContext } from '../../foundations/rootContext'
 import { useControllable } from '../_internal/useControllable'
 import scope from '../../scope.module.css'
 import { DIALOG_DEFAULTS, DIALOG_SUPPORT } from './Dialog.defaults'
 import type { MagmaDialogProps } from './MagmaDialog.types'
 import styles from './MagmaDialog.module.css'
+import { useMotionProps } from '../../foundations/motionMode'
+import { mergeRefs, nativeProps } from '../_internal/props'
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -19,11 +21,12 @@ const play = (el: Element, frames: Keyframe[], duration: number, easing = 'ease-
  * the opening and dismissing are Magma's, ported one to one from the reference. The dialog stays
  * mounted while its dismiss animation runs.
  */
-export function MagmaDialog({
-  trigger, title, description, children, footer, closeLabel = 'Close dialog', variant = DIALOG_DEFAULTS.variant,
+export function MagmaDialog(rawProps: MagmaDialogProps) {
+  const { ref: forwardedRef, ...native } = rawProps
+  const {  trigger, title, description, children, footer, closeLabel = 'Close dialog', variant = DIALOG_DEFAULTS.variant,
   stagger = DIALOG_DEFAULTS.stagger, elastic = DIALOG_DEFAULTS.elastic, backdropMotion = DIALOG_DEFAULTS.backdropMotion, morph = DIALOG_DEFAULTS.morph,
   open: openProp, defaultOpen = false, onOpenChange, initialFocus, className,
-}: MagmaDialogProps) {
+} = useMotionProps('dialog', rawProps)
   const root = useContext(MagmaRootContext)
   const [open, setOpen] = useControllable<boolean>(openProp, defaultOpen, (next) => onOpenChange?.(next))
   const triggerEl = useRef<HTMLButtonElement | null>(null)
@@ -87,6 +90,8 @@ export function MagmaDialog({
     popup.current = el
     if (el) void runOpen()
   }, [runOpen])
+  // Stable on purpose: a new ref callback every render would detach and re-attach the popup, replaying the opening each time.
+  const popupRef = useMemo(() => mergeRefs(attachPopup, forwardedRef), [attachPopup, forwardedRef])
 
   const close = useCallback(async () => {
     const el = popup.current
@@ -121,7 +126,7 @@ export function MagmaDialog({
       <Dialog.Portal container={root ?? undefined}>
         <div className={`${scope.scope} ${styles.overlay}`}>
           <Dialog.Backdrop ref={backdrop} className={styles.backdrop} />
-          <Dialog.Popup ref={attachPopup} className={[styles.dialog, className].filter(Boolean).join(' ')} initialFocus={initialFocus}>
+          <Dialog.Popup {...nativeProps(native, ['title'])} ref={popupRef} className={[styles.dialog, className].filter(Boolean).join(' ')} initialFocus={initialFocus}>
             <Dialog.Close className={styles.close} aria-label={closeLabel} data-enter><X aria-hidden /></Dialog.Close>
             <Dialog.Title className={styles.title} data-enter>{title}</Dialog.Title>
             {description && <Dialog.Description className={styles.description} data-enter>{description}</Dialog.Description>}

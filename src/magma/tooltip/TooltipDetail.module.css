@@ -2,8 +2,8 @@
 .variants { display: flex; flex-direction: column; gap: 12px; }
 .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .toggles { display: flex; flex-wrap: wrap; gap: 20px; }
-.card { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 20px 22px 26px; background: var(--surface-default); border-radius: var(--radius-lg); box-shadow: inset 0 0 0 var(--border-width) var(--border-subtle); }
-.cardTitle { display: flex; align-items: center; gap: 10px; font-weight: var(--weight-medium); }
-.letter { display: grid; place-items: center; width: 22px; height: 22px; font-size: var(--text-xs); color: var(--text-secondary); border-radius: 6px; box-shadow: inset 0 0 0 var(--border-width) var(--border-strong); }
-.cardDesc { margin: 0; font-size: var(--text-sm); line-height: 1.5; color: var(--text-secondary); }
-.hint { margin: 4px 0 0; text-align: center; font-size: var(--text-xs); color: var(--text-secondary); }
+.card { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 20px 22px 26px; background: var(--color-surface-neutral); border-radius: var(--radius-lg); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-subtle); }
+.cardTitle { display: flex; align-items: center; gap: 10px; font-weight: var(--font-weight-medium); }
+.letter { display: grid; place-items: center; width: 22px; height: 22px; font-size: var(--mg-text-xs); color: var(--color-text-secondary); border-radius: 6px; box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-control); }
+.cardDesc { margin: 0; font-size: var(--mg-text-sm); line-height: 1.5; color: var(--color-text-secondary); }
+.hint { margin: 4px 0 0; text-align: center; font-size: var(--mg-text-xs); color: var(--color-text-secondary); }

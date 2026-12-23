@@ -7,7 +7,7 @@ import { drawerText } from './copy'
 import styles from './DrawerDetail.module.css'
 
 const THEMES = ['light', 'dark', 'system'] as const
-const ACCENTS = ['#dedee2', '#ff602c', '#86b99e', '#7297e9', '#ac8bdf']
+const ACCENTS = ['#dedee2', '#ff5b1f', '#86b99e', '#7297e9', '#ac8bdf']
 const INITIAL = { theme: 'dark' as (typeof THEMES)[number], accent: 0, scale: 100, compact: false, animations: true }
 type Prefs = typeof INITIAL
 

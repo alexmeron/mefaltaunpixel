@@ -1,13 +1,16 @@
 import { Dialog } from '@base-ui/react/dialog'
 import { X } from 'lucide-react'
 import { animate } from 'motion'
-import { useCallback, useContext, useMemo, useRef, type PointerEvent, type ReactElement } from 'react'
-import { MagmaRootContext } from '../../../inspector'
+import { useContext, useLayoutEffect, useMemo, useRef, type PointerEvent, type ReactElement } from 'react'
+import { MagmaRootContext } from '../../foundations/rootContext'
 import { useControllable } from '../_internal/useControllable'
 import scope from '../../scope.module.css'
 import { DRAWER_DEFAULTS, DRAWER_SUPPORT, type MagmaDrawerVariant } from './Drawer.defaults'
 import type { MagmaDrawerProps } from './MagmaDrawer.types'
 import styles from './MagmaDrawer.module.css'
+import { useMotionProps } from '../../foundations/motionMode'
+import { mergeRefs, nativeProps } from '../_internal/props'
+import { useEvent } from '../_internal/useEvent'
 
 const RADIUS = 12
 const INSET = 12
@@ -24,8 +27,12 @@ const DURATION: Record<MagmaDrawerVariant, number> = { magma: 480, soft: 300, fl
 interface Gesture { id: number; base: number; start: number; last: number; time: number; v: number; dx: number }
 /** Pulling the drawer this far to the left (px) dismisses it: it flies off to the right. */
 const PULL_DISMISS = 36
-/** A press on one of these belongs to the control, not to the drag. */
-const CONTROLS = 'button, a, input, textarea, select, label, [contenteditable], [role="slider"], [role="switch"], [role="checkbox"], [role="radio"], [role="tab"], [role="combobox"]'
+
+/** Pushes the page back as the drawer opens (`t` is 0 closed, 1 open). Plain DOM styling of an element the caller owns. */
+function pushPage(page: HTMLElement, push: boolean, t: number) {
+  page.style.transformOrigin = 'left center'
+  page.style.transform = push ? `translateX(${-22 * t}px) scale(${1 - 0.045 * t})` : ''
+}
 
 /**
  * Magma Drawer. Base UI gives the portal, focus trap, focus restoration, Escape and outside press;
@@ -33,7 +40,9 @@ const CONTROLS = 'button, a, input, textarea, select, label, [contenteditable], 
  * driven by the drawer's velocity and the contact point, and it only ever deforms the SVG surface
  * behind the content. The drawer stays mounted while its dismiss animation runs.
  */
-export function MagmaDrawer(props: MagmaDrawerProps) {
+export function MagmaDrawer(rawProps: MagmaDrawerProps) {
+  const { ref: forwardedRef, ...native } = rawProps
+  const props = useMotionProps('drawer', rawProps)
   const {
     trigger, title, description, children, footer, closeLabel = 'Close drawer', variant = DRAWER_DEFAULTS.variant,
     open: openProp, defaultOpen = false, onOpenChange, initialFocus, className,
@@ -43,9 +52,7 @@ export function MagmaDrawer(props: MagmaDrawerProps) {
 
   // Live props: the frame loop reads them every frame, so a slider in the inspector acts instantly.
   const cfg = useRef(props)
-  cfg.current = props
-  const setOpenRef = useRef(setOpen)
-  setOpenRef.current = setOpen
+  useLayoutEffect(() => { cfg.current = props })
 
   const popup = useRef<HTMLDivElement | null>(null)
   const backdrop = useRef<HTMLDivElement | null>(null)
@@ -96,8 +103,7 @@ export function MagmaDrawer(props: MagmaDrawerProps) {
     const page = cfg.current.pushTarget?.current ?? st.pushEl ?? document.querySelector<HTMLElement>('main')
     if (page && (f.push || st.pushEl)) {
       st.pushEl = page
-      page.style.transformOrigin = 'left center'
-      page.style.transform = f.push ? `translateX(${-22 * t}px) scale(${1 - 0.045 * t})` : ''
+      pushPage(page, f.push, t)
     }
   }
 
@@ -134,19 +140,18 @@ export function MagmaDrawer(props: MagmaDrawerProps) {
     })
   }
 
-  const close = useCallback(() => {
+  const close = useEvent(() => {
     const st = s.current
     // Only a dismissal already under way blocks: opening and springing back are interruptible.
     if (!popup.current || (st.closing && st.busy)) return
     st.closing = true
     st.gesture = null
-    slideTo(width() + 2, () => { st.closing = false; setOpenRef.current(false) })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+    slideTo(width() + 2, () => { st.closing = false; setOpen(false) })
+  })
   const api = useMemo(() => ({ close }), [close])
 
   // Starts the opening the moment the popup attaches, before it can paint unanimated.
-  const attachPopup = useCallback((el: HTMLDivElement | null) => {
+  const attachPopup = useEvent((el: HTMLDivElement | null) => {
     const st = s.current
     popup.current = el
     if (!el) {
@@ -171,14 +176,13 @@ export function MagmaDrawer(props: MagmaDrawerProps) {
       })
     }
     slideTo(0)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  })
+  // Stable on purpose: a new ref callback every render would detach and re-attach the popup, restarting the slide-in each time.
+  const popupRef = useMemo(() => mergeRefs(attachPopup, forwardedRef), [attachPopup, forwardedRef])
 
   const down = (e: PointerEvent<HTMLElement>) => {
     const st = s.current
-    const target = e.target as Element
-    // Events from portalled children (menus) bubble here through React: only the drawer's own surface drags it.
-    if ((st.closing && st.busy) || (st.gesture && !e.isPrimary) || e.button !== 0 || !flags().drag || !popup.current?.contains(target) || target.closest(CONTROLS)) return
+    if (!popup.current || (st.closing && st.busy) || (st.gesture && !e.isPrimary) || e.button !== 0) return
     if (e.pointerType === 'mouse') e.preventDefault() // no text selection while pulling
     // Grabbing it mid-animation takes over from wherever it is.
     if (st.busy) { st.anim?.stop(); st.busy = false }
@@ -211,6 +215,7 @@ export function MagmaDrawer(props: MagmaDrawerProps) {
     if (e.type !== 'pointercancel' && (st.x > width() * 0.32 || (st.x > 20 && v > 0.65) || g.dx < -PULL_DISMISS)) close()
     else slideTo(0)
   }
+  // Only the handle drags the drawer: a press anywhere else belongs to the content.
   const drag = { onPointerDown: down, onPointerMove: move, onPointerUp: up, onPointerCancel: up, onLostPointerCapture: up }
 
   const render = (n: MagmaDrawerProps['children']) => (typeof n === 'function' ? n(api) : n)
@@ -221,9 +226,9 @@ export function MagmaDrawer(props: MagmaDrawerProps) {
       <Dialog.Portal container={root ?? undefined}>
         <div className={`${scope.scope} ${styles.overlay}`}>
           <Dialog.Backdrop ref={backdrop} className={styles.backdrop} />
-          <Dialog.Popup ref={attachPopup} className={[styles.drawer, className].filter(Boolean).join(' ')} data-variant={variant} initialFocus={initialFocus} {...drag}>
+          <Dialog.Popup {...nativeProps(native, ['title'])} ref={popupRef} className={[styles.drawer, className].filter(Boolean).join(' ')} data-variant={variant} initialFocus={initialFocus}>
             <svg className={styles.surface} aria-hidden><path ref={shape} className={styles.shape} /></svg>
-            <div className={styles.handle} hidden={!(props.dragToDismiss ?? DRAWER_DEFAULTS.dragToDismiss)} aria-hidden />
+            <div className={styles.handle} hidden={!(props.dragToDismiss ?? DRAWER_DEFAULTS.dragToDismiss)} aria-hidden {...drag} />
             <div className={styles.head}>
               <Dialog.Close className={styles.close} aria-label={closeLabel}><X aria-hidden /></Dialog.Close>
               <Dialog.Title className={styles.title}>{title}</Dialog.Title>

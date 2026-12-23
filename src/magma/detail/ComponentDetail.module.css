@@ -5,5 +5,5 @@
 .pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 64px; font-size: 14px; color: var(--mg-muted); }
 .pager a { display: inline-flex; align-items: center; gap: 8px; transition: color 0.15s; }
 .pager a:hover { color: var(--mg-fg); }
-.pager span { font-family: var(--mg-serif); font-size: 18px; color: var(--mg-fg); }
+.pager span { font-family: var(--font-family); font-size: 18px; color: var(--mg-fg); }
 @media (max-width: 640px) { .zoom { zoom: 1.1; } }

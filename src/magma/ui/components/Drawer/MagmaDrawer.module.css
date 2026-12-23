@@ -1,26 +1,27 @@
 /* Neutral: the surface, border and shadow are the Magma tokens. The popup itself is transparent; the
    liquid surface is an SVG behind the content, so only the surface ever deforms. */
-.overlay { position: fixed; inset: 0; z-index: 2100; pointer-events: none; font-family: var(--font-sans); }
-.backdrop { position: absolute; inset: 0; background: rgb(0 0 0 / 0.55); pointer-events: auto; }
+.overlay { position: fixed; inset: 0; z-index: var(--z-drawer); pointer-events: none; font-family: var(--font-sans); }
+.backdrop { position: absolute; inset: 0; background: var(--color-surface-overlay); pointer-events: auto; }
 .drawer {
   position: absolute; top: 12px; right: 12px; bottom: 12px; display: flex; flex-direction: column; width: min(350px, calc(100% - 48px));
-  isolation: isolate; pointer-events: auto; touch-action: pan-y; color: var(--text-primary); will-change: transform;
+  isolation: isolate; pointer-events: auto; color: var(--color-text-primary); will-change: transform;
 }
 .drawer:focus { outline: none; }
 .surface { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; overflow: visible; pointer-events: none; filter: drop-shadow(-12px 0 25px rgb(0 0 0 / 0.3)); }
-.shape { fill: var(--surface-elevated); stroke: var(--border-default); stroke-width: 1; }
+.shape { fill: var(--color-surface-raised); stroke: var(--color-border-default); stroke-width: 1; }
 
-.handle { position: absolute; top: calc(50% - 25px); left: 4px; width: 6px; height: 50px; border-radius: 8px; background: var(--border-default); cursor: grab; touch-action: none; }
+.handle { position: absolute; top: calc(50% - 25px); left: 4px; width: 6px; height: 50px; border-radius: var(--radius-lg); background: var(--color-border-default); cursor: grab; touch-action: none; }
+.handle::before { content: ''; position: absolute; inset: -12px -10px -12px -8px; } /* easier to grab than its 6px, within the padding of the content */
 .handle:active { cursor: grabbing; }
-.head { position: relative; padding: 24px 24px 20px; touch-action: none; }
-.title { margin: 0 32px 8px 0; font-family: var(--font-sans); font-size: 21px; font-style: normal; font-weight: 550; line-height: 1.3; letter-spacing: -0.5px; text-transform: none; color: var(--text-primary); }
-.description { margin: 0; font-family: var(--font-sans); font-size: var(--text-sm); font-style: normal; line-height: 1.5; color: var(--text-secondary); }
-.body { flex: 1; min-height: 0; padding: 0 24px; overflow: auto; }
-.footer { display: flex; justify-content: flex-end; gap: 8px; padding: 18px 24px; box-shadow: inset 0 var(--border-width) 0 var(--border-default); }
+.head { position: relative; padding: var(--spacing-24) var(--spacing-24) var(--spacing-20); }
+.title { margin: 0 var(--spacing-32) var(--spacing-8) 0; font-family: var(--font-sans); font-size: var(--mg-text-title); font-style: normal; font-weight: 550; line-height: 1.3; letter-spacing: -0.5px; text-transform: none; color: var(--color-text-primary); }
+.description { margin: 0; font-family: var(--font-sans); font-size: var(--mg-text-sm); font-style: normal; line-height: 1.5; color: var(--color-text-secondary); }
+.body { flex: 1; min-height: 0; padding: 0 var(--spacing-24); overflow: auto; }
+.footer { display: flex; justify-content: flex-end; gap: var(--spacing-8); padding: var(--spacing-20) var(--spacing-24); box-shadow: inset 0 var(--border-width-default) 0 var(--color-border-default); }
 
-.close { position: absolute; top: 16px; right: 16px; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; color: var(--text-secondary); background: none; border: 0; border-radius: 50%; cursor: pointer; transition: background-color 150ms, color 150ms; }
+.close { position: absolute; top: 16px; right: 16px; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; color: var(--color-text-secondary); background: none; border: 0; border-radius: 50%; cursor: pointer; transition: background-color 150ms, color 150ms; }
 .close svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
-.close:hover { color: var(--text-primary); background: var(--surface-hover); }
-.overlay .close:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--border-focus); }
+.close:hover { color: var(--color-text-primary); background: var(--color-surface-neutral-hover); }
+.overlay .close:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--color-border-focus); }
 
 @media (prefers-reduced-motion: reduce) { .close { transition: none; } }

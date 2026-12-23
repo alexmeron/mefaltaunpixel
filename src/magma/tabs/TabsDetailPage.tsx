@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useLanguage } from '../../context/LanguageContext'
 import { ComponentCode, ComponentDetailLayout, ComponentExamples, ComponentInspector, ComponentPlayground, ComponentVariants, InspectorGroup } from '../detail'
 import { getDetailCopy } from '../detail/copy'
-import { SelectControl, ToggleControl } from '../inspector'
+import { SegmentedControl, SelectControl, ToggleControl } from '../inspector'
 import { IconTip } from '../slider/IconTip'
 import { Slider, Tabs, TABS_PRESETS } from '../ui'
 import type { TabsParams, TabsPresetId, TabsVariant } from '../ui'
@@ -12,8 +12,8 @@ import { MagmaSound } from './MagmaSound'
 import soundStyles from './TabsDetail.module.css'
 import { buildJson, buildSnippet, type TabsPlayground } from './snippet'
 
-const VARIANTS: TabsVariant[] = ['pill', 'segmented', 'underline']
-const INITIAL: TabsPlayground = { variant: 'pill', accent: false }
+const VARIANTS: TabsVariant[] = ['pill', 'standard', 'underline']
+const INITIAL: TabsPlayground = { variant: 'pill', accent: false, motion: 'magma' }
 /** Slider ranges of the reference's controls. */
 const RANGES: { key: keyof TabsParams; unit: string; min: number; max: number; step: number; only?: 'wave' | 'neck' }[] = [
   { key: 'duration', unit: 'ms', min: 180, max: 850, step: 10 },
@@ -46,6 +46,9 @@ const TabsDetail = () => {
 
   const items = t.demoTabs.map((label, i) => ({ value: String(i), label }))
   const matched = matchPreset(props.variant, motion)
+  const standard = props.motion === 'standard'
+  // Standard motion has its own, fixed duration: the Silk preset's.
+  const duration = standard ? TABS_PRESETS[props.variant].silk.duration : motion.duration
   const setMotionKey = (k: keyof TabsParams) => (v: number) => setMotion((m) => ({ ...m, [k]: v }))
 
   const selectVariant = (variant: TabsVariant) => {
@@ -65,10 +68,10 @@ const TabsDetail = () => {
       setValue(String(current))
     }
     next()
-    const id = window.setInterval(next, motion.duration * (slow ? 3.5 : 1) * (props.variant === 'underline' ? 1.45 : 1) + 600)
+    const id = window.setInterval(next, duration * (slow && !standard ? 3.5 : 1) * (props.variant === 'underline' ? 1.45 : 1) + 600)
     return () => window.clearInterval(id)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [playing, slow, motion.duration, props.variant])
+  }, [playing, slow, duration, standard, props.variant])
 
   const reset = () => {
     setPlaying(false)
@@ -88,7 +91,8 @@ const TabsDetail = () => {
   }
   useEffect(() => () => window.clearTimeout(timer.current), [])
 
-  const tabsProps = { variant: props.variant, accent: props.accent, slow, ...motion }
+  // In standard motion the liquid values are not passed at all, so the standard table decides.
+  const tabsProps = standard ? { variant: props.variant, accent: props.accent, motion: props.motion } : { variant: props.variant, accent: props.accent, motion: props.motion, slow, ...motion }
 
   return (
     <ComponentDetailLayout
@@ -115,8 +119,10 @@ const TabsDetail = () => {
               <InspectorGroup title={t.sections.appearance} defaultOpen>
                 <SelectControl label={t.fields.variant} options={VARIANTS.map((v) => ({ value: v, label: t.variantNames[v] }))} value={props.variant} onChange={selectVariant} />
                 <ToggleControl label={t.fields.accent} checked={props.accent} onChange={(accent) => setProps((p) => ({ ...p, accent }))} />
+                <SegmentedControl label={t.fields.motion} options={(['magma', 'standard'] as const).map((m) => ({ value: m, label: t.motionNames[m] }))} value={props.motion} onChange={(m) => { setPlaying(false); setProps((p) => ({ ...p, motion: m })) }} />
               </InspectorGroup>
 
+              {!standard && <>
               <InspectorGroup title={t.sections.liquid} defaultOpen>
                 <SelectControl
                   customLabel={t.custom}
@@ -133,6 +139,7 @@ const TabsDetail = () => {
                   <Slider key={r.key} label={t.motion[r.key]} unit={r.unit || undefined} min={r.min} max={r.max} step={r.step} value={motion[r.key]} onValueChange={setMotionKey(r.key)} />
                 ))}
               </InspectorGroup>
+              </>}
             </ComponentInspector>
           }
         >

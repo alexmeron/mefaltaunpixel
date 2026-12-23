@@ -1,27 +1,27 @@
 /* Neutral: the stars take the foreground token unless a colour is chosen. Motion is all in the engine. */
 .root {
-  --w: 346px; --max: 90%; --ink: var(--text-primary);
-  display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; font-family: var(--font-sans); letter-spacing: -0.02em;
+  --w: 346px; --max: 90%; --ink: var(--color-text-primary);
+  display: flex; align-items: center; justify-content: center; gap: var(--spacing-12); width: 100%; font-family: var(--font-sans); letter-spacing: -0.02em;
 }
 .root[data-size='sm'] { --w: 240px; --max: 72%; }
 .root[data-size='lg'] { --w: 412px; --max: 100%; }
-.root[data-color='magma'] { --ink: #ff602c; }
-.root[data-color='gold'] { --ink: #ffbf3f; }
+.root[data-color='magma'] { --ink: var(--color-brand-600); }
+.root[data-color='gold'] { --ink: var(--color-amber-500); }
 
 .canvas {
   display: block; flex: 0 1 auto; min-width: 0; max-width: 100%; width: min(var(--w), var(--max)); height: auto; aspect-ratio: 340 / 94; color: var(--ink);
-  cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none; border-radius: 12px; -webkit-tap-highlight-color: transparent;
+  cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none; border-radius: var(--radius-xl); -webkit-tap-highlight-color: transparent;
   transition: width 340ms cubic-bezier(0.2, 1.4, 0.3, 1);
 }
 .canvas:active { cursor: grabbing; }
 .canvas[aria-readonly='true'] { cursor: default; }
 .canvas[aria-disabled='true'] { cursor: not-allowed; opacity: 0.38; }
-.canvas:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 3px; }
+.canvas:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 3px; }
 /* A click or touch focuses the canvas for the keyboard, without the ring. */
 .canvas[data-pointer]:focus-visible { outline: none; }
 
-.value { flex: none; min-width: 3.4em; font-size: 19px; font-weight: 530; letter-spacing: -0.04em; color: var(--text-primary); font-variant-numeric: tabular-nums; }
-.value small { margin-left: 4px; font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--text-secondary); }
+.value { flex: none; min-width: 3.4em; font-size: var(--mg-text-title); font-weight: 530; letter-spacing: -0.04em; color: var(--color-text-primary); font-variant-numeric: tabular-nums; }
+.value small { margin-left: var(--spacing-4); font-size: var(--mg-text-md); font-weight: 400; letter-spacing: 0; color: var(--color-text-secondary); }
 .root[data-disabled] .value { opacity: 0.38; }
 
 @media (prefers-reduced-motion: reduce) { .canvas { transition: none; } }

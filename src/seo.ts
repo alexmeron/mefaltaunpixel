@@ -59,7 +59,7 @@ export const buildSchema = (description: string) => ({
           },
           "worksFor": {
             "@type": "Organization",
-            "name": "Cella Medical Solutions"
+            "name": "Planibú"
           },
           "sameAs": [
             "https://www.linkedin.com/in/alexsalmeron/",

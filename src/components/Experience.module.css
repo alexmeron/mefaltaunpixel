@@ -1,0 +1,32 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 4px; /* plus the padding of the first row */
+  list-style: none;
+}
+
+/* Same separators as the books table in About */
+.list .job {
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+[data-theme='dark'] .list .job {
+  border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Company, role and years in columns. The last one has a fixed width: each row is its own grid, so with
+   "auto" a short year such as 2017 would push the role out of line */
+@media (min-width: 641px) {
+  .list .job {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 9em;
+  }
+}
+
+/* Next to the section heading */
+@media (min-width: 900px) {
+  .list {
+    margin-top: -20px; /* the first row lines up with the heading */
+  }
+}

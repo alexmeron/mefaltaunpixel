@@ -1,0 +1,86 @@
+.root {
+  position: relative;
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  width: 192px;
+  padding: 6px;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-raised);
+  box-shadow: var(--mg-shadow-md);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 20px;
+  animation: open 0.15s ease;
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.group {
+  min-width: 0;
+  border: 0;
+}
+
+.group + .group {
+  margin-top: 6px;
+}
+
+.legend {
+  padding: 8px 10px 4px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+/* The row stands for the radio, which stays there for the keyboard and screen readers */
+.option input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.option svg {
+  visibility: hidden;
+}
+
+.option:has(:checked) svg {
+  visibility: visible;
+}
+
+.option:has(:focus-visible) {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .option:hover {
+    background: var(--card-bg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    animation: none;
+  }
+}

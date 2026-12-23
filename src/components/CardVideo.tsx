@@ -13,6 +13,7 @@ const manualOnly = () =>
 
 
 /** Phones and slow connections get the lighter `-sm` variant. */
+// eslint-disable-next-line react-refresh/only-export-components
 export const pickVideoSrc = (src: string) => {
   if (typeof window === 'undefined') return src;
   const c = (navigator as Navigator & { connection?: { effectiveType?: string } }).connection;

@@ -309,7 +309,7 @@
 }
 
 .lightbox-sidebar-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-family);
   font-size: 32px;
   font-weight: 500;
   line-height: 1.25;
@@ -321,7 +321,7 @@
 .lightbox-sidebar-desc {
   font-size: 20px;
   line-height: 1.6;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--text);
   opacity: 0.76;
   margin: 0;

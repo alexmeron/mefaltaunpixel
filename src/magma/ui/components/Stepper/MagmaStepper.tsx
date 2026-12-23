@@ -4,6 +4,8 @@ import { useControllable } from '../_internal/useControllable'
 import { STEPPER_DEFAULTS } from './Stepper.defaults'
 import type { MagmaStepperProps } from './MagmaStepper.types'
 import styles from './MagmaStepper.module.css'
+import { useMotionMode } from '../../foundations/motionMode'
+import { mergeRefs, nativeProps } from '../_internal/props'
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -21,10 +23,12 @@ const play = (el: Element, frames: Keyframe[], duration: number, easing = 'cubic
  * change never re-renders, and the configuration is read live.
  */
 export function MagmaStepper(props: MagmaStepperProps) {
+  const { ref: forwardedRef, ...native } = props
   const {
     value: valueProp, defaultValue = STEPPER_DEFAULTS.value, onValueChange, size = STEPPER_DEFAULTS.size, disabled = false,
     label, decrementLabel = 'Decrease', incrementLabel = 'Increase', className,
   } = props
+  const standard = useMotionMode(props.motion) === 'standard'
   const min = props.min ?? STEPPER_DEFAULTS.min
   const max = props.max ?? STEPPER_DEFAULTS.max
   const [value, setValue] = useControllable<number>(valueProp, defaultValue, onValueChange)
@@ -33,8 +37,9 @@ export function MagmaStepper(props: MagmaStepperProps) {
   const live = {
     min, max, step: props.step ?? STEPPER_DEFAULTS.step, holdDelay: props.holdDelay ?? STEPPER_DEFAULTS.holdDelay,
     repeatInterval: props.repeatInterval ?? STEPPER_DEFAULTS.repeatInterval, dragToCount: (props.dragToCount ?? STEPPER_DEFAULTS.dragToCount) && !disabled,
-    sensitivity: props.sensitivity ?? STEPPER_DEFAULTS.sensitivity, inertia: props.inertia ?? STEPPER_DEFAULTS.inertia,
-    limitFeedback: props.limitFeedback ?? STEPPER_DEFAULTS.limitFeedback, disabled,
+    sensitivity: props.sensitivity ?? STEPPER_DEFAULTS.sensitivity, // Standard: dragging stops with the pointer, there is no coasting unless the caller asks for it.
+    inertia: props.inertia ?? (standard ? 0 : STEPPER_DEFAULTS.inertia),
+    limitFeedback: props.limitFeedback ?? STEPPER_DEFAULTS.limitFeedback, disabled, standard,
   }
   const cfg = useRef(live)
   const current = useRef(value)
@@ -104,7 +109,10 @@ export function MagmaStepper(props: MagmaStepperProps) {
     st.limit?.stop()
     const d = vertical ? -dir : dir
     const axis = vertical ? 'y' : 'x'
-    st.limit = animate(valueEl.current, { [axis]: [0, 4 * d, -1.5 * d, 0] }, { duration: cfg.current.limitFeedback / 1000, times: [0, 0.25, 0.65, 1], ease: 'easeOut' })
+    // Standard: a plain nudge towards the limit and back, with no rebound past the start.
+    st.limit = cfg.current.standard
+      ? animate(valueEl.current, { [axis]: [0, 3 * d, 0] }, { duration: cfg.current.limitFeedback / 1000, ease: 'easeOut' })
+      : animate(valueEl.current, { [axis]: [0, 4 * d, -1.5 * d, 0] }, { duration: cfg.current.limitFeedback / 1000, times: [0, 0.25, 0.65, 1], ease: 'easeOut' })
   }
   const step = (dir: number, vertical = false) => {
     const c = cfg.current
@@ -122,7 +130,11 @@ export function MagmaStepper(props: MagmaStepperProps) {
   const stop = () => {
     const st = s.current
     clearTimeout(st.timeout); clearInterval(st.interval)
-    if (st.active) { press(st.active, [0.88, 1.05, 1], 260, [0, 0.65, 1]); st.active = null }
+    if (st.active) {
+      if (cfg.current.standard) press(st.active, [0.88, 1], 160)
+      else press(st.active, [0.88, 1.05, 1], 260, [0, 0.65, 1])
+      st.active = null
+    }
   }
   const stopInertia = () => { const st = s.current; cancelAnimationFrame(st.raf); st.raf = 0; st.velocity = 0; st.carry = 0 }
   const start = (b: HTMLButtonElement, dir: number) => {
@@ -216,7 +228,7 @@ export function MagmaStepper(props: MagmaStepperProps) {
   useEffect(() => { if (!live.dragToCount) { const st = s.current; st.drag = null; stopInertia() } })
 
   return (
-    <div ref={root} className={className ? `${styles.root} ${className}` : styles.root} data-size={size} style={{ ['--n' as string]: cols } as CSSProperties}>
+    <div {...nativeProps(native)} ref={mergeRefs(root, forwardedRef)} className={className ? `${styles.root} ${className}` : styles.root} data-size={size} style={{ ...native.style, ['--n' as string]: cols } as CSSProperties}>
       <button type="button" className={styles.step} aria-label={decrementLabel} aria-disabled={disabled || value <= min} {...button(-1)}>
         <svg className={styles.symbol} viewBox="0 0 18 18" aria-hidden><path d="M4 9h10" /></svg>
       </button>

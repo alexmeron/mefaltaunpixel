@@ -1,7 +1,6 @@
 import { animate, AnimatePresence, motion, useIsPresent, usePresence } from 'motion/react'
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { useCardLoop } from '../cardLoop'
-import { tokens } from '../ui'
 import { SCENES, type Scene } from './scenes'
 import styles from './Film.module.css'
 
@@ -122,7 +121,7 @@ export function Film({ autoplay }: { autoplay: boolean }) {
   }, [i, step])
 
   return (
-    <div className={`${tokens.tokens} ${styles.stage}`} data-mg-theme="dark">
+    <div className={`${styles.stage}`} data-mg-theme="dark">
       <div className={styles.grid} />
       <AnimatePresence mode="wait">
         {i < 0 && <motion.p key="wait" className={styles.wait} initial={{ opacity: 0 }} animate={{ opacity: 0.6 }} exit={{ opacity: 0 }}>Press Space to start</motion.p>}

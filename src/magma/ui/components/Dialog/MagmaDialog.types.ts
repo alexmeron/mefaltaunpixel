@@ -1,12 +1,17 @@
+import type { MotionMode } from '../../foundations/motionMode'
 import type { ReactNode } from 'react'
 import type { MagmaDialogVariant } from './Dialog.defaults'
+import type { WithNative } from '../_internal/props'
 
 export interface MagmaDialogApi {
   /** Closes the dialog with its dismiss animation. */
   close: () => void
 }
 
-export interface MagmaDialogProps {
+/** The props of the component itself. `MagmaDialogProps` adds every attribute of the native `<div>`. */
+export interface MagmaDialogOwnProps {
+  /** `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. */
+  motion?: MotionMode
   /** The element that opens the dialog. It is also where Morph grows from. */
   trigger: ReactNode
   title: string
@@ -28,3 +33,6 @@ export interface MagmaDialogProps {
   initialFocus?: React.RefObject<HTMLElement | null>
   className?: string
 }
+
+/** `id`, `role`, `style`, `title`, `data-*`, `aria-*`, events and `ref` go to the dialog surface (the popup), not the overlay. */
+export type MagmaDialogProps = WithNative<MagmaDialogOwnProps, 'div'>

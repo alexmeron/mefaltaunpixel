@@ -4,6 +4,8 @@ import { TOOLTIP_DEFAULTS, TOOLTIP_DIVIDERS, TOOLTIP_ICONS, TOOLTIP_PRESETS, TOO
 import type { MagmaTooltipProps } from './MagmaTooltip.types'
 import { TooltipEngine, TooltipGroup, type TooltipConfig, type TooltipMember } from './tooltipEngine'
 import styles from './MagmaTooltip.module.css'
+import { useMotionProps } from '../../foundations/motionMode'
+import { mergeRefs, nativeProps } from '../_internal/props'
 
 const PRESET_INDEX: Record<MagmaTooltipPreset, 0 | 1 | 2> = { flat: 0, soft: 1, magma: 2 }
 
@@ -12,11 +14,12 @@ const PRESET_INDEX: Record<MagmaTooltipPreset, 0 | 1 | 2> = { flat: 0, soft: 1, 
  * simulation (tooltipEngine), ported one to one from the reference. Props left out come from
  * TOOLTIP_DEFAULTS and the preset, so every instance shares one tuning.
  */
-export function MagmaTooltip({
-  variant = TOOLTIP_DEFAULTS.variant, tools = TOOLTIP_TOOLS, 'aria-label': ariaLabel = 'Tools', preset = TOOLTIP_DEFAULTS.preset,
+export function MagmaTooltip(rawProps: MagmaTooltipProps) {
+  const { ref: forwardedRef, ...native } = rawProps
+  const {  variant = TOOLTIP_DEFAULTS.variant, tools = TOOLTIP_TOOLS, 'aria-label': ariaLabel = 'Tools', preset = TOOLTIP_DEFAULTS.preset,
   offset = TOOLTIP_DEFAULTS.offset, delay = TOOLTIP_DEFAULTS.delay, shared = TOOLTIP_DEFAULTS.shared, accent = TOOLTIP_DEFAULTS.accent,
   slow = false, size = 'md', group, onToolSelect, leading, dividers = TOOLTIP_DIVIDERS, className, ...physics
-}: MagmaTooltipProps) {
+} = useMotionProps('tooltip', rawProps)
   const base = TOOLTIP_PRESETS[preset] ?? TOOLTIP_PRESETS.soft
   const cfg: TooltipConfig = {
     preset: PRESET_INDEX[preset] ?? 1, offset, delay, shared, slow,
@@ -63,7 +66,7 @@ export function MagmaTooltip({
 
   const m = () => member.current!
   return (
-    <div ref={root} className={[styles.root, size === 'sm' && styles.sm, accent && styles.accent, className].filter(Boolean).join(' ')} data-variant={variant}>
+    <div {...nativeProps(native)} ref={mergeRefs(root, forwardedRef)} className={[styles.root, size === 'sm' && styles.sm, accent && styles.accent, className].filter(Boolean).join(' ')} data-variant={variant}>
       <Toolbar.Root className={styles.toolbar} aria-label={ariaLabel}>
         {leading != null && <><span className={styles.leading}>{leading}</span><Toolbar.Separator className={styles.divider} /></>}
         {tools.map((tool, i) => (
@@ -92,7 +95,7 @@ export function MagmaTooltip({
           </span>
         ))}
       </Toolbar.Root>
-      <div ref={tip} id={tipId} className={styles.tip} role="tooltip">
+      <div ref={tip} id={tipId} className={styles.tip} role="tooltip" aria-hidden={active < 0 ? true : undefined}>
         <svg className={styles.surface} aria-hidden><path ref={path} /></svg>
         <div ref={content} className={styles.content} />
       </div>

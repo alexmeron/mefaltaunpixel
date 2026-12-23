@@ -1,7 +1,12 @@
+import type { MotionMode } from '../../foundations/motionMode'
 import type { ReactNode } from 'react'
+import type { WithNative } from '../_internal/props'
 import type { MagmaInputLabelMode, MagmaInputSize, MagmaInputState } from './Input.defaults'
 
-export interface MagmaInputProps {
+/** The props of the field itself. `MagmaInputProps` adds every attribute of the native `<input>`. */
+export interface MagmaInputOwnProps {
+  /** `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. */
+  motion?: MotionMode
   size?: MagmaInputSize
   state?: MagmaInputState
   /** Caption above the field, also its accessible name. */
@@ -32,3 +37,6 @@ export interface MagmaInputProps {
   'aria-label'?: string
   className?: string
 }
+
+/** Native `<input>` attributes (`id`, `required`, `autoComplete`, `onBlur`, `data-*`…) and `ref` go to the input element; `className` stays on the field. */
+export type MagmaInputProps = WithNative<MagmaInputOwnProps, 'input'>

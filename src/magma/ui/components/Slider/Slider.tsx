@@ -1,82 +1,27 @@
 import { Tooltip } from '@base-ui/react/tooltip'
 import { Lock, LockOpen } from 'lucide-react'
-import { animate, motion, type MotionValue, type Transition, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
+import { animate, motion, type MotionValue, type Transition, useReducedMotion } from 'motion/react'
 import { useEffect, useImperativeHandle, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
-import { motionTokens } from '../../foundations/motion'
+import { motionTokens as magmaTokens, standardMotionTokens } from '../../foundations/motion'
 import { useControllable } from '../_internal/useControllable'
-import { AnimatedNumber, formatNumber } from './AnimatedNumber'
+import { AnimatedNumber } from './AnimatedNumber'
+import { formatNumber } from './formatNumber'
+import { CLICK_THRESHOLD, HANDLE_BUFFER, PRECISION, clamp, type Points, type Which, type Gesture, type Locks } from './sliderGeometry'
+import { isValueKey, makeScale, nextByKey, pickTarget, resetPoints, resolveClick, resolveDrag, rubberStretch, tickPositions, valueAt } from './sliderLogic'
 import { SLIDER_DEFAULTS, SLIDER_INTERACTION_DEFAULTS } from './Slider.defaults'
-import { MAX_STRETCH, useLiquidEdge } from './liquid'
+import { useSliderFills } from './useSliderFills'
+import { useEvent } from '../_internal/useEvent'
+import { useSliderLocks } from './useSliderLocks'
 import type { SliderProps } from './Slider.types'
 import scope from '../../scope.module.css'
 import styles from './Slider.module.css'
+import { useMotionMode, useMotionProps } from '../../foundations/motionMode'
+import { mergeRefs, nativeProps } from '../_internal/props'
 
-/** Pointer travel (px) before a press becomes a drag. */
-const CLICK_THRESHOLD = 3
-/** Rubber band: resistance grows smoothly (tanh) with the distance dragged past an end. */
-const RUBBER_SCALE = 90
-/** Gap (px) kept between the handle and the label / value text. */
-const HANDLE_BUFFER = 10
-/** A press this close (px) to a range edge grabs that edge; farther inside the interval grabs the whole range. */
-const EDGE_GRAB = 14
-/** Speed of the pointer while Shift is held. */
-const PRECISION = 0.1
-
-const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n))
-
-function decimalsOf(n: number) {
-  const [, fraction = ''] = String(n).split('.')
-  return fraction.length
-}
-
-type Points = [number, number]
-type Which = 'a' | 'b'
-type Target = Which | 'both'
-type Edge = { b: number; t: number; s: number } | null
-
-interface Gesture {
-  pointerId: number
-  startX: number
-  startY: number
-  left: number
-  width: number
-  isDrag: boolean
-  target: Target
-  startA: number
-  startB: number
-  /** Relative mapping: value at the anchor pointer position, and the pointer position. */
-  anchorX: number
-  anchorRaw: number
-  factor: number
-  /** Current unclamped value under the (scaled) pointer. */
-  raw: number
-  /** Value under the pointer when the drag began (for dragging a whole range). */
-  raw0: number
-}
-
-/** Four anchors down the edge, joined by a smooth (Catmull-Rom) cubic spline. A null edge is a straight line. */
-function edgeAnchors(x: number, edge: Edge) {
-  return edge ? [x, x + edge.b * 1.1 + edge.s, x + edge.t * 1.2 - edge.s * 0.8, x] : [x, x, x, x]
-}
-function curves(xs: number[], ys: number[]) {
-  let d = ''
-  for (let i = 0; i < 3; i++) {
-    const prev = Math.max(i - 1, 0)
-    const next = Math.min(i + 2, 3)
-    d += `C${xs[i] + (xs[i + 1] - xs[prev]) / 6} ${ys[i] + (ys[i + 1] - ys[prev]) / 6} ${xs[i + 1] - (xs[next] - xs[i]) / 6} ${ys[i + 1] - (ys[next] - ys[i]) / 6} ${xs[i + 1]} ${ys[i + 1]}`
-  }
-  return d
-}
-type Locks = [boolean, boolean]
-
-function buildPath(left: [number, Edge], right: [number, Edge], h: number) {
-  const ys = [0, h / 3, (h * 2) / 3, h]
-  const r = edgeAnchors(right[0], right[1])
-  const l = edgeAnchors(left[0], left[1])
-  return `M${l[0]} 0H${r[0]}${curves(r, ys)}H${l[3]}${curves([...l].reverse(), [...ys].reverse())}Z`
-}
-
-export function Slider(props: SliderProps) {
+export function Slider(rawProps: SliderProps) {
+  const { ref: forwardedRef, ...native } = rawProps
+  const props = useMotionProps('slider', rawProps)
+  const mt = useMotionMode(rawProps.motion) === 'standard' ? standardMotionTokens : magmaTokens
   const {
     label,
     min = 0,
@@ -115,18 +60,9 @@ export function Slider(props: SliderProps) {
   const bipolar = variant === 'bipolar'
 
   const reduced = useReducedMotion()
-  const decimals = Math.max(decimalsOf(step), decimalsOf(min))
-  const span = max - min || 1
-  const origin = clamp(0, min, max)
-
-  const percentOf = (v: number) => clamp(((v - min) / span) * 100, 0, 100)
-  const snap = (raw: number) =>
-    clamp(Number((Math.round((raw - min) / step) * step + min).toFixed(decimals)), min, max)
-  const originPct = percentOf(origin)
-  // One tick per step when there are few; otherwise every 10 %.
-  const stepCount = Math.round((max - min) / step)
-  const tickCount = stepCount > 0 && stepCount <= 20 ? stepCount : 10
-  const ticks = Array.from({ length: tickCount - 1 }, (_, i) => ((i + 1) * 100) / tickCount)
+  const scale = makeScale(min, max, step)
+  const { decimals, span, origin, originPct, percentOf, snap } = scale
+  const ticks = tickPositions(scale)
 
   const [current, setCurrent] = useControllable<number | Points>(
     props.value,
@@ -141,18 +77,10 @@ export function Slider(props: SliderProps) {
   // What a double click goes back to: the initial interval or value, or zero for bipolar.
   const initial = useRef<number | Points>(bipolar ? origin : range ? [a, b] : a)
 
-  // Lock: one flag per value. Independent of `disabled`.
-  const asLocks = (v: boolean | Locks | undefined): Locks | undefined =>
-    v === undefined ? undefined : Array.isArray(v) ? v : [v, v]
-  const [lockState, setLockState] = useControllable<Locks>(
-    asLocks(props.locked),
-    asLocks(props.defaultLocked) ?? [false, false],
-    (next) => (props.onLockedChange as ((v: boolean | Locks) => void) | undefined)?.(range ? next : next[0]),
-  )
-  const isLocked = (which: Which) => (which === 'a' ? lockState[0] : range && lockState[1])
-  const lockUi = lockable || lockState[0] || (range && lockState[1])
-  const allLocked = lockState[0] && (!range || lockState[1])
-  const toggleLock = (which: Which) => setLockState(which === 'a' ? [!lockState[0], lockState[1]] : [lockState[0], !lockState[1]])
+  const { lockState, isLocked, lockUi, allLocked, toggleLock } = useSliderLocks({
+    locked: props.locked as boolean | Locks | undefined, defaultLocked: props.defaultLocked as boolean | Locks | undefined,
+    onLockedChange: props.onLockedChange as ((v: boolean | Locks) => void) | undefined, lockable, range,
+  })
 
   const setPoints = (na: number, nb: number) => {
     if (range) {
@@ -162,65 +90,10 @@ export function Slider(props: SliderProps) {
     } else if (na !== a) setCurrent(na)
   }
 
-  // `fill*` is the on-screen progress (0-100) of each edge. During a drag it follows the pointer exactly.
-  const fillA = useMotionValue(percentA)
-  const fillB = useMotionValue(percentB)
-  const stretch = useMotionValue(0)
-  const shownA = useMotionValue(a)
-  const shownB = useMotionValue(b)
-  useEffect(() => { shownA.set(a) }, [a, shownA])
-  useEffect(() => { shownB.set(b) }, [b, shownB])
-
-  const useHandle = (mv: MotionValue<number>, inward: number) =>
-    useTransform(mv, (p) => `clamp(6px, calc(${p}% + ${inward}px), calc(100% - 9px))`)
-  const handleA = useHandle(fillA, range ? 5 : -8)
-  const handleB = useHandle(fillB, -8)
-  const trackWidth = useTransform(stretch, (s) => (s ? `calc(100% + ${Math.abs(s)}px)` : '100%'))
-  const trackX = useTransform(stretch, (s) => (s < 0 ? s : 0))
-
-  // Liquid: geometry only. Nothing here touches the value, and nothing re-renders per frame.
-  const trackRef = useRef<HTMLDivElement>(null)
-  const measuredWidth = useMotionValue(0)
-  const measuredHeight = useMotionValue(0)
-  const variantRef = useRef({ variant, originPct })
-  useEffect(() => { variantRef.current = { variant, originPct } })
-  const squashA = useTransform(stretch, (s) => (variantRef.current.variant === 'range' ? Math.min(s, 0) : s))
-  const squashB = useTransform(stretch, (s) => (variantRef.current.variant === 'range' ? Math.max(s, 0) : 0))
   const params = { on: liquid && !reduced, amplitude, viscosity, stiffness, damping, mass, velocityRef }
-  const edgeA = useLiquidEdge(fillA, measuredWidth, squashA, params, onLiquidUpdate)
-  const edgeB = useLiquidEdge(fillB, measuredWidth, squashB, params)
-
-  const fillPath = useTransform(
-    [fillA, fillB, measuredWidth, measuredHeight, edgeA.bulge, edgeA.trail, edgeA.wave, edgeB.bulge, edgeB.trail, edgeB.wave],
-    ([fa, fb, w, h, ab, at, aw, bb, bt, bw]: number[]) => {
-      const x = (p: number) => (clamp(p, 0, 100) / 100) * w
-      const A: Edge = { b: ab, t: at, s: aw }
-      const B: Edge = { b: bb, t: bt, s: bw }
-      const { variant: v, originPct: o } = variantRef.current
-      if (v === 'range') return buildPath([x(fa), A], [x(fb), B], h)
-      if (v === 'bipolar') {
-        const c = x(o)
-        const edge = x(fa)
-        return edge < c ? buildPath([edge, A], [c, null], h) : buildPath([c, null], [edge, A], h)
-      }
-      return buildPath([0, null], [x(fa), A], h)
-    },
-  )
-  // The same geometry clips the second text layer, so letters change colour exactly where the liquid is.
-  const fillClip = useTransform(fillPath, (d) => `path('${d}')`)
-
-  useLayoutEffect(() => {
-    const el = trackRef.current
-    if (!el) return
-    const measure = () => {
-      measuredWidth.set(el.offsetWidth)
-      measuredHeight.set(el.offsetHeight)
-    }
-    measure()
-    const observer = new ResizeObserver(measure)
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [measuredWidth, measuredHeight])
+  const { fillA, fillB, stretch, shownA, shownB, handleA, handleB, trackWidth, trackX, trackRef, edgeA, fillPath, fillClip } = useSliderFills({
+    a, b, percentA, percentB, range, variant, originPct, params, onLiquidUpdate,
+  })
 
   const wrapperRef = useRef<HTMLDivElement>(null)
   // Tooltips render inside the themed root, so they pick up its tokens.
@@ -247,20 +120,20 @@ export function Slider(props: SliderProps) {
   const releaseStretch = () => {
     if (stretch.get() === 0) return
     if (reduced) stretch.jump(0)
-    else animate(stretch, 0, motionTokens.sliderRelease)
+    else animate(stretch, 0, mt.sliderRelease)
   }
 
   // Keyboard, typed, reset and controlled changes: follow the value unless a gesture owns the fill.
-  useEffect(() => {
+  const followA = useEvent(() => {
     if (gesture.current || clickTarget.current.a === percentA) return
-    if (fillA.get() !== percentA) moveFill(fillA, percentA, motionTokens.sliderSettle)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [percentA])
-  useEffect(() => {
+    if (fillA.get() !== percentA) moveFill(fillA, percentA, mt.sliderSettle)
+  })
+  const followB = useEvent(() => {
     if (!range || gesture.current || clickTarget.current.b === percentB) return
-    if (fillB.get() !== percentB) moveFill(fillB, percentB, motionTokens.sliderSettle)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [percentB, range])
+    if (fillB.get() !== percentB) moveFill(fillB, percentB, mt.sliderSettle)
+  })
+  useEffect(() => { followA() }, [percentA, followA])
+  useEffect(() => { followB() }, [percentB, range, followB])
 
   useEffect(() => () => { fillA.stop(); fillB.stop(); stretch.stop() }, [fillA, fillB, stretch])
 
@@ -321,25 +194,6 @@ export function Slider(props: SliderProps) {
   }
 
   // ---- Pointer --------------------------------------------------------------------------------
-  const valueAt = (clientX: number, g: Gesture) => min + ((clientX - g.left) / (g.width || 1)) * span
-
-  const rubber = (overValue: number, g: Gesture) => {
-    if (!rubberBanding || reduced || !overValue) return 0
-    const pastPx = Math.abs(overValue / span) * g.width
-    return Math.sign(overValue) * MAX_STRETCH * Math.tanh(pastPx / RUBBER_SCALE)
-  }
-
-  const pickTarget = (value: number, clientX: number, g: Gesture): Target => {
-    if (!range) return 'a'
-    if (value <= a) return 'a'
-    if (value >= b) return 'b'
-    const px = clientX - g.left
-    const toA = Math.abs(px - ((a - min) / span) * g.width)
-    const toB = Math.abs(px - ((b - min) / span) * g.width)
-    if (Math.min(toA, toB) <= EDGE_GRAB) return toA <= toB ? 'a' : 'b'
-    return 'both'
-  }
-
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
     if (disabled || gesture.current || (e.pointerType === 'mouse' && e.button !== 0)) return
     const box = wrapperRef.current?.getBoundingClientRect()
@@ -348,7 +202,7 @@ export function Slider(props: SliderProps) {
       pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, left: box.left, width: box.width,
       isDrag: false, target: 'a', startA: a, startB: b, anchorX: e.clientX, anchorRaw: 0, factor: 1, raw: 0, raw0: 0,
     }
-    g.target = pickTarget(valueAt(e.clientX, g), e.clientX, g)
+    g.target = pickTarget(valueAt(e.clientX, g, scale), e.clientX, g, { range, a, b }, scale)
     // A locked value never starts a gesture. Moving the whole range needs both ends free.
     const held = (g.target === 'both' ? (['a', 'b'] as Which[]) : [g.target]).filter(isLocked)
     if (held.length) return shake(...held)
@@ -362,26 +216,8 @@ export function Slider(props: SliderProps) {
 
   /** Applies the current pointer value to the fills and commits the stepped values. */
   const apply = (g: Gesture) => {
-    let nextA = g.startA
-    let nextB = g.startB
-    let over = 0
-    let fillTo: [number, number]
-    if (g.target === 'both') {
-      const shift = g.raw - g.raw0
-      const clamped = clamp(shift, min - g.startA, max - g.startB)
-      over = shift - clamped
-      fillTo = [g.startA + clamped, g.startB + clamped]
-      const stepped = Math.round(clamped / step) * step
-      nextA = snap(g.startA + stepped)
-      nextB = snap(g.startB + stepped)
-    } else {
-      over = g.raw - clamp(g.raw, min, max)
-      const bounded = g.target === 'a' ? clamp(g.raw, min, range ? g.startB : max) : clamp(g.raw, g.startA, max)
-      fillTo = g.target === 'a' ? [bounded, g.startB] : [g.startA, bounded]
-      if (g.target === 'a') nextA = snap(bounded)
-      else nextB = snap(bounded)
-    }
-    stretch.jump(rubber(over, g))
+    const { nextA, nextB, over, fillTo } = resolveDrag(g, range, scale)
+    stretch.jump(rubberStretch(over, g, scale, rubberBanding && !reduced))
     // Direct manipulation: no interpolation between the pointer and the fill.
     if (g.target !== 'b') fillA.jump(percentOf(fillTo[0]))
     if (range && g.target !== 'a') fillB.jump(percentOf(fillTo[1]))
@@ -396,7 +232,7 @@ export function Slider(props: SliderProps) {
       if (Math.hypot(e.clientX - g.startX, e.clientY - g.startY) <= CLICK_THRESHOLD) return
       g.isDrag = true
       setDragging(true)
-      g.raw0 = valueAt(e.clientX, g)
+      g.raw0 = valueAt(e.clientX, g, scale)
       // A dragged edge goes to the pointer; the whole range keeps its offset from it.
       g.raw = g.raw0
       g.anchorRaw = g.raw
@@ -425,28 +261,26 @@ export function Slider(props: SliderProps) {
 
     if (cancelled) {
       setPoints(g.startA, g.startB)
-      moveFill(fillA, percentOf(g.startA), motionTokens.sliderSettle)
-      if (range) moveFill(fillB, percentOf(g.startB), motionTokens.sliderSettle)
+      moveFill(fillA, percentOf(g.startA), mt.sliderSettle)
+      if (range) moveFill(fillB, percentOf(g.startB), mt.sliderSettle)
       releaseStretch()
       return
     }
     if (!g.isDrag) {
       // A plain click: send the nearest edge (or the only one) to the pointer, with the click spring.
-      if (g.target === 'both') return
-      const value = snap(valueAt(e.clientX, g))
-      const edge = g.target
-      const bounded = edge === 'a' ? clamp(value, min, range ? g.startB : max) : clamp(value, g.startA, max)
-      const to = percentOf(bounded)
+      const click = resolveClick(g, e.clientX, range, scale)
+      if (!click) return
+      const { edge, bounded, to } = click
       clickTarget.current = { a: edge === 'a' ? to : null, b: edge === 'b' ? to : null }
-      moveFill(edge === 'a' ? fillA : fillB, to, motionTokens.sliderClick)
+      moveFill(edge === 'a' ? fillA : fillB, to, mt.sliderClick)
       if (edge === 'a') setPoints(bounded, g.startB)
       else setPoints(g.startA, bounded)
       releaseStretch()
       return
     }
     // The fills have been following the raw pointer; settle them onto the stepped values.
-    moveFill(fillA, percentA, motionTokens.sliderSettle)
-    if (range) moveFill(fillB, percentB, motionTokens.sliderSettle)
+    moveFill(fillA, percentA, mt.sliderSettle)
+    if (range) moveFill(fillB, percentB, mt.sliderSettle)
     releaseStretch()
   }
 
@@ -469,20 +303,16 @@ export function Slider(props: SliderProps) {
     onInteractStart?.()
     // The fill is moved by the same value-following effect as any other change: liquid included.
     clickTarget.current = { a: null, b: null }
-    const to = initial.current
-    if (Array.isArray(to)) {
-      // A locked end stays where it is; the other goes back, without crossing it.
-      const na = lockState[0] ? a : Math.min(to[0], lockState[1] ? b : to[1])
-      const nb = lockState[1] ? b : Math.max(to[1], lockState[0] ? a : to[0])
-      setPoints(na, nb)
-      if (held.length) shake(...held)
-    } else setPoints(to, b)
+    // A locked end stays where it is; the other goes back, without crossing it.
+    const [na, nb] = resetPoints(initial.current, lockState, a, b)
+    setPoints(na, nb)
+    if (Array.isArray(initial.current) && held.length) shake(...held)
   }
 
   // ---- Keyboard -------------------------------------------------------------------------------
   const onKey = (e: KeyboardEvent<HTMLDivElement>, which: Which) => {
     if (disabled || e.target instanceof HTMLInputElement) return
-    if (isLocked(which) && (e.key.startsWith('Arrow') || e.key.startsWith('Page') || e.key === 'Home' || e.key === 'End' || (e.key === 'Enter' && editable))) {
+    if (isLocked(which) && (isValueKey(e.key) || (e.key === 'Enter' && editable))) {
       e.preventDefault()
       shake(which)
       return
@@ -492,22 +322,10 @@ export function Slider(props: SliderProps) {
       startEdit(which)
       return
     }
-    const cur = which === 'a' ? a : b
-    const lo = range && which === 'b' ? a : min
-    const hi = range && which === 'a' ? b : max
-    const big = step * 10
-    const delta: Record<string, number> = {
-      ArrowRight: step, ArrowUp: step, ArrowLeft: -step, ArrowDown: -step,
-      PageUp: big, PageDown: -big,
-    }
-    let next: number | undefined
-    if (e.key in delta) next = snap(cur + (delta[e.key] ?? 0) * (e.shiftKey ? 10 : 1))
-    else if (e.key === 'Home') next = lo
-    else if (e.key === 'End') next = hi
+    const next = nextByKey(e.key, e.shiftKey, which, { range, a, b }, scale)
     if (next === undefined) return
     e.preventDefault()
     onInteractStart?.()
-    next = clamp(next, lo, hi)
     clickTarget.current = { a: null, b: null }
     if (which === 'a') setPoints(next, b)
     else setPoints(a, next)
@@ -535,17 +353,17 @@ export function Slider(props: SliderProps) {
   // ---- Render ---------------------------------------------------------------------------------
   const active = (hovered || pressed) && !disabled
   const dodge = !range && active && (percentA < zones.left || percentA > zones.right)
-  const text = (v: number) => (formatValue ? formatValue(v) : formatNumber(v, decimals, bipolar))
+  const text = (v: number) => (formatValue ? formatValue(v) : formatNumber(v, decimals))
   const valueText = (v: number) => (unit ? `${text(v)} ${unit}` : text(v))
   // Reserve the widest number so the layout never shifts while digits roll.
-  const chars = Math.max(formatNumber(min, decimals, bipolar).length, formatNumber(max, decimals, bipolar).length)
+  const chars = Math.max(formatNumber(min, decimals).length, formatNumber(max, decimals).length)
 
   const renderValue = (which: Which, layer: 'base' | 'overlay') => {
     const v = which === 'a' ? a : b
     const source = which === 'a' ? shownA : shownB
     const isEditing = layer === 'base' && editing === which
     const content = animatedNumbers && !formatValue
-      ? <AnimatedNumber source={source} decimals={decimals} signed={bipolar} reduced={!!reduced} />
+      ? <AnimatedNumber source={source} decimals={decimals} reduced={!!reduced} />
       : <span aria-hidden>{text(v)}</span>
     if (layer === 'overlay') return <span className={styles.val} style={{ minWidth: `${chars}ch` }}>{editing === which ? null : content}</span>
     return (
@@ -647,7 +465,8 @@ export function Slider(props: SliderProps) {
 
   return (
     <div
-      ref={wrapperRef}
+      {...nativeProps(native)}
+      ref={mergeRefs(wrapperRef, forwardedRef)}
       className={className ? `${styles.wrapper} ${className}` : styles.wrapper}
       data-disabled={disabled || undefined}
       data-accent={accent || undefined}
@@ -708,7 +527,7 @@ export function Slider(props: SliderProps) {
             scaleX: active ? 1 : 0.3,
             scaleY: dodge ? 0.7 : 1,
           }}
-          transition={reduced ? { duration: 0 } : motionTokens.sliderHandle}
+          transition={reduced ? { duration: 0 } : mt.sliderHandle}
         />
         {range && (
           <motion.div
@@ -716,7 +535,7 @@ export function Slider(props: SliderProps) {
             style={{ left: handleB }}
             initial={false}
             animate={{ opacity: !active ? 0 : dragging ? 0.9 : 0.55, scaleX: active ? 1 : 0.3 }}
-            transition={reduced ? { duration: 0 } : motionTokens.sliderHandle}
+            transition={reduced ? { duration: 0 } : mt.sliderHandle}
           />
         )}
         {range && (

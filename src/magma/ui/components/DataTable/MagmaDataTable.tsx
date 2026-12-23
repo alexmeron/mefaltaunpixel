@@ -8,6 +8,8 @@ import { DATA_TABLE_DEFAULTS } from './DataTable.defaults'
 import { LiquidSurface } from './liquidSurface'
 import type { DataTableLabels, MagmaDataTableProps } from './MagmaDataTable.types'
 import styles from './MagmaDataTable.module.css'
+import { useMotionMode, useMotionProps } from '../../foundations/motionMode'
+import { nativeProps } from '../_internal/props'
 
 const LABELS: DataTableLabels = {
   selectRow: 'Select row', reorderRow: 'Reorder row', selected: '{n} selected', clearSelection: 'Clear selection',
@@ -26,7 +28,10 @@ interface Drag { pointer: number; startY: number; grab: number; id: number; acti
  * bulk bar are the Magma Checkbox, Button and Tooltip. Physical state (springs, slides) lives outside React, so renders
  * never reset it.
  */
-export function MagmaDataTable<T extends { id: number }>(props: MagmaDataTableProps<T>) {
+export function MagmaDataTable<T extends { id: number }>(rawProps: MagmaDataTableProps<T>) {
+  const { ref: forwardedRef, ...native } = rawProps
+  const props = useMotionProps('dataTable', rawProps)
+  const standard = useMotionMode(rawProps.motion) === 'standard'
   const { label, rows, columns, bulkActions = [], defaultSelected, onReorder, bulkPlacement = 'below', className } = props
   const L = { ...LABELS, ...props.labels }
   const cfg = {
@@ -53,13 +58,15 @@ export function MagmaDataTable<T extends { id: number }>(props: MagmaDataTablePr
     return [...ordered, ...rows.filter((r) => !placed.has(r.id))]
   }, [rows, dragOrder])
   // A dropped order stays until the owner sends new rows, so a table whose owner ignores onReorder still keeps the drop.
+  const motion = useRef({ drag: null as Drag | null, tops: new Map<number, number>(), drop: null as { id: number; from: number } | null, focus: null as number | null })
+  // New rows from the owner end a dropped order. Deriving this in render would need to read the drag ref there, so it stays an effect.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { if (!motion.current.drag) setDragOrder(null) }, [rows])
 
   const body = useRef<HTMLDivElement>(null)
   const svg = useRef<SVGSVGElement>(null)
   const surface = useRef<LiquidSurface | null>(null)
   const live = useRef({ cfg, selected, list, onReorder, dragging: false })
-  const motion = useRef({ drag: null as Drag | null, tops: new Map<number, number>(), drop: null as { id: number; from: number } | null, focus: null as number | null })
   const dataRows = () => Array.from(body.current?.querySelectorAll<HTMLElement>('[data-row]') ?? [])
 
   // The surface lives as long as the table; its springs are never recreated by a render.
@@ -211,7 +218,7 @@ export function MagmaDataTable<T extends { id: number }>(props: MagmaDataTablePr
   const animated = cfg.bulk && !reduced()
 
   return (
-    <div className={className ? `${styles.root} ${className}` : styles.root} onKeyDown={(e) => { if (e.key === 'Escape' && !motion.current.drag && selected.size) clear() }}>
+    <div {...nativeProps(native, ['onKeyDown'])} ref={forwardedRef} className={className ? `${styles.root} ${className}` : styles.root} onKeyDown={(e) => { native.onKeyDown?.(e); if (e.key === 'Escape' && !motion.current.drag && selected.size) clear() }}>
       <div className={styles.panel}>
         <div className={styles.scroll}>
           <div className={styles.table} role="table" aria-label={label} style={{ ['--cols' as string]: `20px 24px ${columns.map((c) => c.track).join(' ')}` }}>
@@ -233,10 +240,12 @@ export function MagmaDataTable<T extends { id: number }>(props: MagmaDataTablePr
                   data-selected={selected.has(row.id) ? '' : undefined} data-flat={!cfg.liquid ? '' : undefined}
                   data-no-divider={selected.has(row.id) || (list[i + 1] && selected.has(list[i + 1].id)) ? '' : undefined}
                 >
-                  <Button
-                    iconOnly variant="ghost" size="sm" className={styles.grip} data-grip aria-label={L.reorderRow} disabled={!cfg.reorder}
-                    onPointerDown={(e) => gripDown(e, row.id)} onKeyDown={(e) => gripKey(e, row.id)}
-                  ><GripVertical aria-hidden /></Button>
+                  <div className={styles.gripCell} role="cell">
+                    <Button
+                      iconOnly variant="ghost" size="sm" className={styles.grip} data-grip aria-label={L.reorderRow} disabled={!cfg.reorder}
+                      onPointerDown={(e) => gripDown(e, row.id)} onKeyDown={(e) => gripKey(e, row.id)}
+                    ><GripVertical aria-hidden /></Button>
+                  </div>
                   <div className={styles.check} role="cell">
                     <Checkbox size="sm" aria-label={L.selectRow} checked={selected.has(row.id)} onCheckedChange={(on) => toggle(row.id, on)} />
                   </div>
@@ -251,7 +260,7 @@ export function MagmaDataTable<T extends { id: number }>(props: MagmaDataTablePr
       <div className={styles.bulkzone} data-placement={bulkPlacement}>
         <div className={styles.bulk} data-visible={count ? '' : undefined} data-motion={animated ? '' : undefined} inert={count ? undefined : true}>
           <MagmaTooltip
-            className={styles.bulkTip} aria-label={L.bulkActions} size="sm" group={group} variant="liquid" preset="soft"
+            className={styles.bulkTip} aria-label={L.bulkActions} size="sm" group={group} variant="liquid" preset={standard ? 'flat' : 'soft'}
             tools={tools} dividers={[tools.length - 1]} leading={L.selected.replace('{n}', String(shown))}
             onToolSelect={(i) => { if (i < bulkActions.length) bulkActions[i].onSelect(picked); clear() }}
           />

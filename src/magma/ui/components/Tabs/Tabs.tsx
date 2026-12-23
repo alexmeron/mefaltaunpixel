@@ -1,17 +1,20 @@
 import { Tabs as BaseTabs } from '@base-ui/react/tabs'
-import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
 import { useControllable } from '../_internal/useControllable'
-import { TABS_PRESETS, dragShape, indicatorFrame, indicatorPath, runLength, type TabsParams, type TabsShape } from './tabsPhysics'
+import { TABS_PRESETS, dragShape, indicatorFrame, indicatorPath, runLength, type TabsTuning, type TabsShape } from './tabsPhysics'
 import type { TabsProps } from './Tabs.types'
 import styles from './Tabs.module.css'
+import { useMotionProps } from '../../foundations/motionMode'
+import { nativeProps } from '../_internal/props'
 
 /** Past this much travel (px) a press on the indicator becomes a drag. */
 const DRAG_THRESHOLD = 4
 /** Slow motion multiplier of the reference. */
 const SLOW = 3.5
 
-export function Tabs({
-  items,
+export function Tabs(rawProps: TabsProps) {
+  const { ref: forwardedRef, ...native } = rawProps
+  const {  items,
   value: valueProp,
   defaultValue,
   onValueChange,
@@ -22,12 +25,12 @@ export function Tabs({
   'aria-label': ariaLabel,
   className,
   ...overrides
-}: TabsProps) {
+} = useMotionProps('tabs', rawProps)
+  const valueRef = useRef(valueProp ?? defaultValue ?? items[0]?.value)
   const [value, setValue] = useControllable(valueProp, defaultValue ?? items[0]?.value, onValueChange ? (v) => onValueChange(v, valueRef.current) : undefined)
-  const valueRef = useRef(value)
   const index = Math.max(0, items.findIndex((i) => i.value === value))
 
-  const cfgObj: TabsParams = { ...TABS_PRESETS[variant][preset], ...(overrides as Partial<TabsParams>) }
+  const cfgObj: TabsTuning = { ...TABS_PRESETS[variant][preset], ...(overrides as Partial<TabsTuning>) }
   const cfg = useRef({ cfg: cfgObj, variant, slow, items })
   useLayoutEffect(() => { cfg.current = { cfg: cfgObj, variant, slow, items } })
 
@@ -42,15 +45,15 @@ export function Tabs({
     ignore: false,
   })
 
-  const tabs = () => Array.from(rootRef.current?.querySelectorAll<HTMLElement>('[role="tab"]') ?? [])
+  // Everything below reads refs only, so each function is created once and can sit in dependency lists.
   // Layout coordinates (offset*), not screen rectangles: they stay right under any transform or scale of an ancestor.
-  const box = (i: number) => {
-    const el = tabs()[i]
+  const box = useCallback((i: number) => {
+    const el = Array.from(rootRef.current?.querySelectorAll<HTMLElement>('[role="tab"]') ?? [])[i]
     return el ? { l: el.offsetLeft, r: el.offsetLeft + el.offsetWidth } : { l: 4, r: 85 }
-  }
+  }, [])
 
   /** The reference's draw(), straight into the DOM. */
-  const draw = (shape: TabsShape) => {
+  const draw = useCallback((shape: TabsShape) => {
     const root = rootRef.current
     if (!root) return
     const { cfg: c, variant: v } = cfg.current
@@ -58,10 +61,10 @@ export function Tabs({
     live.current.current = shape
     pathRef.current?.setAttribute('d', d)
     if (overlayRef.current) overlayRef.current.style.clipPath = v === 'underline' ? '' : `path('${d}')`
-  }
+  }, [])
 
   /** The reference's select(): moves the indicator to tab `i`. */
-  const go = (i: number, instant = false) => {
+  const go = useCallback((i: number, instant = false) => {
     const L = live.current
     cancelAnimationFrame(L.frame)
     L.active = i
@@ -78,18 +81,16 @@ export function Tabs({
       else draw({ l: dst.l, r: dst.r, p: 0, dir: L.current.dir, phase: 0 })
     }
     L.frame = requestAnimationFrame(tick)
-  }
+  }, [box, draw])
 
   // First paint, and any change of variant or accent: snap to the active tab.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  useLayoutEffect(() => { go(live.current.active, true) }, [variant, accent])
+  useLayoutEffect(() => { go(live.current.active, true) }, [go, variant, accent])
 
   // A change that did not come from here (a controlled value): animate to it.
   useLayoutEffect(() => {
     valueRef.current = value
     if (live.current.active !== index) go(index)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index, value])
+  }, [go, index, value])
 
   useEffect(() => {
     const root = rootRef.current
@@ -98,15 +99,14 @@ export function Tabs({
     const observer = new ResizeObserver(() => go(L.active, true))
     observer.observe(root)
     return () => { observer.disconnect(); cancelAnimationFrame(L.frame) }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [go])
 
-  const select = (next: string) => {
-    const i = items.findIndex((t) => t.value === next)
+  const select = useCallback((next: string) => {
+    const i = cfg.current.items.findIndex((t) => t.value === next)
     if (i < 0) return
     go(i)
     setValue(next)
-  }
+  }, [go, setValue])
 
   const onPointerDown = (e: React.PointerEvent<HTMLElement>) => {
     const L = live.current
@@ -128,7 +128,7 @@ export function Tabs({
     g.last = e.clientX
     draw(dragShape(cfg.current.variant, L.current, g.src, dx, v, e.currentTarget.clientWidth))
   }
-  const release = (e: PointerEvent | React.PointerEvent, cancel: boolean) => {
+  const release = useCallback((e: PointerEvent | React.PointerEvent, cancel: boolean) => {
     const L = live.current, g = L.drag
     if (!g || g.id !== e.pointerId) return
     L.drag = null
@@ -139,13 +139,12 @@ export function Tabs({
     const distances = cfg.current.items.map((_, i) => { const a = box(i); return Math.abs((a.l + a.r) / 2 - center) })
     const nearest = cancel ? L.active : distances.indexOf(Math.min(...distances))
     select(cfg.current.items[nearest].value)
-  }
+  }, [box, select])
   useEffect(() => {
     const up = (e: PointerEvent) => release(e, false)
     window.addEventListener('pointerup', up)
     return () => window.removeEventListener('pointerup', up)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [release])
 
   // A drag already decided the tab: the click that follows must not select again.
   const onClickCapture = (e: React.MouseEvent) => {
@@ -154,7 +153,7 @@ export function Tabs({
   }
 
   return (
-    <BaseTabs.Root value={value} onValueChange={(v) => select(String(v))}>
+    <BaseTabs.Root {...nativeProps(native)} ref={forwardedRef} value={value} onValueChange={(v) => select(String(v))}>
       <BaseTabs.List
         ref={rootRef}
         activateOnFocus

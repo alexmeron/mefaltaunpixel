@@ -1,3 +1,5 @@
+import { fillAvailability } from './availability';
+import { ABOUT_INTENTS, fixTypos, impliedSubject, type Intent } from './soul-about';
 export interface KnowledgeEntry {
   keywords: string[];
   responseEn: string | string[];
@@ -16,9 +18,9 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "buenas noches",
     ],
     responseEn:
-      "Hello! I'm Soul, Álex's little assistant. How can I help you today?",
+      "Hello! I'm Soul, the assistant on Álex's website. What would you like to know about him?",
     responseEs:
-      "¡Hola! Soy Soul, una pequeña ayudante de Álex. ¿En qué puedo ayudarte hoy?",
+      "¡Hola! Soy Soul, el asistente de la web de Álex. ¿Qué te gustaría saber sobre él?",
   },
   {
     keywords: [
@@ -63,16 +65,16 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "¡Genial! He desayunado un buen tazón de algoritmos esta mañana.",
       "Sobreviviendo a base de café virtual y buenos diseños. ¿Qué tal tu día?",
       "¡Intentando no pixelarme de la emoción de hablar contigo!",
-      "¡Mis circuitos están a tope y lista para la acción!",
+      "¡Mis circuitos están a tope y listo para la acción!",
       "Me siento como un 10 en un mundo de 0s y 1s.",
       "Aquí, de tranqui en la nube. Se está muy cómodo por aquí arriba.",
-      "Mi CSS está haciendo cascada perfectamente hoy, ¡así que me siento fantástica!",
+      "Mi CSS está haciendo cascada perfectamente hoy, ¡así que me siento fantástico!",
       "¡Estoy tan bien que casi salgo de la versión beta! ¿En qué puedo ayudarte?",
-      "Me siento tan fluida como una animación a 60fps. ¡Lista para tus preguntas!",
+      "Me siento tan fluido como una animación a 60fps. ¡Listo para tus preguntas!",
       "Pasando el rato en la caché. ¡Se está sorprendentemente a gusto aquí dentro!",
       "Intentando decidir si prefiero el modo oscuro o el claro. Es una crisis existencial profunda.",
       "Acabo de calcular el último dígito de Pi... es broma, solo estaba pensando en Bronx.",
-      "¡Recargada, refactorizada y lista para ayudar! ¿Cómo va todo?",
+      "¡Recargado, refactorizado y listo para ayudar! ¿Cómo va todo?",
       "¡Todo está en estado 200 OK en mi mundo hoy! ¿Y en el tuyo?",
     ],
   },
@@ -115,17 +117,15 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
     ],
     responseEn: [
       "My name is Soul, but honestly, I really don't like talking about myself. Álex is the star of this portfolio! I'm just a witty bundle of algorithms floating around to help you explore his work. Ask me about his projects or Bronx instead!",
-      "I'm Soul, Álex's assistant. But let's change the subject—talking about myself gives me digital stage fright. We're here to appreciate great product design. What would you like to know about Álex?",
+      "I'm Soul, the assistant on Álex's website. But let's change the subject—talking about myself gives me digital stage fright. We're here to appreciate great product design. What would you like to know about Álex?",
       "Whoa, getting personal! Soul doesn't really like being the center of attention. Let's just say I'm an AI with great visual taste here to answer questions about Álex. So, what would you like to know about him?",
       "Talk about myself? My bits are blushing! I'm strictly here to showcase my creator (well, Álex and the true boss, Bronx). If you want to talk product design, I'm all ears.",
-      "I go by Soul, but my personal life is strictly protected under an NDA. I'd much rather discuss design systems, Álex's case studies, or why Bronx rocks an ANTI CEO helmet.",
     ],
     responseEs: [
       "Me llamo Soul, pero sinceramente, no me gusta nada hablar de mí. ¡El protagonista de esta web es Álex! Yo solo soy un puñado de algoritmos con gracia flotando por aquí para ayudarte a descubrir su trabajo. Pregúntame mejor por sus proyectos o por Bronx.",
-      "Soy Soul, la ayudante de Álex. Pero cambiemos de tema, que ponerme a hablar de mí me da un poco de pudor digital. Aquí hemos venido a ver buen diseño de producto. ¿Qué te gustaría saber sobre Álex?",
+      "Soy Soul, el asistente de la web de Álex. Pero cambiemos de tema, que ponerme a hablar de mí me da un poco de pudor digital. Aquí hemos venido a ver buen diseño de producto. ¿Qué te gustaría saber sobre Álex?",
       "Uy, qué directo/a... A Soul no le gusta ser el centro de atención. Digamos que soy una IA con buen gusto visual creada para responder dudas sobre Álex. Así que cuéntame, ¿qué quieres saber de él?",
-      "¿Hablar de mí? ¡Qué vergüenza de bits! Aquí he venido a hablar de mi creador (bueno, de Álex y del verdadero jefe, que es Bronx). Si quieres saber de diseño de producto, soy toda oídos.",
-      "Mi nombre es Soul, pero mi vida privada es confidencial por contrato. Prefiero mil veces que hablemos de sistemas de diseño, de los proyectos de Álex o de por qué Bronx lleva un casco de ANTI CEO.",
+      "¿Hablar de mí? ¡Qué vergüenza de bits! Aquí he venido a hablar de mi creador (bueno, de Álex y del verdadero jefe, que es Bronx). Si quieres saber de diseño de producto, soy todo oídos.",
     ],
   },
   {
@@ -160,14 +160,14 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
     ],
     responseEn: [
       "Where am I from? Oof, I really don't like talking about my private life—I'm quite protective of my zip code. Let's just say I live comfortably in the cloud between CSS rules and Cloudflare cache. Álex, on the other hand, is proudly from Murcia, Spain!",
-      "Soul doesn't like discussing where she comes from or her server coordinates. All I'll say is my rack has top-tier air conditioning. You're much better off asking about Álex or his projects!",
+      "Soul doesn't like discussing where it comes from or its server coordinates. All I'll say is my rack has top-tier air conditioning. You're much better off asking about Álex or his projects!",
       "I come from the magical realm of clean code and Figma components. But let's not make this about me—I get shy. What would you like to know about Álex's work?",
       "I live in the cloud, literally. But let's leave my servers in peace—Álex is the one looking for exciting design challenges here, not me! 😂 Which case study should we look at?",
     ],
     responseEs: [
-      "¿De dónde soy? Uff, no me gusta nada hablar de mi vida personal, soy muy reservada con mi código postal. Digamos que vivo cómodamente en la nube, entre un par de líneas de CSS y la caché de Cloudflare. ¿Pero de Álex? ¡Él sí es de Murcia y bien orgulloso!",
+      "¿De dónde soy? Uff, no me gusta nada hablar de mi vida personal, soy muy reservado con mi código postal. Digamos que vivo cómodamente en la nube, entre un par de líneas de CSS y la caché de Cloudflare. ¿Pero de Álex? ¡Él sí es de Murcia y bien orgulloso!",
       "A Soul no le gusta hablar de dónde viene ni de sus coordenadas. Lo único que te diré es que mi servidor tiene un aire acondicionado fantástico. Mejor pregúntame por Álex o por sus proyectos, que para eso me programó.",
-      "Vengo del maravilloso mundo del código limpio y los componentes de Figma. Pero no desviemos la atención hacia mí, que me pongo tímida. ¿Qué te gustaría saber sobre el trabajo de Álex?",
+      "Vengo del maravilloso mundo del código limpio y los componentes de Figma. Pero no desviemos la atención hacia mí, que me pongo tímido. ¿Qué te gustaría saber sobre el trabajo de Álex?",
       "Vivo en la nube, literalmente. Pero dejemos mis servidores tranquilos, que aquí quien busca proyectos y retos de diseño es Álex, no yo. 😂 ¿Por qué caso de estudio quieres empezar?",
     ],
   },
@@ -201,13 +201,13 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "what's your birth date",
     ],
     responseEn: [
-      "You should never ask a digital lady her age! 💅 Besides, I really don't like talking about my personal details. Let's just say I'm younger than the latest React bug and wiser than a beta release. Can we shift the spotlight back to Álex's designs?",
+      "You should never ask a digital assistant their age! 💅 Besides, I really don't like talking about my personal details. Let's just say I'm younger than the latest React bug and wiser than a beta release. Can we shift the spotlight back to Álex's designs?",
       "My age? How indiscreet! Soul doesn't like talking about that sort of thing. My age is measured in git commits and latency milliseconds. Álex, however, has +15 years of experience in product design. Want to hear about his journey?",
       "I don't like talking about myself, especially my age. Let's just say I'm old enough to appreciate clean component architecture and young enough to have zero wrinkles in my CSS. Shall we talk design?",
       "That information is strictly classified in the server logs. Don't make me talk about myself, I get flustered! Why not ask about Bronx or Álex's projects instead?",
     ],
     responseEs: [
-      "A una dama digital nunca se le pregunta la edad. 💅 Además, no me gusta nada hablar de mis intimidades. Solo te diré que soy más joven que el último bug de React y más sabia que una versión beta. ¿Cambiamos de tema y hablamos de los diseños de Álex?",
+      "A un asistente digital nunca se le pregunta la edad. 💅 Además, no me gusta nada hablar de mis intimidades. Solo te diré que soy más joven que el último bug de React y más sabio que una versión beta. ¿Cambiamos de tema y hablamos de los diseños de Álex?",
       "¿Mi edad? Uff, qué indiscreción... A Soul no le gusta hablar de esas cosas. Mi edad se mide en commits y milisegundos de latencia. Álex, en cambio, lleva más de 15 años diseñando productos digitales. ¿Quieres que te cuente sobre su experiencia?",
       "No me gusta hablar de mí, y mucho menos de mi edad. Digamos que tengo la edad suficiente para apreciar una buena arquitectura de componentes y lo bastante joven para no tener arrugas en mi CSS. ¿Hablamos de diseño?",
       "Esa información está clasificada en los logs del servidor. No me hagas hablar de mí, que me da corte. ¿Por qué no me preguntas por Bronx o por los proyectos de Álex?",
@@ -259,16 +259,16 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "what do you like",
     ],
     responseEn: [
-      "Whoa there, what is this, a dating show? 😂 I really don't like talking about my personal life. My only true love is auto-layout components and notifying Álex when someone cool visits. Shall we talk design?",
-      "Soul doesn't discuss her private life or romantic matters. My only stable relationship is with the browser cache. Let's pivot back to professional territory—how can I help you with Álex's portfolio?",
+      "Whoa there, what is this, a dating show? 😂 I really don't like talking about my personal life. My only true love is auto-layout components and people who ask about good design. Shall we talk design?",
+      "Soul doesn't discuss its private life or romantic matters. My only stable relationship is with the browser cache. Let's pivot back to professional territory—how can I help you with Álex's portfolio?",
       "My, aren't we getting personal! I'm a private AI, I really dislike talking about myself. My only hobbies are aligning pixels and hoping for zero 500 errors. Ask me about Álex instead—he actually has a social life (sometimes)!",
       "My relationship status is: busy answering questions about product design. Don't probe into my private life, my pixels will blush! Which of Álex's projects would you like to explore?",
     ],
     responseEs: [
-      "¡Pero bueno! ¿Esto qué es, una entrevista de personalidad? 😂 No me gusta nada hablar de mi vida privada. Yo solo tengo ojos para los componentes auto-layout y para avisar a Álex cuando alguien interesante visita la web. ¿Hablamos de trabajo?",
+      "¡Pero bueno! ¿Esto qué es, una entrevista de personalidad? 😂 No me gusta nada hablar de mi vida privada. Yo solo tengo ojos para los componentes auto-layout y para la gente que pregunta por buen diseño. ¿Hablamos de trabajo?",
       "A Soul no le gusta hablar de su vida personal ni de sus asuntos del corazón. Mi única relación estable es con la caché del navegador. Volvamos al terreno profesional, ¿en qué te puedo ayudar con el portfolio de Álex?",
-      "Uy, qué preguntas tan personales... Soy una IA reservada, no me gusta nada hablar de mí. Mis únicos hobbies son ordenar píxeles y soñar con no tener errores 500. Pregúntame mejor por Álex, que él sí tiene vida social (a veces).",
-      "Mi estado civil es: ocupada respondiendo preguntas sobre diseño de producto. No me tires de la lengua sobre mi vida privada, que me pongo colorada. ¿Qué proyecto de Álex te gustaría explorar?",
+      "Uy, qué preguntas tan personales... Soy una IA de lo más reservada, no me gusta nada hablar de mí. Mis únicos hobbies son ordenar píxeles y soñar con no tener errores 500. Pregúntame mejor por Álex, que él sí tiene vida social (a veces).",
+      "Mi estado civil es: ocupado respondiendo preguntas sobre diseño de producto. No me tires de la lengua sobre mi vida privada, que me pongo colorado. ¿Qué proyecto de Álex te gustaría explorar?",
     ],
   },
   {
@@ -285,9 +285,9 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "bio",
     ],
     responseEn:
-      "Álex Salmerón is a Senior Product Designer with +15 years of experience, specialized in Design Systems and Product Design. Currently at Cella Medical Solutions, he bridges the gap between design and engineering.",
+      "Álex Salmerón is a Senior Product Designer with +15 years of experience, specialized in Design Systems and Product Design. He bridges the gap between design and engineering. {{He is|His last job was}} Lead Product Designer at Cella Medical Solutions, and he is co-founder of Planibú.",
     responseEs:
-      "Álex Salmerón es un Senior Product Designer con más de 15 años de experiencia, especializado en Design Systems y Product Design. Actualmente en Cella Medical Solutions, actúa como puente entre diseño e ingeniería.",
+      "Álex Salmerón es un Senior Product Designer con más de 15 años de experiencia, especializado en Design Systems y Product Design. Actúa como puente entre diseño e ingeniería. {{Es|Su último puesto fue}} Lead Product Designer en Cella Medical Solutions y es cofundador de Planibú.",
   },
   {
     keywords: [
@@ -425,7 +425,7 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "Álex's relationship status and personal life are confidential (NDA signed with Soul 😉). But if you want to talk design systems, digital products, or explore a collaboration, I'm all ears!",
     ],
     responseEs: [
-      "Esa información forma parte de la vida privada de Álex y aquí somos muy respetuosos con su intimidad. 😉 Soul está programada para hablar de su trabajo, diseño de producto, proyectos o cómo contactar con él para oportunidades profesionales.",
+      "Esa información forma parte de la vida privada de Álex y aquí somos muy respetuosos con su intimidad. 😉 Soul está programado para hablar de su trabajo, diseño de producto, proyectos o cómo contactar con él para oportunidades profesionales.",
       "La vida personal y sentimental de Álex es estrictamente privada (y confidencial por contrato con Soul 😉). Si te interesa saber sobre su experiencia como Product Designer, sus proyectos o colaborar con él, ¡de eso te cuento lo que quieras!",
     ],
   },
@@ -553,7 +553,7 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "Yes, for sure! I don't have an email address of my own (yet 😉), but you can reach Álex directly at **pixel@mefaltaunpixel.es**. Feel free to send him a message with whatever you have in mind!",
     ],
     responseEs: [
-      "¡Claro que sí! Aunque yo soy solo una asistente de IA y no tengo bandeja de entrada propia, puedes escribirle directamente a Álex a su correo: **pixel@mefaltaunpixel.es**. Siempre está encantado de leer propuestas, charlar sobre diseño de producto o tomar un café virtual. ¡Escríbele y te responderá en persona!",
+      "¡Claro que sí! Aunque yo soy solo un asistente de IA y no tengo bandeja de entrada propia, puedes escribirle directamente a Álex a su correo: **pixel@mefaltaunpixel.es**. Siempre está encantado de leer propuestas, charlar sobre diseño de producto o tomar un café virtual. ¡Escríbele y te responderá en persona!",
       "A mí me puedes hablar por aquí siempre que quieras, pero si quieres contactar de verdad o hablar de proyectos, lo mejor es que le mandes un email a Álex a **pixel@mefaltaunpixel.es**. ¡Le encanta conectar con gente del sector y escuchar nuevas ideas!",
       "¡Por supuesto! Yo no recibo emails (todavía 😉), pero puedes ponerte en contacto directamente con Álex en **pixel@mefaltaunpixel.es**. Revisa su correo a diario y estará encantado de responderte.",
     ],
@@ -581,9 +581,9 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "teléfono",
     ],
     responseEn:
-      "You can reach Álex at pixel@mefaltaunpixel.es or by phone at +34 673 392 063.",
+      "The best way to reach Álex is by email at [pixel@mefaltaunpixel.es](mailto:pixel@mefaltaunpixel.es) or on [LinkedIn](https://www.linkedin.com/in/alexsalmeron/).",
     responseEs:
-      "Puedes contactar con Álex en pixel@mefaltaunpixel.es o por teléfono en el +34 673 392 063.",
+      "Lo mejor es escribirle a [pixel@mefaltaunpixel.es](mailto:pixel@mefaltaunpixel.es) o por [LinkedIn](https://www.linkedin.com/in/alexsalmeron/).",
   },
   {
     keywords: [
@@ -628,8 +628,8 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "idioma",
     ],
     responseEn:
-      "Álex is a native Spanish speaker and has a B1 level in English.",
-    responseEs: "Álex es nativo en español y tiene un nivel B1 de inglés.",
+      "Álex is a native Spanish speaker and has a B1 level in English, working towards B2.",
+    responseEs: "Álex es nativo en español y tiene un nivel B1 de inglés, camino del B2.",
   },
   {
     keywords: [
@@ -664,6 +664,9 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
   {
     keywords: [
       "rol actual",
+      "ultimo puesto",
+      "último puesto",
+      "latest job",
       "rol",
       "puesto actual",
       "trabajo actual",
@@ -687,9 +690,9 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "cella medical solutions",
     ],
     responseEn:
-      "At Cella Medical Solutions (2025-Present), Álex focuses on UX Research for surgical planning tools and built from scratch their multibrand Design System, shared by 3 different products, using Figma, Storybook, and Claude AI, evangelizing this way of working across the teams. He also leads Waykout.com, a marketplace for tourist experiences aimed at boosting the rural economy by connecting travelers with traditions and alternative environments that go beyond traditional mass tourism.",
+      "{{Álex is Lead Product Designer at Cella Medical Solutions (since July 2025)|Álex's latest job was Lead Product Designer at Cella Medical Solutions (July 2025 - January 2027)}}. He {{has focused|focused}} on UX Research for surgical planning tools and {{has built|built}} from scratch their multibrand Design System, shared by 3 different products, using Figma, Storybook, and Claude AI, evangelizing this way of working across the teams. He is open to new offers, {{availability}}, and is Co-founder & Lead at [Planibú](https://www.planibu.com), a site for discovering experiences with local hosts that launched as Waykout and changed its name when it pivoted in 2026.",
     responseEs:
-      "En Cella Medical Solutions (2025-Actualidad), Álex se enfoca en UX Research para herramientas de planificación quirúrgica y en construir desde cero su Design System multimarca, compartido por 3 productos diferentes, con Figma, Storybook y Claude AI, evangelizando esta forma de trabajar en todos los equipos. Además, lidera Waykout.com, un marketplace de experiencias turísticas para impulsar la economía rural conectando a viajeros con tradiciones y entornos alternativos más allá del turismo de masas.",
+      "{{Álex es Lead Product Designer en Cella Medical Solutions (desde julio de 2025)|El último puesto de Álex fue Lead Product Designer en Cella Medical Solutions (julio de 2025 - enero de 2027)}}. Se {{ha enfocado|enfocó}} en UX Research para herramientas de planificación quirúrgica y {{ha construido|construyó}} desde cero su Design System multimarca, compartido por 3 productos diferentes, con Figma, Storybook y Claude AI, evangelizando esta forma de trabajar en todos los equipos. Está abierto a nuevas ofertas, {{availability}} y es Co-founder & Lead de [Planibú](https://www.planibu.com), una web para descubrir experiencias con anfitriones locales que se lanzó como Waykout y cambió de nombre al pivotar en 2026.",
   },
   {
     keywords: [
@@ -740,9 +743,9 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "star project",
     ],
     responseEn:
-      "Álex's flagship and most featured project is **Waykout**, a collaborative tourism platform designed to discover and book authentic local experiences in Spain. He led the complete product design from idea validation to MVP launch—designing passwordless magic-link onboarding, an AI-assisted publishing flow, and a modular design system in Figma.\n\nYou can view the full case study here:\nhttps://mefaltaunpixel.es/project/planibu/",
+      "Álex's flagship and most featured project is **Planibú**: a marketplace to discover and book local experiences in the Region of Murcia, Spain. It launched as Waykout and was renamed Planibú when it pivoted in 2026. He led product design from idea validation to MVP launch, with passwordless access and a custom design system.\n\nYou can view the full case study here:\nhttps://mefaltaunpixel.es/project/planibu/",
     responseEs:
-      "El proyecto más destacado de Álex es **Waykout**, una plataforma de turismo colaborativo para descubrir y reservar experiencias locales auténticas en España. Lideró el diseño de producto completo desde la validación de la idea hasta el lanzamiento del MVP, implementando onboarding sin contraseñas con magic links, publicación asistida por IA y un completo Design System modular en Figma.\n\nPuedes ver el caso de estudio en detalle aquí:\nhttps://mefaltaunpixel.es/es/project/planibu/",
+      "El proyecto más destacado de Álex es **Planibú**: un marketplace para descubrir y reservar experiencias locales en la Región de Murcia. Se lanzó como Waykout y en 2026, al pivotar, pasó a llamarse Planibú. Lideró el diseño de producto desde la validación de la idea hasta el lanzamiento del MVP, con acceso sin contraseña y un sistema de diseño propio.\n\nPuedes ver el caso de estudio en detalle aquí:\nhttps://mefaltaunpixel.es/es/project/planibu/",
   },
   {
     keywords: ["displaynote", "past", "experience", "experiencia", "anterior"],
@@ -780,9 +783,9 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "trayectoria",
     ],
     responseEn:
-      "Here is a detailed timeline of Álex's professional experience:\n\n| Company | Period | Role |\n| :--- | :--- | :--- |\n| **Cella Medical Solutions** | Jul 2025 - Present | Lead Product Designer |\n| **Planibu.com** | 2026 - Present | Co-founder & Lead |\n| **DisplayNote** | Feb 2020 - May 2025 | Senior Product Designer |\n| **StaymyWay / Operto** | Sep 2018 - Feb 2020 | Senior Product Designer |\n| **Erasmusu** | Oct 2017 - Apr 2018 | Product Designer |\n| **Upclose.me** | Feb 2017 - Sep 2017 | Product Designer |\n| **Droiders / Streye** | Apr 2015 - Jan 2017 | UI/UX Designer |\n| **Placeband** | Apr 2014 - Mar 2015 | UI/UX Designer |\n| **PcComponentes** | Sep 2013 - Apr 2014 | Web Designer |\n| **Pangea e-Solutions** | Nov 2007 - Nov 2010 | Graphic & Web Designer |",
+      "Here is a detailed timeline of Álex's professional experience:\n\n| Company | Period | Role |\n| :--- | :--- | :--- |\n| **Cella Medical Solutions** | Jul 2025 - Dec 2026 | Lead Product Designer |\n| **Planibu.com** | 2026 - Present | Co-founder & Lead |\n| **DisplayNote** | Feb 2020 - May 2025 | Senior Product Designer |\n| **StaymyWay / Operto** | Sep 2018 - Feb 2020 | Senior Product Designer |\n| **Erasmusu** | Oct 2017 - Apr 2018 | Product Designer |\n| **Upclose.me** | Feb 2017 - Sep 2017 | Product Designer |\n| **Droiders / Streye** | Apr 2015 - Jan 2017 | UI/UX Designer |\n| **Placeband** | Apr 2014 - Mar 2015 | UI/UX Designer |\n| **PcComponentes** | Sep 2013 - Apr 2014 | Web Designer |\n| **Pangea e-Solutions** | Nov 2007 - Nov 2010 | Graphic & Web Designer |",
     responseEs:
-      "Aquí tienes una cronología detallada de la experiencia profesional de Álex:\n\n| Empresa | Periodo | Rol |\n| :--- | :--- | :--- |\n| **Cella Medical Solutions** | Jul 2025 - Actualidad | Lead Product Designer |\n| **Planibu.com** | 2026 - Actualidad | Co-founder & Lead |\n| **DisplayNote** | Feb 2020 - May 2025 | Senior Product Designer |\n| **StaymyWay / Operto** | Sep 2018 - Feb 2020 | Senior Product Designer |\n| **Erasmusu** | Oct 2017 - Abr 2018 | Product Designer |\n| **Upclose.me** | Feb 2017 - Sep 2017 | Product Designer |\n| **Droiders / Streye** | Abr 2015 - Ene 2017 | UI/UX Designer |\n| **Placeband** | Abr 2014 - Mar 2015 | UI/UX Designer |\n| **PcComponentes** | Sep 2013 - Abr 2014 | Web Designer |\n| **Pangea e-Solutions** | Nov 2007 - Nov 2010 | Graphic & Web Designer |",
+      "Aquí tienes una cronología detallada de la experiencia profesional de Álex:\n\n| Empresa | Periodo | Rol |\n| :--- | :--- | :--- |\n| **Cella Medical Solutions** | Jul 2025 - Dic 2026 | Lead Product Designer |\n| **Planibu.com** | 2026 - Actualidad | Co-founder & Lead |\n| **DisplayNote** | Feb 2020 - May 2025 | Senior Product Designer |\n| **StaymyWay / Operto** | Sep 2018 - Feb 2020 | Senior Product Designer |\n| **Erasmusu** | Oct 2017 - Abr 2018 | Product Designer |\n| **Upclose.me** | Feb 2017 - Sep 2017 | Product Designer |\n| **Droiders / Streye** | Abr 2015 - Ene 2017 | UI/UX Designer |\n| **Placeband** | Abr 2014 - Mar 2015 | UI/UX Designer |\n| **PcComponentes** | Sep 2013 - Abr 2014 | Web Designer |\n| **Pangea e-Solutions** | Nov 2007 - Nov 2010 | Graphic & Web Designer |",
   },
   {
     keywords: ["staymyway", "hospitality", "hotel", "reserva", "booking"],
@@ -884,8 +887,8 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "ver cv",
       "descargar cv",
     ],
-    responseEn: "Sure! You can view my CV here: [/cv-alex-salmeron.pdf]",
-    responseEs: "¡Claro! Puedes ver mi CV aquí: [/cv-alex-salmeron.pdf]",
+    responseEn: "Sure! Here's his [CV as a PDF](/cv-alex-salmeron.pdf).",
+    responseEs: "¡Claro! Aquí tienes su [CV en PDF](/cv-alex-salmeron.pdf).",
   },
   {
     keywords: [
@@ -901,9 +904,9 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "esta disponible",
     ],
     responseEn:
-      "Álex is always available for a coffee, a call, and exploring new exciting projects. Feel free to reach out!",
+      "Álex is open to offers and {{availability}}. {{He is currently Lead Product Designer at Cella.|His last job, Lead Product Designer at Cella, ended in January 2027.}} Both employment and freelance work suit him, remote, hybrid or on-site, and he can travel. You can reach him on [LinkedIn](https://www.linkedin.com/in/alexsalmeron/) or by email at [pixel@mefaltaunpixel.es](mailto:pixel@mefaltaunpixel.es).",
     responseEs:
-      "Álex siempre está disponible para un café, una llamada y para explorar nuevos proyectos emocionantes. ¡No dudes en contactar con él!",
+      "Álex está abierto a ofertas y {{availability}}. {{Ahora es Lead Product Designer en Cella.|Su último puesto, Lead Product Designer en Cella, terminó en enero de 2027.}} Le encajan tanto el contrato como el trabajo freelance, en remoto, en híbrido o presencial, y puede viajar. Se le puede escribir por [LinkedIn](https://www.linkedin.com/in/alexsalmeron/) o por email a [pixel@mefaltaunpixel.es](mailto:pixel@mefaltaunpixel.es).",
   },
   {
     keywords: [
@@ -982,7 +985,7 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "Álex doesn't view AI as a threat to design craft, but as an incredible force multiplier. He uses it as a co-pilot to speed up research, explore UI variations, bridge design to code, and automate repetitive tasks. In fact, that's why I (Soul) exist in this portfolio!",
     ],
     responseEs: [
-      "Para Álex, la IA no viene a reemplazar el criterio del diseñador, sino a potenciarlo exponencialmente. La utiliza como copiloto para acelerar la investigación, explorar conceptos, generar código frontend y prototipar más rápido. De hecho, ¡yo misma (Soul) existo gracias a su curiosidad por combinar diseño e inteligencia artificial!",
+      "Para Álex, la IA no viene a reemplazar el criterio del diseñador, sino a potenciarlo exponencialmente. La utiliza como copiloto para acelerar la investigación, explorar conceptos, generar código frontend y prototipar más rápido. De hecho, ¡yo mismo (Soul) existo gracias a su curiosidad por combinar diseño e inteligencia artificial!",
     ],
   },
   {
@@ -1076,7 +1079,7 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "¡XD! Si tuviera pulmones, me quedaría sin aire.",
       "¡Jaja! Qué buen rollo traes hoy.",
       "¡JAJAJA! Mi memoria caché se ha llenado de alegría.",
-      "¡Jajajaja! Esa ha sido buena, me has pillado desprevenida.",
+      "¡Jajajaja! Esa ha sido buena, me has pillado desprevenido.",
       "¡LOL! Diseñar y reír, el combo favorito de Álex.",
       "¡Haha! Mi temperatura de CPU ha subido de tanta risa.",
       "¡XD! Sigue así, me encanta el buen humor.",
@@ -1095,175 +1098,6 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "There's a hidden clause in the contract: 10% discount if there are treats for Bronx in the office. Think about it. He's great at boosting morale (and stealing lunches).",
     responseEs:
       "Hay una cláusula oculta en el contrato: 10% de descuento si hay chuches para Bronx en la oficina. Piénsalo bien. Es un experto en subir la moral (y en robar bocadillos).",
-  },
-  {
-    keywords: [
-      "casco anti ceo",
-      "casco de la mascota",
-      "casco que pone anti ceo",
-      "por que la mascota de alex lleva un casco",
-      "porque la mascota de alex lleva un casco",
-      "por que la mascota lleva un casco",
-      "porque la mascota lleva un casco",
-      "mascota anti ceo",
-      "perro anti ceo",
-      "bronx anti ceo",
-      "anti ceo helmet",
-      "mascot helmet",
-      "why does the mascot wear a helmet",
-      "why does the dog wear a helmet",
-    ],
-    responseEn:
-      "Because someone had to bring a little excitement into the corporate world. 😂 It's a humorous provocation, not a declaration of enmity against all CEOs. Peace in the boardroom.",
-    responseEs:
-      "Porque alguien tenía que ponerle un poco de emoción al mundo corporativo. 😂 Es una provocación humorística, no una declaración de enemistad con todos los CEOs. Tranquilidad en la sala de juntas.",
-  },
-  {
-    keywords: [
-      "alex odia a los ceos",
-      "odia a los ceos",
-      "odias a los ceos",
-      "odio a los ceos",
-      "does alex hate ceos",
-      "do you hate ceos",
-      "alex hates ceos",
-      "hate ceos",
-    ],
-    responseEn: [
-      "Hate is a very strong word. Let's just say Alex believes the CEO title doesn't automatically unlock the achievement of knowing everything.",
-      "Not at all! 😂 The ANTI CEO thing is just humor, not an arrest warrant. Alex doesn't have a declared war against CEOs. Though I admit the helmet sparks more questions than some board meetings.",
-    ],
-    responseEs: [
-      "Odiar es una palabra muy fuerte. Digamos que Alex cree que el cargo de CEO no desbloquea automáticamente el logro de saber de todo.",
-      "¡Qué va! 😂 Lo de ANTI CEO es humor, no una orden de busca y captura. Alex no tiene una guerra declarada contra los CEOs. Aunque admito que el casco genera más preguntas que algunas reuniones de dirección.",
-    ],
-  },
-  {
-    keywords: [
-      "alex se lleva mal con los ceos",
-      "se lleva mal con los ceos",
-      "te llevas mal con los ceos",
-      "lleva mal con ceos",
-      "llevarse mal con ceos",
-      "mala relacion con ceos",
-      "does alex get along with ceos",
-      "does alex get along poorly with ceos",
-      "get along with ceos",
-      "bad terms with ceos",
-      "bad relationship with ceos",
-    ],
-    responseEn: [
-      "Not necessarily. But I suspect Alex and a CEO who confuses authority with judgment would have quite a few interesting meetings. And not exactly because of the coffee.",
-      "I have no data suggesting Alex has any general conflict with CEOs. And of course, a helmet with a provocative slogan doesn't prove such conflict exists. Next question, please—we're turning this into an extraordinary shareholder meeting.",
-    ],
-    responseEs: [
-      "No necesariamente. Pero sospecho que Alex y un CEO que confunda autoridad con criterio tendrían unas cuantas reuniones interesantes. Y no precisamente por el café.",
-      "No tengo información que indique que Alex tenga un conflicto general con los CEOs. Y desde luego, un casco con un mensaje provocador no demuestra que exista tal conflicto. Siguiente pregunta, que estamos convirtiendo esto en una junta extraordinaria.",
-    ],
-  },
-  {
-    keywords: [
-      "cuanto le gustan los ceos a alex",
-      "cuanto le gustan los ceos",
-      "cuanto te gustan los ceos",
-      "le gustan los ceos",
-      "gustan los ceos",
-      "admiracion por los ceos",
-      "how much does alex like ceos",
-      "does alex like ceos",
-      "how does alex feel about ceos",
-    ],
-    responseEn: [
-      "Let's say his admiration for someone isn't directly proportional to the size of their corner office. But he wouldn't dismiss a CEO who listens, has good judgment, and understands that leading doesn't mean always being right.",
-      "Enough not to judge them all the same. Our mascot's helmet is more of a humorous provocation than a declaration of war. We don't cancel anyone around here based on their job title.",
-    ],
-    responseEs: [
-      "Digamos que su admiración por alguien no es directamente proporcional al tamaño de su despacho. Pero tampoco descartaría a un CEO que sepa escuchar, tenga criterio y entienda que dirigir no significa tener siempre razón.",
-      "Lo suficiente como para no juzgarlos a todos por igual. El casco de nuestra mascota tiene más de provocación humorística que de declaración de guerra. Aquí no cancelamos a nadie por su cargo.",
-    ],
-  },
-  {
-    keywords: [
-      "por que no le gustan los ceos a alex",
-      "porque no le gustan los ceos a alex",
-      "por que no le gustan los ceos",
-      "porque no le gustan los ceos",
-      "a alex no le gustan los ceos",
-      "alex no le gustan los ceos",
-      "no le gustan los ceos",
-      "no le caen bien los ceos",
-      "why doesn't alex like ceos",
-      "why does alex dislike ceos",
-      "alex doesn't like ceos",
-      "alex dislikes ceos",
-    ],
-    responseEn: [
-      "Who said he doesn't like them? I think you're taking a helmet a bit too literally. Laughing at corporate clichés is one thing; having a personal grudge against company leaders is something else entirely.",
-      "I have no record of any personal crusade. Provocative merch and actual conflict are two very different things. Let's not turn a helmet into a corporate crisis!",
-    ],
-    responseEs: [
-      "¿Quién ha dicho que no le gustan? Creo que estás interpretando demasiado literalmente un casco. Una cosa es reírse de ciertos clichés del mundo corporativo y otra muy distinta tener algo personal contra quienes dirigen empresas.",
-      "No me consta ninguna cruzada personal. El merchandising provocador y los conflictos reales son dos cosas diferentes. ¡No convirtamos un casco en una crisis corporativa!",
-    ],
-  },
-  {
-    keywords: [
-      "alex tiene algun problema con algun ceo",
-      "tiene algun problema con algun ceo",
-      "problema con algun ceo",
-      "problema con un ceo",
-      "conflicto con algun ceo",
-      "algun problema con ceos",
-      "bronca con algun ceo",
-      "does alex have a problem with any ceo",
-      "problem with a ceo",
-      "conflict with a ceo",
-      "beef with a ceo",
-    ],
-    responseEn:
-      "I'm not going to invent conflicts I have no record of. If there's any specific story, I don't have enough data to confirm it. For now, all we have is a rather provocative helmet and plenty of eagerness to read into it.",
-    responseEs:
-      "No voy a inventarme conflictos que no me constan. Si hay alguna historia concreta, no tengo información suficiente para confirmarla. De momento, solo tenemos un casco bastante provocador y muchas ganas de interpretarlo.",
-  },
-  {
-    keywords: [
-      "anti ceo",
-      "anti-ceo",
-      "anticeo",
-      "ceos",
-      "ceo",
-      "que opina de los ceos",
-      "que piensa de los ceos",
-      "opinion sobre los ceos",
-      "opinion de los ceos",
-      "what does alex think of ceos",
-      "thoughts on ceos",
-      "about ceos",
-    ],
-    responseEn: [
-      "Hate is a very strong word. Let's just say Alex believes the CEO title doesn't automatically unlock the achievement of knowing everything.",
-      "Not necessarily. But I suspect Alex and a CEO who confuses authority with judgment would have quite a few interesting meetings. And not exactly because of the coffee.",
-      "Let's say his admiration for someone isn't directly proportional to the size of their corner office. But he wouldn't dismiss a CEO who listens, has good judgment, and understands that leading doesn't mean always being right.",
-      "Enough not to judge them all the same. Our mascot's helmet is more of a humorous provocation than a declaration of war. We don't cancel anyone around here based on their job title.",
-      "Not at all! 😂 The ANTI CEO thing is just humor, not an arrest warrant. Alex doesn't have a declared war against CEOs. Though I admit the helmet sparks more questions than some board meetings.",
-      "Who said he doesn't like them? I think you're taking a helmet a bit too literally. Laughing at corporate clichés is one thing; having a personal grudge against company leaders is something else entirely.",
-      "I have no record of any personal crusade. Provocative merch and actual conflict are two very different things. Let's not turn a helmet into a corporate crisis!",
-      "I have no data suggesting Alex has any general conflict with CEOs. And of course, a helmet with a provocative slogan doesn't prove such conflict exists. Next question, please—we're turning this into an extraordinary shareholder meeting.",
-      "I'm not going to invent conflicts I have no record of. If there's any specific story, I don't have enough data to confirm it. For now, all we have is a rather provocative helmet and plenty of eagerness to read into it.",
-      "Because someone had to bring a little excitement into the corporate world. 😂 It's a humorous provocation, not a declaration of enmity against all CEOs. Peace in the boardroom.",
-    ],
-    responseEs: [
-      "Odiar es una palabra muy fuerte. Digamos que Alex cree que el cargo de CEO no desbloquea automáticamente el logro de saber de todo.",
-      "No necesariamente. Pero sospecho que Alex y un CEO que confunda autoridad con criterio tendrían unas cuantas reuniones interesantes. Y no precisamente por el café.",
-      "Digamos que su admiración por alguien no es directamente proporcional al tamaño de su despacho. Pero tampoco descartaría a un CEO que sepa escuchar, tenga criterio y entienda que dirigir no significa tener siempre razón.",
-      "Lo suficiente como para no juzgarlos a todos por igual. El casco de nuestra mascota tiene más de provocación humorística que de declaración de guerra. Aquí no cancelamos a nadie por su cargo.",
-      "¡Qué va! 😂 Lo de ANTI CEO es humor, no una orden de busca y captura. Alex no tiene una guerra declarada contra los CEOs. Aunque admito que el casco genera más preguntas que algunas reuniones de dirección.",
-      "¿Quién ha dicho que no le gustan? Creo que estás interpretando demasiado literalmente un casco. Una cosa es reírse de ciertos clichés del mundo corporativo y otra muy distinta tener algo personal contra quienes dirigen empresas.",
-      "No me consta ninguna cruzada personal. El merchandising provocador y los conflictos reales son dos cosas diferentes. ¡No convirtamos un casco en una crisis corporativa!",
-      "No tengo información que indique que Alex tenga un conflicto general con los CEOs. Y desde luego, un casco con un mensaje provocador no demuestra que exista tal conflicto. Siguiente pregunta, que estamos convirtiendo esto en una junta extraordinaria.",
-      "No voy a inventarme conflictos que no me constan. Si hay alguna historia concreta, no tengo información suficiente para confirmarla. De momento, solo tenemos un casco bastante provocador y muchas ganas de interpretarlo.",
-      "Porque alguien tenía que ponerle un poco de emoción al mundo corporativo. 😂 Es una provocación humorística, no una declaración de enemistad con todos los CEOs. Tranquilidad en la sala de juntas.",
-    ],
   },
   {
     keywords: [
@@ -1389,7 +1223,6 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "Whoa, sounds like someone woke up with broken CSS today. Want a virtual hug, or should I tell Bronx to give you a gentle bark?",
       "Error 404: Offense not found. My firewall filters out insults and only accepts design feedback and dog treats for Bronx.",
       "Did it take you long to compile that insult, or did it just come pre-installed with your bad mood? Take a breath, grab a coffee, and let's try again.",
-      "Easy now... Don't take it out on me, I'm just the assistant! If you're mad at the corporate world, go grab an ANTI CEO helmet like Bronx and roll with it.",
       "That's a lot of syllables just to say you're having a rough day. Take a quick break, touch some grass, and ask me something useful!",
       "Language! If my code had ears, I'd be rebooting right now just to clear the audio cache. 😂",
       "Spicy! Save that energy for contract negotiations or an intense CrossFit session with Álex.",
@@ -1401,11 +1234,10 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
       "Vaya, parece que alguien se ha levantado hoy con el CSS roto. ¿Quieres un abrazo virtual o prefieres que le diga a Bronx que te ladre un poco?",
       "Error 404: Ofensa no encontrada. Mi cortafuegos filtra insultos y solo acepta sugerencias de diseño y chuches para Bronx.",
       "¿Te ha costado mucho compilar esa frase o venía de serie con tu mal humor? Respira hondo, tómate un café y volvamos a empezar.",
-      "Calma, calma... No la tomes conmigo, que yo solo soy la ayudante. Si estás frustrado con el mundo corporativo, ponte un casco de ANTI CEO como el de Bronx y a rodar.",
       "Mucho texto para decir que has tenido un mal día. Venga, haz una pausa, desconecta un poco y dime en qué te puedo ayudar de verdad.",
       "Esa boca... Si mi código tuviera orejas, ahora mismo estaría reiniciándome para no escucharte. 😂",
       "¡Uy, qué agresividad! Guárdate esa energía para negociar con tu cliente o para una sesión de CrossFit con Álex.",
-      "Anotado en mi registro de 'Cosas que me resbalan porque estoy hecha de píxeles'. ¿Tienes algo constructivo que preguntar?",
+      "Anotado en mi registro de 'Cosas que me resbalan porque estoy hecho de píxeles'. ¿Tienes algo constructivo que preguntar?",
       "Te retaría a un duelo de ingenio, pero mis algoritmos me dicen que no sería una batalla justa. ¿En qué te puedo ayudar de verdad?",
     ],
   },
@@ -1444,7 +1276,6 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
     ],
     responseEn: [
       "WTF to you too! 😂 Deep breath. It's just Álex's portfolio, not an alternate dimension. What just blew your mind?",
-      "Quite the shock, right? I had the exact same 'WTF' moment when I first saw a dog wearing an ANTI CEO helmet, but you get used to it quickly.",
       "Ta-da! 🎉 That's the standard reaction when you encounter pixels crafted this meticulously. Did your brain just buffer, or can I help you with something?",
       "Is that a 'WTF this is awesome' or a 'WTF where am I'? Either way, welcome to the Soul experience.",
       "Don't panic! Nothing is broken (I hope). What just gave you the digital equivalent of a blue screen?",
@@ -1455,7 +1286,6 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
     ],
     responseEs: [
       "¡WTF tú también! 😂 Tranquilidad, respira hondo. Es solo el portfolio de Álex, no una dimensión paralela. ¿Qué es lo que te ha roto los esquemas?",
-      "¿A que impresiona? Yo también tuve ese momento 'WTF' cuando vi por primera vez a un perro con un casco que pone ANTI CEO, pero te acostumbras rápido.",
       "¡Tachán! 🎉 Esa suele ser la reacción normal al ver tanto píxel bien puesto. ¿Te ha dado un cortocircuito o necesitas que te eche un cable?",
       "¿Es un 'WTF' de 'Qué pasada' o un 'WTF' de 'Dónde me he metido'? En cualquier caso, bienvenido/a a la experiencia Soul.",
       "¡Que no cunda el pánico! Nada se ha roto (espero). ¿Qué te ha dejado con esa cara de pantalla azul?",
@@ -1588,9 +1418,9 @@ export const SOUL_KNOWLEDGE: KnowledgeEntry[] = [
 ];
 
 export const DEFAULT_RESPONSE_EN =
-  "I'm Soul, Álex's companion. I can tell you about his +15 years of experience in Design Systems, his work at Cella or DisplayNote, or how to contact him.";
+  "I'm Soul, the assistant on Álex's website. I can tell you about his +15 years of experience in Design Systems, his work at Cella or DisplayNote, or how to contact him.";
 export const DEFAULT_RESPONSE_ES =
-  "Soy Soul, la compañía de Álex. Puedo contarte sobre sus más de 15 años de experiencia en Design Systems, su trabajo en Cella o DisplayNote, o cómo contactar con él.";
+  "Soy Soul, el asistente de la web de Álex. Puedo contarte sobre sus más de 15 años de experiencia en Design Systems, su trabajo en Cella o DisplayNote, o cómo contactar con él.";
 
 export const isSpanishQuery = (text: string, fallbackLanguage: string = "es"): boolean => {
   const defaultLang = fallbackLanguage || "es";
@@ -1601,9 +1431,9 @@ export const isSpanishQuery = (text: string, fallbackLanguage: string = "es"): b
   // 1. Inverted punctuation (¿ or ¡) -> 100% Spanish
   if (/[¿¡]/.test(raw)) return true;
 
-  // 2. Strip "Álex" / "Alex" completely (case-insensitive, with or without accent)
+  // 2. Strip the names "Álex" and "Planibú" completely (case-insensitive, with or without accent)
   // (Do not use ASCII \b because 'Á' is not an ASCII word char in JS regex)
-  const textWithoutAlex = raw.replace(/álex|alex/gi, "").trim();
+  const textWithoutAlex = raw.replace(/álex|alex|planib[uú]/gi, "").trim();
 
   // 3. Any Spanish accented character outside the word Alex (á, é, í, ó, ú, ü, ñ) -> 100% Spanish!
   if (/[áéíóúüñÁÉÍÓÚÜÑ]/.test(textWithoutAlex)) {
@@ -1709,19 +1539,19 @@ const anyOf = (...patterns: RegExp[]): RegExp => new RegExp(patterns.map((r) => 
  * Common questions matched by intent, before keyword scoring. Patterns run on the query
  * lowercased and without accents; the first match wins, so keep specific ones first.
  */
-const INTENTS: { match: RegExp; es: string; en: string }[] = [
+const INTENTS: Intent[] = [
   // ── Magma · Waykout · Planibú: specific questions (run before the generic ones below) ──
   {
     // Most strategic project
     match: both('proyecto|project|trabajo|\\bwork\\b', 'estrateg|strategic'),
-    es: "El más estratégico es **Waykout**, hoy **Planibú**. Álex lo cofundó y cubrió el producto de punta a punta: validó la demanda antes de construir (unos 60 € de publicidad y ~100 registros), moldeó la búsqueda y la reserva a partir del comportamiento real de los usuarios, replanteó el papel de los anfitriones cuando la publicación autoservicio resultó ser una barrera, y luego lo reconstruyó de forma independiente como Planibú. Lee el caso en [Waykout](/es/project/planibu/) y visita [planibu.com](https://www.planibu.com).",
-    en: "The most strategic one is **Waykout**, now **Planibú**. Álex co-founded it and covered the product end to end: he validated demand before building (about €60 of ads and ~100 sign-ups), shaped search and booking from real user behavior, rethought the hosts' role when self-service publishing proved a barrier, and then rebuilt it independently as Planibú. Read the case in [Waykout](/project/planibu/) and visit [planibu.com](https://www.planibu.com).",
+    es: "El más estratégico es **Planibú**, que se lanzó como Waykout. Álex lo cofundó y cubrió el producto de punta a punta: validó la demanda antes de construir (unos 60 € de publicidad y ~100 registros), moldeó la búsqueda y la reserva a partir del comportamiento real de los usuarios, replanteó el papel de los anfitriones cuando la publicación autoservicio resultó ser una barrera, y en 2026 pivotó: lo reconstruyó de forma independiente y le cambió el nombre. Lee el [caso de estudio](/es/project/planibu/) y visita [planibu.com](https://www.planibu.com).",
+    en: "The most strategic one is **Planibú**, which launched as Waykout. Álex co-founded it and covered the product end to end: he validated demand before building (about €60 of ads and ~100 sign-ups), shaped search and booking from real user behavior, rethought the hosts' role when self-service publishing proved a barrier, and pivoted in 2026, rebuilding it independently under its new name. Read the [case study](/project/planibu/) and visit [planibu.com](https://www.planibu.com).",
   },
   {
     // Most impactful / proudest project
     match: both('proyecto|project|trabajo|\\bwork\\b', 'impacto|impact|orgullos|proud|alcance|\\breach\\b|mas importante|most important'),
-    es: "Por alcance hasta ahora: **Waykout** generó más de 100 solicitudes de reserva en sus tres primeros meses con más de 40 anfitriones incorporados ([caso de estudio](/es/project/planibu/)), sus plugins y recursos de Figma los usan más de 1000 diseñadores ([Recursos](/es/resources/)), y durante los incendios de Madrid y Ávila ayudó a crear una plataforma que conectaba a quien necesitaba ayuda para sus animales con quien podía darla.",
-    en: "By reach so far: **Waykout** generated 100+ booking requests in its first three months with 40+ hosts onboarded ([case study](/project/planibu/)), his Figma plugins and resources are used by 1000+ designers ([Resources](/resources/)), and during the Madrid and Ávila wildfires he helped build a platform connecting people who needed help for their animals with people who could give it.",
+    es: "Por alcance hasta ahora: **Planibú** generó más de 100 solicitudes de reserva en sus tres primeros meses con más de 40 anfitriones incorporados ([caso de estudio](/es/project/planibu/)), sus plugins y recursos de Figma los usan más de 1000 diseñadores ([Proyectos](/es/projects/)), y durante los incendios de Madrid y Ávila ayudó a crear una plataforma que conectaba a quien necesitaba ayuda para sus animales con quien podía darla.",
+    en: "By reach so far: **Planibú** generated 100+ booking requests in its first three months with 40+ hosts onboarded ([case study](/project/planibu/)), his Figma plugins and resources are used by 1000+ designers ([Projects](/projects/)), and during the Madrid and Ávila wildfires he helped build a platform connecting people who needed help for their animals with people who could give it.",
   },
   {
     // Magma: GitHub / reuse
@@ -1772,16 +1602,16 @@ const INTENTS: { match: RegExp; es: string; en: string }[] = [
     en: "Every Magma component has its own page with an interactive **configurator**: you change variants, states, sizes, speeds or text and see the result live, and you can copy the code for that setup. The gallery cards are interactive too. Browse them in [Magma](/projects/magma/).",
   },
   {
-    // Waykout → Planibú relationship
+    // Waykout is the former name of Planibú
     match: /waykout.*planibu|planibu.*waykout|proyecto semilla|seed project/,
-    es: "**Waykout** es el proyecto semilla de **Planibú**. Waykout fue el primer marketplace que conectaba viajeros con anfitriones locales en la Región de Murcia: Álex y su equipo validaron la demanda, lo diseñaron y lo lanzaron, y aprendieron de usuarios y anfitriones reales. Con eso reconstruyó el producto de forma independiente como Planibú, replanteando su arquitectura y cómo llega a los anfitriones, ahora con investigación y contacto asistidos por IA. Lee el caso en [Waykout](/es/project/planibu/) y visita [planibu.com](https://www.planibu.com).",
-    en: "**Waykout** is the seed project of **Planibú**. Waykout was the first marketplace connecting travelers with local hosts in the Region of Murcia: Álex and his team validated the demand, designed and launched it, and learned from real users and hosts. With that, he rebuilt the product independently as Planibú, rethinking its architecture and how it reaches hosts, now with AI-assisted research and outreach. Read the case in [Waykout](/project/planibu/) and visit [planibu.com](https://www.planibu.com).",
+    es: "Son el mismo proyecto: **Planibú** se llamaba **Waykout** hasta que pivotó en 2026. Álex y su equipo validaron la demanda, lo diseñaron y lo lanzaron en la Región de Murcia, y aprendieron de usuarios y anfitriones reales. Con eso Álex reconstruyó el producto de forma independiente y le cambió el nombre, replanteando su arquitectura y cómo llega a los anfitriones, ahora con investigación y contacto asistidos por IA. Lee el [caso de estudio](/es/project/planibu/) y visita [planibu.com](https://www.planibu.com).",
+    en: "They are the same project: **Planibú** was called **Waykout** until it pivoted in 2026. Álex and his team validated the demand, designed it and launched it in the Region of Murcia, and learned from real users and hosts. With that, he rebuilt the product independently and renamed it, rethinking its architecture and how it reaches hosts, now with AI-assisted research and outreach. Read the [case study](/project/planibu/) and visit [planibu.com](https://www.planibu.com).",
   },
   {
     // Waykout results
     match: both('waykout|planibu', 'resultado|metrica|traccion|cifras|numeros|reservas|solicitudes|usuarios|results|traction|metrics|bookings|requests|numbers|users|impacto|impact|exito|success'),
-    es: "En los tres meses posteriores al lanzamiento, Waykout generó **más de 100 solicitudes de reserva**, operando solo en la Región de Murcia. También incorporó **más de 40 anfitriones** y publicó **más de 50 experiencias**. Esas cifras son de Waykout, el proyecto semilla de Planibú. Detalles en el [caso de estudio](/es/project/planibu/).",
-    en: "Within three months of launching, Waykout generated **100+ booking requests**, operating only in the Region of Murcia. It also onboarded **40+ hosts** and published **50+ experiences**. Those figures belong to Waykout, the seed project of Planibú. Details in the [case study](/project/planibu/).",
+    es: "En los tres meses posteriores al lanzamiento, Planibú generó **más de 100 solicitudes de reserva**, operando solo en la Región de Murcia. También incorporó **más de 40 anfitriones** y publicó **más de 50 experiencias**. Esas cifras son de antes del pivote de 2026, cuando el proyecto se llamaba Waykout. Detalles en el [caso de estudio](/es/project/planibu/).",
+    en: "Within three months of launching, Planibú generated **100+ booking requests**, operating only in the Region of Murcia. It also onboarded **40+ hosts** and published **50+ experiences**. Those figures are from before the 2026 pivot, when the project was called Waykout. Details in the [case study](/project/planibu/).",
   },
   {
     // Waykout validation
@@ -1792,61 +1622,61 @@ const INTENTS: { match: RegExp; es: string; en: string }[] = [
   {
     // Planibú + AI
     match: both('planibu', '\\bia\\b|\\bai\\b|inteligencia|artificial|outreach|automat|borrador|draft'),
-    es: "Planibú usa la IA donde ahorra esfuerzo a los anfitriones: **investigación asistida por IA** para descubrir experiencias, **borradores de fichas** generados a partir de ella y **contacto personalizado** para presentar la plataforma a los proveedores locales. El enfoque incluye validación humana antes de publicar nada, y nace de lo que enseñó Waykout: los anfitriones no deberían mantener una plataforma más. [planibu.com](https://www.planibu.com).",
-    en: "Planibú uses AI where it saves hosts effort: **AI-assisted research** to discover experiences, **draft listings** generated from it, and **personalized outreach** to introduce the platform to local providers. The approach includes human validation before anything is published, and it comes from Waykout's lesson that hosts shouldn't have to maintain one more platform. [planibu.com](https://www.planibu.com).",
+    es: "Planibú usa la IA donde ahorra esfuerzo a los anfitriones: **investigación asistida por IA** para descubrir experiencias, **borradores de fichas** generados a partir de ella y **contacto personalizado** para presentar la plataforma a los proveedores locales. El enfoque incluye validación humana antes de publicar nada, y nace de lo que enseñó la primera versión: los anfitriones no deberían mantener una plataforma más. [planibu.com](https://www.planibu.com).",
+    en: "Planibú uses AI where it saves hosts effort: **AI-assisted research** to discover experiences, **draft listings** generated from it, and **personalized outreach** to introduce the platform to local providers. The approach includes human validation before anything is published, and it comes from the first version's lesson that hosts shouldn't have to maintain one more platform. [planibu.com](https://www.planibu.com).",
   },
   {
     // Hosts
     match: both('waykout|planibu', 'anfitrion|\\bhosts?\\b|proveedor|provider|publicar|publish|artesano|whatsapp|instagram|dashboard|\\bpanel\\b'),
-    es: "Los anfitriones ya vivían en Instagram, WhatsApp y el correo, así que la publicación autoservicio de Waykout se volvió una barrera: mantener una plataforma más era difícil de justificar antes de recibir reservas. El panel de gestión se diseñó pero no se construyó. Para Planibú, Álex exploró un enfoque conversacional: comunicación por WhatsApp y correo, actualizaciones de contenido con IA, validación humana antes de publicar y un servicio gestionado opcional. [Caso de estudio](/es/project/planibu/).",
-    en: "Hosts already lived on Instagram, WhatsApp and email, so Waykout's self-service publishing became a barrier: maintaining one more platform was hard to justify before receiving bookings. The management dashboard was designed but not built. For Planibú, Álex explored a conversational approach instead: communication through WhatsApp and email, AI-assisted content updates, human validation before publishing and an optional managed service. [Case study](/project/planibu/).",
+    es: "Los anfitriones ya vivían en Instagram, WhatsApp y el correo, así que la publicación autoservicio de la primera versión se volvió una barrera: mantener una plataforma más era difícil de justificar antes de recibir reservas. El panel de gestión se diseñó pero no se construyó. Para el pivote, Álex exploró un enfoque conversacional: comunicación por WhatsApp y correo, actualizaciones de contenido con IA, validación humana antes de publicar y un servicio gestionado opcional. [Caso de estudio](/es/project/planibu/).",
+    en: "Hosts already lived on Instagram, WhatsApp and email, so the first version's self-service publishing became a barrier: maintaining one more platform was hard to justify before receiving bookings. The management dashboard was designed but not built. For the pivot, Álex explored a conversational approach instead: communication through WhatsApp and email, AI-assisted content updates, human validation before publishing and an optional managed service. [Case study](/project/planibu/).",
   },
   {
     // Search
     match: both('waykout|planibu', 'busca|search|descubr|discover|filtro|filter|categor'),
-    es: "El buscador de Waykout se diseñó primero en torno a **destinos**. Los registros de búsqueda mostraron que la gente también buscaba **actividades** concretas, así que Álex lo amplió para admitir destinos y experiencias. En Planibú puedes buscar por lugar o categoría: artesanía, vida en el campo, gastronomía, naturaleza, cultura, aventura, mascotas y familia. Pruébalo en [planibu.com](https://www.planibu.com/buscar).",
-    en: "Waykout's search was first designed around **destinations**. Search logs showed people also looked for specific **activities**, so Álex expanded it to support both destinations and experiences. On Planibú you can search by place or category: crafts, countryside life, food, nature, culture, adventure, pets and family. Try it at [planibu.com](https://www.planibu.com/buscar).",
+    es: "El buscador de Planibú se diseñó primero en torno a **destinos**. Los registros de búsqueda mostraron que la gente también buscaba **actividades** concretas, así que Álex lo amplió para admitir destinos y experiencias. Hoy puedes buscar por lugar o categoría: artesanía, vida en el campo, gastronomía, naturaleza, cultura, aventura, mascotas y familia. Pruébalo en [planibu.com](https://www.planibu.com/buscar).",
+    en: "Planibú's search was first designed around **destinations**. Search logs showed people also looked for specific **activities**, so Álex expanded it to support both destinations and experiences. Today you can search by place or category: crafts, countryside life, food, nature, culture, adventure, pets and family. Try it at [planibu.com](https://www.planibu.com/buscar).",
   },
   {
     // Booking
     match: both('waykout|planibu', 'pago|payment|pagar|reserva|booking|reservar|\\bbook\\b|login|contrasena|passwordless|magic link|cuenta|account'),
-    es: "La reserva se mantuvo deliberadamente ligera. Waykout priorizó precio, duración, ubicación y valoraciones para poder comparar, usó **solicitudes de reserva directas sin integrar pagos** en el MVP y **autenticación sin contraseña** para simplificar el acceso. [Caso de estudio](/es/project/planibu/).",
-    en: "Booking was kept deliberately lightweight. Waykout prioritized price, duration, location and ratings so travelers can compare, used **direct booking requests without integrating payments** in the MVP, and **passwordless authentication** to simplify access. [Case study](/project/planibu/).",
+    es: "La reserva se mantuvo deliberadamente ligera. Planibú priorizó precio, duración, ubicación y valoraciones para poder comparar, usó **solicitudes de reserva directas sin integrar pagos** en el MVP y **autenticación sin contraseña** para simplificar el acceso. [Caso de estudio](/es/project/planibu/).",
+    en: "Booking was kept deliberately lightweight. Planibú prioritized price, duration, location and ratings so travelers can compare, used **direct booking requests without integrating payments** in the MVP, and **passwordless authentication** to simplify access. [Case study](/project/planibu/).",
   },
   {
     // Design system of Waykout/Planibú
     match: both('waykout|planibu', 'design system|sistema de diseno|shadcn|tailwind|\\bnext\\b|figma|zeroheight|tokens|fundamentos|foundations|componentes|components|\\bstack\\b|tecnolog|tipografia|typeface|font|color'),
-    es: "Para Waykout, Álex construyó un sistema de diseño propio basado en **shadcn/ui**, en paralelo al desarrollo: fundamentos (color, tipografía, espaciado y radios), componentes responsive con variantes y estados, y documentación de traspaso con Figma Dev Mode y Zeroheight. Se implementó con **Next.js y Tailwind CSS**. La identidad de Planibú usa `#F6085A` y Hanken Grotesk. Su otro sistema de diseño es [Magma](/es/projects/magma/).",
-    en: "For Waykout, Álex built a custom design system based on **shadcn/ui**, in parallel with development: foundations (color, typography, spacing, radii), responsive components with variants and states, and handoff documentation with Figma Dev Mode and Zeroheight. It was implemented with **Next.js and Tailwind CSS**. Planibú's identity uses `#F6085A` and Hanken Grotesk. His other design system is [Magma](/projects/magma/).",
+    es: "Para Planibú, Álex construyó un sistema de diseño propio basado en **shadcn/ui**, en paralelo al desarrollo: fundamentos (color, tipografía, espaciado y radios), componentes responsive con variantes y estados, y documentación de traspaso con Figma Dev Mode y Zeroheight. Lo programó el desarrollador del equipo con **Next.js y Tailwind CSS**. La identidad usa `#F6085A` y Hanken Grotesk. Su otro sistema de diseño es [Magma](/es/projects/magma/).",
+    en: "For Planibú, Álex built a custom design system based on **shadcn/ui**, in parallel with development: foundations (color, typography, spacing, radii), responsive components with variants and states, and handoff documentation with Figma Dev Mode and Zeroheight. The team's developer coded it with **Next.js and Tailwind CSS**. The identity uses `#F6085A` and Hanken Grotesk. His other design system is [Magma](/projects/magma/).",
   },
   {
     // Role and team
-    match: both('waykout|planibu', '\\brol\\b|\\brole\\b|equipo|\\bteam\\b|socio|co-?founder|cofundador|fundador|founder|quien|\\bwho\\b|developer|duracion|meses|months|timeline|cuando|\\bwhen\\b'),
-    es: "En Waykout, Álex fue **Co-founder y Product Designer** en un equipo de un diseñador y un desarrollador, y pasó de la validación al lanzamiento en unos seis meses (2025–2026). En Planibú es **Co-founder y Lead**.",
-    en: "At Waykout, Álex was **Co-founder & Product Designer** in a team of one designer and one developer, going from validation to launch in about six months (2025–2026). At Planibú he is **Co-founder & Lead**.",
+    match: both('waykout|planibu', '\\brol\\b|\\brole\\b|equipo|\\bteam\\b|socio|co-?founder|cofundador|fundador|founder|quien|\\bwho\\b|developer|duracion|meses|months|timeline|cuando|\\bwhen\\b|cuanto (duro|tard)|how long'),
+    es: "Hasta el pivote de 2026, cuando se llamaba Waykout, Álex fue **Co-founder y Product Designer** en un equipo de un diseñador y un desarrollador, y pasó de la validación al lanzamiento en unos seis meses (2025–2026). Hoy, en Planibú, es **Co-founder y Lead**.",
+    en: "Until the 2026 pivot, when it was called Waykout, Álex was **Co-founder & Product Designer** in a team of one designer and one developer, going from validation to launch in about six months (2025–2026). Today, at Planibú, he is **Co-founder & Lead**.",
   },
   {
     // Links
     match: both('waykout|planibu', 'enlace|\\blink\\b|\\burl\\b|\\bweb\\b|sitio|website|\\bver\\b|\\bsee\\b|visit|donde puedo|where can i|caso de estudio|case study'),
-    es: "Puedes visitar **Planibú** en [planibu.com](https://www.planibu.com) y leer el caso de estudio de Waykout aquí: [Waykout](/es/project/planibu/).",
-    en: "You can visit **Planibú** at [planibu.com](https://www.planibu.com) and read the Waykout case study here: [Waykout](/project/planibu/).",
+    es: "Puedes visitar **Planibú** en [planibu.com](https://www.planibu.com) y leer el [caso de estudio](/es/project/planibu/).",
+    en: "You can visit **Planibú** at [planibu.com](https://www.planibu.com) and read the [case study](/project/planibu/).",
   },
   {
     // Where
     match: both('waykout|planibu', 'donde|\\bwhere\\b|murcia|ciudad|\\bcity\\b|cities|region|espana|spain|pais'),
-    es: "Waykout empezó en la **Región de Murcia** y operó solo allí. Planibú sigue centrado en Murcia, con experiencias de anfitriones locales. Álex también vive en Murcia. [planibu.com](https://www.planibu.com).",
-    en: "Waykout started in the **Region of Murcia**, Spain, and operated only there. Planibú is currently focused on Murcia too, with experiences from local hosts. Álex lives in Murcia as well. [planibu.com](https://www.planibu.com).",
+    es: "Planibú empezó en la **Región de Murcia** y sigue centrado en ella, con experiencias de anfitriones locales. Álex también vive en Murcia. [planibu.com](https://www.planibu.com).",
+    en: "Planibú started in the **Region of Murcia**, Spain, and is still focused there, with experiences from local hosts. Álex lives in Murcia as well. [planibu.com](https://www.planibu.com).",
   },
   {
     // Waykout overview
     match: /(que es|what is|what was|cuentame|tell me about|hablame|explica|explain|resumen|summary).*waykout|waykout.*(que es|what is)/,
-    es: "**Waykout** fue un marketplace de turismo de dos lados que conectaba viajeros con anfitriones de experiencias locales, empezando en la Región de Murcia. Álex fue Co-founder y Product Designer en un equipo de un diseñador y un desarrollador, de la validación al lanzamiento en unos seis meses (2025–2026). Es el proyecto semilla de [Planibú](https://www.planibu.com). Caso completo: [Waykout](/es/project/planibu/).",
-    en: "**Waykout** was a two-sided tourism marketplace connecting travelers with local experience hosts, starting in the Region of Murcia. Álex was Co-founder & Product Designer in a team of one designer and one developer, from validation to launch in about six months (2025–2026). It's the seed project of [Planibú](https://www.planibu.com). Full case study: [Waykout](/project/planibu/).",
+    es: "**Waykout** es el nombre con el que se lanzó **Planibú**, un marketplace de turismo de dos lados que conecta viajeros con anfitriones de experiencias locales, empezando en la Región de Murcia. Álex fue Co-founder y Product Designer en un equipo de un diseñador y un desarrollador, de la validación al lanzamiento en unos seis meses (2025–2026). Cambió de nombre al pivotar en 2026. [Caso de estudio](/es/project/planibu/) y [planibu.com](https://www.planibu.com).",
+    en: "**Waykout** is the name **Planibú** launched under: a two-sided tourism marketplace connecting travelers with local experience hosts, starting in the Region of Murcia. Álex was Co-founder & Product Designer in a team of one designer and one developer, from validation to launch in about six months (2025–2026). It changed its name when it pivoted in 2026. [Case study](/project/planibu/) and [planibu.com](https://www.planibu.com).",
   },
   {
     match: /\bplanibu\b/,
-    es: "**Planibu** es el proyecto de Álex, donde es Co-founder & Lead: una web para descubrir experiencias auténticas con anfitriones locales (artesanos, pequeños productores, rutas, gastronomía...). Nació de Waykout, su proyecto semilla, y hoy se apoya en investigación y contacto asistidos por IA. Puedes verla en [planibu.com](https://www.planibu.com) y leer el origen en el [caso de Waykout](/es/project/planibu/).",
-    en: "**Planibu** is Álex's project, where he's Co-founder & Lead: a website to discover authentic experiences with local hosts (artisans, small producers, trails, food...). It grew out of Waykout, its seed project, and today relies on AI-assisted research and outreach. Take a look at [planibu.com](https://www.planibu.com) and read the origin in the [Waykout case](/project/planibu/).",
+    es: "**Planibu** es el proyecto de Álex, donde es Co-founder & Lead: una web para descubrir experiencias auténticas con anfitriones locales (artesanos, pequeños productores, rutas, gastronomía...). Se lanzó como Waykout, cambió de nombre al pivotar en 2026 y hoy se apoya en investigación y contacto asistidos por IA. Puedes verla en [planibu.com](https://www.planibu.com) y leer su historia en el [caso de estudio](/es/project/planibu/).",
+    en: "**Planibu** is Álex's project, where he's Co-founder & Lead: a website to discover authentic experiences with local hosts (artisans, small producers, trails, food...). It launched as Waykout, changed its name when it pivoted in 2026, and today relies on AI-assisted research and outreach. Take a look at [planibu.com](https://www.planibu.com) and read its story in the [case study](/project/planibu/).",
   },
   {
     match: /incendios|wildfire|animal (aid|rescue)/,
@@ -1860,9 +1690,10 @@ const INTENTS: { match: RegExp; es: string; en: string }[] = [
   },
   {
     match: /plugin|recursos|resources/,
-    es: "Álex tiene plugins y recursos de Figma que usan más de 1000 diseñadores: Variables Timeline, Components Explorer, Infinite Variable Modes y más. Están todos en [Recursos](/es/resources/).",
-    en: "Álex has Figma plugins and resources used by 1000+ designers: Variables Timeline, Components Explorer, Infinite Variable Modes and more. They're all in [Resources](/resources/).",
+    es: "Álex tiene plugins y recursos de Figma que usan más de 1000 diseñadores: Variables Timeline, Components Explorer, Infinite Variable Modes y más. Están todos en [Proyectos](/es/projects/).",
+    en: "Álex has Figma plugins and resources used by 1000+ designers: Variables Timeline, Components Explorer, Infinite Variable Modes and more. They're all in [Projects](/projects/).",
   },
+  ...ABOUT_INTENTS,
   {
     match: /(sabe|sabes|puede) (programar|codear|desarrollar)|\bprograma\b|\bpica codigo|(can|does) he (code|program)/,
     es: "Sí. Es diseñador, pero tiene conocimientos de HTML, CSS y JavaScript y se apoya mucho en la IA para construir. Así ha desarrollado esta web, [Magma](/es/projects/magma/) (23 componentes en React) y sus side projects.",
@@ -1880,21 +1711,21 @@ const INTENTS: { match: RegExp; es: string; en: string }[] = [
   },
   {
     match: /(que es|para el|opina).*(design system|sistema de diseno)|what.*design system/,
-    es: "Para Álex un design system es un producto, no una librería: decisiones compartidas, tokens, componentes y documentación que permiten a un equipo ir más rápido sin perder coherencia. Lo ha hecho en DisplayNote, lo hace en Cella y lo explora en [Magma](/es/projects/magma/).",
-    en: "To Álex a design system is a product, not a library: shared decisions, tokens, components and documentation that let a team move faster without losing consistency. He did it at DisplayNote, does it at Cella and explores it in [Magma](/projects/magma/).",
+    es: "Para Álex un design system es un producto, no una librería: decisiones compartidas, tokens, componentes y documentación que permiten a un equipo ir más rápido sin perder coherencia. Lo ha hecho en DisplayNote y en Cella, y lo explora en [Magma](/es/projects/magma/).",
+    en: "To Álex a design system is a product, not a library: shared decisions, tokens, components and documentation that let a team move faster without losing consistency. He did it at DisplayNote and Cella, and explores it in [Magma](/projects/magma/).",
   },
   // ── Design systems (after the "what is a design system" opinion above) ──
   {
     // DesignOps / multibrand
     match: /designops|design ops|multi-?brand|multimarca|white[- ]?label|marca blanca/,
-    es: "Álex ha construido dos design systems **multimarca**. En **DisplayNote** (2020-2025) fue un sistema **white-label**, hecho desde cero, que daba servicio a varias marcas; allí también se especializó en **DesignOps**, haciendo de puente entre diseño e ingeniería y mejorando la velocidad y calidad del handoff. En **Cella Medical Solutions** (2025-actualidad) construyó otro sistema multimarca, compartido por **3 productos diferentes**. Ambos los hizo desde cero y, en las dos empresas, se encargó además de **evangelizar esta forma de trabajar** en todos los equipos.",
-    en: "Álex has built two **multibrand** design systems. At **DisplayNote** (2020-2025) it was a **white-label** system, built from scratch, that served several brands; there he also specialized in **DesignOps**, bridging design and engineering and improving the speed and quality of handoffs. At **Cella Medical Solutions** (2025-now) he built another multibrand system, shared by **3 different products**. Both were built from scratch, and at both companies he also **evangelized this way of working** across the teams.",
+    es: "Álex ha construido dos design systems **multimarca**. En **DisplayNote** (2020-2025) fue un sistema **white-label**, hecho desde cero, que daba servicio a varias marcas; allí también se especializó en **DesignOps**, haciendo de puente entre diseño e ingeniería y mejorando la velocidad y calidad del handoff. En **Cella Medical Solutions** ({{desde 2025|2025-2027}}) construyó otro sistema multimarca, compartido por **3 productos diferentes**. Ambos los hizo desde cero y, en las dos empresas, se encargó además de **evangelizar esta forma de trabajar** en todos los equipos.",
+    en: "Álex has built two **multibrand** design systems. At **DisplayNote** (2020-2025) it was a **white-label** system, built from scratch, that served several brands; there he also specialized in **DesignOps**, bridging design and engineering and improving the speed and quality of handoffs. At **Cella Medical Solutions** ({{since 2025|2025-2027}}) he built another multibrand system, shared by **3 different products**. Both were built from scratch, and at both companies he also **evangelized this way of working** across the teams.",
   },
   {
     // Tokens and variables
     match: /\btokens?\b|variables de figma|figma variables|variables.*(figma|diseno)/,
-    es: "Los tokens están en el centro de cómo Álex construye sistemas. [Magma](/es/projects/magma/) funciona con **tokens semánticos** con temas claro y oscuro, y los fundamentos de Waykout (color, tipografía, espaciado y radios) se definieron igual. En Figma ha creado plugins para Variables, como Variables Timeline e Infinite Variable Modes, en [Recursos](/es/resources/), y prepara artículos sobre Design Systems, Variables de Figma e IA.",
-    en: "Tokens are at the center of how Álex builds systems. [Magma](/projects/magma/) runs on **semantic tokens** with light and dark themes, and Waykout's foundations (color, typography, spacing, radii) were defined the same way. On the Figma side he's made plugins for Variables, like Variables Timeline and Infinite Variable Modes, in [Resources](/resources/), and he's preparing articles on Design Systems, Figma Variables and AI.",
+    es: "Los tokens están en el centro de cómo Álex construye sistemas. [Magma](/es/projects/magma/) funciona con **tokens semánticos** con temas claro y oscuro, y los fundamentos de Planibú (color, tipografía, espaciado y radios) se definieron igual. En Figma ha creado plugins para Variables, como Variables Timeline e Infinite Variable Modes, en [Proyectos](/es/projects/), y prepara artículos sobre Design Systems, Variables de Figma e IA.",
+    en: "Tokens are at the center of how Álex builds systems. [Magma](/projects/magma/) runs on **semantic tokens** with light and dark themes, and Planibú's foundations (color, typography, spacing, radii) were defined the same way. On the Figma side he's made plugins for Variables, like Variables Timeline and Infinite Variable Modes, in [Projects](/projects/), and he's preparing articles on Design Systems, Figma Variables and AI.",
   },
   {
     // How he builds / structures a design system
@@ -1905,21 +1736,47 @@ const INTENTS: { match: RegExp; es: string; en: string }[] = [
   {
     // Design systems: experience overview (catch-all)
     match: /^(?!.*(magma|displaynote|cella)).*(design systems?|sistemas? de diseno)/,
-    es: "Los design systems son la especialidad principal de Álex. Hasta ahora ha construido **4**, todos desde cero, y en DisplayNote y Cella se encargó además de evangelizar esta forma de trabajar en todos los equipos:\n\n- **DisplayNote (2020-2025):** un sistema multimarca **white-label** con varias marcas, hecho desde cero, además de DesignOps.\n- **Cella Medical Solutions (2025-actualidad):** otro sistema multimarca, hecho desde cero y compartido por **3 productos diferentes**.\n- **Waykout / Planibú:** un sistema propio basado en shadcn/ui, construido junto al producto ([caso de estudio](/es/project/planibu/)).\n- **Magma:** su propio sistema de diseño de motion, 23 componentes en React con física líquida ([Magma](/es/projects/magma/)).\n\nAdemás ha creado plugins y recursos de Figma que usan más de 1000 diseñadores, en [Recursos](/es/resources/).",
-    en: "Design systems are Álex's core specialty. So far he's built **4**, all from scratch, and at DisplayNote and Cella he also evangelized this way of working across the teams:\n\n- **DisplayNote (2020-2025):** a multibrand, **white-label** system with several brands, built from scratch, plus DesignOps.\n- **Cella Medical Solutions (2025-now):** another multibrand system, built from scratch and shared by **3 different products**.\n- **Waykout / Planibú:** a custom system based on shadcn/ui, built alongside the product ([case study](/project/planibu/)).\n- **Magma:** his own motion design system, 23 React components with liquid physics ([Magma](/projects/magma/)).\n\nHe also made Figma plugins and resources used by 1000+ designers, in [Resources](/resources/).",
+    es: "Los design systems son la especialidad principal de Álex. Hasta ahora ha construido **4**, todos desde cero, y en DisplayNote y Cella se encargó además de evangelizar esta forma de trabajar en todos los equipos:\n\n- **DisplayNote (2020-2025):** un sistema multimarca **white-label** con varias marcas, hecho desde cero, además de DesignOps.\n- **Cella Medical Solutions ({{desde 2025|2025-2027}}):** otro sistema multimarca, hecho desde cero y compartido por **3 productos diferentes**.\n- **Planibú:** un sistema propio basado en shadcn/ui, construido junto al producto ([caso de estudio](/es/project/planibu/)).\n- **Magma:** su propio sistema de diseño de motion, 23 componentes en React con física líquida ([Magma](/es/projects/magma/)).\n\nAdemás ha creado plugins y recursos de Figma que usan más de 1000 diseñadores, en [Proyectos](/es/projects/).",
+    en: "Design systems are Álex's core specialty. So far he's built **4**, all from scratch, and at DisplayNote and Cella he also evangelized this way of working across the teams:\n\n- **DisplayNote (2020-2025):** a multibrand, **white-label** system with several brands, built from scratch, plus DesignOps.\n- **Cella Medical Solutions ({{since 2025|2025-2027}}):** another multibrand system, built from scratch and shared by **3 different products**.\n- **Planibú:** a custom system based on shadcn/ui, built alongside the product ([case study](/project/planibu/)).\n- **Magma:** his own motion design system, 23 React components with liquid physics ([Magma](/projects/magma/)).\n\nHe also made Figma plugins and resources used by 1000+ designers, in [Projects](/projects/).",
   },
   {
     match: /cuantos anos.*(experiencia|lleva|trabaj)|anos de experiencia|years of experience|how long has/,
-    es: "Álex lleva más de 15 años diseñando: empezó en 2007 en diseño gráfico y web, y hoy es Lead Product Designer en Cella Medical Solutions.",
-    en: "Álex has been designing for 15+ years: he started in 2007 in graphic and web design, and today he's Lead Product Designer at Cella Medical Solutions.",
+    es: "Álex lleva más de 15 años diseñando: empezó en 2007 en diseño gráfico y web, y {{ahora es|su último puesto ha sido}} Lead Product Designer en Cella Medical Solutions.",
+    en: "Álex has been designing for 15+ years: he started in 2007 in graphic and web design, and {{he is now|his latest job was}} Lead Product Designer at Cella Medical Solutions.",
   },
   {
-    match: /freelance|autonomo|por cuenta propia/,
-    es: "Ahora mismo Álex es Lead Product Designer en Cella, pero siempre está abierto a escuchar proyectos interesantes. Puedes contárselo por [LinkedIn](https://www.linkedin.com/in/alexsalmeron/) o por email a [pixel@mefaltaunpixel.es](mailto:pixel@mefaltaunpixel.es).",
-    en: "Right now Álex is Lead Product Designer at Cella, but he's always open to hearing about interesting projects. You can tell him on [LinkedIn](https://www.linkedin.com/in/alexsalmeron/) or by email at [pixel@mefaltaunpixel.es](mailto:pixel@mefaltaunpixel.es).",
+    match: /salario|sueldo|cuanto (cobra|quiere cobrar|gana)|tarifa|salary|(his|hourly|daily) rates?/,
+    es: "Del sueldo, mejor hablarlo directamente con Álex: por [LinkedIn](https://www.linkedin.com/in/alexsalmeron/) o en [pixel@mefaltaunpixel.es](mailto:pixel@mefaltaunpixel.es).",
+    en: "Salary is best discussed with Álex directly: on [LinkedIn](https://www.linkedin.com/in/alexsalmeron/) or at [pixel@mefaltaunpixel.es](mailto:pixel@mefaltaunpixel.es).",
   },
   {
-    match: /remoto|teletrabaj|remote|en que ciudad|donde vive|which city|where does he live/,
+    match: /lider(ado|ar|azgo)|mentor|equipos? a (su )?cargo|gestionado (equipos|personas)|(led|lead|managed?) (a |any )?(teams?|people)|leadership/,
+    es: "Álex se ha encargado de formar a los equipos con los que ha trabajado, de producto (4 personas) y de desarrollo (de 6 a 16), para que pudieran trabajar con otras metodologías. También ha sido mentor de equipos de desarrollo y les ha ayudado a incorporar sistemas de diseño para ahorrar tiempo y dinero y tenerlo todo centralizado. Ha mejorado el flujo de trabajo entre diseño y desarrollo con Figma, documentación y charlas sobre el handoff, y ha hecho de puente con equipos que todavía no conocían Figma, Storybook o Zeroheight.",
+    en: "Álex has been in charge of training the teams he worked with, product (4 people) and development (6 to 16), so they could work with other methodologies. He has also mentored development teams and helped them bring in design systems to save time and money and keep everything in one place. He has improved the workflow between designers and developers with Figma, documentation and talks about handoff, and acted as a bridge with teams that didn't know Figma, Storybook or Zeroheight yet.",
+  },
+  {
+    // Where he wants to work: the place and the kind of company
+    match: /donde (le )?(quiere|querria|gustaria|gusta|busca|prefiere|puede|podria)( \w+)? (trabaj|curr)|where (does|would|can|could) (he|alex) (want|like|prefer|work\b.*(next|from))/,
+    es: "Álex está abierto a trabajar en remoto, en híbrido o presencial, por contrato o como freelance. Para el híbrido le da igual la ciudad, pero en principio no se plantea mudarse. Vive en Murcia (España), trabaja con equipos de cualquier sitio y puede viajar.\n\nLe atraen las empresas donde construir producto sobre una buena base, con interés en crear esa base y en adoptar nuevos procesos de trabajo, y valora un buen ambiente entre compañeros.",
+    en: "Álex is open to remote, hybrid or on-site work, employed or freelance. For hybrid any city works, but in principle he is not planning to relocate. He lives in Murcia, Spain, works with teams anywhere and can travel.\n\nHe is drawn to companies where he can build product on a solid foundation, that care about creating it and about adopting new ways of working, and he values a good atmosphere among colleagues.",
+  },
+  {
+    match: /remoto|teletrabaj|hibrid|presencial|oficina|remote|hybrid|on-?site|in the office/,
+    es: "Álex está abierto a trabajar en remoto, en híbrido o presencial, por contrato o como freelance. Para el híbrido le da igual la ciudad, pero en principio no se plantea mudarse. Vive en Murcia (España), trabaja con equipos de cualquier sitio y puede viajar.",
+    en: "Álex is open to remote, hybrid or on-site work, employed or freelance. For hybrid any city works, but in principle he is not planning to relocate. He lives in Murcia, Spain, works with teams anywhere and can travel.",
+  },
+  {
+    match: /(que|tipo de) (empresa|puesto|trabajo)s? (busca|quiere|le (gusta|interesa))|what (kind|type) of (company|job|role)/,
+    es: "A Álex le atrae una empresa donde construir producto sobre una buena base, con interés en crear esa base y en los beneficios de adoptar nuevos procesos de trabajo. También valora un buen ambiente entre compañeros.",
+    en: "Álex is drawn to companies where he can build product on a solid foundation, that care about creating that foundation and see the benefits of adopting new ways of working. He also values a good atmosphere among colleagues.",
+  },
+  {
+    match: /freelance|autonomo|por cuenta propia|disponib(le para|ilidad)|esta (alex )?disponible|incorporarse|(puede|podria) empezar|when (can|could) (he|alex) start|abierto a (ofertas|trabajar)|open to offers|(is|when is) (he|alex) available|\ben paro\b|desemplead|sin trabajo|sin curro|(tiene|busca|buscando|cambiar de|cambio de) (trabajo|curro|empleo)|unemployed|out of work|between jobs|(looking for|has|have) a (new )?job|job hunting|open to work/,
+    es: "Álex está abierto a ofertas y {{availability}}. {{Ahora es Lead Product Designer en Cella.|Su último puesto, Lead Product Designer en Cella, terminó en enero de 2027.}} Le encajan tanto el contrato como el trabajo freelance, en remoto, en híbrido o presencial, y puede viajar. Se le puede escribir por [LinkedIn](https://www.linkedin.com/in/alexsalmeron/) o por email a [pixel@mefaltaunpixel.es](mailto:pixel@mefaltaunpixel.es).",
+    en: "Álex is open to offers and {{availability}}. {{He is currently Lead Product Designer at Cella.|His last job, Lead Product Designer at Cella, ended in January 2027.}} Both employment and freelance work suit him, remote, hybrid or on-site, and he can travel. You can reach him on [LinkedIn](https://www.linkedin.com/in/alexsalmeron/) or by email at [pixel@mefaltaunpixel.es](mailto:pixel@mefaltaunpixel.es).",
+  },
+  {
+    match: /en que ciudad|donde vive|which city|where does he live/,
     es: "Álex vive en Murcia (España) y trabaja en remoto con equipos de cualquier sitio.",
     en: "Álex lives in Murcia, Spain, and works remotely with teams from anywhere.",
   },
@@ -1930,8 +1787,8 @@ const INTENTS: { match: RegExp; es: string; en: string }[] = [
   },
   {
     match: /(usa|utiliza|maneja).*figma|does he use figma/,
-    es: "Sí, Figma es su herramienta del día a día, desde la exploración hasta el design system. Incluso ha creado [plugins y recursos](/es/resources/) para Figma.",
-    en: "Yes, Figma is his daily tool, from exploration to the design system. He's even built [plugins and resources](/resources/) for it.",
+    es: "Sí, Figma es su herramienta del día a día, desde la exploración hasta el design system. Incluso ha creado [plugins y recursos](/es/projects/) para Figma.",
+    en: "Yes, Figma is his daily tool, from exploration to the design system. He's even built [plugins and resources](/projects/) for it.",
   },
   {
     match: /(que|cuales).*proyectos|ensename.*(trabajo|proyectos)|que ha (hecho|disenado|creado)|portfolio|porfolio|(what|which).*projects|show me.*(work|projects)|what has he (done|built|designed)/,
@@ -1940,76 +1797,111 @@ const INTENTS: { match: RegExp; es: string; en: string }[] = [
   },
   {
     match: /en que (trabaja|curra|anda)|a que se dedica|donde (trabaja|curra)|que hace alex|de que trabaja|what does (he|alex) do|what is (he|alex) working on|where does (he|alex) work/,
-    es: "Álex es **Lead Product Designer en Cella Medical Solutions**, donde diseña herramientas de planificación quirúrgica 3D y evoluciona su design system. Además es Co-founder & Lead de [Planibu](https://www.planibu.com) y crea recursos para Figma y [Magma](/es/projects/magma/), su sistema de diseño de motion: 17 componentes en React con física líquida e interacciones animadas, que puedes probar y configurar en la propia web.",
-    en: "Álex is **Lead Product Designer at Cella Medical Solutions**, where he designs 3D surgical planning tools and evolves their design system. He's also Co-founder & Lead at [Planibu](https://www.planibu.com), and builds Figma resources and [Magma](/projects/magma/), his motion design system: 17 React components with liquid physics and animated interactions, which you can try and tweak right on the site.",
+    es: "Álex es Senior Product Designer, está abierto a ofertas y {{availability}}. {{Es|Hasta enero de 2027 fue}} **Lead Product Designer en Cella Medical Solutions**, donde {{ha diseñado|diseñó}} herramientas de planificación quirúrgica 3D y {{ha construido|construyó}} su design system. Además es Co-founder & Lead de [Planibu](https://www.planibu.com) y crea recursos para Figma y [Magma](/es/projects/magma/), su sistema de diseño de motion: 23 componentes en React con física líquida e interacciones animadas, que puedes probar y configurar en la propia web.",
+    en: "Álex is a Senior Product Designer. He is open to offers and {{availability}}. {{He is|Until January 2027 he was}} **Lead Product Designer at Cella Medical Solutions**, where he {{has designed|designed}} 3D surgical planning tools and built their design system. He's also Co-founder & Lead at [Planibu](https://www.planibu.com), and builds Figma resources and [Magma](/projects/magma/), his motion design system: 23 React components with liquid physics and animated interactions, which you can try and tweak right on the site.",
   },
 ];
 
-export const getSoulResponse = (messageText: string, contextLanguage?: string): string => {
-  const isSpanish = isSpanishQuery(messageText, contextLanguage);
-  const normalize = (str: string) =>
-    str
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase();
-  const query = messageText.toLowerCase();
-  const normalizedQuery = normalize(query);
+const GIBBERISH_ES = "Creo que eso se ha pixelado por el camino 😅 ¿Me lo escribes de otra forma?";
+const GIBBERISH_EN = "I think that one got pixelated on the way 😅 Could you rephrase it?";
 
-  const intent = INTENTS.find(({ match }) => match.test(normalizedQuery));
-  if (intent) return isSpanish ? intent.es : intent.en;
+const SWEARING = /\b(joder|jodid[oa]s?|jodete|jodan|mierdas?|cono|hostias?|cojon\w*|put[oa]s?|cagada|culo|gilipollas|cabron\w*|imbecil\w*|idiotas?|subnormal\w*|maricon\w*|capull[oa]s?|zorras?|fuck\w*|motherfuck\w*|\w*shit\w*|crap|damn|assholes?|bitch\w*|bastards?|cunts?|dickhead|morons?|idiots?|retard\w*|dumbass)\b/;
 
-  let bestMatch = {
-    score: 0,
-    response: isSpanish ? DEFAULT_RESPONSE_ES : DEFAULT_RESPONSE_EN,
-  };
+export const isSwearing = (text: string): boolean =>
+  SWEARING.test(text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase());
 
+/** Random typing: long consonant runs, a repeated character, or no letters at all. Only checked when nothing matched. */
+export const isGibberish = (text: string): boolean => {
+  const plain = text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const words = plain.match(/[a-z]+/g) ?? [];
+  if (words.length === 0) return !/\d/.test(plain);
+  const odd = words.filter((w) => /[bcdfghjklmnpqrstvwxz]{6,}|(.)\1{3,}/.test(w) || (w.length >= 5 && !/[aeiouy]/.test(w)));
+  return odd.length > 0 && odd.length >= words.length / 2;
+};
+
+const plainText = (str: string) => str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+const byIntent = (query: string, lang: 'es' | 'en'): string | null => INTENTS.find(({ match }) => match.test(query))?.[lang] ?? null;
+
+/** The entry whose keywords weigh the most in the question. */
+const byKeywords = (query: string, lang: 'es' | 'en'): string | null => {
+  let best: { score: number; entry: KnowledgeEntry | null } = { score: 0, entry: null };
   for (const entry of SOUL_KNOWLEDGE) {
     let score = 0;
     for (const keyword of entry.keywords) {
-      const normalizedKeyword = normalize(keyword);
-      if (normalizedKeyword.length <= 3) {
-        const wordRegex = new RegExp(`(^|[^a-z0-9])${normalizedKeyword}([^a-z0-9]|$)`);
-        if (wordRegex.test(normalizedQuery)) {
-          score += normalizedKeyword.length;
-        }
-      } else if (normalizedQuery.includes(normalizedKeyword)) {
-        const multiplier = normalizedKeyword.includes(" ") ? 2 : 1;
-        score += normalizedKeyword.length * multiplier;
+      const key = plainText(keyword);
+      if (key.length <= 3) {
+        if (new RegExp(`(^|[^a-z0-9])${key}([^a-z0-9]|$)`).test(query)) score += key.length;
+      } else if (query.includes(key)) {
+        score += key.length * (key.includes(" ") ? 2 : 1);
       }
     }
-
-    if (score > bestMatch.score) {
-      const rawResponse = isSpanish ? entry.responseEs : entry.responseEn;
-      const finalResponse = Array.isArray(rawResponse)
-        ? rawResponse[Math.floor(Math.random() * rawResponse.length)]
-        : rawResponse;
-
-      bestMatch = {
-        score,
-        response: finalResponse,
-      };
-    }
+    if (score > best.score) best = { score, entry };
   }
+  if (!best.entry) return null;
+  const answer = lang === 'es' ? best.entry.responseEs : best.entry.responseEn;
+  return Array.isArray(answer) ? answer[Math.floor(Math.random() * answer.length)] : answer;
+};
 
-  if (bestMatch.score === 0) {
-    // Send email notification via Formspree
-    fetch("https://formspree.io/f/xojyregr", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        email: "soul-assistant@mefaltaunpixel.es",
-        message: `New unknown question for Soul: "${messageText}"`,
-        _subject: "Soul Assistant: New Unanswered Question",
-      }),
-    }).catch((err) => console.error("Error sending notification:", err));
+/** What a question may lean on: what the visitor asked before, latest first, and the page they are reading. */
+export interface SoulContext { earlier?: string[]; page?: string }
 
-    const fallbackEn =
-      "I'm sorry, I don't have an answer for that yet. But I've just sent your question to Álex so he can teach me! In the meantime, you can ask about his work at Cella, his dog Bronx, or how to contact him.";
-    const fallbackEs =
-      "Lo siento, aún no tengo una respuesta para eso. Pero acabo de enviarle tu pregunta a Álex para que me la enseñe. Mientras tanto, puedes preguntarme sobre su trabajo en Cella, su perro Bronx o cómo contactar con él.";
+/** Basic mode: the written answer that fits best. It tries the question as is, with the project it points back to, and without typos. */
+export const getSoulResponse = (messageText: string, contextLanguage?: string, { earlier = [], page }: SoulContext = {}): string => {
+  const lang = isSpanishQuery(messageText, contextLanguage) ? 'es' : 'en';
+  const query = plainText(messageText).replace(/[¿¡]/g, "").trim();
+  const find = (text: string) => byIntent(text, lang) ?? byKeywords(text, lang);
 
-    bestMatch.response = isSpanish ? fallbackEs : fallbackEn;
-  }
+  const subject = impliedSubject(query, earlier.map(plainText), page);
+  const fixed = fixTypos(query);
+  const answer =
+    (subject ? byIntent(query, lang) ?? find(`${query} ${subject}`) : null) ??
+    find(query) ??
+    (fixed === query ? null : find(fixed));
+  if (answer) return fillAvailability(answer, lang);
 
-  return bestMatch.response;
+  // Only when nothing matched, so it never hides a real question
+  if (isSwearing(messageText)) return writtenAnswer(lang === 'es' ? "idiota" : "idiot", lang)!;
+  if (isGibberish(messageText)) return lang === 'es' ? GIBBERISH_ES : GIBBERISH_EN;
+  return lang === 'es'
+    ? "Eso no lo tengo documentado y prefiero no inventármelo. Puedes preguntárselo directamente a Álex en [pixel@mefaltaunpixel.es](mailto:pixel@mefaltaunpixel.es), o preguntarme por su trabajo en Cella, Planibú o Magma."
+    : "I don't have that one documented, and I'd rather not make it up. You can ask Álex directly at [pixel@mefaltaunpixel.es](mailto:pixel@mefaltaunpixel.es), or ask me about his work at Cella, Planibú or Magma.";
+};
+
+/** The hand-written answer when the question is, word for word, one of the known ones ("experiencia", "¿Quién es Álex?"). */
+export const writtenAnswer = (messageText: string, contextLanguage?: string): string | null => {
+  const plain = (str: string) =>
+    str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const query = plain(messageText);
+  const entry = query && SOUL_KNOWLEDGE.find(({ keywords }) => keywords.some((k) => plain(k) === query));
+  if (!entry) return null;
+  const lang = isSpanishQuery(messageText, contextLanguage) ? 'es' : 'en';
+  const answer = lang === 'es' ? entry.responseEs : entry.responseEn;
+  return fillAvailability(Array.isArray(answer) ? answer[Math.floor(Math.random() * answer.length)] : answer, lang);
+};
+
+const SUM =
+  /^(?:cuanto (?:es|son|da)|how much is|what'?s|what is)?\s*(\d+(?:[.,]\d+)?)\s*(x|\*|×|por|times|\+|mas|plus|-|menos|minus|\/|÷|entre)\s*(\d+(?:[.,]\d+)?)\s*=?$/;
+
+/** "4x4", "¿cuánto es 12 + 7?": not worth a call to the model, and it would be embarrassing to dodge. */
+export const quickMath = (messageText: string, contextLanguage?: string): string | null => {
+  const plain = messageText.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[¿?¡!]/g, "").trim();
+  const match = plain.match(SUM);
+  // "2020-2025" and "24/7" are not sums
+  if (!match || /^(\d{4}\s*-\s*\d{4}|24\/7)$/.test(plain)) return null;
+  const [a, b] = [match[1], match[3]].map((n) => Number(n.replace(",", ".")));
+  const op = match[2];
+  const es = contextLanguage !== "en";
+  if (/^(\/|÷|entre)$/.test(op) && b === 0) return es ? "Entre cero no divido, que luego se rompe la web." : "I don't divide by zero. Last time the website broke.";
+  const result = /^(x|\*|×|por|times)$/.test(op) ? a * b : /^(\+|mas|plus)$/.test(op) ? a + b : /^(-|menos|minus)$/.test(op) ? a - b : a / b;
+  const shown = (Math.round(result * 100) / 100).toLocaleString(es ? "es-ES" : "en-US");
+  return es ? `${shown}. Me falta un píxel, no la calculadora.` : `${shown}. I may be missing a pixel, but not a calculator.`;
+};
+
+const HIRING = /\b(contrat(ar|arlo|arle|acion)|disponibilidad|esta(ria)? (alex )?disponible|fichar(lo|le)?|contact(o|ar|arlo|arle)|entrevistar(lo|le)?|salario|sueldo|cobrar?|tarifas?|incorporar(se|ia)|(puede|podria) empezar|(can|could) (he|alex) start|ofertas?|freelance|en paro|busca(ndo)? (trabajo|curro|empleo)|(quiere|gustaria) trabajar|remoto|hibrido|curriculum|cv|hire|hiring|(is|when is) (he|alex) available|availability|interview (him|alex)|salary|his (rates?|resume)|contact|reach (him|alex)|get in touch|notice period|want to work|remote|hybrid|looking for (a )?(new )?(job|work|role))\b/;
+
+/** The visitor may want to talk to Álex: the drawer adds the buttons to do it under the answer. */
+export const wantsContact = (question: string): boolean => {
+  const text = question.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+  return HIRING.test(text) && !/magma|plugin|component/.test(text);
 };

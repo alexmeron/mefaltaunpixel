@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { MagmaSpinner, MagmaStepper, Slider, Switch, Tabs, tokens } from './ui'
+import { MagmaSpinner, MagmaStepper, Slider, Switch, Tabs } from './ui'
 import { TooltipDemo } from './demos/TooltipDemo'
 import styles from './MagmaCover.module.css'
 
@@ -83,7 +83,7 @@ export default function MagmaCover() {
   }, [])
 
   return (
-    <div className={`${tokens.tokens} ${styles.cover}`} data-mg-theme={theme} aria-hidden inert>
+    <div className={`${styles.cover}`} data-mg-theme={theme} aria-hidden inert>
       <div className={styles.grid} />
       <div ref={board} className={styles.board}>
         <div className={`${styles.tile} ${styles.wide} ${styles.tabsTile}`}>

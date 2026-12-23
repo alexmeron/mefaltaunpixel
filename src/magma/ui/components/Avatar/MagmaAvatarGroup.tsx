@@ -1,3 +1,4 @@
+import type { MotionMode } from '../../foundations/motionMode'
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { TooltipGroup, useTooltipLayer } from '../Tooltip'
 import {
@@ -6,8 +7,16 @@ import {
 import { AvatarFlow } from './flow'
 import { MagmaAvatarFace } from './MagmaAvatarFace'
 import styles from './MagmaAvatar.module.css'
+import { useMotionMode } from '../../foundations/motionMode'
+import { nativeProps, type WithNative } from '../_internal/props'
 
-export interface MagmaAvatarGroupProps {
+/** The props of the group itself. `MagmaAvatarGroupProps` adds every attribute of the root `<div>` (`onSelect` is the group's own). */
+export interface MagmaAvatarGroupOwnProps {
+  /**
+   * `magma` (the default) or `standard`. In standard the faces do not move each other: the one under the pointer just grows a little,
+   * and the tooltip does not deform. Falls back to the nearest MotionProvider.
+   */
+  motion?: MotionMode
   people?: MagmaAvatarPerson[]
   content?: MagmaAvatarContent
   /** Avatars visible before the group is expanded. */
@@ -25,18 +34,23 @@ export interface MagmaAvatarGroupProps {
   className?: string
 }
 
+export type MagmaAvatarGroupProps = WithNative<MagmaAvatarGroupOwnProps, 'div'>
+
 /**
  * Magma Avatar Group: overlapped faces. The one under the pointer rises while its neighbours step aside, a
  * critically damped response per avatar that keeps its velocity when the pointer changes direction. The tooltip is
- * the Magma one (Liquid arrow), shared by every avatar.
+ * the Magma one (Liquid arrow), shared by every avatar. Standard motion drops all of that: a plain hover that only grows the
+ * face under the pointer, and a tooltip that does not deform.
  */
 export function MagmaAvatarGroup({
   people = AVATAR_PEOPLE, content = AVATAR_DEFAULTS.content, visible = AVATAR_DEFAULTS.visible, selected, onSelect, defaultExpanded = false,
-  'aria-label': ariaLabel = 'Choose a profile', labels = { showAll: 'Show all', showFewer: 'Show fewer' }, tooltipGroup, className,
+  'aria-label': ariaLabel = 'Choose a profile', labels = { showAll: 'Show all', showFewer: 'Show fewer' }, tooltipGroup, className, motion, ref: forwardedRef, ...native
 }: MagmaAvatarGroupProps) {
+  const mode = useMotionMode(motion)
+  const standard = mode === 'standard'
   const own = useMemo(() => new TooltipGroup(), [])
   const tip = tooltipGroup ?? own
-  const { layer, bind } = useTooltipLayer(tip)
+  const { layer, bind } = useTooltipLayer(tip, motion)
   const [expanded, setExpanded] = useState(defaultExpanded)
   const hidden = Math.max(0, people.length - visible)
   const els = useRef<(HTMLButtonElement | null)[]>([])
@@ -45,10 +59,16 @@ export function MagmaAvatarGroup({
   const enabledRef = useRef(enabled)
   useEffect(() => { enabledRef.current = enabled })
   const flow = useRef<AvatarFlow | null>(null)
+  // The damped hover is liquid motion only. Leaving it hands the faces back to the stylesheet.
   useEffect(() => {
+    if (standard) return
     flow.current = new AvatarFlow(() => els.current, (i) => enabledRef.current(i))
-    return () => { flow.current?.destroy(); flow.current = null; window.clearTimeout(timer.current) }
-  }, [])
+    const faces = els.current
+    return () => {
+      flow.current?.destroy(); flow.current = null; window.clearTimeout(timer.current)
+      faces.forEach((el) => { el?.style.removeProperty('--push'); el?.style.removeProperty('--lift'); el?.style.removeProperty('--zoom'); if (el) el.style.zIndex = '' })
+    }
+  }, [standard])
   const highlight = (i: number) => flow.current?.setHot(i)
 
   const toggle = () => { highlight(-1); tip.hideAll(true); setExpanded((v) => !v) }
@@ -73,7 +93,7 @@ export function MagmaAvatarGroup({
 
   const face = (p: MagmaAvatarPerson, i: number) => <MagmaAvatarFace person={p} initials={showsInitials(content, i)} />
   return (
-    <div className={[styles.groupRoot, className].filter(Boolean).join(' ')}>
+    <div {...nativeProps(native, ['onSelect'])} ref={forwardedRef} className={[styles.groupRoot, className].filter(Boolean).join(' ')} data-motion={mode}>
       <div
         className={styles.group} role="group" aria-label={ariaLabel}
         onPointerLeave={(e) => { if (e.pointerType !== 'touch') highlight(-1) }}

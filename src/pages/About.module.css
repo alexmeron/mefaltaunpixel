@@ -1,14 +1,14 @@
 .about-h1,
 .section-title-small,
 .book-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-family);
 }
 
 
 .about-h1 {
-  font-size: 80px;
+  font-size: 72px;
   font-weight: 500;
-  line-height: 96px;
+  line-height: 80px;
   color: var(--text);
   margin-bottom: 64px;
   max-width: 975px;
@@ -21,10 +21,6 @@
     line-height: 56px;
     margin-bottom: 40px;
   }
-  .about-text-content p {
-    font-size: 24px !important;
-    line-height: 34px !important;
-  }
 }
 
 
@@ -36,9 +32,8 @@
 
 
 .about-container-simple {
-  max-width: 960px;
+  width: var(--page-width);
   margin: 0 auto;
-  padding: 0 32px;
 }
 
 
@@ -79,23 +74,6 @@
 }
 
 
-@media (min-width: 1100px) {
-  .about-image-wrapper {
-    min-width: 1100px;
-    width: 1100px;
-    position: relative;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-  .about-main-img {
-    width: 100% !important;
-    min-width: 0 !important;
-    left: auto !important;
-    transform: none !important;
-  }
-}
-
-
 @media (max-width: 768px) {
   .about-mascot-punky {
     width: 85px;
@@ -119,24 +97,22 @@
 .about-text-content {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 24px;
+}
+
+
+/* From work to life outside it */
+.about-text-content + .about-text-content {
+  margin-top: 80px;
 }
 
 
 .about-text-content p {
-  font-size: 32px;
-  line-height: 42px;
-  font-weight: 300;
+  max-width: 68ch;
+  font-size: var(--text-body);
+  line-height: 28px;
+  font-weight: 400;
   color: var(--text);
-  letter-spacing: -0.01em;
-}
-
-
-@media (max-width: 768px) {
-  .about-text-content p {
-    font-size: 24px !important;
-    line-height: 34px !important;
-  }
 }
 
 

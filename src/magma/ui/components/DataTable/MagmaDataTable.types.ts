@@ -1,6 +1,8 @@
+import type { MotionMode } from '../../foundations/motionMode'
 import type { ReactNode } from 'react'
 import type { TooltipBinder } from '../Tooltip'
 import type { DATA_TABLE_DEFAULTS } from './DataTable.defaults'
+import type { WithNative } from '../_internal/props'
 
 export interface DataTableColumn<T> {
   id: string
@@ -33,7 +35,10 @@ export interface DataTableLabels {
   empty: string
 }
 
-export interface MagmaDataTableProps<T extends { id: number }> extends Partial<typeof DATA_TABLE_DEFAULTS> {
+/** The props of the table itself. `MagmaDataTableProps` adds every attribute of the root `<div>`. */
+export interface MagmaDataTableOwnProps<T extends { id: number }> extends Partial<typeof DATA_TABLE_DEFAULTS> {
+  /** `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. */
+  motion?: MotionMode
   /** Accessible name of the table. */
   label: string
   /** The rows, in their manual order. The owner keeps that order. */
@@ -49,3 +54,6 @@ export interface MagmaDataTableProps<T extends { id: number }> extends Partial<t
   labels?: Partial<DataTableLabels>
   className?: string
 }
+
+/** `id`, `role`, `style`, `title`, `data-*`, `aria-*`, events and `ref` go to the root element. */
+export type MagmaDataTableProps<T extends { id: number }> = WithNative<MagmaDataTableOwnProps<T>, 'div'>

@@ -1,4 +1,3 @@
-/* eslint-disable react-refresh/only-export-components */
 import { lazy, type ComponentType } from 'react';
 import { stripLanguage } from './i18n';
 
@@ -14,7 +13,6 @@ function lazyPage(load: () => Promise<ComponentType>) {
 export const About = lazyPage(() => import('./pages/About').then((m) => m.About));
 export const ProjectDetail = lazyPage(() => import('./pages/ProjectDetail').then((m) => m.ProjectDetail));
 export const CellaMedical = lazyPage(() => import('./pages/CellaMedical').then((m) => m.CellaMedical));
-export const Resources = lazyPage(() => import('./pages/Resources').then((m) => m.Resources));
 export const Projects = lazyPage(() => import('./pages/Projects').then((m) => m.Projects));
 
 export const Magma = lazyPage(() => import('./magma/MagmaPage').then((m) => m.MagmaPage));
@@ -76,6 +74,6 @@ export const preloadPage = (pathname: string) => {
   if (bare === '/projects/magma/animated-icons') return MagmaAnimatedIcons.preload();
   if (bare.startsWith('/projects/magma/')) return MagmaComponent.preload();
   const section = bare.split('/')[1];
-  const page = { about: About, project: ProjectDetail, resources: Resources, projects: Projects }[section];
+  const page = { about: About, project: ProjectDetail, work: Projects, projects: Projects, resources: Projects }[section];
   return page ? page.preload() : Promise.resolve();
 };

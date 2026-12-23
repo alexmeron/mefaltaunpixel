@@ -41,9 +41,9 @@ function line(pts: Vec[]) {
   return d + ' L' + fmt(pts[pts.length - 1])
 }
 
-function shape(head: number, span: number, t: number, curve: (s: number) => Frame) {
+function shape(head: number, span: number, t: number, curve: (s: number) => Frame, wobble: number) {
   const left: Vec[] = [], right: Vec[] = [], n = 100
-  const width = (u: number) => 1.15 + 3.4 * Math.pow(u, 0.74) - 0.55 * Math.pow(u, 6) + 0.25 * Math.sin(Math.PI * u) * Math.sin(t * 1.7 + u * 5)
+  const width = (u: number) => 1.15 + 3.4 * Math.pow(u, 0.74) - 0.55 * Math.pow(u, 6) + wobble * Math.sin(Math.PI * u) * Math.sin(t * 1.7 + u * 5)
   for (let i = 0; i <= n; i++) { const u = i / n, f = curve(head - span + u * span), w = width(u); left.push(add(f.p, f.n, w)); right.push(add(f.p, f.n, -w)) }
   const a = curve(head - span), b = curve(head), wa = width(0), wb = width(1)
   return 'M' + fmt(left[0]) + line(left) + ' C' + fmt(add(left[n], b.t, wb * 1.33)) + ' ' + fmt(add(right[n], b.t, wb * 1.33)) + ' ' + fmt(right[n]) + line(right.slice().reverse()) + ' C' + fmt(add(right[0], a.t, -wa * 1.33)) + ' ' + fmt(add(left[0], a.t, -wa * 1.33)) + ' ' + fmt(left[0]) + 'Z'
@@ -53,9 +53,13 @@ function shape(head: number, span: number, t: number, curve: (s: number) => Fram
 export interface SpinnerState { t: number; head: number; span: number; v: number }
 export const initialSpinnerState = (): SpinnerState => ({ t: 0, head: 0, span: PATH_LENGTH * 0.27, v: 0 })
 
-/** Advances the state by `dt` seconds (already scaled by the speed). */
-export function stepSpinner(s: SpinnerState, dt: number) {
+/**
+ * Advances the state by `dt` seconds (already scaled by the speed). Calm (standard motion): the head runs at a constant
+ * pace and the tail keeps a constant length, so the ribbon only travels, it does not stretch.
+ */
+export function stepSpinner(s: SpinnerState, dt: number, calm = false) {
   s.t += dt
+  if (calm) { s.head += PATH_LENGTH / 1.65 * dt; s.span = PATH_LENGTH * 0.27; s.v = 0; return }
   const velocity = PATH_LENGTH / 1.65 * (1 + 0.105 * Math.sin(s.t * TAU / 1.65 * 2))
   s.head += velocity * dt
   const target = PATH_LENGTH * (0.255 + 0.045 * Math.sin(s.t * TAU / 1.65 * 2 - 0.55))
@@ -64,8 +68,9 @@ export function stepSpinner(s: SpinnerState, dt: number) {
 }
 
 /** The path data of the ribbon for the given variant. */
-export function spinnerPath(s: SpinnerState, circular: boolean) {
+export function spinnerPath(s: SpinnerState, circular: boolean, calm = false) {
+  const wobble = calm ? 0 : 0.25
   return circular
-    ? shape(s.head / PATH_LENGTH * CIRCLE_LENGTH, s.span / PATH_LENGTH * CIRCLE_LENGTH, s.t, circleFrame)
-    : shape(s.head, s.span, s.t, frame)
+    ? shape(s.head / PATH_LENGTH * CIRCLE_LENGTH, s.span / PATH_LENGTH * CIRCLE_LENGTH, s.t, circleFrame, wobble)
+    : shape(s.head, s.span, s.t, frame, wobble)
 }

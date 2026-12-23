@@ -1,11 +1,11 @@
 .box { display: grid; place-items: center; min-height: 160px; width: 100%; }
 .state { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 36px; padding: 24px 0; }
-.sample { display: grid; justify-items: center; gap: 10px; font-size: var(--text-sm); color: var(--text-secondary); }
+.sample { display: grid; justify-items: center; gap: 10px; font-size: var(--mg-text-sm); color: var(--color-text-secondary); }
 .examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; width: 100%; }
-.panel { display: grid; align-content: start; gap: 14px; min-height: 220px; padding: 20px; background: var(--surface-elevated); border-radius: var(--radius-lg); box-shadow: inset 0 0 0 var(--border-width) var(--border-default); }
-.panelTitle { margin: 0; font-family: var(--font-sans); font-size: var(--text-lg); font-style: normal; font-weight: 550; letter-spacing: -0.2px; text-transform: none; color: var(--text-primary); }
-.content { display: grid; place-items: center; min-height: 96px; color: var(--text-secondary); font-size: var(--text-sm); text-align: center; }
+.panel { display: grid; align-content: start; gap: 14px; min-height: 220px; padding: 20px; background: var(--color-surface-raised); border-radius: var(--radius-lg); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-default); }
+.panelTitle { margin: 0; font-family: var(--font-sans); font-size: var(--mg-text-lg); font-style: normal; font-weight: 550; letter-spacing: -0.2px; text-transform: none; color: var(--color-text-primary); }
+.content { display: grid; place-items: center; min-height: 96px; color: var(--color-text-secondary); font-size: var(--mg-text-sm); text-align: center; }
 .content[data-loading] { gap: 10px; }
-.content h5 { margin: 0 0 4px; font-family: var(--font-sans); font-size: var(--text-base); font-style: normal; font-weight: 550; text-transform: none; color: var(--text-primary); }
+.content h5 { margin: 0 0 4px; font-family: var(--font-sans); font-size: var(--text-base); font-style: normal; font-weight: 550; text-transform: none; color: var(--color-text-primary); }
 .content p { margin: 0; }
 @media (max-width: 640px) { .examples { grid-template-columns: 1fr; } }

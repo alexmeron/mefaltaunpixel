@@ -17,3 +17,14 @@ export const motionTokens = {
   sliderRelease: spring.elastic,
   sliderHandle: spring.fast,
 } as const
+
+/** The same choices as `motionTokens`, as plain eased tweens (no bounce): what the Slider uses in standard motion. */
+const tween = (duration: number) => ({ type: 'tween', duration, ease: [0.22, 1, 0.36, 1] }) as const satisfies Transition
+export const standardMotionTokens = {
+  buttonPress: motionTokens.buttonPress,
+  switchThumb: tween(0.2),
+  sliderClick: tween(0.2),
+  sliderSettle: tween(0.15),
+  sliderRelease: tween(0.2),
+  sliderHandle: tween(0.15),
+} as const

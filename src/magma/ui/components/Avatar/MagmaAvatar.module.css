@@ -1,11 +1,11 @@
 /* The ring that separates avatars and the status dot from what is behind them is the surface they sit on. */
-.avatar, .groupRoot { --avatar-ring: var(--avatar-surface, var(--mg-surface, var(--surface-default))); --avatar-more: #39393d; }
-:global([data-mg-theme='light']) .avatar, :global([data-mg-theme='light']) .groupRoot { --avatar-more: #fff; }
+.avatar, .groupRoot { --avatar-ring: var(--avatar-surface, var(--color-surface-subtle)); --avatar-more: var(--color-surface-strong); }
+:global([data-mg-theme='light']) .avatar, :global([data-mg-theme='light']) .groupRoot { --avatar-more: var(--color-white); }
 
 .face {
   display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
   background: var(--tint) var(--photo) var(--x) var(--y) / var(--bs) no-repeat;
-  color: #242126; font-weight: 600; letter-spacing: -0.045em; box-shadow: inset 0 0 0 1px #80808022; user-select: none; -webkit-user-select: none;
+  color: var(--color-neutral-900); font-weight: 600; letter-spacing: -0.045em; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-neutral-400) 13%, transparent); user-select: none; -webkit-user-select: none;
 }
 .initials { --photo: none; }
 
@@ -17,7 +17,7 @@
 }
 .avatar .face { font-size: 35cqw; }
 .avatar.interactive { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.avatar:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 3px; }
+.avatar:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 3px; }
 .front { position: relative; z-index: 1; }
 .previous { position: absolute; inset: 0; pointer-events: none; }
 .dot { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; overflow: visible; pointer-events: none; transform-origin: 86% 86%; }
@@ -36,17 +36,27 @@
 .member::before { content: ''; position: absolute; inset: 0 -6px 0 0; }
 .member:first-of-type::before { inset: 0 0 0 -6px; }
 .member .face {
-  position: absolute; width: calc(var(--step) * 1.3); height: auto; aspect-ratio: 1; font-size: 15px; pointer-events: none;
+  position: absolute; width: calc(var(--step) * 1.3); height: auto; aspect-ratio: 1; font-size: var(--mg-text-xl); pointer-events: none;
   box-shadow: 0 0 0 3px var(--avatar-ring); translate: var(--push, 0px) var(--lift, 0px); scale: var(--zoom, 1); transform-origin: center;
   /* Its own layer: the photo and the initials are rasterized once and only moved, so nothing inside shimmers. */
   will-change: translate, scale; backface-visibility: hidden;
   transition: transform 0.5s cubic-bezier(0.22, 0.85, 0.23, 1), opacity 0.28s;
 }
-.member:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 3px; }
+.member:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 3px; }
 .hiddenMember { width: 0; pointer-events: none; }
 .hiddenMember .face { opacity: 0; transform: scale(0.3); }
-.more .face { background: var(--avatar-more); color: var(--text-primary); font-weight: 500; outline: 1px solid var(--border-default); outline-offset: -1px; }
+.more .face { background: var(--avatar-more); color: var(--color-text-primary); font-weight: 500; outline: 1px solid var(--color-border-default); outline-offset: -1px; }
 
 @media (prefers-reduced-motion: reduce) {
   .avatar, .member, .member .face, .drop, .hole { transition: none; }
 }
+/* Standard motion: sizes and positions settle without the overshoot. */
+.avatar[data-motion='standard'] { transition: width var(--duration-base) var(--ease-out), height var(--duration-base) var(--ease-out); }
+.avatar[data-motion='standard'] .hole { transition: r var(--duration-base) var(--ease-out); }
+.groupRoot[data-motion='standard'] .member { transition: width var(--duration-base) var(--ease-out); }
+/* Standard motion: no pushing of neighbours. The face under the pointer or focus just grows a little, with a plain ease. */
+.groupRoot[data-motion='standard'] .face { transition: scale var(--duration-fast) var(--ease-out), opacity var(--duration-fast); }
+.groupRoot[data-motion='standard'] .member:not(:disabled):hover, .groupRoot[data-motion='standard'] .member:focus-visible { z-index: 3; }
+.groupRoot[data-motion='standard'] .member:not(:disabled):hover .face, .groupRoot[data-motion='standard'] .member:focus-visible .face { scale: 1.08; }
+.groupRoot[data-motion='standard'] .hiddenMember .face { transform: none; }
+@media (prefers-reduced-motion: reduce) { .avatar[data-motion='standard'], .avatar[data-motion='standard'] .hole, .groupRoot[data-motion='standard'] .member, .groupRoot[data-motion='standard'] .face { transition: none; } .groupRoot[data-motion='standard'] .member:hover .face, .groupRoot[data-motion='standard'] .member:focus-visible .face { scale: 1; } }

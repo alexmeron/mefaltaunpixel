@@ -33,11 +33,12 @@ export const ProjectLightbox: React.FC<ProjectLightboxProps> = ({
   const [index, setIndex] = useState(initialIndex);
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (isOpen) {
-      setIndex(initialIndex);
-    }
-  }, [isOpen, initialIndex]);
+  // Re-sync the slide when the lightbox opens or its starting index changes (adjust state during render)
+  const [synced, setSynced] = useState({ isOpen, initialIndex });
+  if (synced.isOpen !== isOpen || synced.initialIndex !== initialIndex) {
+    setSynced({ isOpen, initialIndex });
+    if (isOpen) setIndex(initialIndex);
+  }
 
   // Reset screenshot scroll position when navigating to another slide
   useEffect(() => {

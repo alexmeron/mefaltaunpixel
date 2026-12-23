@@ -1,16 +1,21 @@
 /// <reference types="@cloudflare/workers-types" />
-import { handleCellaApi } from './cella-access';
+import { handleCellaApi, type CellaEnv } from './cella-access';
+import { handleSoulApi, type SoulEnv } from './soul-ai';
+import { deleteOldQuestions } from './soul-questions';
+import { REPORT_CRON, sendWeeklyReport } from './soul-report';
 
 export default {
-  async fetch(request: Request, env: any): Promise<Response> {
+  async fetch(request: Request, env: CellaEnv & SoulEnv & { ASSETS: Fetcher }, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
+
+    // Soul 2.0: asistente con IA (Workers AI)
+    if (url.pathname.startsWith('/api/soul/')) return handleSoulApi(request, env, url, ctx);
 
     // Acceso al caso privado de Cella Medical
     if (url.pathname.startsWith('/api/cella/')) return handleCellaApi(request, env, url);
 
     // Caso privado: no está prerenderizado, así que se sirve la SPA y se excluye de los buscadores
     if (/^\/(?:es\/)?project\/cella-medical\/?$/.test(url.pathname)) {
-      // @ts-ignore
       const spa = await env.ASSETS.fetch(new Request(new URL('/', url.origin), request));
       const page = new Response(spa.body, spa);
       page.headers.set('X-Robots-Tag', 'noindex, nofollow');
@@ -32,7 +37,6 @@ export default {
     }
 
     // Para el resto de rutas, servir assets estáticos
-    // @ts-ignore
     let response = await env.ASSETS.fetch(request);
 
     // Si es el sitemap, forzar Content-Type application/xml
@@ -50,18 +54,23 @@ export default {
       }
       newUrl.pathname += 'index.html';
       const newRequest = new Request(newUrl, request);
-      // @ts-ignore
       response = await env.ASSETS.fetch(newRequest);
 
       // Si aún así no existe, servir el index.html raíz como SPA fallback
       if (response.status === 404) {
         const rootIndexUrl = new URL('/index.html', url.origin);
         const rootRequest = new Request(rootIndexUrl, request);
-        // @ts-ignore
         response = await env.ASSETS.fetch(rootRequest);
       }
     }
 
     return response;
-  }
+  },
+
+  // Los lunes, el resumen por email; cada noche, borra las preguntas a Soul que cumplen 7 días
+  async scheduled(event: ScheduledController, env: CellaEnv & SoulEnv): Promise<void> {
+    if (!env.SOUL_DB) return;
+    if (event.cron === REPORT_CRON) await sendWeeklyReport(env.SOUL_DB, env);
+    else await deleteOldQuestions(env.SOUL_DB);
+  },
 };

@@ -1,5 +1,3 @@
-import photos from './avatars.jpg'
-
 /**
  * Global defaults of every MagmaAvatar and MagmaAvatarGroup that does not pass its own props. Single source of
  * truth: the gallery card and the detail page both read from here. Numbers are the reference's, untouched.
@@ -25,13 +23,14 @@ export interface MagmaAvatarPerson {
   cell?: [column: number, row: number]
 }
 
+/** Names and tints only. Pass `src` (and `cell` for a sprite sheet) on a person to show a photo; otherwise the initials show. */
 export const AVATAR_PEOPLE: MagmaAvatarPerson[] = [
-  { name: 'Alma Ríos', tint: '#ffc5a4', src: photos, cell: [0, 0] },
-  { name: 'Noah Ellis', tint: '#a5d5fc', src: photos, cell: [1, 0] },
-  { name: 'Mika Ito', tint: '#bde3ce', src: photos, cell: [2, 0] },
-  { name: 'Leo Costa', tint: '#e2d0bd', src: photos, cell: [0, 1] },
-  { name: 'Zoe James', tint: '#d0bff8', src: photos, cell: [1, 1] },
-  { name: 'Finn Bell', tint: '#ffdc89', src: photos, cell: [2, 1] },
+  { name: 'Alma Ríos', tint: '#ffc5a4' },
+  { name: 'Noah Ellis', tint: '#a5d5fc' },
+  { name: 'Mika Ito', tint: '#bde3ce' },
+  { name: 'Leo Costa', tint: '#e2d0bd' },
+  { name: 'Zoe James', tint: '#d0bff8' },
+  { name: 'Finn Bell', tint: '#ffdc89' },
 ]
 /** The initial status of each of them. */
 export const AVATAR_PEOPLE_STATUS: MagmaAvatarStatus[] = ['online', 'away', 'busy', 'online', 'offline', 'away']

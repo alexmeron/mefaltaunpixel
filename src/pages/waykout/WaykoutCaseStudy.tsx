@@ -7,7 +7,6 @@ import { DemoVideo } from './DemoVideo';
 import { DesignSystemExplorer } from '../../components/design-system/DesignSystemExplorer';
 import { PublishingWorkflow } from './PublishingWorkflow';
 import { SearchIntent } from './SearchIntent';
-import pageLayout from '../../styles/pageLayout.module.css';
 import base from '../ProjectDetail.module.css';
 import styles from './WaykoutCaseStudy.module.css';
 
@@ -28,10 +27,10 @@ const HERO_METRICS: [string, L][] = [
 ];
 
 const OVERVIEW: [L, L][] = [
-  [['Context', 'Contexto'], ['Waykout grew out of my passion for discovering local communities, their traditions and crafts. These experiences were difficult to find beyond mainstream tourism platforms and fragmented social media channels.', 'Waykout nació de mi pasión por descubrir comunidades locales, sus tradiciones y su artesanía. Estas experiencias eran difíciles de encontrar fuera de las plataformas turísticas masivas y de unas redes sociales fragmentadas.']],
+  [['Context', 'Contexto'], ['Planibú grew out of my passion for discovering local communities, their traditions and crafts. These experiences were difficult to find beyond mainstream tourism platforms and fragmented social media channels. It launched as Waykout and took its current name in 2026, when the project pivoted.', 'Planibú nació de mi pasión por descubrir comunidades locales, sus tradiciones y su artesanía. Estas experiencias eran difíciles de encontrar fuera de las plataformas turísticas masivas y de unas redes sociales fragmentadas. Se lanzó como Waykout y adoptó su nombre actual en 2026, cuando el proyecto pivotó.']],
   [['Objective', 'Objetivo'], ['Make authentic local experiences easier to discover while helping small providers reach new audiences without increasing their operational complexity.', 'Facilitar el descubrimiento de experiencias locales auténticas y ayudar a pequeños proveedores a llegar a nuevas audiencias sin aumentar su complejidad operativa.']],
   [['Solution', 'Solución'], ['A two-sided marketplace connecting travelers and local hosts, initially focused on the Region of Murcia.', 'Un marketplace de dos lados que conecta a viajeros con anfitriones locales, centrado inicialmente en la Región de Murcia.']],
-  [['What I did', 'Qué hice'], ['Product design in Figma and prototyping in Miro with Claude. Product architecture with Claude. Front-end and component library built in React. Search intent research with Sistrix. Shipped with Vercel, Cloudflare and GitHub.', 'Diseño de producto en Figma y prototipado en Miro con Claude. Arquitectura de producto con Claude. Front-end y librería de componentes construidos en React. Investigación de intenciones de búsqueda con Sistrix. Publicado con Vercel, Cloudflare y GitHub.']],
+  [['What I did', 'Qué hice'], ['Product design in Figma and prototyping in Miro with Claude. Product architecture with Claude. Design system based on shadcn/ui. Search intent research with Sistrix. The front-end was coded by my teammate, the developer on the team.', 'Diseño de producto en Figma y prototipado en Miro con Claude. Arquitectura de producto con Claude. Sistema de diseño basado en shadcn/ui. Investigación de intenciones de búsqueda con Sistrix. El front-end lo programó mi compañero, el desarrollador del equipo.']],
 ];
 
 const VALIDATION_METRICS: [string, L][] = [
@@ -53,7 +52,7 @@ export const WaykoutCaseStudy = () => {
   const t = (en: string, es: string) => (i ? es : en);
 
   return (
-    <main className={`${base['project-detail-page']} ${pageLayout['page-wrapper']} ${styles.page}`}>
+    <main className={`${base['project-detail-page']} ${styles.page}`}>
       <SEO
         title={t("Planibú — Marketplace Product Design Case Study | Álex Salmerón", "Planibú — Caso de estudio de diseño de producto de un marketplace | Álex Salmerón")}
         description={t("How Álex Salmerón validated, designed and launched Planibú (formerly Waykout), a two-sided tourism marketplace connecting travelers with local experience providers.", "Cómo Álex Salmerón validó, diseñó y lanzó Planibú (antes Waykout), un marketplace turístico de dos lados que conecta a viajeros con proveedores de experiencias locales.")}
@@ -164,7 +163,7 @@ export const WaykoutCaseStudy = () => {
         <div className={styles.sectionHead}>
           <h3 className={styles.subhead}>{t("From interest to booking intent", "Del interés a la intención de reserva")}</h3>
           <p>{t("With nearly 100 email sign-ups, we had an early indication of demand. But would people actually request a booking?", "Con casi 100 registros por email, teníamos una primera señal de demanda. Pero ¿solicitarían realmente una reserva?")}</p>
-          <p>{t("We decided to launch Waykout without integrated payments, allowing us to test booking intent while keeping development and operational costs low.", "Decidimos lanzar Waykout sin pagos integrados, lo que nos permitía probar la intención de reserva manteniendo bajos los costes de desarrollo y operación.")}</p>
+          <p>{t("We decided to launch without integrated payments, allowing us to test booking intent while keeping development and operational costs low.", "Decidimos lanzar sin pagos integrados, lo que nos permitía probar la intención de reserva manteniendo bajos los costes de desarrollo y operación.")}</p>
         </div>
       </section>
 
@@ -236,7 +235,7 @@ export const WaykoutCaseStudy = () => {
           <div className={styles.sectionHead}>
             <p className={styles.kicker}>{t("Results", "Resultados")}</p>
             <h2 id="results">{t("From validation to real traction", "De la validación a una tracción real")}</h2>
-            <p>{t("Within three months of launching, Waykout generated over 100 booking requests while operating exclusively in the Region of Murcia.", "En los tres meses posteriores al lanzamiento, Waykout generó más de 100 solicitudes de reserva operando exclusivamente en la Región de Murcia.")}</p>
+            <p>{t("Within three months of launching, the marketplace generated over 100 booking requests while operating exclusively in the Region of Murcia.", "En los tres meses posteriores al lanzamiento, el marketplace generó más de 100 solicitudes de reserva operando exclusivamente en la Región de Murcia.")}</p>
           </div>
           <p className={styles.resultsFigure} aria-hidden="true">100+</p>
         </div>
@@ -246,8 +245,8 @@ export const WaykoutCaseStudy = () => {
       <section className={`${styles.wide} ${styles.section} ${styles.last}`} aria-labelledby="evolution">
         <div className={styles.sectionHead}>
           <p className={styles.kicker}>{t("Product evolution", "Evolución del producto")}</p>
-          <h2 id="evolution">{t("From Waykout to Planibú", "De Waykout a Planibú")}</h2>
-          <p>{t("After launching Waykout and learning from real users and hosts, I decided to independently rebuild the product as Planibú, rethinking both its architecture and acquisition strategy.", "Tras lanzar Waykout y aprender de usuarios y anfitriones reales, decidí reconstruir el producto por mi cuenta como Planibú, replanteando tanto su arquitectura como su estrategia de adquisición.")}</p>
+          <h2 id="evolution">{t("The 2026 pivot: a new approach and a new name", "El pivote de 2026: nuevo enfoque y nuevo nombre")}</h2>
+          <p>{t("The project launched as Waykout. In 2026, after learning from real users and hosts, I pivoted: I rebuilt the product independently, rethinking both its architecture and acquisition strategy, and it was renamed Planibú.", "El proyecto se lanzó como Waykout. En 2026, tras aprender de usuarios y anfitriones reales, pivoté: reconstruí el producto por mi cuenta, replanteando tanto su arquitectura como su estrategia de adquisición, y pasó a llamarse Planibú.")}</p>
           <p>{t("The new approach uses AI-assisted research to discover experiences, generate draft listings and introduce the platform to local providers through personalized outreach.", "El nuevo enfoque usa investigación asistida por IA para descubrir experiencias, generar borradores de fichas y presentar la plataforma a los proveedores locales mediante contacto personalizado.")}</p>
         </div>
 

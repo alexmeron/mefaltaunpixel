@@ -10,8 +10,8 @@
 
 .card { position: relative; display: flex; flex-direction: column; background: var(--mg-surface); border-radius: var(--mg-radius); box-shadow: var(--mg-shadow-card); padding: 18px 18px 18px 22px; min-width: 0; }
 .cardHead { display: flex; align-items: center; justify-content: space-between; min-height: 32px; }
-.name { font-family: var(--mg-serif); font-size: 21px; font-weight: 400; line-height: 1; letter-spacing: -0.02em; color: var(--mg-fg); display: flex; gap: 12px; align-items: baseline; }
-.idx { font-variant-numeric: lining-nums tabular-nums; font-style: italic; color: var(--mg-faint); }
+.name { font-family: var(--font-family); font-size: 21px; font-weight: 500; line-height: 1; letter-spacing: -0.02em; color: var(--mg-fg); display: flex; gap: 12px; align-items: baseline; }
+.idx { font-variant-numeric: lining-nums tabular-nums; color: var(--mg-faint); }
 .actions { display: flex; gap: 2px; }
 .iconBtn { width: 32px; height: 32px; display: grid; place-items: center; border: 0; background: none; color: var(--mg-muted); border-radius: 8px; cursor: pointer; transition: background 0.15s, color 0.15s, transform 0.12s; }
 .iconBtn:hover:not(:disabled) { background: var(--mg-hover); color: var(--mg-fg); }
@@ -31,5 +31,5 @@
 }
 
 /* Card tooltips are the inverse of the page: dark on the light theme, light on the dark one. */
-.tipDark > * { --tip-fill: #414148 !important; --tip-ink: #eeeef1 !important; }
-.tipLight > * { --tip-fill: #fff !important; --tip-ink: #29292e !important; }
+.tipDark > * { --tip-fill: var(--color-neutral-700) !important; --tip-ink: var(--color-neutral-50) !important; }
+.tipLight > * { --tip-fill: var(--color-white) !important; --tip-ink: var(--color-neutral-900) !important; }

@@ -1,4 +1,4 @@
-import { SWITCH_DEFAULTS, type LiquidPhysicsParams, type SwitchSize } from '../ui'
+import { SWITCH_DEFAULTS, type LiquidPhysicsParams, type MotionMode, type SwitchSize } from '../ui'
 
 export interface SwitchPlayground {
   size: SwitchSize
@@ -6,6 +6,7 @@ export interface SwitchPlayground {
   checked: boolean
   disabled: boolean
   accent: boolean
+  motion: MotionMode
 }
 
 export type SwitchMotionConfig = LiquidPhysicsParams
@@ -23,10 +24,12 @@ export function buildSnippet(p: SwitchPlayground, motion: SwitchMotionConfig) {
     ...(p.checked ? [`  defaultChecked`] : []),
     ...(p.disabled ? [`  disabled`] : []),
     ...(p.accent ? [`  accent`] : []),
-    ...MOTION_KEYS.filter((k) => motion[k] !== SWITCH_DEFAULTS[k]).map((k) => `  ${k}={${motion[k]}}`),
+    ...(p.motion === 'standard' ? [`  motion="standard"`] : []),
+    // The liquid physics mean nothing in standard motion.
+    ...(p.motion === 'standard' ? [] : MOTION_KEYS).filter((k) => motion[k] !== SWITCH_DEFAULTS[k]).map((k) => `  ${k}={${motion[k]}}`),
     `/>`,
   ].join('\n')
 }
 
 export const buildJson = (p: SwitchPlayground, motion: SwitchMotionConfig) =>
-  JSON.stringify({ ...motion, accent: p.accent, effect: SWITCH_DEFAULTS.effect }, null, 2)
+  JSON.stringify(p.motion === 'standard' ? { motion: p.motion, accent: p.accent } : { ...motion, accent: p.accent, effect: SWITCH_DEFAULTS.effect }, null, 2)

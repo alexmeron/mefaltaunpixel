@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, MotionConfig } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import { PROJECTS_DATA } from '../data/projects-data';
 import { useLanguage } from '../context/LanguageContext';
 import { SEO } from '../components/SEO';
 import { ProjectLightbox, type LightboxScreen } from '../components/ProjectLightbox';
@@ -58,172 +57,6 @@ interface CaseStudyData {
 }
 
 const CASE_STUDIES: Record<string, CaseStudyData> = {
-  planibu: {
-    id: 'planibu',
-    seoTitle: { en: 'Planibú | Product Design Project by Álex Salmerón', es: 'Planibú | Proyecto de diseño de producto por Álex Salmerón' },
-    seoDesc: {
-      en: 'Planibú (formerly Waykout) is a collaborative tourism platform to discover and book authentic local experiences in the Region of Murcia, Spain. Product design and MVP by Álex Salmerón.',
-      es: 'Planibú (antes Waykout) es una plataforma de turismo colaborativo para descubrir y reservar experiencias locales auténticas en la Región de Murcia. Diseño de producto y MVP por Álex Salmerón.',
-    },
-    title: 'Planibú',
-    logoNode: (
-      <img src="/planibu-favicon.svg" alt="Planibú" className={styles['waykout-logo']} />
-    ),
-    lead: {
-      es: 'Rediseñando la forma en que los viajeros descubren destinos auténticos en España',
-      en: 'Redesigning the way travelers discover authentic destinations in Spain',
-    },
-    body: {
-      es: 'Waykout es una plataforma de turismo colaborativo diseñada para conectar a viajeros que buscan descubrir la España real con anfitriones locales que ofrecen experiencias culturales, gastronómicas y de naturaleza auténticas.',
-      en: 'Waykout is a collaborative tourism platform designed to connect travelers looking to discover the real Spain with local hosts offering authentic cultural, gastronomic, and nature experiences.',
-    },
-    meta: {
-      category: 'Product Design / MVP',
-      year: '2025',
-      role: 'Product Designer',
-      externalLink: {
-        href: 'https://www.planibu.com',
-        label: { es: 'Visitar planibu.com', en: 'Visit planibu.com' },
-      },
-    },
-    twoCol: [
-      {
-        heading: { es: 'Mi rol', en: 'My role' },
-        text: {
-          es: 'Waykout es mi side-project. Como cofundador, mi trabajo abarcó desde la validación inicial de la idea hasta el diseño completo del producto final. Lanzamos campañas en Instagram y Google Ads para medir demanda real antes de escribir código. Con los datos obtenidos prototipé y testé wireframes en ciclos iterativos con early adopters reales en la Región de Murcia. Diseñé los flujos principales y las herramientas internas para anfitriones, y desarrollé el sistema visual completo y el UI Kit.',
-          en: 'Waykout is my side-project. As co-founder, my work spanned from initial idea validation to the complete design of the final product. We launched campaigns on Instagram and Google Ads to measure real demand before writing code. I prototyped and tested wireframes in iterative cycles with real early adopters in the Region of Murcia. I designed the main user flows, internal host tools, the full visual system, and UI Kit.',
-        },
-      },
-      {
-        heading: { es: 'El diseño', en: 'The design' },
-        text: {
-          es: 'El diseño de Waykout se centró en eliminar barreras de entrada en un sector poco digitalizado. Eliminamos la contraseña tradicional sustituyéndola por magic links para reducir el abandono. Para los anfitriones, una interfaz asistida por IA genera automáticamente títulos y descripciones optimizadas a partir de una breve descripción. El UI Kit en Figma garantiza consistencia visual en tarjetas, estados y componentes esenciales.',
-          en: "Waykout's design focused on removing barriers in a low-digitized sector. We replaced traditional passwords with magic links to reduce drop-off. For hosts, an AI-assisted interface automatically generates optimized titles and descriptions from a brief input. The Figma UI Kit ensures visual consistency across cards, states, and essential components.",
-        },
-      },
-    ],
-    showcaseScreens: [
-      {
-        number: '01',
-        tag: { es: 'Marketplace · Home', en: 'Marketplace · Home' },
-        title: {
-          es: 'Descubrimiento y catálogo principal de experiencias',
-          en: 'Discovery and primary experience catalog',
-        },
-        desc: {
-          es: 'Diseño de la experiencia de aterrizaje orientada a conectar a viajeros con actividades locales auténticas. Buscador por destino, propuestas recomendadas y navegación clara por categorías.',
-          en: 'Landing experience designed to connect travelers with authentic local activities. Features destination search, recommended picks, and intuitive category browsing.',
-        },
-        url: 'waykout.com',
-        src: '/wayk-mages/5.webp',
-        alt: { en: 'Waykout Marketplace Homepage', es: 'Página de inicio del marketplace de Waykout' },
-      },
-      {
-        number: '02',
-        tag: { es: 'Búsqueda y Exploración', en: 'Search & Filtering' },
-        title: {
-          es: 'Catálogo de resultados y filtros temáticos',
-          en: 'Experience catalog and thematic filtering',
-        },
-        desc: {
-          es: 'Visualización en cuadrícula con tarjetas de alto impacto visual, información esencial a primera vista (precios, duración, valoraciones verificadas) y filtros ágiles de selección.',
-          en: 'High-impact grid view with essential details at a glance (prices, duration, verified ratings) and responsive faceted filtering.',
-        },
-        url: 'waykout.com/experiencias/murcia',
-        src: '/wayk-mages/2.webp',
-        alt: { en: 'Waykout Catalog and Filters', es: 'Catálogo y filtros de Waykout' },
-      },
-      {
-        number: '03',
-        tag: { es: 'Conversión · Ficha de Producto', en: 'Conversion · Product Detail' },
-        title: {
-          es: 'Ficha de experiencia y reserva directa',
-          en: 'Experience detail and direct reservation',
-        },
-        desc: {
-          es: 'Arquitectura centrada en despejar dudas y generar confianza: galería fotográfica inmersiva, desglose claro del itinerario, perfil del anfitrión verificado, mapa interactivo y módulo de reserva con cálculo de precio en tiempo real.',
-          en: 'Conversion-centered architecture built on trust: rich photo gallery, transparent itinerary breakdown, verified host profile, map integration, and instant booking module with real-time pricing.',
-        },
-        url: 'waykout.com/experiencia/senderismo-moratalla',
-        src: '/wayk-mages/3.webp',
-        alt: { en: 'Waykout Experience Detail', es: 'Detalle de una experiencia en Waykout' },
-      },
-      {
-        number: '04',
-        tag: { es: 'Cuenta de Usuario · Gestión', en: 'User Account · Management' },
-        title: {
-          es: 'Gestión de perfil y reservas del usuario',
-          en: 'User profile and bookings management',
-        },
-        desc: {
-          es: 'Área personal intuitiva para consultar reservas activas, historial de actividades realizadas, datos de facturación y preferencias de contacto.',
-          en: 'Intuitive user hub to manage active bookings, past experiences, verified credentials, and communication preferences.',
-        },
-        url: 'waykout.com/cuenta/perfil',
-        src: '/wayk-mages/7.webp',
-        alt: { en: 'Waykout User Profile', es: 'Perfil de usuario en Waykout' },
-      },
-      {
-        number: '05',
-        tag: { es: 'Captación · Anfitriones', en: 'Host Portal · Supply Side' },
-        title: {
-          es: 'Portal de anfitriones y proceso de publicación',
-          en: 'Host portal and guided listing flow',
-        },
-        desc: {
-          es: 'Proceso de alta guiado pensado para anfitriones tradicionales no familiarizados con herramientas digitales. Incluye propuesta de valor clara, calculadora de ingresos y soporte asistido para publicar experiencias.',
-          en: 'Guided onboarding designed for non-digital native hosts. Features transparent value propositions, earnings guidance, and step-by-step publishing assistance.',
-        },
-        url: 'waykout.com/publica-experiencia',
-        src: '/wayk-mages/4.webp',
-        alt: { en: 'Waykout Host Portal', es: 'Portal de anfitriones de Waykout' },
-      },
-      {
-        number: '06',
-        tag: { es: 'User Flow · Autenticación', en: 'User Flow · Authentication' },
-        title: {
-          es: 'Onboarding sin contraseñas: Flujo Magic Links',
-          en: 'Passwordless onboarding: Magic Links Flow',
-        },
-        desc: {
-          es: 'Para evitar el abandono en el checkout, rediseñamos el registro tradicional eliminando la fricción de recordar contraseñas. Un flujo de Magic Link y login social en pocos pasos garantiza una entrada limpia y segura.',
-          en: 'To eliminate drop-off at checkout, we removed traditional passwords. A streamlined Magic Link and OAuth flow enables quick, frictionless signups and instant access.',
-        },
-        url: 'waykout.com/auth/flow',
-        src: '/wayk-mages/1.webp',
-        alt: { en: 'Waykout User Flow and Auth', es: 'Flujo de usuario y autenticación de Waykout' },
-      },
-      {
-        number: '07',
-        tag: { es: 'Design System · Tokens', en: 'Design System · UI Tokens' },
-        title: {
-          es: 'Sistema de diseño y tokens semánticos',
-          en: 'Design system and semantic tokens',
-        },
-        desc: {
-          es: 'Biblioteca modular en Figma estructurada con tokens semánticos para feedback, estados del sistema, alertas y componentes reutilizables, asegurando paridad visual entre diseño y frontend.',
-          en: 'Modular Figma library structured with semantic tokens for system states, feedback alerts, and reusable components, ensuring total visual parity between design and code.',
-        },
-        url: 'figma.com/@waykout/design-system',
-        src: '/wayk-mages/6.webp',
-        alt: { en: 'Waykout Design System and UI Tokens', es: 'Sistema de diseño y tokens de interfaz de Waykout' },
-      },
-    ],
-    results: {
-      heading: { es: 'Resultados', en: 'Results' },
-      body: {
-        es: 'Todo esto en el primer mes tras el lanzamiento del MVP, arrancando únicamente en la Región de Murcia y con una inversión controlada en campañas de validación.',
-        en: 'All this in the first month following the MVP launch, starting exclusively in the Region of Murcia with a controlled investment in validation campaigns.',
-      },
-      metrics: [
-        { numEs: '+100 usuarios', numEn: '+100 users', lblEs: 'el primer mes', lblEn: 'the first month' },
-        { numEs: '50 anfitriones', numEn: '50 hosts', lblEs: 'activos', lblEn: 'active' },
-        { numEs: '+50 experiencias', numEn: '+50 experiences', lblEs: 'publicadas', lblEn: 'published' },
-        { numEs: '+120 reservas', numEn: '+120 bookings', lblEs: 'realizadas', lblEn: 'completed' },
-      ],
-    },
-  },
-
   'gaztelugatxe-tracker': {
     id: 'gaztelugatxe-tracker',
     seoTitle: { en: 'Gaztelugatxe Tickets Tracker | Automation Case Study by Álex Salmerón', es: 'Gaztelugatxe Tickets Tracker | Caso de estudio de automatización por Álex Salmerón' },
@@ -252,7 +85,7 @@ const CASE_STUDIES: Record<string, CaseStudyData> = {
     },
     meta: {
       category: 'Side Project / Automation & Product Design',
-      year: '2025',
+      year: '2026',
       role: 'Product Designer & Developer',
     },
     twoCol: [
@@ -607,17 +440,13 @@ export const ProjectDetail = () => {
 
   if (id === 'planibu') return <WaykoutCaseStudy />;
 
-  // If defined in detailed CASE_STUDIES, render the unified full case study format
-  const caseStudy = id ? CASE_STUDIES[id] : null;
+  const activeData = id ? CASE_STUDIES[id] : undefined;
 
-  // Fallback to PROJECTS_DATA if not in CASE_STUDIES
-  const projectFallback = PROJECTS_DATA.find((p) => p.id === id);
-
-  if (!caseStudy && !projectFallback) {
+  if (!activeData) {
     return (
       <div className={`project-not-found ${pageLayoutStyles['page-wrapper']}`}>
         <div className={`${pageLayoutStyles['site-container']} pt-32 text-center`}>
-          <h2 className={`text-2xl font-serif ${pageLayoutStyles['text-text-primary']}`}>
+          <h2 className={`text-2xl ${pageLayoutStyles['text-text-primary']}`}>
             {language === 'es' ? 'Proyecto no encontrado' : 'Project not found'}
           </h2>
           <Link to={localize('/projects')} className={`inline-block mt-6 text-sm ${pageLayoutStyles['text-text-secondary']} hover:underline`}>
@@ -627,41 +456,6 @@ export const ProjectDetail = () => {
       </div>
     );
   }
-
-  // Construct active data (either rich caseStudy or fallback generated data)
-  const activeData: CaseStudyData = caseStudy || {
-    id: projectFallback!.id,
-    seoTitle: { es: `${projectFallback!.title} | Álex Salmerón`, en: `${projectFallback!.title} | Álex Salmerón` },
-    seoDesc: projectFallback!.description,
-    title: projectFallback!.title,
-    lead: {
-      es: projectFallback!.intro.es,
-      en: projectFallback!.intro.en,
-    },
-    body: {
-      es: projectFallback!.description.es,
-      en: projectFallback!.description.en,
-    },
-    meta: {
-      category: projectFallback!.category,
-      year: projectFallback!.year,
-      role: projectFallback!.role,
-    },
-    twoCol: projectFallback!.blocks
-      .filter((b) => b.type === 'text')
-      .slice(0, 2)
-      .map((b) => ({
-        heading: {
-          es: b.title?.es || 'Contexto',
-          en: b.title?.en || 'Context',
-        },
-        text: {
-          es: b.content?.es || '',
-          en: b.content?.en || '',
-        },
-      })),
-    showcaseScreens: [],
-  };
 
   const lightboxScreens: LightboxScreen[] = activeData.showcaseScreens.map((s) => ({
     id: s.number,
@@ -677,7 +471,8 @@ export const ProjectDetail = () => {
   }));
 
   return (
-    <main className={`${styles['project-detail-page']} ${pageLayoutStyles['page-wrapper']} ${activeData.id === 'dribbble' ? styles['dribbble-page'] : ''}`}>
+    <MotionConfig reducedMotion="user">
+    <main className={styles['project-detail-page']}>
       <SEO title={activeData.seoTitle[language]} description={activeData.seoDesc[language]} />
 
       {/* ── Hero Section ────────────────────────────────────────────── */}
@@ -778,7 +573,7 @@ export const ProjectDetail = () => {
               transition={{ duration: 0.6, delay: i * 0.1 }}
               className={styles['waykout-col']}
             >
-              <h3 className={styles['waykout-col-heading']}>{col.heading[language]}</h3>
+              <h2 className={styles['waykout-col-heading']}>{col.heading[language]}</h2>
               <p className={`${styles['waykout-col-text']} whitespace-pre-line`}>{col.text[language]}</p>
             </motion.div>
           ))}
@@ -804,7 +599,7 @@ export const ProjectDetail = () => {
                     <span className={styles['waykout-showcase-divider']}>/</span>
                     <span className={styles['waykout-showcase-tag']}>{item.tag[language]}</span>
                   </div>
-                  <h3 className={styles['waykout-showcase-title']}>{item.title[language]}</h3>
+                  <h2 className={styles['waykout-showcase-title']}>{item.title[language]}</h2>
                   <p className={styles['waykout-showcase-desc']}>{item.desc[language]}</p>
                 </div>
                 <button
@@ -829,7 +624,7 @@ export const ProjectDetail = () => {
                     setLightboxIndex(idx);
                   }
                 }}
-                aria-label={`Ampliar captura ${item.number}: ${item.title[language]}`}
+                aria-label={`${language === 'es' ? 'Ampliar captura' : 'Enlarge screenshot'} ${item.number}: ${item.title[language]}`}
               >
                 {activeData.id === 'dribbble' ? (
                   <div className={styles['dribbble-showcase-frame']}>
@@ -876,9 +671,9 @@ export const ProjectDetail = () => {
           transition={{ duration: 0.7 }}
           className={styles['waykout-results']}
         >
-          <h3 className={styles['waykout-results-heading']}>
+          <h2 className={styles['waykout-results-heading']}>
             {activeData.results.heading[language]}
-          </h3>
+          </h2>
           <p className={styles['waykout-results-body']}>
             {activeData.results.body[language]}
           </p>
@@ -932,5 +727,6 @@ export const ProjectDetail = () => {
         initialIndex={lightboxIndex ?? 0}
       />
     </main>
+    </MotionConfig>
   );
 };

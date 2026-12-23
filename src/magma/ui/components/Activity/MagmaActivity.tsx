@@ -2,8 +2,10 @@ import { useId, useLayoutEffect, useRef, useState } from 'react'
 import { ACTIVITY_COPY, ACTIVITY_DEFAULTS, type MagmaActivityAppearance, type MagmaActivityVariant } from './Activity.defaults'
 import { clamp, drawSwarm, mix, smooth } from './particles'
 import styles from './MagmaActivity.module.css'
+import { mergeRefs, nativeProps, type WithNative } from '../_internal/props'
 
-export interface MagmaActivityProps {
+/** The props of the control itself. `MagmaActivityProps` adds every attribute of the root `<div>`. */
+export interface MagmaActivityOwnProps {
   /** Formation of the particles: Swarm, Hollow or Core. Changing it keeps the motion going. */
   variant?: MagmaActivityVariant
   appearance?: MagmaActivityAppearance
@@ -25,6 +27,8 @@ export interface MagmaActivityProps {
   className?: string
 }
 
+export type MagmaActivityProps = WithNative<MagmaActivityOwnProps, 'div'>
+
 interface Geometry {
   width: number; cloud: number; left: number; textLeft: number; titleSize: number
   compactW: number; block: number; height: number
@@ -40,7 +44,7 @@ const move = (el: HTMLElement, x: number, y: number) => { el.style.transform = `
 export function MagmaActivity({
   variant = ACTIVITY_DEFAULTS.variant, appearance = ACTIVITY_DEFAULTS.appearance, expanded, defaultExpanded = ACTIVITY_DEFAULTS.expanded,
   onExpandedChange, speed = ACTIVITY_DEFAULTS.speed, transition = ACTIVITY_DEFAULTS.transition, label, description,
-  disabled = ACTIVITY_DEFAULTS.disabled, outsideClose = true, className,
+  disabled = ACTIVITY_DEFAULTS.disabled, outsideClose = true, className, ref: forwardedRef, ...native
 }: MagmaActivityProps) {
   const text = { label: label ?? ACTIVITY_COPY[variant].label, description: description ?? ACTIVITY_COPY[variant].description }
   const [open, setOpen] = useState(expanded ?? defaultExpanded)
@@ -238,7 +242,7 @@ export function MagmaActivity({
   }, [text.label, text.description, variant])
 
   return (
-    <div ref={rootRef} data-ready="false" className={[styles.root, className].filter(Boolean).join(' ')}>
+    <div {...nativeProps(native)} ref={mergeRefs(rootRef, forwardedRef)} data-ready="false" className={[styles.root, className].filter(Boolean).join(' ')}>
       <button
         ref={buttonRef} type="button" className={styles.toggle} disabled={disabled}
         aria-expanded={open} aria-labelledby={`${id}-label`} aria-controls={`${id}-desc`} aria-describedby={open ? `${id}-desc` : undefined}

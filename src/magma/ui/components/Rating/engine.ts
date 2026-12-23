@@ -2,7 +2,7 @@ import { heartDrops, type Drop } from '../AnimatedIcons/engine'
 import type { MagmaRatingVariant } from './Rating.defaults'
 
 /** Physics and interaction of the Rating, ported one to one from the approved reference. Canvas 340 x 94 units, drawn at 2x. */
-export interface RatingParams { variant: MagmaRatingVariant; step: number; stiffness: number; damping: number; elasticity: number; locked: boolean }
+export interface RatingParams { variant: MagmaRatingVariant; step: number; stiffness: number; damping: number; elasticity: number; locked: boolean; /** Standard motion: no confetti and no kick on confirm. */ calm: boolean }
 export interface RatingHooks { onCommit: (value: number) => void; onDisplay: (value: number) => void }
 export interface RatingEngine { setValue: (value: number) => void; update: () => void; refresh: () => void; destroy: () => void }
 
@@ -37,7 +37,7 @@ export function createRating(canvas: HTMLCanvasElement, read: () => RatingParams
   let raf = 0, last = 0, ink = '#fff', shown = NaN, variant = read().variant
   const r = {
     value: initial, preview: null as number | null, x: initial, v: 0, px: 0, hover: 0, inside: false, drag: null as number | null,
-    pulse: 0, at: 0, lag: 0, lv: 0, lastX: 0, lastT: 0, stretch: 0, drops: [] as Drop[], t: 0,
+    pulse: 0, at: 0, lastX: 0, lastT: 0, stretch: 0, drops: [] as Drop[], t: 0,
   }
   const pools: Pool[] = Array.from({ length: 5 }, () => ({ level: 0, v: 0, goal: 0, wait: 0, tilt: 0, w: 0, crest: 0, z: 0, dir: 1, flow: 0 }))
   const fronts: Front[] = Array.from({ length: 5 }, () => ({ a: 0, v: 0, goal: 0, delay: 0, bend: 0, w: 0 }))
@@ -58,7 +58,7 @@ export function createRating(canvas: HTMLCanvasElement, read: () => RatingParams
   }
   function commit(value: number) {
     r.value = value; r.pulse = value ? 1 : 0; r.at = Math.max(0, Math.ceil(value) - 1)
-    const { variant: v, elasticity } = read(), reduce = motion.matches
+    const { variant: v, elasticity, calm } = read(), reduce = motion.matches || calm
     // Same particles as the Heart of Animated Icons.
     if (value && !reduce) { r.drops = heartDrops(); r.t = 0 } else r.drops = []
     if (v === 'flow' && value % 1 && !reduce) fronts[r.at]!.w += 2.6
@@ -118,7 +118,7 @@ export function createRating(canvas: HTMLCanvasElement, read: () => RatingParams
       }
       const h = dt / 6
       for (let j = 0; j < 6; j++) {
-        p.v += (K * .74 * (goal - p.level) - Math.sqrt(K) * 1.25 * p.v) * h; p.level += p.v * h
+        p.v += (K * .74 * (goal - p.level) - Math.sqrt(K) * (read().calm ? 1.8 : 1.25) * p.v) * h; p.level += p.v * h
         p.w += (-K * .88 * p.tilt - (3 + D * .27) * p.w) * h; p.tilt += p.w * h
         p.z += (-K * 2.35 * p.crest - (5 + D * .34) * p.z) * h; p.crest += p.z * h
       }
@@ -225,32 +225,21 @@ export function createRating(canvas: HTMLCanvasElement, read: () => RatingParams
     c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 340, 94)
     const target = r.preview ?? r.value
     if (target !== shown) { shown = target; hooks.onDisplay(target) }
-    const progress = clamp(r.x, 0, 5), speed = clamp(r.v / 8, -1, 1), age = 1 - r.pulse
+    const age = 1 - r.pulse
     for (let i = 0; i < 5; i++) {
-      const d = r.px - i - .5, near = Math.exp(-d * d * 1.65) * r.hover
       const delay = Math.abs(i - r.at) * .095, t = age - delay
       const bounce = motion.matches || t < 0 || t > .65 ? 0 : Math.sin(t * 12) * Math.exp(-t * 5) * E
-      let x = 50 + i * 60, y = 48, sx = 1, sy = 1, rot = 0
+      const x = 50 + i * 60
+      let y = 48, sx = 1, sy = 1, rot = 0
       if (variant === 'liquid') {
         const p = pools[i]!, lift = Math.tanh(p.v * .19) * E
         sx += .13 * bounce - .11 * lift; sy += .21 * bounce + .16 * lift
         y -= lift * 4 + bounce * 4; rot = .075 * Math.tanh(p.tilt)
       }
-      if (variant === 'elastic') {
-        const force = (r.lag * 1.35 + speed * .32) * Math.exp(-Math.pow((i + .5 - progress) * .83, 2)) * E
-        x += force * 10; y -= near * 3 + 9 * bounce
-        sx += Math.abs(force) * .34 - bounce * .23; sy -= Math.abs(force) * .22 - bounce * .34; rot = force * .26
-      }
       c.save(); c.translate(x, y); c.rotate(rot); c.scale(sx, sy)
       c.fillStyle = ink; c.globalAlpha = .22; c.fill(star); c.globalAlpha = 1
-      const a = clamp(progress - i, 0, 1)
       if (variant === 'liquid') pour(c, pools[i]!)
-      else if (variant === 'flow') flow(c, fronts[i]!, E)
-      else if (a > 0) {
-        c.fillStyle = ink
-        if (a >= .999) c.fill(star)
-        else { c.clip(star); c.fillRect(-30, -30, 52 * a - 26 + 30, 60) }
-      }
+      else flow(c, fronts[i]!, E)
       c.restore()
     }
   }
@@ -262,17 +251,16 @@ export function createRating(canvas: HTMLCanvasElement, read: () => RatingParams
     ink = getComputedStyle(canvas).color
     let running = false
     const target = r.preview ?? r.value, over = +r.inside
-    if (motion.matches) { r.x = target; r.hover = r.v = r.lag = r.lv = r.pulse = r.stretch = 0 }
+    if (motion.matches) { r.x = target; r.hover = r.v = r.pulse = r.stretch = 0 }
     else {
       if (now - r.lastT > 38) r.stretch *= Math.exp(-dt * 13)
       for (let j = 0; j < 6; j++) {
         const h = dt / 6
-        r.v += (K * (target - r.x) - (variant === 'elastic' ? D * .87 : Math.max(D, Math.sqrt(K) * 1.6)) * r.v) * h; r.x += r.v * h
-        r.lv += (K * (r.stretch - r.lag) - D * r.lv) * h; r.lag += r.lv * h
+        r.v += (K * (target - r.x) - Math.max(D, Math.sqrt(K) * (read().calm ? 2.1 : 1.6)) * r.v) * h; r.x += r.v * h
       }
       r.hover += (over - r.hover) * (1 - Math.exp(-dt * 19)); r.pulse = Math.max(0, r.pulse - dt * 1.7)
-      if (Math.abs(r.x - target) + Math.abs(r.v) + Math.abs(r.hover - over) + Math.abs(r.lag) + Math.abs(r.lv) + Math.abs(r.stretch) + r.pulse > .002) running = true
-      else { r.x = target; r.hover = over; r.v = r.lv = r.lag = r.stretch = 0 }
+      if (Math.abs(r.x - target) + Math.abs(r.v) + Math.abs(r.hover - over) + Math.abs(r.stretch) + r.pulse > .002) running = true
+      else { r.x = target; r.hover = over; r.v = r.stretch = 0 }
     }
     if (variant === 'liquid' && advance(dt, K, D, E)) running = true
     if (variant === 'flow' && advanceFlow(dt, K, D)) running = true

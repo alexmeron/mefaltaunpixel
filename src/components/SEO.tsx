@@ -30,7 +30,7 @@ export const SEO: React.FC<SEOProps> = ({ title, description }) => {
       if (element) {
         element.setAttribute(attr, value);
       } else {
-        const [tagName, attrName, attrValue] = selector.split(/[\[=\]]/);
+        const [tagName, attrName, attrValue] = selector.split(/[[=\]]/);
         element = document.createElement(tagName);
         element.setAttribute(attrName, attrValue.replace(/"/g, ''));
         element.setAttribute(attr, value);
@@ -39,7 +39,7 @@ export const SEO: React.FC<SEOProps> = ({ title, description }) => {
     };
 
     const updateLink = (rel: string, href: string) => {
-      let selector = `link[rel="${rel}"]`;
+      const selector = `link[rel="${rel}"]`;
       let element = document.querySelector(selector);
       if (element) {
         element.setAttribute('href', href);

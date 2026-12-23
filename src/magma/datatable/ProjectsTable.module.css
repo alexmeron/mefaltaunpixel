@@ -1,22 +1,22 @@
 .project { display: flex; align-items: center; gap: 9px; min-width: 0; }
-.icon { display: grid; place-items: center; flex: none; width: 30px; height: 30px; color: var(--text-secondary); background: color-mix(in srgb, var(--text-primary) 8%, transparent); border-radius: 8px; }
+.icon { display: grid; place-items: center; flex: none; width: 30px; height: 30px; color: var(--color-text-secondary); background: color-mix(in srgb, var(--color-text-primary) 8%, transparent); border-radius: 8px; }
 .icon svg { width: 17px; height: 17px; stroke-width: 1.5; }
 .name { overflow: hidden; font-size: 12px; font-weight: 550; text-overflow: ellipsis; white-space: nowrap; }
-.pid { margin-top: 3px; font-size: 10px; color: var(--text-secondary); }
+.pid { margin-top: 3px; font-size: 10px; color: var(--color-text-secondary); }
 
 /* Monochrome badge: the colours come from the table's tokens, one pair per theme. */
 .status { display: block; width: max-content; max-width: 100%; padding: 4px 6px; overflow: hidden; font-size: 10px; white-space: nowrap; color: var(--badge-fg); background: var(--badge-bg); border-radius: 5px; }
 
 .progress { display: flex; align-items: center; gap: 7px; font-size: 10px; }
-.track { flex: 1; height: 5px; overflow: hidden; background: color-mix(in srgb, var(--text-primary) 14%, transparent); border-radius: 5px; }
-.fill { height: 100%; background: var(--text-secondary); border-radius: 5px; }
-.date { overflow: hidden; font-size: 11px; white-space: nowrap; color: var(--text-secondary); }
+.track { flex: 1; height: 5px; overflow: hidden; background: color-mix(in srgb, var(--color-text-primary) 14%, transparent); border-radius: 5px; }
+.fill { height: 100%; background: var(--color-text-secondary); border-radius: 5px; }
+.date { overflow: hidden; font-size: 11px; white-space: nowrap; color: var(--color-text-secondary); }
 
 /* The ring is the colour of the row surface, so the overlap reads as a cut-out in every state. */
 .avatars { display: flex; justify-content: flex-end; padding-left: 8px; }
-.avatar { position: relative; display: grid; place-items: center; flex: none; width: 24px; height: 24px; margin-left: -8px; font-size: 8px; font-weight: 650; color: #242428; cursor: default; border: 2px solid var(--ring, var(--surface-elevated)); border-radius: 50%; transition: border-color 150ms; }
-.avatar[data-tone='dark'] { color: #fff; }
+.avatar { position: relative; display: grid; place-items: center; flex: none; width: 24px; height: 24px; margin-left: -8px; font-size: 8px; font-weight: 650; color: var(--color-neutral-900); cursor: default; border: 2px solid var(--ring, var(--color-surface-raised)); border-radius: 50%; transition: border-color 150ms; }
+.avatar[data-tone='dark'] { color: var(--color-white); }
 .avatar:hover, .avatar:focus-visible { z-index: 2; }
-.avatar:focus-visible { outline: var(--border-width-focus) solid var(--border-focus); outline-offset: 1px; }
-.notice { min-height: 18px; margin: 8px 0 0; text-align: center; font-size: var(--text-sm); color: var(--text-secondary); }
+.avatar:focus-visible { outline: var(--border-width-strong) solid var(--color-border-focus); outline-offset: 1px; }
+.notice { min-height: 18px; margin: 8px 0 0; text-align: center; font-size: var(--mg-text-sm); color: var(--color-text-secondary); }
 @media (prefers-reduced-motion: reduce) { .avatar { transition: none; } }

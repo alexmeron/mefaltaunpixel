@@ -1,9 +1,11 @@
 .root {
+  --switch-thumb: var(--color-neutral-200);
+  --switch-thumb-checked: var(--color-neutral-950);
   --switch-width: 36px;
   --switch-height: 20px;
-  --switch-off: var(--surface-pressed);
-  --switch-on: var(--action-bg);
-  --switch-ring: var(--border-default);
+  --switch-off: var(--color-surface-neutral-pressed);
+  --switch-on: var(--color-surface-inverse);
+  --switch-ring: var(--color-border-default);
   --switch-drop-on: var(--switch-thumb-checked);
   /* 0 = off, 1 = on. The stylesheet sets it from data-checked; during a move it is driven per frame. */
   --u: 0;
@@ -17,7 +19,7 @@
   overflow: hidden;
   border-radius: var(--radius-full);
   background: color-mix(in srgb, var(--switch-on) calc(var(--u) * 100%), var(--switch-off));
-  box-shadow: inset 0 0 0 var(--border-width) color-mix(in srgb, transparent calc(var(--u) * 100%), var(--switch-ring));
+  box-shadow: inset 0 0 0 var(--border-width-default) color-mix(in srgb, transparent calc(var(--u) * 100%), var(--switch-ring));
   touch-action: none;
   user-select: none;
   cursor: pointer;
@@ -28,34 +30,35 @@
 .root[data-size='xl'] { --switch-width: 56px; --switch-height: 30px; }
 
 @media (hover: hover) {
-  .root:hover:not([data-disabled]) { --switch-off: var(--surface-hover); --switch-on: var(--action-bg-hover); --switch-ring: var(--border-strong); }
+  .root:hover:not([data-disabled]) { --switch-off: var(--color-surface-neutral-hover); --switch-on: color-mix(in srgb, var(--color-surface-inverse) 85%, var(--color-text-primary)); --switch-ring: var(--color-border-control); }
 }
 
 /* Magma accent: the on colour is the accent, and the drop stays light. */
-.root[data-accent] { --switch-on: var(--switch-accent, #ff5b1f); --switch-drop-on: var(--switch-thumb); }
+.root[data-accent] { --switch-on: var(--switch-accent, var(--color-brand-600)); --switch-drop-on: var(--switch-thumb); }
 @media (hover: hover) {
-  .root[data-accent]:hover:not([data-disabled]) { --switch-on: color-mix(in srgb, var(--switch-accent, #ff5b1f) 90%, #fff 10%); }
+  .root[data-accent]:hover:not([data-disabled]) { --switch-on: color-mix(in srgb, var(--switch-accent, var(--color-brand-600)) 90%, var(--color-white) 10%); }
 }
 /* Light theme: a deeper orange keeps the track at 3:1 against the page. */
-:global([data-mg-theme='light']) .root[data-accent] { --switch-accent: #c93a08; }
+:global([data-mg-theme='light']) .root[data-accent] { --switch-accent: var(--color-brand-700); }
 
-.root:focus-visible { outline: var(--border-width-focus) solid var(--border-focus); outline-offset: 2px; }
+.root:focus-visible { outline: var(--border-width-strong) solid var(--color-border-focus); outline-offset: 2px; }
 .root[data-disabled] { cursor: not-allowed; opacity: 0.45; }
 
 /* The drop fills the track: its viewBox has the track's proportions, so the geometry scales uniformly. */
 .drop { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
 .blob {
   fill: color-mix(in srgb, var(--switch-drop-on) calc(var(--u) * 100%), var(--switch-thumb));
-  filter: drop-shadow(0 1px 1px rgb(var(--shadow-color) / 0.2));
+  filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--color-neutral-950) 20%, transparent));
 }
 
 .label {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  font-size: var(--text-md);
-  color: var(--text-primary);
+  gap: var(--spacing-8);
+  font-size: var(--mg-text-md);
+  color: var(--color-text-primary);
   cursor: pointer;
   user-select: none;
 }
-.label[data-disabled] { color: var(--text-disabled); cursor: not-allowed; }
+.label[data-disabled] { color: var(--color-text-disabled); cursor: not-allowed; }
+:global([data-mg-theme='light']) .root { --switch-thumb: var(--color-white); --switch-thumb-checked: var(--color-neutral-50); }

@@ -3,7 +3,7 @@
  * same formulas, same constants, same curves. Nothing here touches the DOM.
  */
 
-export type TabsVariant = 'pill' | 'segmented' | 'underline'
+export type TabsVariant = 'pill' | 'standard' | 'underline'
 
 export interface TabsParams {
   /** Milliseconds. */
@@ -14,7 +14,7 @@ export interface TabsParams {
   residue: number
   /** 0-100. How freely the rear lets go. */
   release: number
-  /** 5-100. Thickness of the neck (pill and segmented). */
+  /** 5-100. Thickness of the neck (pill and standard). */
   neck: number
   /** 0-100. Overshoot when it lands. */
   elasticity: number
@@ -25,6 +25,9 @@ export interface TabsParams {
   /** 0.1-1. How fast the wave dies out (underline). */
   decay: number
 }
+
+/** `rigid`: both edges travel together on one curve, so the indicator slides without stretching (standard motion). */
+export type TabsTuning = TabsParams & { rigid?: boolean }
 
 /** The indicator at one instant: left and right edge, power of the deformation, direction and wave phase. */
 export interface TabsShape { l: number; r: number; p: number; dir: 1 | -1; phase: number }
@@ -43,7 +46,7 @@ export type TabsPresetId = 'silk' | 'magma'
 /** Silk and Magma, per variant, as in the reference. */
 export const TABS_PRESETS: Record<TabsVariant, Record<TabsPresetId, TabsParams>> = {
   pill: { silk: row([330, 15, 12, 35, 34, 10, 3, 0.8, 0.85]), magma: row([480, 32, 32, 52, 17, 18, 3, 0.8, 0.85]) },
-  segmented: { silk: row([250, 10, 12, 30, 65, 8, 3, 0.8, 0.85]), magma: row([350, 28, 27, 42, 58, 20, 3, 0.8, 0.85]) },
+  standard: { silk: row([250, 10, 12, 30, 65, 8, 3, 0.8, 0.85]), magma: row([350, 28, 27, 42, 58, 20, 3, 0.8, 0.85]) },
   underline: { silk: row([290, 10, 10, 30, 35, 6, 1.5, 0.6, 0.95]), magma: row([380, 18, 20, 50, 24, 12, 3, 0.8, 0.85]) },
 }
 
@@ -78,7 +81,7 @@ export function indicatorPath(variant: TabsVariant, cfg: TabsParams, shape: Tabs
     }
     return d
   }
-  const seg = variant === 'segmented'
+  const seg = variant === 'standard'
   const power = clamp(p)
   const liquid = (power * cfg.release) / 100
   const a = seg ? h - power * 0.75 - liquid * 1.6 : h * (1 - power * (0.76 - (0.58 * cfg.residue) / 100))
@@ -108,18 +111,18 @@ export function indicatorPath(variant: TabsVariant, cfg: TabsParams, shape: Tabs
 export const runLength = (variant: TabsVariant) => (variant === 'underline' ? 1.45 : 1)
 
 /** The reference's tick(): the indicator `raw` of the way through a move from `src` to `dst`. */
-export function indicatorFrame(variant: TabsVariant, cfg: TabsParams, src: TabsShape, dst: { l: number; r: number }, raw: number): TabsShape {
+export function indicatorFrame(variant: TabsVariant, cfg: TabsTuning, src: TabsShape, dst: { l: number; r: number }, raw: number): TabsShape {
   const delta = (dst.l + dst.r - src.l - src.r) / 2
   const dir: 1 | -1 = delta >= 0 ? 1 : -1
   const travel = Math.min(1, Math.abs(delta) / 90)
   const t = clamp(raw)
   let l: number, r: number, p: number, phase = 0
   const spring = Math.sin(t * Math.PI * 2.7) * Math.sin(t * Math.PI) * cfg.elasticity * 0.105 * travel
-  if (variant === 'segmented') {
+  if (variant === 'standard') {
     const ease = 1 - (1 - t) ** 3.55
     const wave = Math.sin(Math.PI * t ** 0.73) * (1 - t) ** 0.48 * travel
     const extra = cfg.residue * wave
-    const rear = 1 - (1 - t) ** (3.55 - cfg.adhesion * 0.0135)
+    const rear = cfg.rigid ? ease : 1 - (1 - t) ** (3.55 - cfg.adhesion * 0.0135)
     const impact = Math.sin(Math.PI * clamp((t - 0.53) / 0.47)) * cfg.elasticity * 0.045 * travel
     l = mix(src.l, dst.l, dir > 0 ? rear : ease) - (dir > 0 ? extra : 0) + dir * spring + impact
     r = mix(src.r, dst.r, dir < 0 ? rear : ease) + (dir < 0 ? extra : 0) + dir * spring - impact
@@ -127,7 +130,7 @@ export function indicatorFrame(variant: TabsVariant, cfg: TabsParams, src: TabsS
   } else if (variant === 'underline') {
     const ease = 1 - (1 - t) ** 3.6
     const delay = cfg.adhesion * 0.0018
-    const rear = 1 - (1 - clamp((t - delay) / (1 - delay))) ** (3.6 - cfg.release * 0.012)
+    const rear = cfg.rigid ? ease : 1 - (1 - clamp((t - delay) / (1 - delay))) ** (3.6 - cfg.release * 0.012)
     const stretch = Math.sin(Math.PI * t ** 0.8) * (1 - t) ** 0.65 * travel * cfg.residue * 0.45
     const inertialShift = spring * 0.45
     l = mix(src.l, dst.l, dir > 0 ? rear : ease) - (dir > 0 ? stretch : 0) + dir * inertialShift
@@ -142,7 +145,7 @@ export function indicatorFrame(variant: TabsVariant, cfg: TabsParams, src: TabsS
     const head = 1 - (1 - t) ** 3.8
     const hold = cfg.adhesion * 0.0065
     const rear = smooth((t - hold) / (1 - hold))
-    const tail = mix(1 - (1 - t) ** 1.8, rear, cfg.release / 100)
+    const tail = cfg.rigid ? head : mix(1 - (1 - t) ** 1.8, rear, cfg.release / 100)
     l = mix(src.l, dst.l, dir > 0 ? tail : head) + dir * spring * 0.35
     r = mix(src.r, dst.r, dir > 0 ? head : tail) + dir * spring * 0.35
     const width = mix(src.r - src.l, dst.r - dst.l, head)

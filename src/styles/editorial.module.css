@@ -86,7 +86,7 @@
 
 .inset-site-media-copy {
   display: block;
-  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-family: var(--font-family);
   font-size: 17px;
   line-height: 1.55;
   font-weight: 400;
@@ -105,7 +105,7 @@
 
 .inset-site-media-copy h3 {
   display: inline;
-  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-family: var(--font-family);
   font-weight: 500;
   font-size: 17px;
   color: #121212;
@@ -118,7 +118,7 @@
 
 .inset-site-media-copy p {
   display: inline;
-  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-family: var(--font-family);
   font-size: 17px;
   color: var(--text);
   opacity: 0.72;

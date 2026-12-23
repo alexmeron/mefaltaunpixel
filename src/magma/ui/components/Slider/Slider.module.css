@@ -1,7 +1,7 @@
 .wrapper {
   position: relative;
   width: 100%;
-  height: var(--slider-height);
+  height: 36px;
   font-family: var(--font-sans);
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
@@ -21,15 +21,15 @@
   /* Horizontal drags belong to the slider; vertical scrolling still works on touch. */
   touch-action: pan-y;
   border-radius: var(--radius-md);
-  background: var(--surface-default);
-  box-shadow: inset 0 0 0 var(--border-width) var(--border-subtle);
+  background: var(--color-surface-neutral);
+  box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-subtle);
   transition: background-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
 }
 
-.track[data-active] { background: var(--surface-hover); box-shadow: inset 0 0 0 var(--border-width) var(--border-default); }
+.track[data-active] { background: var(--color-surface-neutral-hover); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-default); }
 
 .wrapper .track:focus-visible {
-  outline: 2px solid var(--border-focus);
+  outline: 2px solid var(--color-border-focus);
   outline-offset: 2px;
 }
 
@@ -40,7 +40,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  fill: var(--surface-pressed);
+  fill: var(--color-surface-neutral-pressed);
   pointer-events: none;
 }
 
@@ -51,7 +51,7 @@
   height: 18px;
   margin-top: -9px;
   border-radius: var(--radius-full);
-  background: var(--text-primary);
+  background: var(--color-text-primary);
   pointer-events: none;
 }
 
@@ -60,48 +60,48 @@
   inset: 0;
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  padding: 0 var(--space-3) 0 10px;
+  gap: var(--spacing-8);
+  padding: 0 var(--spacing-12) 0 var(--spacing-12);
   pointer-events: none;
-  color: var(--text-primary);
+  color: var(--color-text-primary);
 }
 /* Second text layer, clipped to the liquid path: letters change colour exactly where the fill covers them. */
-.layerOn { color: var(--slider-on-fill, var(--text-primary)); }
-.wrapper[data-accent] .layerOn { color: var(--slider-on-accent, #17171a); }
+.layerOn { color: var(--slider-on-fill, var(--color-text-primary)); }
+.wrapper[data-accent] .layerOn { color: var(--slider-on-accent, var(--color-text-on-brand)); }
 /* Unit and separator stay >= 4.5:1 over the accent fill (0.6 dropped to ~3:1). */
 .wrapper[data-accent] .layerOn .unit, .wrapper[data-accent] .layerOn .sep { opacity: 0.9; }
 /* Light theme: the orange fill was only 2.6:1 against the track. A deeper orange with white text gives
    4.3:1 against the track (WCAG 1.4.11) and 5.1:1 for the text. */
 :global([data-mg-theme='light']) .wrapper[data-accent] {
-  --slider-accent: #c93a08;
-  --slider-on-accent: #ffffff;
+  --slider-accent: var(--color-brand-700);
+  --slider-on-accent: var(--color-white);
 }
 
 .label, .values, .val, .unit, .sep {
   position: relative;
-  font-size: var(--text-md);
-  font-weight: var(--weight-medium);
+  font-size: var(--mg-text-md);
+  font-weight: var(--font-weight-medium);
   line-height: 1;
 }
-.val { font-weight: var(--weight-semibold); }
-.unit, .sep { font-weight: var(--weight-regular); }
+.val { font-weight: var(--font-weight-semibold); }
+.unit, .sep { font-weight: var(--font-weight-regular); }
 .label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.values { display: flex; align-items: center; flex: none; margin-left: auto; gap: 2px; font-variant-numeric: tabular-nums; }
-.val { display: inline-flex; justify-content: flex-end; height: 1.3em; align-items: center; border-radius: 4px; }
+.values { display: flex; align-items: center; flex: none; margin-left: auto; gap: var(--spacing-2); font-variant-numeric: tabular-nums; }
+.val { display: inline-flex; justify-content: flex-end; height: 1.3em; align-items: center; border-radius: var(--radius-sm); }
 .val[data-editable] { pointer-events: auto; cursor: text; }
 .unit, .sep { color: inherit; opacity: 0.6; }
-.sep { margin: 0 3px; }
-.unit { margin-left: 2px; }
+.sep { margin: 0 var(--spacing-4); }
+.unit { margin-left: var(--spacing-2); }
 .input {
-  font: inherit; font-size: calc(var(--text-md) - 2px); color: inherit; text-align: right; font-variant-numeric: tabular-nums;
+  font: inherit; font-size: calc(var(--mg-text-md) - 2px); color: inherit; text-align: right; font-variant-numeric: tabular-nums;
   background: transparent; border: 0; outline: 0; padding: 0; margin: 0; min-width: 0;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   caret-color: currentColor;
   -webkit-appearance: none; appearance: none;
 }
 .wrapper .track .val .input:focus, .wrapper .track .val .input:focus-visible { outline: 0; box-shadow: none; }
 /* Editing: a soft tonal chip instead of the global yellow selection and focus ring. */
-.val:has(.input) { background: color-mix(in srgb, currentColor 14%, transparent); padding: 0 4px; margin: 0 -2px; height: 1.6em; } /* no border; keeps 2px from the unit */
+.val:has(.input) { background: color-mix(in srgb, currentColor 14%, transparent); padding: 0 var(--spacing-4); margin: 0 -2px; height: 1.6em; } /* no border; keeps 2px from the unit */
 .wrapper .track .val .input::selection { background: color-mix(in srgb, currentColor 22%, transparent); color: inherit; }
 .wrapper .track ::selection { background: color-mix(in srgb, currentColor 22%, transparent); color: inherit; }
 .val:focus, .val:focus-visible { outline: 0; }
@@ -112,49 +112,49 @@
 .glyph { display: block; height: 1.3em; line-height: 1.3em; }
 
 .thumb { position: absolute; top: 0; bottom: 0; width: 18px; margin-left: -9px; outline: none; }
-.wrapper .thumb:focus-visible { outline: 2px solid var(--border-focus); outline-offset: -2px; border-radius: var(--radius-md); }
+.wrapper .thumb:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: -2px; border-radius: var(--radius-md); }
 
 /* Guides: faint ticks, only while the track is being dragged. */
-.guides { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 180ms var(--ease-out); }
+.guides { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity var(--duration-base) var(--ease-out); }
 .track[data-dragging] .guides { opacity: 1; }
-.tick { position: absolute; top: 40%; bottom: 40%; width: 1px; margin-left: -0.5px; border-radius: var(--radius-full); background: var(--text-secondary); opacity: 0.28; }
-.wrapper[data-accent] .tick { background: var(--slider-on-accent, #17171a); opacity: 0.22; }
+.tick { position: absolute; top: 40%; bottom: 40%; width: 1px; margin-left: -0.5px; border-radius: var(--radius-full); background: var(--color-text-secondary); opacity: 0.28; }
+.wrapper[data-accent] .tick { background: var(--slider-on-accent, var(--color-text-on-brand)); opacity: 0.22; }
 @media (prefers-reduced-motion: reduce) { .guides { transition: none; } }
-.origin { position: absolute; top: 27.5%; bottom: 27.5%; width: 1px; margin-left: -0.5px; border-radius: var(--radius-full); background: var(--text-secondary); opacity: 0.6; pointer-events: none; }
+.origin { position: absolute; top: 27.5%; bottom: 27.5%; width: 1px; margin-left: -0.5px; border-radius: var(--radius-full); background: var(--color-text-secondary); opacity: 0.6; pointer-events: none; }
 /* Over an accent fill the grey would disappear, so it borrows the text colour that sits on the accent. */
-.wrapper[data-accent] .origin { background: var(--slider-on-accent, #17171a); opacity: 0.55; }
+.wrapper[data-accent] .origin { background: var(--slider-on-accent, var(--color-text-on-brand)); opacity: 0.55; }
 
 .precision {
-  margin-left: 4px; padding: 2px 5px; font-size: 10px; line-height: 1; border-radius: var(--radius-full);
-  color: var(--text-secondary); box-shadow: inset 0 0 0 1px var(--border-default);
+  margin-left: var(--spacing-4); padding: var(--spacing-2) var(--spacing-6); font-size: var(--mg-text-xs); line-height: 1; border-radius: var(--radius-full);
+  color: var(--color-text-secondary); box-shadow: inset 0 0 0 1px var(--color-border-default);
   opacity: 0; transition: opacity 140ms var(--ease-out);
 }
 .track[data-precision] .precision { opacity: 1; }
 
 /* Hover feedback: luminosity only, no scale or shift. */
 .track[data-hover-feedback] { cursor: ew-resize; transition-duration: 140ms; }
-.track[data-hover-feedback][data-active] { background: color-mix(in srgb, var(--surface-hover) 70%, var(--text-primary) 5%); }
-.track[data-hover-feedback][data-active] .fill { fill: color-mix(in srgb, var(--surface-pressed) 88%, var(--text-primary) 12%); }
-.wrapper[data-accent] .track[data-hover-feedback][data-active] .fill { fill: color-mix(in srgb, var(--slider-accent, #ff5b1f) 90%, #fff 10%); }
+.track[data-hover-feedback][data-active] { background: var(--color-surface-neutral-hover); }
+.track[data-hover-feedback][data-active] .fill { fill: color-mix(in srgb, var(--color-surface-neutral-pressed) 88%, var(--color-text-primary) 12%); }
+.wrapper[data-accent] .track[data-hover-feedback][data-active] .fill { fill: color-mix(in srgb, var(--slider-accent, var(--color-brand-600)) 90%, var(--color-white) 10%); }
 .track[data-dragging] { cursor: grabbing; }
 
-.wrapper[data-accent] .fill { fill: var(--slider-accent, #ff5b1f); }
+.wrapper[data-accent] .fill { fill: var(--slider-accent, var(--color-brand-600)); }
 
 .wrapper[data-disabled] .track { cursor: not-allowed; }
-.wrapper[data-disabled] .fill { fill: var(--surface-hover); }
+.wrapper[data-disabled] .fill { fill: var(--color-surface-neutral-hover); }
 .wrapper[data-disabled] .label,
 .wrapper[data-disabled] .values,
-.wrapper[data-disabled] .unit { color: var(--text-disabled); }
+.wrapper[data-disabled] .unit { color: var(--color-text-disabled); }
 .digitStack > span { display: block; height: 1.3em; line-height: 1.3em; }
 
 /* Lock: a fixed slot next to each value, so toggling never moves anything. */
 .lockSlot {
-  position: relative; flex: none; width: 16px; height: 16px; margin-left: 4px; padding: 0;
+  position: relative; flex: none; width: 16px; height: 16px; margin-left: var(--spacing-4); padding: 0;
   display: inline-flex; align-items: center; justify-content: center;
   border: 0; background: transparent; color: inherit; border-radius: var(--radius-sm);
 }
 button.lockSlot { pointer-events: auto; cursor: pointer; }
-button.lockSlot:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 0; }
+button.lockSlot:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 0; }
 .lockIcon { display: inline-flex; opacity: 0; transition: opacity var(--duration-fast) var(--ease-out); }
 .track[data-active] .lockIcon, .wrapper:focus-within .lockIcon { opacity: 0.6; }
 button.lockSlot:hover .lockIcon { opacity: 1; }
@@ -163,5 +163,5 @@ button.lockSlot:hover .lockIcon { opacity: 1; }
 @media (hover: none) { .lockIcon { opacity: 0.55; } }
 .wrapper[data-locked] .track, .wrapper[data-locked] .track[data-hover-feedback] { cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) { .lockIcon { transition: none; } }
-.lockTipPositioner { z-index: 300; }
-.lockTipPositioner .lockTip { padding: 6px 10px; font-size: var(--text-sm); font-weight: var(--weight-medium); line-height: 1.2; letter-spacing: -0.01em; color: var(--action-text); background: var(--action-bg); border-radius: var(--radius-md); box-shadow: var(--shadow-md); white-space: nowrap; }
+.lockTipPositioner { z-index: var(--z-tooltip); }
+.lockTipPositioner .lockTip { padding: var(--spacing-6) var(--spacing-12); font-size: var(--mg-text-sm); font-weight: var(--font-weight-medium); line-height: 1.2; letter-spacing: -0.01em; color: var(--color-text-inverse); background: var(--color-surface-inverse); border-radius: var(--radius-md); box-shadow: var(--mg-shadow-md); white-space: nowrap; }

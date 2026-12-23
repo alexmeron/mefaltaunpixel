@@ -4,16 +4,20 @@ import { ProgressEngine } from './progressEngine'
 import type { ProgressTuning } from './progressEngine'
 import type { MagmaProgressProps } from './MagmaProgress.types'
 import styles from './MagmaProgress.module.css'
+import { useMotionMode, useMotionProps } from '../../foundations/motionMode'
+import { mergeRefs, nativeProps } from '../_internal/props'
 
 /**
  * Magma Progress. The edge of the bar is a liquid: it stretches while the value advances, bulges with inertia, and at 100%
  * a green wave washes over the bar. The physics live in a class outside React, so re-rendering never restarts them; the
  * frame loop runs only while something moves and is cancelled, with its ResizeObserver, on unmount.
  */
-export function MagmaProgress({
-  value = D.value, height = D.height, fluidity = D.fluidity, bodyMotion = D.bodyMotion, amplitude = D.amplitude,
+export function MagmaProgress(rawProps: MagmaProgressProps) {
+  const { ref: forwardedRef, ...native } = rawProps
+  const {  value = D.value, height = D.height, fluidity = D.fluidity, bodyMotion = D.bodyMotion, amplitude = D.amplitude,
   viscosity = D.viscosity, surfaceTension = D.surfaceTension, colorTransition = D.colorTransition, slowMotion = false, label, className,
-}: MagmaProgressProps) {
+} = useMotionProps('progress', rawProps)
+  const straight = useMotionMode(rawProps.motion) === 'standard'
   const clipId = `pg-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   const track = useRef<HTMLDivElement>(null)
   const svg = useRef<SVGSVGElement>(null)
@@ -22,10 +26,10 @@ export function MagmaProgress({
   const green = useRef<SVGPathElement>(null)
   const [engine] = useState(() => new ProgressEngine())
   const wake = useRef<() => void>(() => {})
-  const live = useRef({ tuning: { fluidity, bodyMotion, amplitude, viscosity, surfaceTension, colorTransition } as ProgressTuning, slow: slowMotion, reduced: false, value })
+  const live = useRef({ tuning: { fluidity, bodyMotion, amplitude, viscosity, surfaceTension, colorTransition, straight } as ProgressTuning, slow: slowMotion, reduced: false, value })
 
   useLayoutEffect(() => {
-    live.current.tuning = { fluidity, bodyMotion, amplitude, viscosity, surfaceTension, colorTransition }
+    live.current.tuning = { fluidity, bodyMotion, amplitude, viscosity, surfaceTension, colorTransition, straight }
     live.current.slow = slowMotion
     live.current.value = value
   })
@@ -43,7 +47,7 @@ export function MagmaProgress({
     let ready = false
     const paint = () => {
       const l = live.current
-      const d = engine.paths(l.tuning.colorTransition, l.reduced)
+      const d = engine.paths(l.tuning.colorTransition, l.reduced, l.tuning.straight)
       body.current?.setAttribute('d', d.body); mask.current?.setAttribute('d', d.mask); green.current?.setAttribute('d', d.green)
     }
     const measure = () => {
@@ -71,11 +75,11 @@ export function MagmaProgress({
 
   // A new value or tuning wakes the loop; the engine itself keeps its state.
   useEffect(() => { engine.nudge(value / 100); wake.current() }, [engine, value])
-  useEffect(() => { wake.current() }, [fluidity, bodyMotion, amplitude, viscosity, surfaceTension, colorTransition, slowMotion])
+  useEffect(() => { wake.current() }, [fluidity, bodyMotion, amplitude, viscosity, surfaceTension, colorTransition, slowMotion, straight])
   const now = Math.floor(Math.max(0, Math.min(100, value)) + 0.00001)
   return (
     <div
-      ref={track} className={`${styles.root} ${className ?? ''}`} style={{ height }}
+      {...nativeProps(native)} ref={mergeRefs(track, forwardedRef)} className={`${styles.root} ${className ?? ''}`} style={{ ...native.style, height }}
       role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={now} aria-label={label}
     >
       <svg ref={svg} className={styles.svg} viewBox="0 0 320 14" aria-hidden>

@@ -1,6 +1,6 @@
 .section { margin: 0; }
 .head { margin-bottom: 28px; }
-.title { font-family: var(--mg-serif); font-weight: 400; font-size: clamp(24px, 3vw, 32px); line-height: 1.1; letter-spacing: -0.02em; }
+.title { font-family: var(--font-family); font-weight: 500; font-size: clamp(24px, 3vw, 32px); line-height: 1.1; letter-spacing: -0.02em; }
 .desc { margin-top: 14px; max-width: 46ch; font-size: 17px; line-height: 1.45; color: var(--mg-muted); }
 
 .layout { display: grid; grid-template-columns: 60fr 40fr; gap: 20px; align-items: start; }

@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { cellaApi } from '../cellaApi';
 import { SEO } from '../components/SEO';
 import { useLanguage } from '../context/LanguageContext';
-import pageLayout from '../styles/pageLayout.module.css';
 import styles from './CellaMedical.module.css';
 
 type Gate = 'checking' | 'locked' | 'open';
@@ -50,7 +49,7 @@ export const CellaMedical = () => {
   };
 
   return (
-    <main className={`${pageLayout['page-wrapper']} ${styles.page}`}>
+    <main className={styles.page}>
       <SEO
         title="Cella Medical Solutions | Álex Salmerón"
         description={es ? 'Caso de estudio privado.' : 'Private case study.'}

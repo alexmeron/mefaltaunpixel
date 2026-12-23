@@ -2,7 +2,7 @@
  * Global defaults of every MagmaRating that does not pass its own props. Single source of truth: the
  * gallery card and the detail page both read from here. Physics are the reference's, untouched.
  */
-export type MagmaRatingVariant = 'liquid' | 'flow' | 'elastic'
+export type MagmaRatingVariant = 'liquid' | 'flow'
 export type MagmaRatingSize = 'sm' | 'md' | 'lg'
 export type MagmaRatingColor = 'foreground' | 'magma' | 'gold'
 
