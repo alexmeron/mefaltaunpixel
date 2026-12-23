@@ -2013,3 +2013,46 @@ export const getSoulResponse = (messageText: string, contextLanguage?: string): 
 
   return bestMatch.response;
 };
+
+/**
+ * Facts to ground an AI answer: the hand-written intent answer (if one matches) plus the best-scoring
+ * keyword entries. Small-talk entries (arrays of jokes) are left out. Never has side effects.
+ */
+export const retrieveSoulFacts = (messageText: string, lang: "es" | "en", limit = 4): string[] => {
+  const normalize = (str: string) =>
+    str
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase();
+  const q = normalize(messageText);
+  const facts: string[] = [];
+
+  for (const { match, es, en } of INTENTS) {
+    if (match.test(q)) {
+      facts.push(lang === "es" ? es : en);
+      break;
+    }
+  }
+
+  const scored: { score: number; text: string }[] = [];
+  for (const entry of SOUL_KNOWLEDGE) {
+    const raw = lang === "es" ? entry.responseEs : entry.responseEn;
+    if (Array.isArray(raw)) continue;
+    let score = 0;
+    for (const keyword of entry.keywords) {
+      const k = normalize(keyword);
+      if (k.length <= 3) {
+        if (new RegExp(`(^|[^a-z0-9])${k}([^a-z0-9]|$)`).test(q)) score += k.length;
+      } else if (q.includes(k)) {
+        score += k.length * (k.includes(" ") ? 2 : 1);
+      }
+    }
+    if (score > 0) scored.push({ score, text: raw });
+  }
+  scored.sort((a, b) => b.score - a.score);
+  for (const { text } of scored) {
+    if (facts.length >= limit) break;
+    if (!facts.includes(text)) facts.push(text);
+  }
+  return facts;
+};

@@ -4,3 +4,7 @@ compatibility_flags = ["nodejs_compat"]
 main = "src/worker.ts"
 
 assets = { directory = "./dist", binding = "ASSETS" }
+
+# Soul 2.0 runs on Workers AI (no API key). Optional: [vars] SOUL_MODEL = "@cf/…" to change the model.
+[ai]
+binding = "AI"

@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { getSoulResponse } from '../data/soul-knowledge';
+import { askSoul } from '../soulClient';
 import { useSoulPlaceholder } from '../hooks/useSoulPlaceholder';
 import styles from './SoulOverlay.module.css';
 import soulPromptStyles from '../styles/soulPrompt.module.css';
@@ -67,8 +67,31 @@ const renderTextWithLinks = (text: string) => {
   });
 };
 
-const buildResponse = (messageText: string, lang?: string): string => {
-  return getSoulResponse(messageText, lang);
+/** Streams Soul's answer into the message list: the bubble appears with the first text and grows from there. */
+const respond = async (
+  history: { role: 'user' | 'assistant'; content: string }[],
+  language: string,
+  signal: AbortSignal,
+  setMessages: React.Dispatch<React.SetStateAction<Message[]>>,
+  setIsTyping: (typing: boolean) => void,
+  onDone: () => void,
+) => {
+  const id = nextMessageId('assistant');
+  let started = false;
+  const text = await askSoul(history, language, (content) => {
+    if (signal.aborted) return;
+    if (!started) {
+      started = true;
+      setIsTyping(false);
+      setMessages((prev) => [...prev, { id, role: 'assistant', content }]);
+    } else {
+      setMessages((prev) => prev.map((m) => (m.id === id ? { ...m, content } : m)));
+    }
+  }, signal);
+  if (text === null) return;
+  setIsTyping(false);
+  onDone();
+  if (text.includes('[/cv-alex-salmeron.pdf]')) window.open('/cv-alex-salmeron.pdf', '_blank');
 };
 
 /* ─── Soul Right Drawer Component ─── */
@@ -100,6 +123,7 @@ export const SoulOverlay = ({
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState<boolean>(() => Boolean(trimmedInitial));
   const inputRef = useRef<HTMLInputElement>(null);
+  const abortRef = useRef<AbortController | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const drawerPlaceholder = useSoulPlaceholder(input);
 
@@ -157,35 +181,23 @@ export const SoulOverlay = ({
     };
   }, [onClose]);
 
-  // Handle assistant response for initial query
+  // Cancel any answer still streaming when the drawer closes
+  useEffect(() => () => abortRef.current?.abort(), []);
+
+  // Answer the question the drawer was opened with
   useEffect(() => {
     if (!trimmedInitial) return;
-
-    let isMounted = true;
-    const timer = setTimeout(() => {
-      if (!isMounted) return;
-      const response = buildResponse(trimmedInitial, language);
-      const assistantMessage: Message = {
-        id: nextMessageId('assistant'),
-        role: 'assistant',
-        content: response,
-      };
-      setMessages((prev) => {
-        if (prev.some((m) => m.role === 'assistant')) return prev;
-        return [...prev, assistantMessage];
-      });
-      setIsTyping(false);
-      setTimeout(() => inputRef.current?.focus(), 100);
-
-      if (response.includes('[/cv-alex-salmeron.pdf]')) {
-        window.open('/cv-alex-salmeron.pdf', '_blank');
-      }
-    }, 750);
-
-    return () => {
-      isMounted = false;
-      clearTimeout(timer);
-    };
+    const controller = new AbortController();
+    abortRef.current = controller;
+    void respond(
+      [{ role: 'user', content: trimmedInitial }],
+      language,
+      controller.signal,
+      setMessages,
+      setIsTyping,
+      () => setTimeout(() => inputRef.current?.focus(), 100),
+    );
+    return () => controller.abort();
   }, [trimmedInitial, language]);
 
   useEffect(() => {
@@ -206,21 +218,13 @@ export const SoulOverlay = ({
     setInput('');
     setIsTyping(true);
 
-    setTimeout(() => {
-      const response = buildResponse(messageText.trim(), language);
-      const assistantMessage: Message = {
-        id: nextMessageId('assistant'),
-        role: 'assistant',
-        content: response,
-      };
-      setMessages((prev) => [...prev, assistantMessage]);
-      setIsTyping(false);
-      setTimeout(() => inputRef.current?.focus(), 100);
-
-      if (response.includes('[/cv-alex-salmeron.pdf]')) {
-        window.open('/cv-alex-salmeron.pdf', '_blank');
-      }
-    }, 750);
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+    const history = [...messages, userMessage].map(({ role, content }) => ({ role, content }));
+    void respond(history, language, controller.signal, setMessages, setIsTyping, () =>
+      setTimeout(() => inputRef.current?.focus(), 100),
+    );
   };
 
   const renderMessage = (m: Message) => {

@@ -1,9 +1,13 @@
 /// <reference types="@cloudflare/workers-types" />
 import { handleCellaApi, type CellaEnv } from './cella-access';
+import { handleSoulApi, type SoulEnv } from './soul-ai';
 
 export default {
-  async fetch(request: Request, env: CellaEnv & { ASSETS: Fetcher }): Promise<Response> {
+  async fetch(request: Request, env: CellaEnv & SoulEnv & { ASSETS: Fetcher }): Promise<Response> {
     const url = new URL(request.url);
+
+    // Soul 2.0: asistente con IA (Workers AI)
+    if (url.pathname.startsWith('/api/soul/')) return handleSoulApi(request, env, url);
 
     // Acceso al caso privado de Cella Medical
     if (url.pathname.startsWith('/api/cella/')) return handleCellaApi(request, env, url);

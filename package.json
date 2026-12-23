@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build --manifest && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.cjs",
+    "build": "node scripts/build-soul-context.mjs && tsc -b && vite build --manifest && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.cjs",
     "lint": "eslint .",
     "preview": "vite preview",
+    "soul:context": "node scripts/build-soul-context.mjs",
     "tokens": "node scripts/build-tokens.mjs",
     "tokens:check": "node scripts/build-tokens.mjs --check",
     "test": "vitest run",
