@@ -4,11 +4,13 @@ import { animate, motion, type MotionValue, type Transition, useReducedMotion } 
 import { useEffect, useImperativeHandle, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { motionTokens as magmaTokens, standardMotionTokens } from '../../foundations/motion'
 import { useControllable } from '../_internal/useControllable'
-import { AnimatedNumber, formatNumber } from './AnimatedNumber'
+import { AnimatedNumber } from './AnimatedNumber'
+import { formatNumber } from './formatNumber'
 import { CLICK_THRESHOLD, HANDLE_BUFFER, PRECISION, clamp, type Points, type Which, type Gesture, type Locks } from './sliderGeometry'
 import { isValueKey, makeScale, nextByKey, pickTarget, resetPoints, resolveClick, resolveDrag, rubberStretch, tickPositions, valueAt } from './sliderLogic'
 import { SLIDER_DEFAULTS, SLIDER_INTERACTION_DEFAULTS } from './Slider.defaults'
 import { useSliderFills } from './useSliderFills'
+import { useEvent } from '../_internal/useEvent'
 import { useSliderLocks } from './useSliderLocks'
 import type { SliderProps } from './Slider.types'
 import scope from '../../scope.module.css'
@@ -122,16 +124,16 @@ export function Slider(rawProps: SliderProps) {
   }
 
   // Keyboard, typed, reset and controlled changes: follow the value unless a gesture owns the fill.
-  useEffect(() => {
+  const followA = useEvent(() => {
     if (gesture.current || clickTarget.current.a === percentA) return
     if (fillA.get() !== percentA) moveFill(fillA, percentA, mt.sliderSettle)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [percentA])
-  useEffect(() => {
+  })
+  const followB = useEvent(() => {
     if (!range || gesture.current || clickTarget.current.b === percentB) return
     if (fillB.get() !== percentB) moveFill(fillB, percentB, mt.sliderSettle)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [percentB, range])
+  })
+  useEffect(() => { followA() }, [percentA, followA])
+  useEffect(() => { followB() }, [percentB, range, followB])
 
   useEffect(() => () => { fillA.stop(); fillB.stop(); stretch.stop() }, [fillA, fillB, stretch])
 
@@ -351,17 +353,17 @@ export function Slider(rawProps: SliderProps) {
   // ---- Render ---------------------------------------------------------------------------------
   const active = (hovered || pressed) && !disabled
   const dodge = !range && active && (percentA < zones.left || percentA > zones.right)
-  const text = (v: number) => (formatValue ? formatValue(v) : formatNumber(v, decimals, bipolar))
+  const text = (v: number) => (formatValue ? formatValue(v) : formatNumber(v, decimals))
   const valueText = (v: number) => (unit ? `${text(v)} ${unit}` : text(v))
   // Reserve the widest number so the layout never shifts while digits roll.
-  const chars = Math.max(formatNumber(min, decimals, bipolar).length, formatNumber(max, decimals, bipolar).length)
+  const chars = Math.max(formatNumber(min, decimals).length, formatNumber(max, decimals).length)
 
   const renderValue = (which: Which, layer: 'base' | 'overlay') => {
     const v = which === 'a' ? a : b
     const source = which === 'a' ? shownA : shownB
     const isEditing = layer === 'base' && editing === which
     const content = animatedNumbers && !formatValue
-      ? <AnimatedNumber source={source} decimals={decimals} signed={bipolar} reduced={!!reduced} />
+      ? <AnimatedNumber source={source} decimals={decimals} reduced={!!reduced} />
       : <span aria-hidden>{text(v)}</span>
     if (layer === 'overlay') return <span className={styles.val} style={{ minWidth: `${chars}ch` }}>{editing === which ? null : content}</span>
     return (

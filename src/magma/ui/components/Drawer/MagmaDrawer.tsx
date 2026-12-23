@@ -1,7 +1,7 @@
 import { Dialog } from '@base-ui/react/dialog'
 import { X } from 'lucide-react'
 import { animate } from 'motion'
-import { useCallback, useContext, useMemo, useRef, type PointerEvent, type ReactElement } from 'react'
+import { useContext, useLayoutEffect, useMemo, useRef, type PointerEvent, type ReactElement } from 'react'
 import { MagmaRootContext } from '../../foundations/rootContext'
 import { useControllable } from '../_internal/useControllable'
 import scope from '../../scope.module.css'
@@ -10,6 +10,7 @@ import type { MagmaDrawerProps } from './MagmaDrawer.types'
 import styles from './MagmaDrawer.module.css'
 import { useMotionProps } from '../../foundations/motionMode'
 import { mergeRefs, nativeProps } from '../_internal/props'
+import { useEvent } from '../_internal/useEvent'
 
 const RADIUS = 12
 const INSET = 12
@@ -29,6 +30,12 @@ const PULL_DISMISS = 36
 /** A press on one of these belongs to the control, not to the drag. */
 const CONTROLS = 'button, a, input, textarea, select, label, [contenteditable], [role="slider"], [role="switch"], [role="checkbox"], [role="radio"], [role="tab"], [role="combobox"]'
 
+/** Pushes the page back as the drawer opens (`t` is 0 closed, 1 open). Plain DOM styling of an element the caller owns. */
+function pushPage(page: HTMLElement, push: boolean, t: number) {
+  page.style.transformOrigin = 'left center'
+  page.style.transform = push ? `translateX(${-22 * t}px) scale(${1 - 0.045 * t})` : ''
+}
+
 /**
  * Magma Drawer. Base UI gives the portal, focus trap, focus restoration, Escape and outside press;
  * the slide, the drag and the liquid edge are Magma's, ported from the reference. The edge is a spring
@@ -47,9 +54,7 @@ export function MagmaDrawer(rawProps: MagmaDrawerProps) {
 
   // Live props: the frame loop reads them every frame, so a slider in the inspector acts instantly.
   const cfg = useRef(props)
-  cfg.current = props
-  const setOpenRef = useRef(setOpen)
-  setOpenRef.current = setOpen
+  useLayoutEffect(() => { cfg.current = props })
 
   const popup = useRef<HTMLDivElement | null>(null)
   const backdrop = useRef<HTMLDivElement | null>(null)
@@ -100,8 +105,7 @@ export function MagmaDrawer(rawProps: MagmaDrawerProps) {
     const page = cfg.current.pushTarget?.current ?? st.pushEl ?? document.querySelector<HTMLElement>('main')
     if (page && (f.push || st.pushEl)) {
       st.pushEl = page
-      page.style.transformOrigin = 'left center'
-      page.style.transform = f.push ? `translateX(${-22 * t}px) scale(${1 - 0.045 * t})` : ''
+      pushPage(page, f.push, t)
     }
   }
 
@@ -138,19 +142,18 @@ export function MagmaDrawer(rawProps: MagmaDrawerProps) {
     })
   }
 
-  const close = useCallback(() => {
+  const close = useEvent(() => {
     const st = s.current
     // Only a dismissal already under way blocks: opening and springing back are interruptible.
     if (!popup.current || (st.closing && st.busy)) return
     st.closing = true
     st.gesture = null
-    slideTo(width() + 2, () => { st.closing = false; setOpenRef.current(false) })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+    slideTo(width() + 2, () => { st.closing = false; setOpen(false) })
+  })
   const api = useMemo(() => ({ close }), [close])
 
   // Starts the opening the moment the popup attaches, before it can paint unanimated.
-  const attachPopup = useCallback((el: HTMLDivElement | null) => {
+  const attachPopup = useEvent((el: HTMLDivElement | null) => {
     const st = s.current
     popup.current = el
     if (!el) {
@@ -175,8 +178,7 @@ export function MagmaDrawer(rawProps: MagmaDrawerProps) {
       })
     }
     slideTo(0)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  })
   // Stable on purpose: a new ref callback every render would detach and re-attach the popup, restarting the slide-in each time.
   const popupRef = useMemo(() => mergeRefs(attachPopup, forwardedRef), [attachPopup, forwardedRef])
 
