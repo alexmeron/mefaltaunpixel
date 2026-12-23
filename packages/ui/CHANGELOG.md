@@ -1,0 +1,24 @@
+# Changelog
+
+Format: [Keep a Changelog](https://keepachangelog.com). Versions: 0.x may change the API in a minor release; 1.0 removes the deprecated names.
+
+## [0.1.0] - Unreleased
+
+First release.
+
+### Added
+- 23 components with a liquid (`magma`) and a calm (`standard`) motion mode, a `MotionProvider`, and design tokens for light and dark.
+- `API.md`: a props table per component, generated from the exported types (`npm run api`; the package build fails when it is stale).
+- Tests for every component: mounting in both modes, forwarding of native attributes and refs, keyboard behaviour, and an axe-core
+  pass (also with Dialog, Drawer, Toast and CommandPalette open).
+
+### Changed
+- The unprefixed names are the API (`Input`, `Dialog`, `LiquidSelect`, `ToastProvider`, `useToast`, `InputProps`…). The `Magma*` names
+  remain as aliases marked `@deprecated`, to be removed in 1.0.
+- `useControllable` returns a setter with a stable identity.
+
+### Fixed
+- Dialog and Drawer replayed their opening animation every time their parent re-rendered, and a `close()` from the footer was ignored
+  while that happened. The Drawer slide-in restarted as well.
+- Tooltip, TooltipLayer (used by AvatarGroup), DataTable and CommandPalette had markup that failed axe: an unnamed `role="tooltip"`,
+  a button directly inside a table row, and a heading directly inside a listbox.

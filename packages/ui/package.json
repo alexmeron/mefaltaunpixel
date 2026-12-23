@@ -13,9 +13,9 @@
     "./styles.css": "./dist/styles.css",
     "./tokens.css": "./dist/tokens.css"
   },
-  "files": ["dist", "README.md", "LICENSE"],
+  "files": ["dist", "README.md", "API.md", "CHANGELOG.md", "LICENSE"],
   "scripts": {
-    "build": "node ../../scripts/build-tokens.mjs --check && vite build && tsc -p tsconfig.build.json && node scripts/finish.mjs",
+    "build": "node ../../scripts/build-tokens.mjs --check && node ../../scripts/build-api.mjs --check && vite build && tsc -p tsconfig.build.json && node scripts/finish.mjs",
     "prepublishOnly": "npm run build"
   },
   "peerDependencies": {

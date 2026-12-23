@@ -51,8 +51,11 @@ Dialog, Drawer and Toast mount into `document.body`. To mount them inside a them
 
 ## Naming
 
-Every component is exported without a prefix (`Input`, `Dialog`, `Calendar`, `Tooltip`…). The older `Magma*` names are aliases of the same
-components. `Select` is the compact popover select and `LiquidSelect` the liquid one.
+Every component is exported without a prefix (`Input`, `Dialog`, `Calendar`, `Tooltip`…), and so are its props and helper types
+(`InputProps`, `DialogApi`…). `Select` is the compact popover select and `LiquidSelect` the liquid one; the toast hook is `useToast`.
+
+The older `Magma*` names (`MagmaInput`, `useMagmaToast`, `MagmaDialogProps`…) still work: each is the same value under its old name,
+marked `@deprecated` so your editor strikes it through. They are removed in 1.0. `MagmaRootContext` is not deprecated.
 
 ## Native attributes and refs
 
@@ -62,13 +65,42 @@ Components accept the attributes of the element they render (`id`, `data-*`, `ar
 
 ## Components
 
-Button, LiquidButton, Switch, Slider, Tabs, Select, Checkbox, Tooltip, Input, Toast, Dialog, Drawer, Stepper, DataTable,
-Calendar, Spinner, Progress, AnimatedIcons, FileUpload, Rating, CommandPalette, Pagination, Avatar, Activity.
+23 components: Button (with its `LiquidButton` variant), Switch, Slider, Tabs, Select (and `LiquidSelect`), Checkbox, Tooltip, Input,
+Toast, Dialog, Drawer, Stepper, DataTable, Calendar, Spinner, Progress, AnimatedIcons, FileUpload, Rating, CommandPalette,
+Pagination, Avatar and Activity.
+
+Every prop of every component, with its type and description, is in [API.md](./API.md).
+
+## Accessibility
+
+Each component is checked with [axe-core](https://github.com/dequelabs/axe-core) in both motion modes (and Dialog, Drawer, Toast and
+CommandPalette while open), and the keyboard behaviour of Switch, Checkbox, Tabs, Slider, Select, the overlays and CommandPalette is tested.
+axe in jsdom cannot judge colour contrast or layout, so those are not covered by the tests: check them in your theme.
+Motion respects `prefers-reduced-motion`.
+
+## Size
+
+The bundle is tree-shakeable: importing only `Button` adds about 29 kB minified (about 224 kB for everything). The CSS is a single
+`styles.css` (about 100 kB, 15 kB gzipped) and cannot be split per component yet.
+
+## Compatibility
+
+React 19. Developed and tested against `@base-ui/react` 1.9, `motion` 15 and `lucide-react` 0.577; the wider peer ranges in
+`package.json` (`motion >=12`, `lucide-react >=0.400`) are not tested.
+
+## Versioning
+
+0.x: the API can still change between minor versions, and every change is listed in [CHANGELOG.md](./CHANGELOG.md). Deprecated names
+are removed in 1.0.
 
 ## Tokens
 
 `tokens/tokens.json` is the source of truth (Figma variable names and values). `npm run tokens` regenerates
 `tokens.css`; `npm run tokens:check` fails when they drift.
+
+## Contributing
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## Licence
 
