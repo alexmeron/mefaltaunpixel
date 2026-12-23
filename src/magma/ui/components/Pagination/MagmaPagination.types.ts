@@ -16,19 +16,20 @@ export interface MagmaPaginationOwnProps {
   /** `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. */
   motion?: MotionMode
   labels: MagmaPaginationLabels
+  /** `complete`: every page as a button, with a selection that travels between them. `compact`: a counter whose digits roll. */
   variant?: MagmaPaginationVariant
   /** Number of pages. */
   total?: number
   page?: number
   defaultPage?: number
   onPageChange?: (page: number) => void
-  /** ms. Default: 320 for Liquid, 240 for Compact. */
+  /** ms. Default: 320 for `complete`, 240 for `compact`. */
   duration?: number
-  /** Liquid: how far the selection stretches while it travels. */
+  /** `complete` with liquid motion: how far the selection stretches while it travels. */
   stretch?: number
-  /** Liquid: how thick the travel feels. */
+  /** `complete` with liquid motion: how thick the travel feels. */
   viscosity?: number
-  /** Liquid: how long the stretch lingers when the page changes again. */
+  /** `complete` with liquid motion: how long the stretch lingers when the page changes again. */
   elasticity?: number
   /** Text under the pagination, e.g. "Page 2 of 24". */
   summary?: (page: number, total: number) => string

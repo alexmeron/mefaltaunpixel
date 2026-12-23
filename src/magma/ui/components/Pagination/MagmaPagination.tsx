@@ -28,7 +28,8 @@ function pagesFor(total: number, start: number): (number | 'l' | 'r')[] {
 }
 
 /**
- * Magma Pagination, two variants. Liquid: one shared SVG selection that stretches between pages. Compact: a counter
+ * Magma Pagination, two variants. Complete: every page as a button and one shared SVG selection that travels between them
+ * (it stretches in liquid motion and only glides in standard motion). Compact: a counter
  * whose digits roll independently. The motion is the reference's and lives in engine.ts, not in CSS transitions.
  */
 export function MagmaPagination(rawProps: MagmaPaginationProps) {
@@ -61,7 +62,7 @@ export function MagmaPagination(rawProps: MagmaPaginationProps) {
 
   // Liquid: the selection, and the pages that appear when the window moves.
   useLayoutEffect(() => {
-    if (variant !== 'liquid' || !path.current) return
+    if (variant !== 'complete' || !path.current) return
     selection.current = createSelection(path.current, () => params.current)
     first.current = true
     return () => { selection.current?.cancel(); selection.current = null }
@@ -79,12 +80,12 @@ export function MagmaPagination(rawProps: MagmaPaginationProps) {
     first.current = false
   })
   useLayoutEffect(() => {
-    if (variant !== 'liquid' || !track.current) return
+    if (variant !== 'complete' || !track.current) return
     onWindowChange(track.current)
   }, [variant, current, key, onWindowChange])
   useLayoutEffect(() => {
     const el = track.current
-    if (variant !== 'liquid' || !el) return
+    if (variant !== 'complete' || !el) return
     const ro = new ResizeObserver(() => place(true))
     ro.observe(el)
     return () => ro.disconnect()
@@ -112,7 +113,7 @@ export function MagmaPagination(rawProps: MagmaPaginationProps) {
     <div {...nativeProps(native)} ref={forwardedRef} className={[styles.root, className].filter(Boolean).join(' ')}>
       <div className={styles.stage} role="group" aria-label={labels.group} onKeyDown={onKeyDown}>
         <Button variant="ghost" iconOnly aria-label={labels.previous} disabled={current === 1} onClick={() => set(current - 1)}><ChevronLeft aria-hidden /></Button>
-        {variant === 'liquid' ? (
+        {variant === 'complete' ? (
           <div ref={track} className={styles.track}>
             <svg className={styles.liquid} aria-hidden><path ref={path} /></svg>
             {values.map((v, i) => typeof v === 'number'

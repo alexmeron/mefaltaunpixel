@@ -1,7 +1,8 @@
-import { PAGINATION_DEFAULTS as D, type MagmaPaginationVariant } from '../ui'
+import { PAGINATION_DEFAULTS as D, type MagmaPaginationVariant, type MotionMode } from '../ui'
 
 export interface PlaygroundProps {
   variant: MagmaPaginationVariant
+  motion: MotionMode
   total: number
   page: number
   duration: number
@@ -11,12 +12,12 @@ export interface PlaygroundProps {
 }
 
 export const PLAYGROUND_DEFAULTS: PlaygroundProps = {
-  variant: D.variant, total: D.total, page: D.page, duration: D.duration[D.variant], stretch: D.stretch, viscosity: D.viscosity, elasticity: D.elasticity,
+  variant: D.variant, motion: 'magma', total: D.total, page: D.page, duration: D.duration[D.variant], stretch: D.stretch, viscosity: D.viscosity, elasticity: D.elasticity,
 }
 
-/** Settings that only matter for Liquid. */
+/** The stretch settings only act on the complete list in liquid motion. */
 const relevant = (p: PlaygroundProps): Partial<PlaygroundProps> => {
-  if (p.variant === 'liquid') return p
+  if (p.variant === 'complete' && p.motion === 'magma') return p
   const { stretch, viscosity, elasticity, ...rest } = p
   void stretch; void viscosity; void elasticity
   return rest

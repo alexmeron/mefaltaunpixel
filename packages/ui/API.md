@@ -327,16 +327,16 @@ Props marked **required** have no default. `motion` is available on every compon
 | `labels` **required** | `PaginationLabels` |  |
 | `className` | `string` |  |
 | `defaultPage` | `number` |  |
-| `duration` | `number` | ms. Default: 320 for Liquid, 240 for Compact. |
-| `elasticity` | `number` | Liquid: how long the stretch lingers when the page changes again. |
+| `duration` | `number` | ms. Default: 320 for `complete`, 240 for `compact`. |
+| `elasticity` | `number` | `complete` with liquid motion: how long the stretch lingers when the page changes again. |
 | `motion` | `MotionMode` | `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. |
 | `onPageChange` | `((page: number) => void)` |  |
 | `page` | `number` |  |
-| `stretch` | `number` | Liquid: how far the selection stretches while it travels. |
+| `stretch` | `number` | `complete` with liquid motion: how far the selection stretches while it travels. |
 | `summary` | `((page: number, total: number) => string)` | Text under the pagination, e.g. "Page 2 of 24". |
 | `total` | `number` | Number of pages. |
-| `variant` | `PaginationVariant` |  |
-| `viscosity` | `number` | Liquid: how thick the travel feels. |
+| `variant` | `PaginationVariant` | `complete`: every page as a button, with a selection that travels between them. `compact`: a counter whose digits roll. |
+| `viscosity` | `number` | `complete` with liquid motion: how thick the travel feels. |
 
 ## Progress
 

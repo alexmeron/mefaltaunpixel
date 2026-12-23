@@ -2,7 +2,7 @@ import { useLanguage } from '../../context/LanguageContext'
 import { MagmaPagination, scope } from '../ui'
 import { paginationText } from '../pagination/copy'
 
-/** Gallery card 21: the Liquid variant with the global defaults (24 pages, starting on 2). */
+/** Gallery card 21: the complete variant in liquid motion, with the global defaults (24 pages, starting on 2). */
 export function PaginationDemo() {
   const t = paginationText(useLanguage().language)
   return (
