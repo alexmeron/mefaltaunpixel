@@ -61,11 +61,11 @@ describe.each(['magma', 'standard'] as const)('axe, %s mode', (mode) => {
     const user = userEvent.setup()
     render(
       <MotionProvider mode={mode}>
-        <MagmaCommandPalette commands={[{ id: 'a', label: 'Open', icon: 'search', group: 'Actions' }]} labels={{ placeholder: 'Search', empty: 'None', navigate: 'Navigate', select: 'Select', close: 'Close', open: 'Open' } as never} />
+        <MagmaCommandPalette defaultOpen={false} commands={[{ id: 'a', label: 'Open', icon: 'search', group: 'Actions' }]} labels={{ placeholder: 'Search', empty: 'None', navigate: 'Navigate', select: 'Select', close: 'Close', open: 'Open' } as never} />
       </MotionProvider>,
     )
-    await user.keyboard('{Control>}k{/Control}')
-    await user.keyboard('{Meta>}k{/Meta}')
+    await user.click(screen.getByRole('button', { name: /Open/ }))
+    await screen.findByRole('combobox')
     expect(await violations(document.body)).toEqual([])
   })
 
