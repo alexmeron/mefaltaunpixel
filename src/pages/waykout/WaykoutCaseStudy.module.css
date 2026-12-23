@@ -9,7 +9,7 @@
 .page ul, .page ol { padding: 0; list-style: none; }
 
 .wide {
-  width: min(1200px, 100% - 48px);
+  width: var(--page-width);
   margin-inline: auto;
 }
 
@@ -24,8 +24,8 @@
   color: var(--text-muted);
 }
 .sectionHead h2, .subhead {
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-family);
+  font-weight: 500;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
@@ -55,9 +55,9 @@
 .heroMetrics li:first-child { padding-left: 0; }
 .heroMetrics li + li { border-left: 1px solid var(--line); }
 .heroMetrics strong {
-  font-family: var(--font-serif);
+  font-family: var(--font-family);
   font-size: 46px;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1;
   display: block;
   letter-spacing: -0.02em;
@@ -108,7 +108,7 @@
 .subhead { font-size: clamp(26px, 3vw, 34px); line-height: 1.15; }
 .sectionHead h2 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.15; }
 .sectionHead > p:not(.kicker) {
-  font-size: 18px;
+  font-size: var(--text-body);
   line-height: 1.6;
   color: var(--text-muted);
 }
@@ -122,9 +122,9 @@
   padding: 28px 0;
   border-bottom: 1px solid var(--line);
 }
-.overviewRow h3 { font-family: var(--font-serif); font-size: 26px; font-weight: 400; line-height: 1.2; }
+.overviewRow h3 { font-family: var(--font-family); font-size: 26px; font-weight: 500; line-height: 1.2; }
 .overviewRow strong { font-weight: 600; color: var(--text); }
-.overviewRow p { font-size: 18px; line-height: 1.6; color: var(--text-muted); }
+.overviewRow p { font-size: var(--text-body); line-height: 1.6; color: var(--text-muted); }
 
 /* Validation */
 .funnel {
@@ -134,9 +134,9 @@
 }
 .funnel li { display: flex; flex-direction: column; gap: 10px; padding: 56px 24px 0 0; }
 .funnel strong {
-  font-family: var(--font-serif);
+  font-family: var(--font-family);
   font-size: clamp(52px, 8vw, 104px);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 0.95;
   letter-spacing: -0.035em;
   font-variant-numeric: lining-nums;
@@ -152,27 +152,27 @@
 }
 .audienceMetric { display: flex; flex-direction: column; gap: 6px; }
 .audienceMetric strong {
-  font-family: var(--font-serif);
+  font-family: var(--font-family);
   font-size: 38px;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1;
   font-variant-numeric: lining-nums;
   white-space: nowrap;
 }
 .audienceMetric span { font-size: 13px; color: var(--text-muted); }
-.audienceNote { justify-self: end; max-width: 44ch; font-size: 16px; line-height: 1.55; color: var(--text-muted); }
+.audienceNote { justify-self: end; max-width: 44ch; font-size: var(--text-body); line-height: 1.55; color: var(--text-muted); }
 
 /* Catalog */
 .catalog { display: flex; flex-direction: column; gap: 32px; margin-top: 40px; }
 .catalogHead { display: flex; flex-direction: column; gap: 12px; max-width: 680px; }
 .catalogHead h3 {
-  font-family: var(--font-serif);
+  font-family: var(--font-family);
   font-size: clamp(26px, 3vw, 34px);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
-.catalogHead p { font-size: 18px; line-height: 1.6; color: var(--text-muted); }
+.catalogHead p { font-size: var(--text-body); line-height: 1.6; color: var(--text-muted); }
 .catalogVideo { overflow: hidden; border-radius: var(--radius); }
 .catalogVideo > div { aspect-ratio: 16 / 10; }
 /* Booking: two stacked decisions */
@@ -189,7 +189,7 @@
   border-bottom: 1px solid var(--line);
 }
 .resultsFigure {
-  font-family: var(--font-serif);
+  font-family: var(--font-family);
   font-size: clamp(120px, 20vw, 260px);
   line-height: 0.85;
   letter-spacing: -0.04em;
@@ -206,7 +206,7 @@
   position: relative;
   padding-top: 18px;
   border-top: 1px solid var(--line);
-  font-family: var(--font-serif);
+  font-family: var(--font-family);
   font-size: 22px;
   line-height: 1.25;
 }
@@ -230,7 +230,7 @@
   padding-top: 32px;
   border-top: 1px solid var(--line);
 }
-.closing p { font-family: var(--font-serif); font-size: clamp(24px, 2.6vw, 32px); line-height: 1.25; }
+.closing p { font-family: var(--font-family); font-size: clamp(24px, 2.6vw, 32px); line-height: 1.25; }
 .cta {
   display: inline-flex;
   align-items: center;
@@ -263,7 +263,6 @@
 
 /* Mobile */
 @media (max-width: 640px) {
-  .wide { width: calc(100% - 32px); }
   .section, .last { padding-top: 80px; gap: 36px; }
   .bookingFlow { gap: 64px; }
   .bookingBlock { gap: 24px; }
@@ -288,14 +287,4 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-
-.page .hero {
-  box-sizing: border-box;
-  width: min(1200px, 100% - 48px);
-  max-width: none;
-  padding-inline: 0;
-}
-@media (max-width: 640px) {
-  .page .hero { width: calc(100% - 32px); }
 }

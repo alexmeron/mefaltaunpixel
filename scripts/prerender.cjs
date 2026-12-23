@@ -14,7 +14,6 @@ const MAGMA_COMPONENTS = ['button', 'input', 'tabs', 'tooltip', 'toast', 'table'
 const ROUTES = [
   { path: '' },
   { path: 'about', module: 'src/pages/About.tsx' },
-  { path: 'resources', module: 'src/pages/Resources.tsx' },
   { path: 'projects', module: 'src/pages/Projects.tsx' },
   { path: 'projects/magma', module: 'src/magma/MagmaPage.tsx' },
   { path: 'projects/magma/slider', module: 'src/magma/slider/SliderDetailPage.tsx' },
@@ -47,6 +46,8 @@ const ROUTES = [
 // Known legacy URLs -> their current page
 const LEGACY = {
   soul: '',
+  work: 'projects',
+  resources: 'projects',
   articles: '',
   'articles/design-systems-scale': '',
   'articles/figma-variables-workflow': '',
@@ -183,7 +184,6 @@ function generateSitemap(urlFor) {
     { path: 'projects/magma/activity', priority: '0.6', changefreq: 'monthly' },
     ...MAGMA_COMPONENTS.map(id => ({ path: `projects/magma/${id}`, priority: '0.6', changefreq: 'monthly' })),
     { path: 'about', priority: '0.8', changefreq: 'weekly' },
-    { path: 'resources', priority: '0.8', changefreq: 'weekly' },
     { path: 'project/planibu', priority: '0.8', changefreq: 'monthly' },
     { path: 'project/animal-rescue', priority: '0.8', changefreq: 'monthly' },
     { path: 'project/gaztelugatxe-tracker', priority: '0.8', changefreq: 'monthly' },

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 
-const EXAMPLES_EN = [
+export const EXAMPLES_EN = [
   "Ask anything about Álex",
   "What is Álex's current role?",
   "Where is Álex based?",
@@ -9,18 +9,18 @@ const EXAMPLES_EN = [
   "Who is Bronx?",
   "Where can I find him on social media?",
   "How can I reach out to Álex?",
-  "What is the best way to get in touch with him?",
+  "What is Planibú?",
   "What is his design process?",
   "Tell me about his work at Cella",
   "Tell me about his work at DisplayNote",
-  "Where did Álex study?",
+  "What is his education?",
   "What languages does he speak?",
   "How does he work with developers?",
   "Is Álex available for new projects?",
   "Can I see his resume?"
 ];
 
-const EXAMPLES_ES = [
+export const EXAMPLES_ES = [
   "Pregunta cualquier cosa sobre Álex",
   "¿Cuál es el rol actual de Álex?",
   "¿Dónde está ubicado Álex?",
@@ -28,7 +28,7 @@ const EXAMPLES_ES = [
   "¿Quién es Bronx?",
   "¿Dónde puedo encontrarle en redes sociales?",
   "¿Cómo puedo contactar con Álex?",
-  "¿Cuál es la mejor forma de llegar a él?",
+  "¿Qué es Planibú?",
   "¿Cuál es su proceso de diseño?",
   "Cuéntame sobre su trabajo en Cella",
   "Cuéntame sobre su trabajo en DisplayNote",

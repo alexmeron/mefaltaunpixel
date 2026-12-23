@@ -87,7 +87,6 @@ export const MagmaPage = () => {
           <nav className={styles.footerLinks} aria-label="Footer">
             <Link to={localize('/')}>Portfolio</Link>
             <Link to={localize('/projects')}>{x('Projects', 'Proyectos')}</Link>
-            <Link to={localize('/resources')}>{x('Resources', 'Recursos')}</Link>
           </nav>
         </div>
       </footer>

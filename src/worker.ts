@@ -1,13 +1,15 @@
 /// <reference types="@cloudflare/workers-types" />
 import { handleCellaApi, type CellaEnv } from './cella-access';
 import { handleSoulApi, type SoulEnv } from './soul-ai';
+import { deleteOldQuestions } from './soul-questions';
+import { REPORT_CRON, sendWeeklyReport } from './soul-report';
 
 export default {
-  async fetch(request: Request, env: CellaEnv & SoulEnv & { ASSETS: Fetcher }): Promise<Response> {
+  async fetch(request: Request, env: CellaEnv & SoulEnv & { ASSETS: Fetcher }, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
     // Soul 2.0: asistente con IA (Workers AI)
-    if (url.pathname.startsWith('/api/soul/')) return handleSoulApi(request, env, url);
+    if (url.pathname.startsWith('/api/soul/')) return handleSoulApi(request, env, url, ctx);
 
     // Acceso al caso privado de Cella Medical
     if (url.pathname.startsWith('/api/cella/')) return handleCellaApi(request, env, url);
@@ -63,5 +65,12 @@ export default {
     }
 
     return response;
-  }
+  },
+
+  // Los lunes, el resumen por email; cada noche, borra las preguntas a Soul que cumplen 7 días
+  async scheduled(event: ScheduledController, env: CellaEnv & SoulEnv): Promise<void> {
+    if (!env.SOUL_DB) return;
+    if (event.cron === REPORT_CRON) await sendWeeklyReport(env.SOUL_DB, env);
+    else await deleteOldQuestions(env.SOUL_DB);
+  },
 };

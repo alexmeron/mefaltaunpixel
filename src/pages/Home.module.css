@@ -1,43 +1,66 @@
-.hero-statement-section {
-  width: 100%;
-  padding: 120px 40px;
-  margin-top: 40px;
-  margin-bottom: 40px;
+.contact {
+  position: relative; /* the tooltip is placed within this box */
   display: flex;
-  justify-content: center;
   align-items: center;
-  box-sizing: border-box;
+  justify-content: space-between;
+  gap: 32px;
 }
 
-.hero-statement-container {
-  max-width: 1400px;
-  width: 100%;
-  margin: 0 auto;
+.contact p {
+  font-size: clamp(20px, 2.4vw, 26px);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.social {
   display: flex;
-  justify-content: center;
+  flex-shrink: 0;
+  margin-right: -11px; /* the icons, not their touch area, meet the edge */
+  list-style: none;
+}
+
+.social a {
+  display: flex;
   align-items: center;
-  text-align: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
 }
 
-@media (max-width: 1470px) {
-  .hero-statement-container {
-    width: 80%;
-    max-width: 80%;
+.social a:focus-visible {
+  outline: 2px solid var(--text);
+  border-radius: 6px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .social a:hover {
+    color: var(--text);
   }
 }
 
-@media (max-width: 1280px) {
-  .hero-statement-section {
-    padding: 80px 32px;
+/* Below this the heading sits above, and the text carries a 24px top margin: the same here keeps them centred */
+@media (max-width: 899px) {
+  .social {
+    margin-top: 24px;
   }
 }
 
-@media (max-width: 768px) {
-  .hero-statement-container {
-    width: 100%;
-    max-width: 100%;
+@media (max-width: 640px) {
+  .contact {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
   }
-  .hero-statement-section {
-    padding: 60px 20px;
+
+  .social {
+    margin: 12px 0 0 -11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social a {
+    transition: none;
   }
 }

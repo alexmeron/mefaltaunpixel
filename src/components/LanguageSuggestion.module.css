@@ -11,11 +11,6 @@
   pointer-events: none;
 }
 
-/* Sit above the floating Soul bar while it is on screen */
-:global(body:has([data-floating-soul-bar])) .dock {
-  bottom: 134px;
-}
-
 .banner {
   display: flex;
   align-items: center;
@@ -79,9 +74,12 @@
   .dock {
     bottom: 22px;
   }
+}
 
-  :global(body:has([data-floating-soul-bar])) .dock {
-    bottom: 112px;
+/* Above Soul's button, which it would cover */
+@media (max-width: 767px) {
+  .dock {
+    bottom: 88px;
   }
 }
 

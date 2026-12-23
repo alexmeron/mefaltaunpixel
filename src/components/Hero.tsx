@@ -1,84 +1,34 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
-import { useSoulOverlay } from '../context/SoulOverlayContext';
-import { useSoulPlaceholder } from '../hooks/useSoulPlaceholder';
 import { useLanguage } from '../context/LanguageContext';
+import { useSoulOverlay } from '../context/SoulOverlayContext';
+import { SoulSwarm } from './SoulSwarm';
 import styles from './Hero.module.css';
-import homeHeroStyles from '../styles/homeHero.module.css';
-import soulPromptStyles from '../styles/soulPrompt.module.css';
 
+/** Who Álex is, and a way in to ask Soul about him. */
 export const Hero = () => {
-  const { t, language, localize } = useLanguage();
+  const { language } = useLanguage();
   const { openOverlay } = useSoulOverlay();
-  const [query, setQuery] = useState('');
-  const placeholder = useSoulPlaceholder(query);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!query.trim()) return;
-    openOverlay(query.trim());
-    setQuery('');
-  };
-
-  const renderHeroTitle = () => {
-    const title = t('hero_title');
-    const hIndex = title.indexOf('H');
-    if (hIndex === -1) return title;
-    const before = title.slice(0, hIndex);
-    const after = title.slice(hIndex + 1);
-    return (
-      <>
-        {before}
-        <span className={styles['hero-h-wrapper']}>
-          H
-          <img
-            src="/soul-mascot-purple.webp"
-            alt={'Soul Companion'}
-            className={styles['hero-mascot-sitting']}
-            width="44"
-            height="44"
-            loading="eager"
-            decoding="async"
-          />
-        </span>
-        {after}
-      </>
-    );
-  };
+  const es = language === 'es';
 
   return (
-    <section className={homeHeroStyles['hero-section']}>
-      <div className={`${soulPromptStyles['hero-card']} ${styles['hero-card-plain']}`}>
-        <span className={styles['hero-title']}>{renderHeroTitle()}</span>
-        <h1 className={styles['hero-subtitle']}>{t('hero_subtitle')}</h1>
-        <form data-hero-soul-prompt className={`${soulPromptStyles['hero-prompt-container']} ${styles['hero-soul-prompt']}`} onSubmit={handleSubmit}>
-          <input
-            type="text"
-            className={soulPromptStyles['hero-prompt-input']}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={placeholder}
-            aria-label={language === 'es' ? 'Pregunta a Soul sobre Álex' : 'Ask Soul about Álex'}
-          />
-          <div className={soulPromptStyles['hero-prompt-actions']}>
-            <button
-              type="submit"
-              className={soulPromptStyles['prompt-submit-btn']}
-              disabled={!query.trim()}
-              title="Send"
-              aria-label="Submit prompt"
-            >
-              <ArrowRight size={18} />
-            </button>
-          </div>
-        </form>
-        <Link to={localize('/projects/magma')} className={styles['hero-magma-pill']}>
-          <span className={styles['hero-magma-pill-badge']}>{language === 'es' ? 'Nuevo' : 'New'}</span>
-          Magma Motion Design System
-          <ArrowRight size={14} />
-        </Link>
-      </div>
-    </section>
+    <>
+      <p className={styles.lead}>
+        {es
+          ? 'Diseño productos digitales complejos y los sistemas de diseño que los hacen crecer. Trabajo codo con codo con producto e ingeniería, desde la investigación hasta el código, con IA en todo el proceso.'
+          : 'I design complex digital products and the design systems that help them grow. I work side by side with product and engineering, from research to code, with AI throughout the process.'}
+      </p>
+      <p className={`${styles.lead} ${styles.facts}`}>
+        {es
+          ? 'Más de 15 años de experiencia. Vivo en Murcia y trabajo en remoto con equipos de todo el mundo.'
+          : '15+ years of experience. Based in Murcia, Spain, working remotely with teams everywhere.'}
+      </p>
+      <button type="button" className={`${styles.lead} ${styles.soul}`} onClick={() => openOverlay()} aria-haspopup="dialog">
+        <SoulSwarm size={56} vivid />
+        <span>
+          {es ? '¿Tienes prisa? ' : 'In a hurry? '}
+          <span className={styles.link}>{es ? 'Pregúntale a Soul' : 'Ask Soul'}</span>
+          {es ? ', el asistente de esta web.' : ', this site’s assistant.'}
+        </span>
+      </button>
+    </>
   );
 };

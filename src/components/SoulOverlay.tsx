@@ -1,18 +1,17 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowRight, X } from 'lucide-react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, RotateCcw } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { askSoul } from '../soulClient';
+import { useSoulOverlay, type SoulMessage } from '../context/SoulOverlayContext';
 import { useSoulPlaceholder } from '../hooks/useSoulPlaceholder';
+import { wantsContact } from '../data/soul-knowledge';
+import { clockTime } from '../utils/soulTimeout';
+import { MagmaDrawer } from '../magma/ui/components/Drawer/MagmaDrawer';
+import { MagmaRootContext } from '../magma/ui/foundations/rootContext';
+import { EmailLink } from './EmailLink';
+import { SoulSwarm } from './SoulSwarm';
 import styles from './SoulOverlay.module.css';
 import soulPromptStyles from '../styles/soulPrompt.module.css';
-
-/* ─── Types ─── */
-interface Message {
-  id: string;
-  role: 'user' | 'assistant';
-  content: string;
-}
 
 /* ─── Helpers ─── */
 const renderTextWithLinks = (text: string) => {
@@ -21,17 +20,15 @@ const renderTextWithLinks = (text: string) => {
   return mdParts.map((mdPart, i) => {
     const mdMatch = mdPart.match(/\[(.*?)\]\((.*?)\)/);
     if (mdMatch) {
-      const isInternal = !mdMatch[2].startsWith('mailto:') && (mdMatch[2].startsWith('/') || mdMatch[2].includes('mefaltaunpixel.es'));
+      const [, label, href] = mdMatch;
+      // Pages of this site open without reloading; anything that is not a web page or an email stays as text
+      if (/^\/(?!\/)/.test(href) && !href.endsWith('.pdf')) {
+        return <Link key={`md-${i}`} to={href} className={styles['cv-link']}>{label}</Link>;
+      }
+      if (!/^(https:\/\/|mailto:|\/(?!\/))/.test(href)) return label;
       return (
-        <a
-          key={`md-${i}`}
-          href={mdMatch[2]}
-          target={isInternal ? '_self' : '_blank'}
-          rel={isInternal ? undefined : 'noopener noreferrer'}
-          className={styles['cv-link']}
-          style={{ textDecoration: 'underline' }}
-        >
-          {mdMatch[1]}
+        <a key={`md-${i}`} href={href} target="_blank" rel="noopener noreferrer" className={styles['cv-link']}>
+          {label}
         </a>
       );
     }
@@ -67,64 +64,19 @@ const renderTextWithLinks = (text: string) => {
   });
 };
 
-/** Streams Soul's answer into the message list: the bubble appears with the first text and grows from there. */
-const respond = async (
-  history: { role: 'user' | 'assistant'; content: string }[],
-  language: string,
-  signal: AbortSignal,
-  setMessages: React.Dispatch<React.SetStateAction<Message[]>>,
-  setIsTyping: (typing: boolean) => void,
-  onDone: () => void,
-) => {
-  const id = nextMessageId('assistant');
-  let started = false;
-  const text = await askSoul(history, language, (content) => {
-    if (signal.aborted) return;
-    if (!started) {
-      started = true;
-      setIsTyping(false);
-      setMessages((prev) => [...prev, { id, role: 'assistant', content }]);
-    } else {
-      setMessages((prev) => prev.map((m) => (m.id === id ? { ...m, content } : m)));
-    }
-  }, signal);
-  if (text === null) return;
-  setIsTyping(false);
-  onDone();
-  if (text.includes('[/cv-alex-salmeron.pdf]')) window.open('/cv-alex-salmeron.pdf', '_blank');
-};
+const LIST_ITEM = /^\s*[*-]\s+/;
 
 /* ─── Soul Right Drawer Component ─── */
-let messageSeq = 0;
-const nextMessageId = (role: string) => `${role}-${Date.now()}-${++messageSeq}`;
-
-export const SoulOverlay = ({
-  initialQuery,
-  onClose,
-}: {
-  initialQuery: string;
-  onClose: () => void;
-}) => {
+export const SoulOverlay = ({ onClose }: { onClose: () => void }) => {
   const { t, language } = useLanguage();
-  const trimmedInitial = initialQuery?.trim() || '';
-
-  const [messages, setMessages] = useState<Message[]>(() => {
-    if (trimmedInitial) {
-      return [
-        {
-          id: nextMessageId('user'),
-          role: 'user',
-          content: trimmedInitial,
-        },
-      ];
-    }
-    return [];
-  });
+  const { messages, status, away, ask, resetConversation } = useSoulOverlay();
+  const es = language === 'es';
+  const isBusy = status !== 'idle';
   const [input, setInput] = useState('');
-  const [isTyping, setIsTyping] = useState<boolean>(() => Boolean(trimmedInitial));
+  const [isSlow, setIsSlow] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
-  const abortRef = useRef<AbortController | null>(null);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const bodyRef = useRef<HTMLElement | null>(null);
+  const [root, setRoot] = useState<HTMLElement | null>(null);
   const drawerPlaceholder = useSoulPlaceholder(input);
 
   const greetingText = React.useMemo(() => {
@@ -146,8 +98,8 @@ export const SoulOverlay = ({
 
   const introText =
     language === 'es'
-      ? "¡Hola! Estoy aquí para responder cualquier pregunta sobre Alex, su experiencia y su forma de trabajar. Puedes elegir uno de los prompts sugeridos o preguntarme directamente lo que quieras saber."
-      : "Hi! I'm here to answer any questions about Alex, his experience, and the way he works. You can choose one of the suggested prompts or simply ask me anything you'd like to know.";
+      ? "Soy el asistente de la web de Álex. Pregúntame lo que quieras sobre su experiencia, sus proyectos o su forma de trabajar, o empieza por una de estas."
+      : "I'm the assistant on Álex's website. Ask me anything about his experience, his projects or the way he works, or start with one of these.";
 
   const SOUL_SUGGESTIONS = [
     { label: `👤 ${t('soul_suggestion_about')}`, key: "about" },
@@ -158,76 +110,47 @@ export const SoulOverlay = ({
     { label: `🔗 ${t('soul_suggestion_social')}`, key: "social" },
   ];
 
-  useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages, isTyping]);
-
-  // Lock body scroll and listen for Escape key
-  useEffect(() => {
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose();
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = originalOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [onClose]);
-
-  // Cancel any answer still streaming when the drawer closes
-  useEffect(() => () => abortRef.current?.abort(), []);
-
-  // Answer the question the drawer was opened with
-  useEffect(() => {
-    if (!trimmedInitial) return;
-    const controller = new AbortController();
-    abortRef.current = controller;
-    void respond(
-      [{ role: 'user', content: trimmedInitial }],
-      language,
-      controller.signal,
-      setMessages,
-      setIsTyping,
-      () => setTimeout(() => inputRef.current?.focus(), 100),
-    );
-    return () => controller.abort();
-  }, [trimmedInitial, language]);
-
-  useEffect(() => {
-    const timer = setTimeout(() => inputRef.current?.focus(), 250);
-    return () => clearTimeout(timer);
+  // The conversation sits right inside the drawer's scroll area. On opening, it starts at the end
+  const attachChat = useCallback((chat: HTMLDivElement | null) => {
+    const body = chat?.parentElement ?? null;
+    bodyRef.current = body;
+    body?.scrollTo({ top: body.scrollHeight, behavior: 'auto' });
   }, []);
 
-  const handleSend = (text: string) => {
-    const messageText = text || input;
-    if (!messageText.trim()) return;
+  useEffect(() => {
+    const body = bodyRef.current;
+    // Scrolls the body only: scrollIntoView would also move the panel and the page behind it
+    body?.scrollTo({ top: body.scrollHeight, behavior: 'smooth' });
+  }, [messages, status]);
 
-    const userMessage: Message = {
-      id: nextMessageId('user'),
-      role: 'user',
-      content: messageText.trim(),
+  // Reassure the visitor when the answer takes longer than usual
+  useEffect(() => {
+    if (status !== 'thinking') return;
+    const timer = setTimeout(() => setIsSlow(true), 5000);
+    return () => {
+      clearTimeout(timer);
+      setIsSlow(false);
     };
-    setMessages((prev) => [...prev, userMessage]);
-    setInput('');
-    setIsTyping(true);
+  }, [status]);
 
-    abortRef.current?.abort();
-    const controller = new AbortController();
-    abortRef.current = controller;
-    const history = [...messages, userMessage].map(({ role, content }) => ({ role, content }));
-    void respond(history, language, controller.signal, setMessages, setIsTyping, () =>
-      setTimeout(() => inputRef.current?.focus(), 100),
-    );
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!input.trim() || isBusy) return;
+    ask(input);
+    setInput('');
   };
 
-  const renderMessage = (m: Message) => {
+  const handleReset = () => {
+    resetConversation();
+    inputRef.current?.focus({ preventScroll: true });
+  };
+
+  const notes = {
+    basic: es ? 'Ahora mismo respondo en modo básico: puede que no entienda bien algunas preguntas.' : "I'm in basic mode right now, so I may not understand every question.",
+    cut: es ? 'La respuesta se ha cortado. Puedes volver a preguntarme.' : 'The answer got cut off. You can ask me again.',
+  };
+
+  const renderMessage = (m: SoulMessage) => {
     const content = m.content;
 
     if (content.includes('[img:')) {
@@ -302,181 +225,167 @@ export const SoulOverlay = ({
       );
     }
 
-    if (content.includes('[/cv-alex-salmeron.pdf]')) {
-      const parts = content.split('[/cv-alex-salmeron.pdf]');
-      return (
-        <p>
-          {parts[0].trim() && renderTextWithLinks(parts[0].trim())}
-          <a
-            href="/cv-alex-salmeron.pdf"
-            target="_blank"
-            rel="noreferrer"
-            className={styles['cv-link']}
-            style={{ margin: '0 4px', textDecoration: 'underline' }}
-          >
-            cv-alex-salmeron.pdf
-          </a>
-          {parts[1]?.trim() && renderTextWithLinks(parts[1].trim())}
-        </p>
-      );
-    }
-
-    const paragraphs = content.split('\n\n');
     return (
-      <div className="message-text-paragraphs">
-        {paragraphs.map((p, idx) => (
-          <p key={idx} style={idx > 0 ? { marginTop: '10px' } : undefined}>
-            {p.split('\n').map((line, lineIdx) => (
-              <React.Fragment key={lineIdx}>
-                {lineIdx > 0 && <br />}
-                {renderTextWithLinks(line)}
-              </React.Fragment>
-            ))}
-          </p>
-        ))}
+      <div className={styles['message-text']}>
+        {content.trim().split(/\n\s*\n/).map((block, idx) => {
+          const lines = block.split('\n').filter((line) => line.trim());
+          const firstItem = lines.findIndex((line) => LIST_ITEM.test(line));
+          const text = firstItem === -1 ? lines : lines.slice(0, firstItem);
+          const items = firstItem === -1 ? [] : lines.slice(firstItem);
+          return (
+            <React.Fragment key={idx}>
+              {text.length > 0 && (
+                <p>
+                  {text.map((line, lineIdx) => (
+                    <React.Fragment key={lineIdx}>
+                      {lineIdx > 0 && <br />}
+                      {renderTextWithLinks(line)}
+                    </React.Fragment>
+                  ))}
+                </p>
+              )}
+              {items.length > 0 && (
+                <ul className={styles['message-list']}>
+                  {items.map((line, itemIdx) => <li key={itemIdx}>{renderTextWithLinks(line.replace(LIST_ITEM, ''))}</li>)}
+                </ul>
+              )}
+            </React.Fragment>
+          );
+        })}
       </div>
     );
   };
 
   return (
-    <>
-      {/* Backdrop */}
-      <motion.div
-        className={styles['soul-drawer-backdrop']}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.2 }}
-        onClick={onClose}
-        aria-hidden="true"
-      />
-
-      {/* Right Drawer Panel */}
-      <motion.aside
-        className={styles['soul-drawer-panel']}
-        role="dialog"
-        aria-label="Soul AI Assistant"
-        initial={{ x: '100%' }}
-        animate={{ x: 0 }}
-        exit={{ x: '100%' }}
-        transition={{ type: 'spring', damping: 28, stiffness: 280 }}
-      >
-        {/* Drawer Header Actions */}
-        <div className={styles['soul-drawer-header']}>
-          <div className={styles['soul-drawer-actions']}>
-            <button
-              onClick={onClose}
-              className={styles['soul-drawer-action-btn']}
-              aria-label="Close drawer"
-              title={language === 'es' ? 'Cerrar' : 'Close'}
-            >
-              <X size={18} />
-            </button>
-          </div>
-        </div>
-
-        {/* Drawer Scrollable Content */}
-        <div className={styles['soul-drawer-body']}>
-          <div className={styles['soul-greeting']}>
-            <div className={styles['soul-avatar-wrapper']}>
-              <img
-                src="/soul-mascot.png"
-                alt={language === 'es' ? 'Mascota de Soul' : 'Soul mascot'}
-                className={styles['soul-avatar-img']}
-              />
-            </div>
-            <h2 className={styles['greeting-text']}>
-              <span dangerouslySetInnerHTML={{ __html: greetingText }} />
-            </h2>
-            <p className={styles['soul-intro-text']}>{introText}</p>
-            <div className={styles['suggestion-pills']}>
-              {SOUL_SUGGESTIONS.map((s) => (
-                <button
-                  key={s.key}
-                  type="button"
-                  className={styles['suggestion-pill']}
-                  onClick={() => handleSend(s.label)}
+    // The drawer mounts in here, which places it over the header
+    <div ref={setRoot} className={styles['soul-drawer-root']}>
+      {root && (
+        <MagmaRootContext.Provider value={root}>
+          <MagmaDrawer
+            open
+            onOpenChange={(open) => { if (!open) onClose(); }}
+            trigger={<button type="button" hidden />}
+            title="Soul"
+            closeLabel={es ? 'Cerrar' : 'Close'}
+            initialFocus={inputRef}
+            className={styles['soul-drawer-panel']}
+            footer={
+              <div className={soulPromptStyles['soul-drawer-footer']}>
+                <form
+                  className={`${soulPromptStyles['hero-prompt-container']} soul-drawer-prompt-container`}
+                  onSubmit={handleSubmit}
                 >
-                  {s.label}
-                </button>
-              ))}
+                  <SoulSwarm size={24} />
+                  <input
+                    ref={inputRef}
+                    type="text"
+                    value={input}
+                    maxLength={600}
+                  disabled={away > 0}
+                    aria-label={es ? 'Pregunta a Soul' : 'Ask Soul'}
+                    onChange={(e) => setInput(e.target.value)}
+                    placeholder={
+                      (away > 0 && (es ? `Soul vuelve a las ${clockTime(away, es)}` : `Soul is back at ${clockTime(away, es)}`)) ||
+                      drawerPlaceholder ||
+                      (language === 'es'
+                        ? 'Pregunta cualquier cosa sobre Álex'
+                        : 'Ask anything about Álex')
+                    }
+                    className={soulPromptStyles['hero-prompt-input']}
+                  />
+                  <div className={soulPromptStyles['hero-prompt-actions']}>
+                    <button
+                      type="submit"
+                      className={soulPromptStyles['prompt-submit-btn']}
+                      disabled={!input.trim() || isBusy}
+                      title={es ? 'Enviar' : 'Send'}
+                      aria-label={es ? 'Enviar' : 'Send'}
+                    >
+                      <ArrowRight size={18} />
+                    </button>
+                  </div>
+                </form>
+                <p className={styles['soul-disclaimer']}>{es ? 'Soul usa IA y puede equivocarse. Las preguntas se guardan 7 días, sin registrar quién las hace: no escribas datos personales.' : 'Soul uses AI and can make mistakes. Questions are kept for 7 days, without recording who asks: please leave out personal details.'}</p>
+              </div>
+            }
+          >
+            {messages.length > 0 && (
+              <button
+                type="button"
+                onClick={handleReset}
+                className={styles['soul-drawer-reset']}
+                aria-label={es ? 'Empezar otra conversación' : 'Start a new conversation'}
+                title={es ? 'Empezar otra conversación' : 'Start a new conversation'}
+              >
+                <RotateCcw size={14} aria-hidden="true" />
+              </button>
+            )}
+            <div className={styles['soul-greeting']}>
+              <SoulSwarm size={180} vivid />
+              <h2 className={styles['greeting-text']}>
+                <span dangerouslySetInnerHTML={{ __html: greetingText }} />
+              </h2>
+              <p className={styles['soul-intro-text']}>{introText}</p>
+              <div className={styles['suggestion-pills']}>
+                {SOUL_SUGGESTIONS.map((s) => (
+                  <button
+                    key={s.key}
+                    type="button"
+                    className={styles['suggestion-pill']}
+                    disabled={isBusy || away > 0}
+                    onClick={() => ask(s.label, true)}
+                  >
+                    {s.label}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
 
-          {messages.length > 0 && (
-            <div className={styles['chat-history']}>
-              {messages.map((m) => (
-                <div
-                  key={m.id}
-                  className={`${styles['chat-row']} ${styles[`chat-row--${m.role}`]}`}
-                >
-                  {m.role === 'assistant' && (
+            {messages.length > 0 && (
+              <div ref={attachChat} className={styles['chat-history']} role="log" aria-busy={isBusy}>
+                {messages.map((m, i) => (
+                  <div
+                    key={m.id}
+                    className={`${styles['chat-row']} ${styles[`chat-row--${m.role}`]}`}
+                  >
+                    {m.role === 'assistant' && (
+                      <div className={styles['role-indicator']}>
+                        <div className={styles['dot']} />
+                        <span className={styles['role-name']}>Soul</span>
+                      </div>
+                    )}
+                    <div className={`message-bubble ${styles[`message-bubble--${m.role}`]}`}>
+                      {renderMessage(m)}
+                    </div>
+                    {(m.source === 'basic' || m.source === 'cut') && <p className={styles['message-note']}>{notes[m.source]}</p>}
+                    {m.role === 'assistant' && !(isBusy && i === messages.length - 1) && wantsContact(messages[i - 1]?.content ?? '') && (
+                      <div className={styles['contact-actions']}>
+                        <EmailLink className={styles['contact-action']}>{es ? 'Escribirle un email' : 'Email him'}</EmailLink>
+                        <a className={styles['contact-action']} href="https://www.linkedin.com/in/alexsalmeron/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a className={styles['contact-action']} href="/cv-alex-salmeron.pdf" target="_blank" rel="noopener noreferrer">{es ? 'Ver su CV' : 'See his resume'}</a>
+                      </div>
+                    )}
+                  </div>
+                ))}
+
+                {status === 'thinking' && (
+                  <div className={`${styles['chat-row']} ${styles['chat-row--assistant']} typing`}>
                     <div className={styles['role-indicator']}>
                       <div className={styles['dot']} />
                       <span className={styles['role-name']}>Soul</span>
                     </div>
-                  )}
-                  <div className={`message-bubble ${styles[`message-bubble--${m.role}`]}`}>
-                    {renderMessage(m)}
+                    <p className={styles['thinking']}>
+                      {isSlow
+                        ? es ? 'Dame un segundo, lo estoy mirando…' : 'Give me a second, looking into it…'
+                        : es ? 'Pensando…' : 'Thinking…'}
+                    </p>
                   </div>
-                </div>
-              ))}
-
-              {isTyping && (
-                <div className={`${styles['chat-row']} ${styles['chat-row--assistant']} typing`}>
-                  <div className={styles['role-indicator']}>
-                    <div className={styles['dot']} />
-                    <span className={styles['role-name']}>Soul</span>
-                  </div>
-                  <div className={styles['typing-bubbles']}>
-                    <span className={styles['bubble']} />
-                    <span className={styles['bubble']} />
-                    <span className={styles['bubble']} />
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
-          <div ref={messagesEndRef} />
-        </div>
-
-        {/* Drawer Footer Input */}
-        <div className={soulPromptStyles['soul-drawer-footer']}>
-          <form
-            className={`${soulPromptStyles['hero-prompt-container']} soul-drawer-prompt-container`}
-            onSubmit={(e) => {
-              e.preventDefault();
-              handleSend(input);
-            }}
-          >
-            <input
-              ref={inputRef}
-              type="text"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder={
-                drawerPlaceholder ||
-                (language === 'es'
-                  ? 'Pregunta cualquier cosa sobre Álex'
-                  : 'Ask anything about Álex')
-              }
-              className={soulPromptStyles['hero-prompt-input']}
-            />
-            <div className={soulPromptStyles['hero-prompt-actions']}>
-              <button
-                type="submit"
-                className={soulPromptStyles['prompt-submit-btn']}
-                disabled={!input.trim() || isTyping}
-                title="Send"
-                aria-label="Submit prompt"
-              >
-                <ArrowRight size={18} />
-              </button>
-            </div>
-          </form>
-        </div>
-      </motion.aside>
-    </>
+                )}
+              </div>
+            )}
+          </MagmaDrawer>
+        </MagmaRootContext.Provider>
+      )}
+    </div>
   );
 };

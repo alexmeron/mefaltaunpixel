@@ -1,16 +1,18 @@
-import { useEffect, Suspense } from 'react';
+import { lazy, useEffect, Suspense } from 'react';
 import { Routes, Route, Navigate, useParams, useLocation } from 'react-router-dom';
-import { AnimatePresence } from 'framer-motion';
 import { Header } from './components/Header';
 import { Home } from './pages/Home';
-import { About, Magma, MagmaCheckbox, MagmaComponent, MagmaSelect, MagmaSlider, MagmaSwitch, MagmaInput, MagmaToast, MagmaButton, MagmaCalendar, MagmaSpinner, MagmaProgress, MagmaDialog, MagmaDrawer, MagmaStepper, MagmaTable, MagmaTabs, MagmaTooltip, MagmaAnimatedIcons, MagmaFileUpload, MagmaRating, MagmaCommandPalette, MagmaPagination, MagmaAvatar, MagmaActivity, Showcase, ProjectDetail, Projects, Resources, CellaMedical } from './lazyPages';
+import { About, Magma, MagmaCheckbox, MagmaComponent, MagmaSelect, MagmaSlider, MagmaSwitch, MagmaInput, MagmaToast, MagmaButton, MagmaCalendar, MagmaSpinner, MagmaProgress, MagmaDialog, MagmaDrawer, MagmaStepper, MagmaTable, MagmaTabs, MagmaTooltip, MagmaAnimatedIcons, MagmaFileUpload, MagmaRating, MagmaCommandPalette, MagmaPagination, MagmaAvatar, MagmaActivity, Showcase, ProjectDetail, Projects, CellaMedical } from './lazyPages';
 
-import { FloatingSoulBar } from './components/FloatingSoulBar';
-import { SoulOverlay } from './components/SoulOverlay';
+import { SoulButton } from './components/SoulButton';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { LanguageSuggestion } from './components/LanguageSuggestion';
 import { stripLanguage } from './i18n';
 import { SoulOverlayProvider, useSoulOverlay } from './context/SoulOverlayContext';
+
+// Apart from the page, which does not wait for it: it is fetched once the page is up
+const loadSoul = () => import('./components/SoulOverlay');
+const SoulOverlay = lazy(() => loadSoul().then((m) => ({ default: m.SoulOverlay })));
 
 const LegacyProjectRedirect = () => {
   const { id } = useParams();
@@ -19,13 +21,18 @@ const LegacyProjectRedirect = () => {
 };
 
 const AppContent = () => {
-  const { isOpen, closeOverlay, initialQuery, overlayId } = useSoulOverlay();
+  const { isOpen, closeOverlay } = useSoulOverlay();
   const location = useLocation();
   const { localize } = useLanguage();
   // Routes are declared once; /es/... renders the same tree, so switching language does not remount it
   const pagePath = stripLanguage(location.pathname);
-  // The recording showcase is a bare stage: no header, no soul bar.
+  // The recording showcase is a bare stage: no header.
   const isShowcase = pagePath === '/showcase' || pagePath.startsWith('/showcase/');
+
+  useEffect(() => {
+    const timer = setTimeout(() => void loadSoul().catch(() => {}), 1500);
+    return () => clearTimeout(timer);
+  }, []);
 
   // Close drawer if navigating to another page (e.g. project detail)
   useEffect(() => {
@@ -45,7 +52,9 @@ const AppContent = () => {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/soul" element={<Navigate to={localize('/')} replace />} />
-          <Route path="/resources" element={<Resources />} />
+          {/* Work and Resources now live in Projects */}
+          <Route path="/work" element={<Navigate to={localize('/projects')} replace />} />
+          <Route path="/resources" element={<Navigate to={localize('/projects')} replace />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/projects/magma" element={<Magma />} />
           <Route path="/projects/magma/slider" element={<MagmaSlider />} />
@@ -84,7 +93,8 @@ const AppContent = () => {
           <Route path="/:lang/articles/:id" element={<Navigate to={localize('/')} replace />} />
           <Route path="/:lang/about" element={<Navigate to={localize('/about')} replace />} />
           <Route path="/:lang/soul" element={<Navigate to={localize('/')} replace />} />
-          <Route path="/:lang/resources" element={<Navigate to={localize('/resources')} replace />} />
+          <Route path="/:lang/work" element={<Navigate to={localize('/projects')} replace />} />
+          <Route path="/:lang/resources" element={<Navigate to={localize('/projects')} replace />} />
           <Route path="/:lang/projects" element={<Navigate to={localize('/projects')} replace />} />
           <Route path="/:lang/articles" element={<Navigate to={localize('/')} replace />} />
           <Route path="/:lang" element={<Navigate to={localize('/')} replace />} />
@@ -93,18 +103,11 @@ const AppContent = () => {
           <Route path="*" element={<Navigate to={localize('/')} replace />} />
         </Routes>
       </Suspense>
-      {!isShowcase && <FloatingSoulBar />}
+
+      {!isShowcase && <SoulButton />}
 
       {/* Soul Right Drawer when queried from any page */}
-      <AnimatePresence>
-        {isOpen && (
-          <SoulOverlay
-            key={`soul-drawer-${overlayId}`}
-            initialQuery={initialQuery}
-            onClose={closeOverlay}
-          />
-        )}
-      </AnimatePresence>
+      <Suspense fallback={null}>{isOpen && <SoulOverlay onClose={closeOverlay} />}</Suspense>
     </>
   );
 };

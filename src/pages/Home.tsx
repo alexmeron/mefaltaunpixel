@@ -1,38 +1,78 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import { useState, type ComponentProps } from 'react';
+import { CellaAccessModal } from '../components/CellaAccessModal';
+import { EmailLink } from '../components/EmailLink';
+import { Experience } from '../components/Experience';
 import { Hero } from '../components/Hero';
-import { Skills } from '../components/Skills';
-import { HomeFeatureSections } from '../components/HomeFeatureSections';
-import { ExperienceTable } from '../components/ExperienceTable';
-import { HeroStatement } from '../components/HeroStatement';
-import { SEO } from '../components/SEO';
+import { EntryList, IndexPage, IndexSection, IndexText } from '../components/IndexPage';
 import { useLanguage } from '../context/LanguageContext';
-import homeHeroStyles from '../styles/homeHero.module.css';
+import { WORK } from '../data/projects-data';
+import { SOCIAL } from '../data/social';
+import { useTooltipLayer } from '../magma/ui/components/Tooltip/MagmaTooltipLayer';
+import { TooltipGroup } from '../magma/ui/components/Tooltip/tooltipEngine';
 import styles from './Home.module.css';
 
-export const Home = () => {
-  const { t } = useLanguage();
+const Contact = () => {
+  const { language } = useLanguage();
+  const es = language === 'es';
+  const [tooltips] = useState(() => new TooltipGroup());
+  const { layer: tooltip, bind } = useTooltipLayer(tooltips);
+
   return (
-    <main className={homeHeroStyles['home-page']}>
-      <SEO 
-        title={t('seo_home_title')} 
-        description={t('seo_home_desc')} 
-      />
+    <div className={styles.contact}>
+      <IndexText>
+        {es ? '¿Tienes una oportunidad, una pregunta o te falta un pixel?' : 'Got an opportunity, a question, or missing a pixel?'}
+        <br />
+        {es ? 'Escríbeme a ' : 'Write to me at '}
+        <EmailLink />.
+      </IndexText>
+      <ul className={styles.social} role="list">
+        {SOCIAL.map(({ label, href, Icon }) => (
+          <li key={label}>
+            <a
+              {...(bind(label, label) as ComponentProps<'a'>)}
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={label}
+              onKeyDown={(e) => { if (e.key === 'Escape') tooltips.hideAll(); }}
+            >
+              <Icon size={22} aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+      {tooltip}
+    </div>
+  );
+};
+
+export const Home = () => {
+  const { language, t } = useLanguage();
+  const es = language === 'es';
+  const [cellaOpen, setCellaOpen] = useState(false);
+
+  return (
+    <IndexPage
+      large
+      title={es ? 'Hola, soy Álex Salmerón' : 'Hi, I’m Álex Salmerón'}
+      subtitle="Senior Product Designer"
+      seo={{ title: t('seo_home_title'), description: t('seo_home_desc') }}
+    >
       <Hero />
-      <section className={styles['hero-statement-section']}>
-        <motion.div 
-          className={styles['hero-statement-container']}
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <HeroStatement />
-        </motion.div>
-      </section>
-      <HomeFeatureSections />
-      <ExperienceTable />
-      <Skills />
-    </main>
+
+      <IndexSection title={es ? 'Trabajos seleccionados' : 'Selected work'}>
+        <EntryList entries={WORK} onRequestAccess={() => setCellaOpen(true)} />
+      </IndexSection>
+
+      <IndexSection title={es ? 'Experiencia' : 'Experience'}>
+        <Experience />
+      </IndexSection>
+
+      <IndexSection centered title={es ? 'Contacto' : 'Contact'}>
+        <Contact />
+      </IndexSection>
+
+      <CellaAccessModal open={cellaOpen} onClose={() => setCellaOpen(false)} />
+    </IndexPage>
   );
 };

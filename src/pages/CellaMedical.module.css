@@ -1,8 +1,8 @@
 .page { min-height: 70vh; display: grid; place-items: center; padding: 120px 0; }
 .gate, .content { width: min(420px, calc(100% - 48px)); display: flex; flex-direction: column; gap: 12px; }
-.content { width: min(1200px, calc(100% - 48px)); }
-.gate h1, .content h1 { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: clamp(30px, 3.6vw, 44px); letter-spacing: -0.02em; line-height: 1.15; }
-.gate p, .content p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--text-muted); }
+.content { width: var(--page-width); }
+.gate h1, .content h1 { margin: 0; font-family: var(--font-family); font-weight: 500; font-size: clamp(30px, 3.6vw, 44px); letter-spacing: -0.02em; line-height: 1.15; }
+.gate p, .content p { margin: 0; font-size: var(--text-body); line-height: 1.5; color: var(--text-muted); }
 .gate label { font-size: 13px; font-weight: 500; margin-top: 8px; }
 .gate input {
   padding: 12px 14px; font: inherit; font-size: 16px;

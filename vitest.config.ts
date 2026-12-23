@@ -6,7 +6,7 @@ export default defineConfig({
   css: { modules: { classNameStrategy: 'non-scoped' } },
   test: {
     environment: 'jsdom',
-    include: ['src/magma/ui/__tests__/**/*.test.{ts,tsx}', 'src/__tests__/**/*.test.ts', 'scripts/__tests__/**/*.test.mjs'],
+    include: ['src/magma/ui/__tests__/**/*.test.{ts,tsx}', 'src/__tests__/**/*.test.{ts,tsx}', 'scripts/__tests__/**/*.test.mjs'],
     setupFiles: ['src/magma/ui/__tests__/setup.ts'],
     globals: false,
   },

@@ -10,9 +10,9 @@
 a.arrow:hover { background: var(--mg-hover); }
 .arrow[aria-disabled='true'] { opacity: 0.3; }
 .eyebrow { margin: 32px 0 12px; font-size: 13px; color: var(--mg-muted); font-variant-numeric: tabular-nums; }
-.title { font-family: var(--font-serif, var(--mg-serif)); font-weight: 500; font-size: 39px; line-height: 1; letter-spacing: -0.03em; margin: 0; }
+.title { font-family: var(--font-family); font-weight: 500; font-size: 39px; line-height: 1; letter-spacing: -0.03em; margin: 0; }
 @media (max-width: 768px) { .title { font-size: 27px; } }
-.lede { margin-top: 20px; max-width: 46ch; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.45; color: var(--mg-muted); }
+.lede { margin-top: 20px; max-width: 46ch; font-size: var(--text-body); line-height: 1.45; color: var(--mg-muted); }
 
 /* Playground */
 .playground { display: grid; grid-template-columns: 65fr 35fr; gap: 20px; align-items: stretch; }
@@ -77,8 +77,8 @@ a.arrow:hover { background: var(--mg-hover); }
 /* Sections */
 .section { margin-top: 112px; }
 .sectionHead { margin-bottom: 32px; }
-.sectionTitle { font-family: var(--mg-serif); font-weight: 400; font-size: clamp(36px, 5vw, 56px); line-height: 1; letter-spacing: -0.03em; }
-.sectionDesc { margin-top: 14px; max-width: 46ch; font-size: 17px; line-height: 1.45; color: var(--mg-muted); }
+.sectionTitle { font-family: var(--font-family); font-weight: 500; font-size: clamp(36px, 5vw, 56px); line-height: 1; letter-spacing: -0.03em; }
+.sectionDesc { margin-top: 14px; max-width: 46ch; font-size: var(--text-body); line-height: 1.45; color: var(--mg-muted); }
 
 .variantTabs { display: flex; flex-direction: column; background: var(--mg-surface); border-radius: var(--mg-radius); box-shadow: var(--mg-shadow-card); }
 .variantList { position: relative; display: flex; gap: 4px; align-self: flex-start; margin: 20px 28px 0; padding: 4px; border-radius: var(--radius-full); background: var(--color-surface-neutral-pressed); }
@@ -95,7 +95,7 @@ a.arrow:hover { background: var(--mg-hover); }
 .pagerLink:hover { opacity: 0.65; }
 .pagerLink span { display: flex; flex-direction: column; gap: 4px; }
 .pagerLink small { font-size: 13px; color: var(--mg-muted); }
-.pagerLink strong { font-family: var(--mg-serif); font-weight: 400; font-size: clamp(24px, 3vw, 34px); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.pagerLink strong { font-family: var(--font-family); font-weight: 500; font-size: clamp(24px, 3vw, 34px); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .pagerNext { text-align: right; margin-left: auto; }
 
 @media (max-width: 960px) {
