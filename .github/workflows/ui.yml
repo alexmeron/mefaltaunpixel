@@ -17,8 +17,21 @@ jobs:
       - run: npm ci
       - run: npm run tokens:check
       - run: npx tsc -b
+      - run: npx eslint src/magma packages
       - run: npm test
       - run: npm run build --workspace @magmaui/ui
+
+  # The lower ends of the peer ranges in packages/ui/package.json.
+  peers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm install --no-save motion@12.0.0 lucide-react@0.400.0
+      - run: npx tsc -b
+      - run: npm test
 
   publish:
     needs: check

@@ -69,6 +69,8 @@ describe('Pagination: keyboard focus at the ends', () => {
     next.focus()
     await userEvent.keyboard('{Enter}')
     expect((next as HTMLButtonElement).disabled).toBe(true)
+    // jsdom keeps reporting a disabled button as focused, so this fails if the focus is not moved on purpose.
+    expect(document.activeElement).not.toBe(next)
     expect(screen.getByRole('group', { name: 'Pages' }).contains(document.activeElement)).toBe(true)
   })
 })
