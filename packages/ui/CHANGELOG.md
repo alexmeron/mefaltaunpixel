@@ -13,7 +13,10 @@ First release.
   pass (also with Dialog, Drawer, Toast and CommandPalette open).
 - Avatar and AvatarGroup honour `motion="standard"`: a plain hover that only grows the face under the pointer (no pushing of neighbours),
   a tooltip that does not deform, an opacity-only fade between people and no pop on the status dot.
-- Rating, Progress, Switch, Checkbox and Tabs playgrounds on the site have a Liquid / Standard selector, like the components.
+- Spinner honours `motion="standard"`: the ribbon keeps a constant length and pace and does not wobble.
+- Stepper honours `motion="standard"`: no elastic rebound on press, a plain nudge at the limits and no drag inertia.
+- README: a table of what `standard` does in every component, and which ones have no standard mode (Button, LiquidButton, Activity).
+- Rating, Progress, Switch, Checkbox, Tabs, Spinner, Stepper and Toast playgrounds on the site have a Liquid / Standard selector, like the components.
 - CommandPalette honours `motion="standard"`: the hovered row gets a plain rounded bar that slides between rows, with no curvature.
 
 ### Changed
@@ -25,6 +28,11 @@ First release.
 - `useControllable` returns a setter with a stable identity.
 - Tabs: the `segmented` variant is now called `standard` (`'pill' | 'standard' | 'underline'`).
 - Input: the focus border is neutral grey by default. It used the brand colour, which read as an error. The brand colour stays with `accent`.
+
+- Light theme greys: hover surfaces (`surface/strong`, `surface/neutral-hover`) are one step lighter (new `neutral/150`, `#e6eaf0`, instead of
+  `neutral/200`), and the Input has its own, stronger background (`surface/input`). This affects the hover of Slider, Select, Tooltip,
+  Calendar range days, CommandPalette and Pagination, and every other component that used those tokens.
+- Dark theme: `text/danger` is `red/300` instead of `red/400`, so error text passes AA contrast on the Input background (3.5 to 4.8).
 
 ### Removed
 - Rating: the `elastic` variant. `variant` is `'liquid' | 'flow'`. The `elasticity` prop stays: both variants use it.

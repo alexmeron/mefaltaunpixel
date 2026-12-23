@@ -21,6 +21,10 @@ function StepperDetail() {
   const [run, setRun] = useState(0)
   const [copied, setCopied] = useState(false)
   const patch = (next: Partial<PlaygroundProps>) => setProps((p) => ({ ...p, ...next }))
+  const standard = props.motion === 'standard'
+  // Standard motion has no inertia: it is not passed, so the component decides.
+  const { inertia, ...rest } = props
+  const stepperProps = standard ? rest : { ...rest, inertia }
   const code = buildSnippet(props, t)
   const copy = (text: string) => navigator.clipboard?.writeText(text).then(() => { setCopied(true); window.setTimeout(() => setCopied(false), 1600) })
   const slider = (key: 'holdDelay' | 'repeatInterval' | 'sensitivity' | 'inertia' | 'limitFeedback', label: string, min: number, max: number, step: number, unit: string, disabled = false) => (
@@ -40,6 +44,7 @@ function StepperDetail() {
           inspector={
             <ComponentInspector title={getDetailCopy(language).inspector} onReset={() => { setProps(PLAYGROUND_DEFAULTS); setRun((n) => n + 1) }}>
               <InspectorGroup title={t.sections.appearance} defaultOpen>
+                <SegmentedControl label={t.fields.motion} options={(['magma', 'standard'] as const).map((m) => ({ value: m, label: t.motionNames[m] }))} value={props.motion} onChange={(motion) => patch({ motion })} />
                 <SegmentedControl label={t.fields.size} options={SIZES.map((s) => ({ value: s, label: s.toUpperCase() }))} value={props.size} onChange={(size) => patch({ size })} />
               </InspectorGroup>
               <InspectorGroup title={t.sections.hold} defaultOpen>
@@ -49,7 +54,7 @@ function StepperDetail() {
               <InspectorGroup title={t.sections.drag} defaultOpen>
                 <ToggleControl label={t.fields.drag} checked={props.dragToCount} onChange={(dragToCount) => patch({ dragToCount })} />
                 {slider('sensitivity', t.fields.sensitivity, 5, 24, 1, ' px', !props.dragToCount)}
-                {slider('inertia', t.fields.inertia, 0, 100, 1, '%', !props.dragToCount)}
+                {!standard && slider('inertia', t.fields.inertia, 0, 100, 1, '%', !props.dragToCount)}
               </InspectorGroup>
               <InspectorGroup title={t.sections.limit} defaultOpen>
                 {slider('limitFeedback', t.fields.feedback, 60, 300, 10, ' ms')}
@@ -59,7 +64,7 @@ function StepperDetail() {
         >
           <div className={`${scope.scope} ${styles.box}`}>
             <span className={styles.name}>{t.name}</span>
-            <MagmaStepper key={run} label={t.name} decrementLabel={t.remove} incrementLabel={t.add} {...props} />
+            <MagmaStepper key={run} label={t.name} decrementLabel={t.remove} incrementLabel={t.add} {...stepperProps} />
             <p className={styles.hint}>{props.dragToCount ? t.hintDrag : t.hintHold}</p>
           </div>
         </ComponentPlayground>

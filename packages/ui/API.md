@@ -441,6 +441,7 @@ Props marked **required** have no default. `motion` is available on every compon
 | `className` | `string` |  |
 | `color` | `string` | Any CSS colour. Defaults to the text colour around it. |
 | `label` | `string` | Accessible name. Without it the spinner is decorative (hidden from assistive technology). |
+| `motion` | `MotionMode` | `magma` (the default) or `standard`. In standard the ribbon keeps a constant length and pace and does not wobble: it just travels along its path. Falls back to the nearest MotionProvider. |
 | `paused` | `boolean` |  |
 | `size` | `SpinnerSize` |  |
 | `speed` | `number` | Multiplier of the reference's pace. |
@@ -462,7 +463,7 @@ Props marked **required** have no default. `motion` is available on every compon
 | `limitFeedback` | `number` |  |
 | `max` | `number` |  |
 | `min` | `number` |  |
-| `motion` | `MotionMode` | `magma` (liquid physics, the default) or `standard` (plain behaviour, smooth transitions). Falls back to the nearest MotionProvider. |
+| `motion` | `MotionMode` | `magma` (the default) or `standard`. In standard the buttons press without the elastic rebound, reaching a limit is a plain nudge and dragging has no inertia unless `inertia` is passed. Falls back to the nearest MotionProvider. |
 | `onValueChange` | `((value: number) => void)` |  |
 | `repeatInterval` | `number` |  |
 | `sensitivity` | `number` |  |

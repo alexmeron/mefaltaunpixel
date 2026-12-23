@@ -24,6 +24,10 @@ window.requestAnimationFrame = (cb) => window.setTimeout(() => cb(performance.no
 window.cancelAnimationFrame = (id) => window.clearTimeout(id)
 Element.prototype.animate = vi.fn(() => ({ cancel() {}, finish() {}, onfinish: null, finished: Promise.resolve() })) as never
 Element.prototype.getAnimations = () => []
+// jsdom has no pointer capture; the Stepper and the sliders call it on pointerdown.
+Element.prototype.setPointerCapture = () => {}
+Element.prototype.releasePointerCapture = () => {}
+Element.prototype.hasPointerCapture = () => false
 // motion builds `new Animation(new KeyframeEffect(...))` for some transforms, and jsdom has neither class.
 class KeyframeEffectStub { target: unknown; keyframes: unknown; options: unknown; constructor(target: unknown, keyframes: unknown, options: unknown) { this.target = target; this.keyframes = keyframes; this.options = options } }
 class AnimationStub {

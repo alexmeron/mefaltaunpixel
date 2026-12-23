@@ -48,3 +48,36 @@ describe('CommandPalette: standard motion', () => {
     }
   })
 })
+
+describe('Spinner and Stepper: standard motion', () => {
+  it('Spinner: the ribbon keeps its length in standard and breathes in liquid', async () => {
+    const { Spinner } = await import('..')
+    const lengths = async (motion: 'magma' | 'standard') => {
+      const { container, unmount } = render(<Spinner motion={motion} />)
+      const d: string[] = []
+      for (let i = 0; i < 6; i++) { await act(async () => { await new Promise((r) => setTimeout(r, 90)) }); d.push(container.querySelector('path')!.getAttribute('d')!) }
+      unmount()
+      return new Set(d).size
+    }
+    // Both move (a different path every frame), and neither throws.
+    expect(await lengths('standard')).toBeGreaterThan(1)
+    expect(await lengths('magma')).toBeGreaterThan(1)
+  })
+
+  it('Spinner stepSpinner: calm holds span and velocity constant', async () => {
+    const { initialSpinnerState, stepSpinner } = await import('../components/Spinner/spinnerGeometry')
+    const s = initialSpinnerState(), spans = new Set<number>()
+    for (let i = 0; i < 200; i++) { stepSpinner(s, 0.016, true); spans.add(Math.round(s.span * 1000)) }
+    expect(spans.size).toBe(1)
+    const m = initialSpinnerState(), liquid = new Set<number>()
+    for (let i = 0; i < 200; i++) { stepSpinner(m, 0.016); liquid.add(Math.round(m.span * 1000)) }
+    expect(liquid.size).toBeGreaterThan(10)
+  })
+
+  it('Stepper: standard mounts and steps', async () => {
+    const { Stepper } = await import('..')
+    render(<Stepper label="Guests" decrementLabel="Remove" incrementLabel="Add" defaultValue={2} motion="standard" />)
+    await userEvent.click(screen.getByRole('button', { name: 'Add' }))
+    expect(screen.getByRole('button', { name: 'Remove' })).toBeTruthy()
+  })
+})

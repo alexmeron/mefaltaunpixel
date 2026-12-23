@@ -46,7 +46,7 @@ function ToastDetail() {
       seoDescription={t.seoDesc}
       playground={
         <MagmaToastProvider
-          tinted={props.tinted} undo={props.undo} loader={props.loader} duration={props.duration}
+          motion={props.motion} tinted={props.tinted} undo={props.undo} loader={props.loader} duration={props.duration}
           undoLabel={t.undo} closeLabel={t.close} viewportLabel={t.region} undoneTitle={t.undoneTitle} undoneDescription={t.undoneDesc}
         >
           <ComponentPlayground
@@ -55,6 +55,7 @@ function ToastDetail() {
             inspector={
               <ComponentInspector title={getDetailCopy(language).inspector} onReset={() => setProps(PLAYGROUND_DEFAULTS)}>
                 <InspectorGroup title={t.sections.appearance} defaultOpen>
+                  <SegmentedControl label={t.fields.motion} options={(['magma', 'standard'] as const).map((m) => ({ value: m, label: t.motionNames[m] }))} value={props.motion} onChange={(motion) => patch({ motion })} />
                   <SegmentedControl label={t.fields.variant} options={VARIANTS.map((v) => ({ value: v, label: t.variantNames[v] }))} value={props.variant} onChange={(variant) => patch({ variant })} />
                   <ToggleControl label={t.fields.tinted} checked={props.tinted} onChange={(tinted) => patch({ tinted })} />
                 </InspectorGroup>

@@ -44,6 +44,24 @@ Magma is the default. `standard` removes the liquid physics: no stretch, no over
 Explicit props always win over the mode, so `<Slider motion="standard" liquid />` keeps its liquid fill.
 `STANDARD_MOTION` exports the exact values each component receives in standard mode.
 
+What `standard` does in each component:
+
+| Component | In standard motion |
+| --- | --- |
+| Avatar, AvatarGroup | The face under the pointer grows a little; neighbours do not move; the tooltip does not deform; no pop on the status dot |
+| AnimatedIcons | Calm icon physics: no elasticity, no overshoot |
+| Calendar, DataTable, Slider | The liquid behaviours are switched off (`organicConnections`, `liquidSelection`, `liquid`…) |
+| Checkbox, Select, Tooltip, Dialog, Drawer | The `flat` preset or variant |
+| CommandPalette | A plain rounded bar slides between rows instead of the liquid shape |
+| FileUpload | No amplitude and no viscosity in the drop |
+| Pagination, Progress, Rating, Switch, Tabs | The liquid values are zeroed: no stretch, no overshoot |
+| Spinner | The ribbon keeps a constant length and pace and does not wobble |
+| Stepper | Buttons press without the elastic rebound; reaching a limit is a plain nudge; no drag inertia |
+| Toast | Eased transitions instead of the spring |
+| Input | Same in both modes. Only the floating label loses its overshoot |
+| Button | No motion prop: it is always plain |
+| LiquidButton, Activity | Liquid by design (a flood, a press-and-hold, a particle swarm). They have no standard mode; use `Button` for the plain one |
+
 ### Portalled overlays
 
 Dialog, Drawer and Toast mount into `document.body`. To mount them inside a themed element, provide it with

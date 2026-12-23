@@ -37,7 +37,8 @@ export function MagmaStepper(props: MagmaStepperProps) {
   const live = {
     min, max, step: props.step ?? STEPPER_DEFAULTS.step, holdDelay: props.holdDelay ?? STEPPER_DEFAULTS.holdDelay,
     repeatInterval: props.repeatInterval ?? STEPPER_DEFAULTS.repeatInterval, dragToCount: (props.dragToCount ?? STEPPER_DEFAULTS.dragToCount) && !disabled,
-    sensitivity: props.sensitivity ?? STEPPER_DEFAULTS.sensitivity, inertia: props.inertia ?? STEPPER_DEFAULTS.inertia,
+    sensitivity: props.sensitivity ?? STEPPER_DEFAULTS.sensitivity, // Standard: dragging stops with the pointer, there is no coasting unless the caller asks for it.
+    inertia: props.inertia ?? (standard ? 0 : STEPPER_DEFAULTS.inertia),
     limitFeedback: props.limitFeedback ?? STEPPER_DEFAULTS.limitFeedback, disabled, standard,
   }
   const cfg = useRef(live)
@@ -108,7 +109,10 @@ export function MagmaStepper(props: MagmaStepperProps) {
     st.limit?.stop()
     const d = vertical ? -dir : dir
     const axis = vertical ? 'y' : 'x'
-    st.limit = animate(valueEl.current, { [axis]: [0, 4 * d, -1.5 * d, 0] }, { duration: cfg.current.limitFeedback / 1000, times: [0, 0.25, 0.65, 1], ease: 'easeOut' })
+    // Standard: a plain nudge towards the limit and back, with no rebound past the start.
+    st.limit = cfg.current.standard
+      ? animate(valueEl.current, { [axis]: [0, 3 * d, 0] }, { duration: cfg.current.limitFeedback / 1000, ease: 'easeOut' })
+      : animate(valueEl.current, { [axis]: [0, 4 * d, -1.5 * d, 0] }, { duration: cfg.current.limitFeedback / 1000, times: [0, 0.25, 0.65, 1], ease: 'easeOut' })
   }
   const step = (dir: number, vertical = false) => {
     const c = cfg.current
