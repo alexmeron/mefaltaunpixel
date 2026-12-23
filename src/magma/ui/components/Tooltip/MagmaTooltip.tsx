@@ -95,7 +95,7 @@ export function MagmaTooltip(rawProps: MagmaTooltipProps) {
           </span>
         ))}
       </Toolbar.Root>
-      <div ref={tip} id={tipId} className={styles.tip} role="tooltip">
+      <div ref={tip} id={tipId} className={styles.tip} role="tooltip" aria-hidden={active < 0 ? true : undefined}>
         <svg className={styles.surface} aria-hidden><path ref={path} /></svg>
         <div ref={content} className={styles.content} />
       </div>

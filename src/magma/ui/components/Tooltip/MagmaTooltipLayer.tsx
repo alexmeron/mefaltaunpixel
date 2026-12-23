@@ -44,6 +44,8 @@ export function useTooltipLayer(group: TooltipGroup): { layer: ReactNode; bind: 
       { root: root.current!, tip: tip.current!, content: content.current!, path: path.current!, measure: measure.current! },
       () => CONFIG, () => tools.current, (i) => els.current.get(i),
       (i) => {
+        // An empty tooltip has no accessible name, so it stays hidden from assistive tech until one is showing.
+        if (i >= 0) tip.current?.removeAttribute('aria-hidden'); else tip.current?.setAttribute('aria-hidden', 'true')
         open.current?.removeAttribute('aria-describedby')
         open.current = i >= 0 ? els.current.get(i) ?? null : null
         open.current?.setAttribute('aria-describedby', tipId)
@@ -72,7 +74,7 @@ export function useTooltipLayer(group: TooltipGroup): { layer: ReactNode; bind: 
 
   const layer = (
     <div ref={root} className={`${styles.root} ${styles.layer}`}>
-      <div ref={tip} id={tipId} className={styles.tip} role="tooltip">
+      <div ref={tip} id={tipId} className={styles.tip} role="tooltip" aria-hidden="true">
         <svg className={styles.surface} aria-hidden><path ref={path} /></svg>
         <div ref={content} className={styles.content} />
       </div>

@@ -240,10 +240,12 @@ export function MagmaDataTable<T extends { id: number }>(rawProps: MagmaDataTabl
                   data-selected={selected.has(row.id) ? '' : undefined} data-flat={!cfg.liquid ? '' : undefined}
                   data-no-divider={selected.has(row.id) || (list[i + 1] && selected.has(list[i + 1].id)) ? '' : undefined}
                 >
-                  <Button
-                    iconOnly variant="ghost" size="sm" className={styles.grip} data-grip aria-label={L.reorderRow} disabled={!cfg.reorder}
-                    onPointerDown={(e) => gripDown(e, row.id)} onKeyDown={(e) => gripKey(e, row.id)}
-                  ><GripVertical aria-hidden /></Button>
+                  <div className={styles.gripCell} role="cell">
+                    <Button
+                      iconOnly variant="ghost" size="sm" className={styles.grip} data-grip aria-label={L.reorderRow} disabled={!cfg.reorder}
+                      onPointerDown={(e) => gripDown(e, row.id)} onKeyDown={(e) => gripKey(e, row.id)}
+                    ><GripVertical aria-hidden /></Button>
+                  </div>
                   <div className={styles.check} role="cell">
                     <Checkbox size="sm" aria-label={L.selectRow} checked={selected.has(row.id)} onCheckedChange={(on) => toggle(row.id, on)} />
                   </div>

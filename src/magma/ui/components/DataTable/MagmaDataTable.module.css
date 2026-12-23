@@ -37,7 +37,8 @@
 .row[data-dragging]::before { background: var(--row-drag); box-shadow: var(--row-shadow); }
 .row[data-dragging]::after { opacity: 0; }
 
-/* The grip is the Magma icon Button, shrunk to its 20px column. */
+/* The grip is the Magma icon Button, shrunk to its 20px column, inside a cell so the row only owns cells. */
+.gripCell { display: flex; align-items: center; min-width: 0; }
 .row .grip { width: 20px; min-width: 0; height: 28px; padding: 0; color: var(--color-text-secondary); cursor: grab; touch-action: none; }
 .row .grip:active { cursor: grabbing; }
 .row .grip:disabled { opacity: 0.2; cursor: default; }

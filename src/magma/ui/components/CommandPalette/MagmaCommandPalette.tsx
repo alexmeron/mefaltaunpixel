@@ -174,8 +174,8 @@ export function MagmaCommandPalette(rawProps: MagmaCommandPaletteProps) {
           {filtered.map((c, i) => {
             const heading = c.group !== group ? (group = c.group) : null
             return (
-              <div key={c.id} className={styles.item}>
-                {heading && <h3 className={styles.heading}>{heading}</h3>}
+              <div key={c.id} className={styles.item} role="group" aria-label={c.group || undefined}>
+                {heading && <h3 className={styles.heading} aria-hidden="true">{heading}</h3>}
                 <button
                   ref={(el) => { rows.current[i] = el }} id={`${uid}-${c.id}`} type="button" role="option" className={styles.cmd} aria-selected={i === active} tabIndex={-1}
                   onPointerEnter={() => { select(i); if (c.icon === 'search') play(states.current.get(c.id)) }}
