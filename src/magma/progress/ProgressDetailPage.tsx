@@ -3,7 +3,7 @@ import { Check, Copy } from 'lucide-react'
 import { useLanguage } from '../../context/LanguageContext'
 import { getDetailCopy } from '../detail/copy'
 import { ComponentCode, ComponentDetailLayout, ComponentExamples, ComponentInspector, ComponentPlayground, ComponentVariants, InspectorGroup } from '../detail'
-import { ToggleControl } from '../inspector'
+import { SegmentedControl, ToggleControl } from '../inspector'
 import { Button, PROGRESS_RANGES, Slider, scope } from '../ui'
 import { IconTip } from '../slider/IconTip'
 import { progressText } from './copy'
@@ -23,6 +23,10 @@ export function ProgressDetailPage() {
   const patch = (next: Partial<PlaygroundProps>) => setProps((p) => ({ ...p, ...next }))
   const copy = (text: string) => navigator.clipboard?.writeText(text).then(() => { setCopied(true); window.setTimeout(() => setCopied(false), 1600) })
   const R = PROGRESS_RANGES
+  const standard = props.motion === 'standard'
+  // In standard motion the liquid values are not passed at all, so the standard table decides.
+  const { fluidity, bodyMotion, amplitude, viscosity, surfaceTension, ...rest } = props
+  const progressProps = standard ? rest : { ...rest, fluidity, bodyMotion, amplitude, viscosity, surfaceTension }
 
   return (
     <ComponentDetailLayout
@@ -37,15 +41,18 @@ export function ProgressDetailPage() {
           inspector={
             <ComponentInspector title={getDetailCopy(language).inspector} onReset={() => { setProps(PLAYGROUND_DEFAULTS); dl.reset() }}>
               <InspectorGroup title={t.sections.appearance} defaultOpen>
+                <SegmentedControl label={t.fields.motion} options={(['magma', 'standard'] as const).map((m) => ({ value: m, label: t.motionNames[m] }))} value={props.motion} onChange={(motion) => patch({ motion })} />
                 <Slider label={t.fields.value} unit="%" min={0} max={100} step={1} value={Math.round(dl.value)} onValueChange={dl.set} />
+                {!standard && <>
                 <Slider label={t.fields.fluidity} unit="%" min={0} max={100} step={1} value={props.fluidity} onValueChange={(fluidity) => patch({ fluidity })} />
                 <ToggleControl label={t.fields.body} checked={props.bodyMotion} onChange={(bodyMotion) => patch({ bodyMotion })} />
+                </>}
               </InspectorGroup>
-              <InspectorGroup title={t.sections.advanced}>
+              {!standard && <InspectorGroup title={t.sections.advanced}>
                 <Slider label={t.fields.amplitude} min={R.amplitude.min} max={R.amplitude.max} step={R.amplitude.step} value={props.amplitude} onValueChange={(amplitude) => patch({ amplitude })} />
                 <Slider label={t.fields.viscosity} min={R.viscosity.min} max={R.viscosity.max} step={R.viscosity.step} value={props.viscosity} onValueChange={(viscosity) => patch({ viscosity })} />
                 <Slider label={t.fields.tension} min={R.surfaceTension.min} max={R.surfaceTension.max} step={R.surfaceTension.step} value={props.surfaceTension} onValueChange={(surfaceTension) => patch({ surfaceTension })} />
-              </InspectorGroup>
+              </InspectorGroup>}
               <InspectorGroup title={t.sections.motion} defaultOpen>
                 <ToggleControl label={t.fields.slow} checked={props.slowMotion} onChange={(slowMotion) => patch({ slowMotion })} />
               </InspectorGroup>
@@ -53,7 +60,7 @@ export function ProgressDetailPage() {
           }
         >
           <div className={`${scope.scope} ${styles.box}`}>
-            <DownloadPanel title={t.downloading} doneTitle={t.complete} label={t.label} value={dl.value} {...props}>
+            <DownloadPanel title={t.downloading} doneTitle={t.complete} label={t.label} value={dl.value} {...progressProps}>
               <div className={styles.controls}>
                 <Button variant="primary" size="sm" onClick={dl.running ? dl.pause : dl.run}>{dl.running ? t.pause : t.run}</Button>
                 <Button variant="secondary" size="sm" onClick={dl.reset}>{t.reset}</Button>

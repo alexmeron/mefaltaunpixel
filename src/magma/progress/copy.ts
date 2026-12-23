@@ -5,8 +5,9 @@ const en = {
   canvas: 'Interactive canvas', copyConfig: 'Copy configuration', copied: 'Copied',
   downloading: 'Downloading file', complete: 'Download complete', label: 'Download progress',
   run: 'Run', pause: 'Pause', reset: 'Reset',
+  motionNames: { magma: 'Liquid', standard: 'Standard' },
   sections: { appearance: 'Appearance', motion: 'Motion', advanced: 'Advanced' },
-  fields: { value: 'Value', fluidity: 'Fluidity', body: 'Body motion', amplitude: 'Amplitude', viscosity: 'Viscosity', tension: 'Surface tension', slow: 'Slow motion' },
+  fields: { motion: 'Motion', value: 'Value', fluidity: 'Fluidity', body: 'Body motion', amplitude: 'Amplitude', viscosity: 'Viscosity', tension: 'Surface tension', slow: 'Slow motion' },
   statesTitle: 'States',
   states: { empty: 'Empty', progress: 'In progress', complete: 'Complete' },
   example: {
@@ -23,8 +24,9 @@ const es: typeof en = {
   canvas: 'Lienzo interactivo', copyConfig: 'Copiar configuración', copied: 'Copiado',
   downloading: 'Descargando archivo', complete: 'Descarga completa', label: 'Progreso de la descarga',
   run: 'Iniciar', pause: 'Pausar', reset: 'Reiniciar',
+  motionNames: { magma: 'Líquido', standard: 'Estándar' },
   sections: { appearance: 'Apariencia', motion: 'Movimiento', advanced: 'Avanzado' },
-  fields: { value: 'Valor', fluidity: 'Fluidez', body: 'Movimiento del cuerpo', amplitude: 'Amplitud', viscosity: 'Viscosidad', tension: 'Tensión superficial', slow: 'Cámara lenta' },
+  fields: { motion: 'Movimiento', value: 'Valor', fluidity: 'Fluidez', body: 'Movimiento del cuerpo', amplitude: 'Amplitud', viscosity: 'Viscosidad', tension: 'Tensión superficial', slow: 'Cámara lenta' },
   statesTitle: 'Estados',
   states: { empty: 'Vacía', progress: 'En progreso', complete: 'Completa' },
   example: {

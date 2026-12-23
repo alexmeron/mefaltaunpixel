@@ -1,7 +1,8 @@
-import { RATING_DEFAULTS, type MagmaRatingColor, type MagmaRatingSize, type MagmaRatingVariant } from '../ui'
+import { RATING_DEFAULTS, type MotionMode, type MagmaRatingColor, type MagmaRatingSize, type MagmaRatingVariant } from '../ui'
 
 /** Everything the playground changes about the component. */
 export interface PlaygroundProps {
+  motion: MotionMode
   variant: MagmaRatingVariant
   size: MagmaRatingSize
   value: number
@@ -16,7 +17,7 @@ export interface PlaygroundProps {
 }
 
 export const PLAYGROUND_DEFAULTS: PlaygroundProps = {
-  variant: RATING_DEFAULTS.variant, size: RATING_DEFAULTS.size, value: RATING_DEFAULTS.value, step: RATING_DEFAULTS.step, color: RATING_DEFAULTS.color,
+  motion: 'magma', variant: RATING_DEFAULTS.variant, size: RATING_DEFAULTS.size, value: RATING_DEFAULTS.value, step: RATING_DEFAULTS.step, color: RATING_DEFAULTS.color,
   showValue: RATING_DEFAULTS.showValue, readOnly: RATING_DEFAULTS.readOnly, disabled: RATING_DEFAULTS.disabled,
   stiffness: RATING_DEFAULTS.stiffness, damping: RATING_DEFAULTS.damping, elasticity: RATING_DEFAULTS.elasticity,
 }
@@ -32,8 +33,10 @@ export function buildSnippet(p: PlaygroundProps, text: { name: string }) {
     ``,
     `<MagmaRating`,
     `  label="${text.name}"`,
+    ...(p.motion === 'standard' ? [`  motion="standard"`] : []),
     ...str('variant'), ...str('size'), ...str('color'), ...num('value'), ...num('step'), ...flag('showValue'), ...flag('readOnly'), ...flag('disabled'),
-    ...num('stiffness'), ...num('damping'), ...num('elasticity'),
+    // The physics mean nothing in standard motion.
+    ...(p.motion === 'standard' ? [] : [...num('stiffness'), ...num('damping'), ...num('elasticity')]),
     `/>`,
   ].join('\n')
 }

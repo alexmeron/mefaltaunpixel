@@ -11,7 +11,7 @@ import { ratingText } from './copy'
 import { PLAYGROUND_DEFAULTS, buildJson, buildSnippet, type PlaygroundProps } from './snippet'
 import styles from './RatingDetail.module.css'
 
-const VARIANTS: MagmaRatingVariant[] = ['liquid', 'flow', 'elastic']
+const VARIANTS: MagmaRatingVariant[] = ['liquid', 'flow']
 const SIZES: MagmaRatingSize[] = ['sm', 'md', 'lg']
 const COLORS: MagmaRatingColor[] = ['foreground', 'magma', 'gold']
 const STEPS: PlaygroundProps['step'][] = [0.5, 1]
@@ -22,6 +22,7 @@ function RatingDetail() {
   const [props, setProps] = useState<PlaygroundProps>(PLAYGROUND_DEFAULTS)
   const [copied, setCopied] = useState(false)
   const patch = (next: Partial<PlaygroundProps>) => setProps((p) => ({ ...p, ...next }))
+  const standard = props.motion === 'standard'
   const code = buildSnippet(props, t)
   const copy = (text: string) => navigator.clipboard?.writeText(text).then(() => { setCopied(true); window.setTimeout(() => setCopied(false), 1600) })
   const format = (v: number) => (language === 'es' ? String(v).replace('.', ',') : String(v))
@@ -42,6 +43,7 @@ function RatingDetail() {
           inspector={
             <ComponentInspector title={getDetailCopy(language).inspector} onReset={() => setProps(PLAYGROUND_DEFAULTS)}>
               <InspectorGroup title={t.sections.properties} defaultOpen>
+                <SegmentedControl label={t.fields.motion} options={(['magma', 'standard'] as const).map((m) => ({ value: m, label: t.motionNames[m] }))} value={props.motion} onChange={(motion) => patch({ motion })} />
                 <SegmentedControl label={t.fields.variant} options={VARIANTS.map((v) => ({ value: v, label: t.variantNames[v] }))} value={props.variant} onChange={(variant) => patch({ variant })} />
                 <SegmentedControl label={t.fields.size} options={SIZES.map((s) => ({ value: s, label: s === 'sm' ? 'S' : s === 'md' ? 'M' : 'L' }))} value={props.size} onChange={(size) => patch({ size })} />
                 <Slider label={t.fields.value} min={0} max={5} step={props.step} value={props.value} formatValue={format} onValueChange={(value) => patch({ value })} />
@@ -51,11 +53,13 @@ function RatingDetail() {
                 <ToggleControl label={t.fields.readOnly} checked={props.readOnly} onChange={(readOnly) => patch({ readOnly })} />
                 <ToggleControl label={t.fields.disabled} checked={props.disabled} onChange={(disabled) => patch({ disabled })} />
               </InspectorGroup>
-              <InspectorGroup title={t.sections.physics} defaultOpen>
-                {physics('stiffness', t.fields.stiffness, 90, 460, 5)}
-                {physics('damping', t.fields.damping, 7, 35, 1)}
-                {physics('elasticity', t.fields.elasticity, 0, 100, 1, '%')}
-              </InspectorGroup>
+              {!standard && (
+                <InspectorGroup title={t.sections.physics} defaultOpen>
+                  {physics('stiffness', t.fields.stiffness, 90, 460, 5)}
+                  {physics('damping', t.fields.damping, 7, 35, 1)}
+                  {physics('elasticity', t.fields.elasticity, 0, 100, 1, '%')}
+                </InspectorGroup>
+              )}
             </ComponentInspector>
           }
         >
@@ -63,7 +67,8 @@ function RatingDetail() {
             <MagmaRating
               label={t.name} formatValue={format} variant={props.variant} size={props.size} color={props.color} step={props.step}
               showValue={props.showValue} readOnly={props.readOnly} disabled={props.disabled}
-              stiffness={props.stiffness} damping={props.damping} elasticity={props.elasticity}
+              motion={props.motion}
+              {...(standard ? {} : { stiffness: props.stiffness, damping: props.damping, elasticity: props.elasticity })}
               value={props.value} onValueChange={(value) => patch({ value })}
             />
             <p className={styles.hint}>{t.hint}</p>
