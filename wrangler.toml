@@ -11,11 +11,11 @@ assets = { directory = "./dist", binding = "ASSETS" }
 binding = "AI"
 remote = true
 
-# Knowledge. Local development uses its own copy; before the first deploy, run `wrangler d1 create soul` and put its id here.
+# Knowledge. Local development uses its own copy (`wrangler d1 migrations apply soul --local`, then `node scripts/soul-base.mjs seed`).
 [[d1_databases]]
 binding = "SOUL_DB"
 database_name = "soul"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "933d6f29-f903-430f-a0e4-22fdfa74a3f0"
 migrations_dir = "migrations"
 
 # 10 questions per minute per visitor

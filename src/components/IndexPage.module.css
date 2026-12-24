@@ -3,7 +3,7 @@
   --index-gap: 128px;
   width: var(--page-width);
   margin: 0 auto;
-  padding: 80px 0 120px;
+  padding: 120px 0;
   font-family: var(--font-family);
   font-size: var(--text-body);
   line-height: 28px;
